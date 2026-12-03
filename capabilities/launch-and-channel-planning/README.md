@@ -111,11 +111,11 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [coreyhaines31/marketingskills at 5b2b400eec1e](https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [coreyhaines31/marketingskills at 2bf95edb4ebd](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [feitangyuan/onetake at 4e024be4c6c6](https://github.com/feitangyuan/onetake/blob/4e024be4c6c696b260f39a35aee6bd56d303b679/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
-- [ethanplusai/sellbird at b212385259da](https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [ethanplusai/sellbird at 8c743f1c475f](https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

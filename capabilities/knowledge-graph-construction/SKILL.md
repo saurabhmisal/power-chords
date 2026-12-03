@@ -41,10 +41,10 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [Graphify-Labs/graphify at b582ad401aae](https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [Egonex-AI/Understand-Anything at bb70fdb0489f](https://github.com/Egonex-AI/Understand-Anything/blob/bb70fdb0489f8839ce55bf99dae0125ea067f712/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [Graphify-Labs/graphify at a7295bcaafb6](https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [Egonex-AI/Understand-Anything at b232f3564462](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

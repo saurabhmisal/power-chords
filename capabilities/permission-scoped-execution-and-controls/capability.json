@@ -40,7 +40,7 @@
       "title": "Launch Readiness Plan"
     }
   ],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "affaan-m/ECC",
@@ -55,23 +55,23 @@
     },
     {
       "repository": "goodnight000/api-anything",
-      "revision": "cd8d773d6617df07dc473598b67dec4d612276bc",
+      "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
       "fork_repository": "saurabhmisal/api-anything",
       "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
       "license": "MIT",
-      "reference_url": "https://github.com/goodnight000/api-anything/blob/cd8d773d6617df07dc473598b67dec4d612276bc/README.md",
-      "readme_sha256": "1f6308d896f40c75f8c1f7efc41d5cab84ae280d8312bc396dda8a63f2de3d25",
+      "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
+      "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "Lethe044/hermes-life-os",
-      "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+      "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
       "fork_repository": "saurabhmisal/hermes-life-os",
       "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
       "license": "MIT",
-      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-      "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+      "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
       "scope": "reference_only",
       "runtime_verified": false
     },

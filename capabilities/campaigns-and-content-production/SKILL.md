@@ -41,14 +41,14 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [coreyhaines31/marketingskills at 5b2b400eec1e](https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [coreyhaines31/marketingskills at 2bf95edb4ebd](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [raunakpatil/youtube-agentic-ai-studio at 22be5d044138](https://github.com/raunakpatil/youtube-agentic-ai-studio/blob/22be5d044138def44e96f0b26a2f1be66f491452/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [lemomo-ai/lemo-opuscar at f9e204293930](https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [lemomo-ai/lemo-opuscar at 439b98af08b0](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 - [OpenMontageInc/OpenMontage at 2e003e65fa99](https://github.com/OpenMontageInc/OpenMontage/blob/2e003e65fa99a0f329478a2c1cdcf26bc481933a/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
-- [hypit-ai/hypit at 9a6f688c3982](https://github.com/hypit-ai/hypit/blob/9a6f688c39829857d50dc596fa1218565585a9da/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
-- [ethanplusai/sellbird at b212385259da](https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [hypit-ai/hypit at e4abc8b246e7](https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [ethanplusai/sellbird at 8c743f1c475f](https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

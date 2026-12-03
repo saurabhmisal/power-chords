@@ -42,11 +42,11 @@
     "fork_sha": "bebbbe1aa92a3cb4bb6f83500e61b23a17d1aa00",
     "fork_branch": "main",
     "upstream_repo": "lemomo-ai/lemo-opuscar",
-    "upstream_sha": "f9e204293930952b61ba921cd8944d05f121beee",
+    "upstream_sha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
     "upstream_branch": "main",
     "upstream_release": "v2.0.0",
     "size_kb": 156727,
-    "file_count": 3944,
+    "file_count": 3950,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -63,7 +63,7 @@
     "review_notes": "Code-rendered film style references; rendering toolchain must be installed and validated separately.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "6911e2e3bc850db6282ef5c9f1bbc4de4d49cdd222f56cc46763d885f0447e87"
+    "readme_sha256": "66d5470cc2f02ff70e56fc9add8ab53572970c5165ad7f8efbdd3a779c966b7c"
   },
   {
     "repository": "saurabhmisal/LYNX-SHARE",
@@ -76,11 +76,11 @@
     "fork_sha": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
     "fork_branch": "main",
     "upstream_repo": "Ka1-S/LYNX-SHARE",
-    "upstream_sha": "88ec555ea2bce9714c92707cc06a5abfd317c900",
+    "upstream_sha": "211e6e78bc950fcc08509d18983d411e08ff91b0",
     "upstream_branch": "main",
     "upstream_release": null,
     "size_kb": 271483,
-    "file_count": 8701,
+    "file_count": 10594,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -92,7 +92,7 @@
     "review_notes": "Desktop DAW adapter candidate; AGPL obligations and native build dependencies require review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "5edf387896ce5d1bb031a7581796ee77b712132cdbf4bc125f21c1f801867e52"
+    "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1"
   },
   {
     "repository": "saurabhmisal/claude-seo",
@@ -105,11 +105,11 @@
     "fork_sha": "6be93f45064ffbadced572b5d5c95f55fd263af0",
     "fork_branch": "main",
     "upstream_repo": "AgriciDaniel/claude-seo",
-    "upstream_sha": "468ed5b0d9e3249394783710e54abb02837e326b",
+    "upstream_sha": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
     "upstream_branch": "main",
-    "upstream_release": "v2.6.2",
+    "upstream_release": "v2.6.3",
     "size_kb": 6934,
-    "file_count": 575,
+    "file_count": 608,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -163,7 +163,7 @@
     "review_notes": "SEO audit instruction references; live connectors and specialist agents are not automatically enabled.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "70ad494bc22ff61906a227722adbb13d0cd92757671cdb6a613a50e0a0f6f3e2"
+    "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c"
   },
   {
     "repository": "saurabhmisal/reelkit",
@@ -176,11 +176,11 @@
     "fork_sha": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
     "fork_branch": "main",
     "upstream_repo": "KonstantinKai/reelkit",
-    "upstream_sha": "f273e1228e2de985af38939a25b957684503c5e3",
+    "upstream_sha": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
     "upstream_branch": "main",
     "upstream_release": "@reelkit/react-reel-player@0.6.7",
     "size_kb": 18506,
-    "file_count": 1658,
+    "file_count": 1664,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -413,7 +413,7 @@
     "fork_sha": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
     "fork_branch": "master",
     "upstream_repo": "umami-software/umami",
-    "upstream_sha": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+    "upstream_sha": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
     "upstream_branch": "master",
     "upstream_release": "v3.5.0",
     "size_kb": 33430,
@@ -445,11 +445,11 @@
     "fork_sha": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
     "fork_branch": "main",
     "upstream_repo": "alchaincyf/huashu-art-motion",
-    "upstream_sha": "a97c45018d46e950d56d61981138e08f4e092909",
+    "upstream_sha": "9febcecee7e146cc2785beead188a5ae0e21eb65",
     "upstream_branch": "main",
     "upstream_release": "v1.3.1",
     "size_kb": 78640,
-    "file_count": 519,
+    "file_count": 520,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -464,7 +464,7 @@
     "review_notes": "Code-based animation references; runtime output and asset rights require verification.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "ec011996fb4ac0123848c4b17d8f1c465c555f4c318f02311ac05b6c43a456e0"
+    "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b"
   },
   {
     "repository": "saurabhmisal/onetake",
@@ -509,11 +509,11 @@
     "fork_sha": "4371981b740d92f70e520cfbec34db68a1c93434",
     "fork_branch": "main",
     "upstream_repo": "heygen-com/hyperframes",
-    "upstream_sha": "183bc10807b930158cc02ca4d928252ca8211d3e",
+    "upstream_sha": "4ea027eb2887d032589ad89a00cef06b0597167a",
     "upstream_branch": "main",
-    "upstream_release": "v0.9.74",
+    "upstream_release": "v0.9.104",
     "size_kb": 532807,
-    "file_count": 10594,
+    "file_count": 11042,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -556,7 +556,7 @@
     "review_notes": "HTML-to-video rendering adapter candidate; rendering and external tools remain separate dependencies.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "409fc0b760fe1343935e4e50bb79aa0f36e244c9024bfad67d6506d657daeb82"
+    "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2"
   },
   {
     "repository": "saurabhmisal/geo-seo-claude",
@@ -616,11 +616,11 @@
     "fork_sha": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
     "fork_branch": "main",
     "upstream_repo": "hypit-ai/hypit",
-    "upstream_sha": "9a6f688c39829857d50dc596fa1218565585a9da",
+    "upstream_sha": "e4abc8b246e72600fc186d881fa831074e1060f5",
     "upstream_branch": "main",
-    "upstream_release": "v0.3.3",
+    "upstream_release": "v0.3.5",
     "size_kb": 28695,
-    "file_count": 1723,
+    "file_count": 1730,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -707,11 +707,11 @@
     "fork_sha": "55866a1830ea73b7d96127b10dc7ad38b838a663",
     "fork_branch": "main",
     "upstream_repo": "ethanplusai/sellbird",
-    "upstream_sha": "b212385259da92246a56311d790d936e75dd70dd",
+    "upstream_sha": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
     "upstream_branch": "main",
-    "upstream_release": "v0.4.0",
+    "upstream_release": "v0.5.0",
     "size_kb": 13299,
-    "file_count": 275,
+    "file_count": 325,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -725,7 +725,7 @@
     "review_notes": "Sales research and drafting reference; sending outreach or accessing mail requires explicit authorization.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "e2cfe6cd397f59473796793cdf59e7751dc18a5b222a170aa2d2d9d67e9f9d90"
+    "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4"
   },
   {
     "repository": "saurabhmisal/compound-engineering-plugin",
@@ -738,11 +738,11 @@
     "fork_sha": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
     "fork_branch": "main",
     "upstream_repo": "EveryInc/compound-engineering-plugin",
-    "upstream_sha": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+    "upstream_sha": "ee3695a24ae1ccb205e4334b79799cb25c060247",
     "upstream_branch": "main",
-    "upstream_release": "compound-engineering-v3.38.2",
+    "upstream_release": "compound-engineering-v3.38.3",
     "size_kb": 42058,
-    "file_count": 2234,
+    "file_count": 2235,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -805,7 +805,7 @@
     "review_notes": "Planning, implementation, review and knowledge-capture guidance; host plugins require separate installation review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41"
+    "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce"
   },
   {
     "repository": "saurabhmisal/moonshine",
@@ -850,11 +850,11 @@
     "fork_sha": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
     "fork_branch": "main",
     "upstream_repo": "superplanehq/superplane",
-    "upstream_sha": "e6deca313523335c4fdc7089a591a918b91c1414",
+    "upstream_sha": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
     "upstream_branch": "main",
     "upstream_release": "fleet-manager/v0.1.7",
     "size_kb": 561890,
-    "file_count": 10474,
+    "file_count": 10609,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -898,11 +898,11 @@
     "fork_sha": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
     "fork_branch": "main",
     "upstream_repo": "datalab-to/indra",
-    "upstream_sha": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4",
+    "upstream_sha": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
     "upstream_branch": "main",
-    "upstream_release": "v1.1.2",
+    "upstream_release": "v1.2.0",
     "size_kb": 6712,
-    "file_count": 58,
+    "file_count": 109,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -915,7 +915,7 @@
     "review_notes": "Document intelligence adapter candidate; code license does not establish rights to all model weights.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "62e612a68c375ed19a3d6a353414b31c4fe11220223f55eef0ec3851eb6611ad"
+    "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a"
   },
   {
     "repository": "saurabhmisal/sill",
@@ -928,11 +928,11 @@
     "fork_sha": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
     "fork_branch": "main",
     "upstream_repo": "Saffsanity/sill",
-    "upstream_sha": "c33d1057bd8886fe088741b557dfcaa4a1d194b6",
+    "upstream_sha": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
     "upstream_branch": "main",
     "upstream_release": "v0.6.2",
     "size_kb": 10801,
-    "file_count": 822,
+    "file_count": 856,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -944,7 +944,7 @@
     "review_notes": "Remote desktop reference; screen capture/input permissions and device access require explicit approval.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "f8d871c0fb3810e130e3aba2fbf03d70d7c5258d04ab1a58725824ecb4af1bfe"
+    "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c"
   },
   {
     "repository": "saurabhmisal/astryx",
@@ -957,10 +957,10 @@
     "fork_sha": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
     "fork_branch": "main",
     "upstream_repo": "meta/astryx",
-    "upstream_sha": "51d94100f703b70b46578b6ad6a5778831cc8f96",
+    "upstream_sha": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
     "upstream_branch": "main",
     "upstream_release": "v0.7.17",
-    "file_count": 13813,
+    "file_count": 13267,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -976,7 +976,7 @@
     "review_notes": "Check React 19 support and use the scoped @astryxdesign/cli when a React implementation is requested. Verify component documentation, theming, keyboard interaction and template output. The native isolated HTML preview does not install React or Astryx.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "95f11eaf63efb1211425b66b23c7c54f35d04665d2b3eea111478fb5c6b84691"
+    "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426"
   },
   {
     "repository": "saurabhmisal/impeccable",
@@ -989,10 +989,10 @@
     "fork_sha": "b4bff1626c344067788c2679f048a20057c7cc5a",
     "fork_branch": "main",
     "upstream_repo": "pbakaus/impeccable",
-    "upstream_sha": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+    "upstream_sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
     "upstream_branch": "main",
-    "upstream_release": "engine-v0.1.28",
-    "file_count": 4943,
+    "upstream_release": "engine-v0.1.32",
+    "file_count": 5034,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -1021,7 +1021,8 @@
       "tests/oracle/workspaces/ctx-pin/.agents/skills/impeccable/SKILL.md",
       "tests/oracle/workspaces/ctx-pin/.claude/skills/audit/SKILL.md",
       "tests/oracle/workspaces/ctx-pin/.claude/skills/impeccable/SKILL.md",
-      "tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md"
+      "tests/oracle/workspaces/ctx-pin/.cursor/skills/impeccable/SKILL.md",
+      "workspace/custom-skills/impeccable/SKILL.md"
     ],
     "decision": "included",
     "reason": "Design review/edit CLI with Rust detector, host-agent playbooks and test sources. Retained as an Apache-2.0 reference. Live-copy fallback can bypass approvals and is excluded from any automatic integration.",
@@ -1034,6 +1035,6 @@
     "review_notes": "Use scoped critique, accessibility and design-check guidance without treating its output as a verified fix. Do not install hooks, download its engine or invoke live-copy fallback without separate review. Preserve Codex approvals and isolation.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "24ae9abcfbf91338ea6ae6b8ba9e3686e097f7638f99acabb7f7fa803a9c0a04"
+    "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e"
   }
 ]

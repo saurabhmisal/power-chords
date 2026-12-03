@@ -30,16 +30,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "anvaka/city-roads",
-      "revision": "4677b4e146190697c8d96d6ab901c7ac90fc633a",
+      "revision": "a665d3977796578c79b1561f48f142665f1abcf8",
       "fork_repository": "saurabhmisal/city-roads",
       "fork_revision": "0d89417bb942b34fa87775897cc8cf8437d17b79",
       "license": "MIT",
-      "reference_url": "https://github.com/anvaka/city-roads/blob/4677b4e146190697c8d96d6ab901c7ac90fc633a/README.md",
-      "readme_sha256": "b4ec5d31f9811e155d1becd373e411197f60ba7b880882bce7e0d34e2da46a50",
+      "reference_url": "https://github.com/anvaka/city-roads/blob/a665d3977796578c79b1561f48f142665f1abcf8/README.md",
+      "readme_sha256": "9433d5f5d73845767d17f7e5c9cd8bb19c24eeb6b2e3566201926536131bb416",
       "scope": "reference_only",
       "runtime_verified": false
     },

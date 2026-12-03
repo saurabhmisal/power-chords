@@ -41,12 +41,12 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [earthtojake/text-to-cad at 587757e7e061](https://github.com/earthtojake/text-to-cad/blob/587757e7e061ce6c6a0505e8f93a3b1c85ec57b2/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [earthtojake/text-to-cad at 351110a27ac6](https://github.com/earthtojake/text-to-cad/blob/351110a27ac65f5ce833bd8d8a120ae0077626eb/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [wheresryan22/anatomy at 1482e8469b0a](https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [lemomo-ai/lemo-opuscar at f9e204293930](https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
-- [alchaincyf/huashu-art-motion at a97c45018d46](https://github.com/alchaincyf/huashu-art-motion/blob/a97c45018d46e950d56d61981138e08f4e092909/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [lemomo-ai/lemo-opuscar at 439b98af08b0](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [alchaincyf/huashu-art-motion at 9febcecee7e1](https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

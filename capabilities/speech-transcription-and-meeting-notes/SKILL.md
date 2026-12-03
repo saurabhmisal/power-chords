@@ -40,10 +40,10 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [debpalash/VoiceStudio at d535c6b26a98](https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
-- [DozenTwelve/Papermorph at 839a62cad3c7](https://github.com/DozenTwelve/Papermorph/blob/839a62cad3c74446944a167faff07c994f33e5b7/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [debpalash/VoiceStudio at 4a515946806a](https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [DozenTwelve/Papermorph at 3673495d5ada](https://github.com/DozenTwelve/Papermorph/blob/3673495d5ada33ad224daa7a4fd9c0b121412c81/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [moonshine-ai/moonshine at d8d8fa29d05c](https://github.com/moonshine-ai/moonshine/blob/d8d8fa29d05ca67441a7719e70099f9f48917a93/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance

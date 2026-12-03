@@ -110,12 +110,12 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
 - [adefossez/demucs at 829d21890023](https://github.com/adefossez/demucs/blob/829d21890023800713e5dd231c67e43ecc06069b/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [danielravina/stemkit at f3761e34726f](https://github.com/danielravina/stemkit/blob/f3761e34726f0ddce0cfdc1ac818a2b170f97378/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [debpalash/VoiceStudio at d535c6b26a98](https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
-- [Ka1-S/LYNX-SHARE at 88ec555ea2bc](https://github.com/Ka1-S/LYNX-SHARE/blob/88ec555ea2bce9714c92707cc06a5abfd317c900/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [debpalash/VoiceStudio at 4a515946806a](https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [Ka1-S/LYNX-SHARE at 211e6e78bc95](https://github.com/Ka1-S/LYNX-SHARE/blob/211e6e78bc950fcc08509d18983d411e08ff91b0/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

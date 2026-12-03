@@ -39,7 +39,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -49,23 +49,23 @@
       "upstream_sources": [
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -108,7 +108,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested."
@@ -163,7 +163,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -183,12 +183,12 @@
         },
         {
           "repository": "morluto/rea",
-          "revision": "553ea84eb67303fc210041af5047fc94540c8bd9",
+          "revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
           "fork_repository": "saurabhmisal/rea",
           "fork_revision": "5a67c7fc540c494371de76dcdf353923656993d3",
           "license": "MIT",
-          "reference_url": "https://github.com/morluto/rea/blob/553ea84eb67303fc210041af5047fc94540c8bd9/README.md",
-          "readme_sha256": "c128de7632f81fb19501f420fd25b6755f69247d1351a7b60f26fd5eccfa08aa",
+          "reference_url": "https://github.com/morluto/rea/blob/26741b03bebb6e7d4624ea2265835bca02e7c780/README.md",
+          "readme_sha256": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -236,7 +236,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -247,34 +247,34 @@
       "upstream_sources": [
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Lethe044/hermes-life-os",
-          "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+          "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
           "fork_repository": "saurabhmisal/hermes-life-os",
           "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
           "license": "MIT",
-          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-          "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+          "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "ethanplusai/sellbird",
-          "revision": "b212385259da92246a56311d790d936e75dd70dd",
+          "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
           "fork_repository": "saurabhmisal/harvey",
           "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md",
-          "readme_sha256": "e2cfe6cd397f59473796793cdf59e7751dc18a5b222a170aa2d2d9d67e9f9d90",
+          "reference_url": "https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md",
+          "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -325,7 +325,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -345,12 +345,12 @@
         },
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -394,55 +394,55 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
-        "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights.",
+        "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights. Check the code and model-weight licenses separately before selecting this OCR reference. The reviewed README changes the stated model commercial-use threshold and enables math recognition by default. Confirm the exact installed version, model permissions and math settings before use, and compare benchmark claims only with matching versions and settings. This does not change the Power Chords OCR engine or authorize a model download.",
         "book-to-skill: Preserve page evidence and paragraph boundaries inside table cells, and check for stale extraction output or missing chapters before using a document. Remote search/read needs a separately authorized provider and permission to access the selected edition. Do not configure a provider or publish a generated skill from a conversion request alone."
       ],
       "upstream_sources": [
         {
           "repository": "virgiliojr94/book-to-skill",
-          "revision": "57f3db51ff338edfd940a255b885c60ac90e40fa",
+          "revision": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
           "fork_repository": "saurabhmisal/book-to-skill",
           "fork_revision": "a24e62f4d8caf2ee433f6e48d9073800f56f906e",
           "license": "MIT",
-          "reference_url": "https://github.com/virgiliojr94/book-to-skill/blob/57f3db51ff338edfd940a255b885c60ac90e40fa/README.md",
+          "reference_url": "https://github.com/virgiliojr94/book-to-skill/blob/79b3fa66d249635453f8e9bc517fe033ac9d5a91/README.md",
           "readme_sha256": "0ae36e22102ef2017ca82ecd8a6a550e7dfd8329c7dcd4b0ac44a0fd402c2752",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "DozenTwelve/Papermorph",
-          "revision": "839a62cad3c74446944a167faff07c994f33e5b7",
+          "revision": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
           "fork_repository": "saurabhmisal/Papermorph",
           "fork_revision": "c8d058f1871d7cc8ab0d6f29940b506538f10af5",
           "license": "MIT",
-          "reference_url": "https://github.com/DozenTwelve/Papermorph/blob/839a62cad3c74446944a167faff07c994f33e5b7/README.md",
-          "readme_sha256": "6d55f6040b04c2dc4f216f4dc3cb5006960da4c2a657d37ba001ddbb0be84d63",
+          "reference_url": "https://github.com/DozenTwelve/Papermorph/blob/3673495d5ada33ad224daa7a4fd9c0b121412c81/README.md",
+          "readme_sha256": "1fad31b1f0a1adebb0d6779ef1c1795c82d57ca24ecc77a4ad0c15dd9673cc16",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "spacedriveapp/spacedrive",
-          "revision": "a7655f2977807b8de06175bcbb4002e693e2bff9",
+          "revision": "d1eba92e514318862713b03d3e421e9a0ac916f5",
           "fork_repository": "saurabhmisal/spacedrive",
           "fork_revision": "4d41a379f612e23ac43a66ffd67df52ca77f57d4",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/spacedriveapp/spacedrive/blob/a7655f2977807b8de06175bcbb4002e693e2bff9/README.md",
-          "readme_sha256": "3d16668fe486267af75f1993281e6f6bff177bcd62834c398506adc9b3769af9",
+          "reference_url": "https://github.com/spacedriveapp/spacedrive/blob/d1eba92e514318862713b03d3e421e9a0ac916f5/README.md",
+          "readme_sha256": "9efa76721c026a98b545fdf486f9136236b89257aae29f187c1fa0c2c8bf7a79",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "datalab-to/indra",
-          "revision": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4",
+          "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
           "fork_repository": "saurabhmisal/indra",
           "fork_revision": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/datalab-to/indra/blob/ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4/README.md",
-          "readme_sha256": "62e612a68c375ed19a3d6a353414b31c4fe11220223f55eef0ec3851eb6611ad",
+          "reference_url": "https://github.com/datalab-to/indra/blob/0bd59f72b31e2e4dbeded4b59fac80cc7eca3250/README.md",
+          "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -484,11 +484,11 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
-        "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights."
+        "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights. Check the code and model-weight licenses separately before selecting this OCR reference. The reviewed README changes the stated model commercial-use threshold and enables math recognition by default. Confirm the exact installed version, model permissions and math settings before use, and compare benchmark claims only with matching versions and settings. This does not change the Power Chords OCR engine or authorize a model download."
       ],
       "upstream_sources": [
         {
@@ -504,12 +504,12 @@
         },
         {
           "repository": "datalab-to/indra",
-          "revision": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4",
+          "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
           "fork_repository": "saurabhmisal/indra",
           "fork_revision": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/datalab-to/indra/blob/ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4/README.md",
-          "readme_sha256": "62e612a68c375ed19a3d6a353414b31c4fe11220223f55eef0ec3851eb6611ad",
+          "reference_url": "https://github.com/datalab-to/indra/blob/0bd59f72b31e2e4dbeded4b59fac80cc7eca3250/README.md",
+          "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -552,7 +552,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -563,22 +563,22 @@
       "upstream_sources": [
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Egonex-AI/Understand-Anything",
-          "revision": "bb70fdb0489f8839ce55bf99dae0125ea067f712",
+          "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
           "fork_repository": "saurabhmisal/Understand-Anything",
           "fork_revision": "f2d0164f72fe678805c34245a6df36acededfebd",
           "license": "MIT",
-          "reference_url": "https://github.com/Egonex-AI/Understand-Anything/blob/bb70fdb0489f8839ce55bf99dae0125ea067f712/README.md",
+          "reference_url": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md",
           "readme_sha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
           "scope": "reference_only",
           "runtime_verified": false
@@ -622,7 +622,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -633,12 +633,12 @@
       "upstream_sources": [
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -655,12 +655,12 @@
         },
         {
           "repository": "Lethe044/hermes-life-os",
-          "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+          "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
           "fork_repository": "saurabhmisal/hermes-life-os",
           "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
           "license": "MIT",
-          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-          "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+          "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -708,7 +708,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -718,22 +718,22 @@
       "upstream_sources": [
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
@@ -782,7 +782,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -792,23 +792,23 @@
       "upstream_sources": [
         {
           "repository": "tt-a1i/archify",
-          "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+          "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
           "fork_repository": "saurabhmisal/archify",
           "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-          "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+          "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+          "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -856,7 +856,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -866,22 +866,22 @@
       "upstream_sources": [
         {
           "repository": "Bennettxai/FounderOS",
-          "revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+          "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
           "fork_repository": "saurabhmisal/FounderOS-DEMO",
           "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
           "license": "MIT",
-          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/b44a3c5b418bb462e677a5f583f7e8e75da26590/README.md",
+          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md",
           "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
@@ -944,7 +944,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -964,11 +964,11 @@
         },
         {
           "repository": "Bennettxai/FounderOS",
-          "revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+          "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
           "fork_repository": "saurabhmisal/FounderOS-DEMO",
           "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
           "license": "MIT",
-          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/b44a3c5b418bb462e677a5f583f7e8e75da26590/README.md",
+          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md",
           "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
           "scope": "reference_only",
           "runtime_verified": false
@@ -1028,7 +1028,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1038,11 +1038,11 @@
       "upstream_sources": [
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
@@ -1102,7 +1102,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1112,23 +1112,23 @@
       "upstream_sources": [
         {
           "repository": "goodnight000/api-anything",
-          "revision": "cd8d773d6617df07dc473598b67dec4d612276bc",
+          "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
           "fork_repository": "saurabhmisal/api-anything",
           "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
           "license": "MIT",
-          "reference_url": "https://github.com/goodnight000/api-anything/blob/cd8d773d6617df07dc473598b67dec4d612276bc/README.md",
-          "readme_sha256": "1f6308d896f40c75f8c1f7efc41d5cab84ae280d8312bc396dda8a63f2de3d25",
+          "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
+          "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "tt-a1i/archify",
-          "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+          "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
           "fork_repository": "saurabhmisal/archify",
           "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-          "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+          "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+          "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1171,12 +1171,12 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
         "reelkit: Touch-first slider reference. Check core, framework binding and overlay requirements separately. Test keyboard, touch, accessibility, input behavior and responsive states in the rendered target rather than assuming framework parity.",
-        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review.",
+        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task\u2019s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
         "astryx: For a requested React interface, check React 19 compatibility, the scoped @astryxdesign/cli package and component documentation before using components or templates. Verify theming, keyboard interaction, rendered states and template output. The isolated HTML preview does not install React or Astryx.",
         "impeccable: Scope critique, accessibility and deterministic interface checks to a named surface. Verify proposed fixes in the rendered result. Installing hooks or downloading its engine requires separate review. Do not invoke the live-copy fallback that disables approvals. Preserve Codex approval and isolation.",
         "agent-skills: Use the project\u2019s own verification tools for interface work. Pair automated accessibility findings with keyboard, focus, reduced-motion and screen-reader checks, and do not report conformance from an automated scan alone."
@@ -1184,56 +1184,56 @@
       "upstream_sources": [
         {
           "repository": "addyosmani/agent-skills",
-          "revision": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+          "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
           "fork_repository": "saurabhmisal/agent-skills",
           "fork_revision": "1401c8b8030e023baeebb31781a6653fe8e93026",
           "license": "MIT",
-          "reference_url": "https://github.com/addyosmani/agent-skills/blob/8c99fa36d90068c82d547f7c12a9d67a3e95f4ee/README.md",
+          "reference_url": "https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/README.md",
           "readme_sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "KonstantinKai/reelkit",
-          "revision": "f273e1228e2de985af38939a25b957684503c5e3",
+          "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
           "fork_repository": "saurabhmisal/reelkit",
           "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
           "license": "MIT",
-          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/f273e1228e2de985af38939a25b957684503c5e3/README.md",
+          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md",
           "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "EveryInc/compound-engineering-plugin",
-          "revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+          "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
           "fork_repository": "saurabhmisal/compound-engineering-plugin",
           "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
           "license": "MIT",
-          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/58d1a83d9207c96c9fb4934589b8b5967849dfdb/README.md",
-          "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41",
+          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
+          "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "meta/astryx",
-          "revision": "51d94100f703b70b46578b6ad6a5778831cc8f96",
+          "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
           "fork_repository": "saurabhmisal/astryx",
           "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
           "license": "MIT",
-          "reference_url": "https://github.com/meta/astryx/blob/51d94100f703b70b46578b6ad6a5778831cc8f96/README.md",
-          "readme_sha256": "95f11eaf63efb1211425b66b23c7c54f35d04665d2b3eea111478fb5c6b84691",
+          "reference_url": "https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md",
+          "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "pbakaus/impeccable",
-          "revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
           "fork_repository": "saurabhmisal/impeccable",
           "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md",
-          "readme_sha256": "24ae9abcfbf91338ea6ae6b8ba9e3686e097f7638f99acabb7f7fa803a9c0a04",
+          "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
+          "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1276,12 +1276,12 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
         "Distinguish extracted relationships from inferred graph edges; graph traversal is not vector similarity. Record the parsing or model-backed ingestion path used for each source.",
-        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review.",
+        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task\u2019s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
         "graphify: Separate local graph extraction from the external cloud product, its connectors and advertised savings or verification claims. Track source coverage and inferred edges, and require actual evidence before describing a relationship or correctness check as verified.",
         "Understand-Anything: Preserve links from code relationships to their original files and distinguish extracted structure from inferred explanations. Verify the host can perform the required parsing or analysis before claiming an interactive graph was built. When comparing code graphs, distinguish same-named functions by their owning container and check overload signatures against the matching owner before calling a function new, changed or removed.",
         "rea: Inspect the supported analysis contracts and environment before using an external reverse-engineering tool. Keep source-map and native/desktop investigation output bounded, and preserve links to the artifacts actually inspected."
@@ -1289,45 +1289,45 @@
       "upstream_sources": [
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Egonex-AI/Understand-Anything",
-          "revision": "bb70fdb0489f8839ce55bf99dae0125ea067f712",
+          "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
           "fork_repository": "saurabhmisal/Understand-Anything",
           "fork_revision": "f2d0164f72fe678805c34245a6df36acededfebd",
           "license": "MIT",
-          "reference_url": "https://github.com/Egonex-AI/Understand-Anything/blob/bb70fdb0489f8839ce55bf99dae0125ea067f712/README.md",
+          "reference_url": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md",
           "readme_sha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "morluto/rea",
-          "revision": "553ea84eb67303fc210041af5047fc94540c8bd9",
+          "revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
           "fork_repository": "saurabhmisal/rea",
           "fork_revision": "5a67c7fc540c494371de76dcdf353923656993d3",
           "license": "MIT",
-          "reference_url": "https://github.com/morluto/rea/blob/553ea84eb67303fc210041af5047fc94540c8bd9/README.md",
-          "readme_sha256": "c128de7632f81fb19501f420fd25b6755f69247d1351a7b60f26fd5eccfa08aa",
+          "reference_url": "https://github.com/morluto/rea/blob/26741b03bebb6e7d4624ea2265835bca02e7c780/README.md",
+          "readme_sha256": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "EveryInc/compound-engineering-plugin",
-          "revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+          "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
           "fork_repository": "saurabhmisal/compound-engineering-plugin",
           "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
           "license": "MIT",
-          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/58d1a83d9207c96c9fb4934589b8b5967849dfdb/README.md",
-          "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41",
+          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
+          "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1375,7 +1375,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1386,23 +1386,23 @@
       "upstream_sources": [
         {
           "repository": "tt-a1i/archify",
-          "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+          "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
           "fork_repository": "saurabhmisal/archify",
           "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-          "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+          "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+          "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1451,26 +1451,26 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
         "Separate planning, code review, execution tests and staging QA. Report the actual commands or environments used and retain failures rather than treating an instruction pack as test evidence.",
         "security-audit-skill: Independent finding verification and target-scoped security review; security testing requires explicit authorization.",
         "pentagi: Security orchestration reference only; no scanning or exploitation without explicit authorized scope.",
-        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review.",
+        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task\u2019s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
         "impeccable: Scope critique, accessibility and deterministic design checks to a named surface, and verify proposed changes in the rendered result. Guidance is not proof of a fix. Do not install hooks, download an engine or invoke the live-copy fallback that disables approvals. Any future integration must preserve Codex approvals and isolation.",
         "gstack: Keep edit, test and review evidence attached to the change that produced it. Review the selected update channel and host permissions before external installation. A source workflow or claimed CI result is not evidence that the current Power Chords output was tested. Before validation, record the reviewed revision and identify local edits that could change the result. Preserve failed and flaky attempts alongside successful retries rather than reporting only the final pass."
       ],
       "upstream_sources": [
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -1487,12 +1487,12 @@
         },
         {
           "repository": "DietrichGebert/ponytail",
-          "revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+          "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
           "fork_repository": "saurabhmisal/ponytail",
           "fork_revision": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
           "license": "MIT",
-          "reference_url": "https://github.com/DietrichGebert/ponytail/blob/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/README.md",
-          "readme_sha256": "9608191c42ef942138857c44b54037fff7606cfda205d7320f4a3c82a7d8d41e",
+          "reference_url": "https://github.com/DietrichGebert/ponytail/blob/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/README.md",
+          "readme_sha256": "12557e69530425f97d22ffe2929560a37d8c390e66d9f4d20a392890f60527bb",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -1520,23 +1520,23 @@
         },
         {
           "repository": "EveryInc/compound-engineering-plugin",
-          "revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+          "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
           "fork_repository": "saurabhmisal/compound-engineering-plugin",
           "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
           "license": "MIT",
-          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/58d1a83d9207c96c9fb4934589b8b5967849dfdb/README.md",
-          "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41",
+          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
+          "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "pbakaus/impeccable",
-          "revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
           "fork_repository": "saurabhmisal/impeccable",
           "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md",
-          "readme_sha256": "24ae9abcfbf91338ea6ae6b8ba9e3686e097f7638f99acabb7f7fa803a9c0a04",
+          "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
+          "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1588,7 +1588,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1600,33 +1600,33 @@
       "upstream_sources": [
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "oblien/openship",
-          "revision": "83f818bb8c3fd8957f4536ebcb6a7a5a6c07d034",
+          "revision": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
           "fork_repository": "saurabhmisal/openship",
           "fork_revision": "4e67e3c9a1d7e33e52fb2a611d8df1f361c4b76d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/oblien/openship/blob/83f818bb8c3fd8957f4536ebcb6a7a5a6c07d034/README.md",
+          "reference_url": "https://github.com/oblien/openship/blob/1963f6c42be54cfad70480e0b613443f7f8f9fc1/README.md",
           "readme_sha256": "f1fce080670450044e6354c0811d463b52fe912d8412e4bfcc8f54d949ed1f70",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "superplanehq/superplane",
-          "revision": "e6deca313523335c4fdc7089a591a918b91c1414",
+          "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
           "fork_repository": "saurabhmisal/superplane",
           "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/superplanehq/superplane/blob/e6deca313523335c4fdc7089a591a918b91c1414/README.md",
+          "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
           "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
           "scope": "reference_only",
           "runtime_verified": false
@@ -1669,7 +1669,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1682,56 +1682,56 @@
       "upstream_sources": [
         {
           "repository": "garrytan/gstack",
-          "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+          "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
           "fork_repository": "saurabhmisal/gstack",
           "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
           "license": "MIT",
-          "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-          "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+          "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+          "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "addyosmani/agent-skills",
-          "revision": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+          "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
           "fork_repository": "saurabhmisal/agent-skills",
           "fork_revision": "1401c8b8030e023baeebb31781a6653fe8e93026",
           "license": "MIT",
-          "reference_url": "https://github.com/addyosmani/agent-skills/blob/8c99fa36d90068c82d547f7c12a9d67a3e95f4ee/README.md",
+          "reference_url": "https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/README.md",
           "readme_sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "KonstantinKai/reelkit",
-          "revision": "f273e1228e2de985af38939a25b957684503c5e3",
+          "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
           "fork_repository": "saurabhmisal/reelkit",
           "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
           "license": "MIT",
-          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/f273e1228e2de985af38939a25b957684503c5e3/README.md",
+          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md",
           "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "meta/astryx",
-          "revision": "51d94100f703b70b46578b6ad6a5778831cc8f96",
+          "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
           "fork_repository": "saurabhmisal/astryx",
           "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
           "license": "MIT",
-          "reference_url": "https://github.com/meta/astryx/blob/51d94100f703b70b46578b6ad6a5778831cc8f96/README.md",
-          "readme_sha256": "95f11eaf63efb1211425b66b23c7c54f35d04665d2b3eea111478fb5c6b84691",
+          "reference_url": "https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md",
+          "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "pbakaus/impeccable",
-          "revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
           "fork_repository": "saurabhmisal/impeccable",
           "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md",
-          "readme_sha256": "24ae9abcfbf91338ea6ae6b8ba9e3686e097f7638f99acabb7f7fa803a9c0a04",
+          "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
+          "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1774,7 +1774,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1808,45 +1808,45 @@
         },
         {
           "repository": "KonstantinKai/reelkit",
-          "revision": "f273e1228e2de985af38939a25b957684503c5e3",
+          "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
           "fork_repository": "saurabhmisal/reelkit",
           "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
           "license": "MIT",
-          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/f273e1228e2de985af38939a25b957684503c5e3/README.md",
+          "reference_url": "https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md",
           "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "heygen-com/hyperframes",
-          "revision": "183bc10807b930158cc02ca4d928252ca8211d3e",
+          "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
           "fork_repository": "saurabhmisal/hyperframes",
           "fork_revision": "4371981b740d92f70e520cfbec34db68a1c93434",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/heygen-com/hyperframes/blob/183bc10807b930158cc02ca4d928252ca8211d3e/README.md",
-          "readme_sha256": "409fc0b760fe1343935e4e50bb79aa0f36e244c9024bfad67d6506d657daeb82",
+          "reference_url": "https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md",
+          "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "meta/astryx",
-          "revision": "51d94100f703b70b46578b6ad6a5778831cc8f96",
+          "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
           "fork_repository": "saurabhmisal/astryx",
           "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
           "license": "MIT",
-          "reference_url": "https://github.com/meta/astryx/blob/51d94100f703b70b46578b6ad6a5778831cc8f96/README.md",
-          "readme_sha256": "95f11eaf63efb1211425b66b23c7c54f35d04665d2b3eea111478fb5c6b84691",
+          "reference_url": "https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md",
+          "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "pbakaus/impeccable",
-          "revision": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
           "fork_repository": "saurabhmisal/impeccable",
           "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/pbakaus/impeccable/blob/b49177d32788f2dc585c42831d845dacf1ebed2c/README.md",
-          "readme_sha256": "24ae9abcfbf91338ea6ae6b8ba9e3686e097f7638f99acabb7f7fa803a9c0a04",
+          "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
+          "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1888,7 +1888,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1899,23 +1899,23 @@
       "upstream_sources": [
         {
           "repository": "tt-a1i/archify",
-          "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+          "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
           "fork_repository": "saurabhmisal/archify",
           "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-          "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+          "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+          "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Graphify-Labs/graphify",
-          "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+          "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
           "fork_repository": "saurabhmisal/graphify",
           "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-          "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+          "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+          "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -1958,7 +1958,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -1969,12 +1969,12 @@
       "upstream_sources": [
         {
           "repository": "earthtojake/text-to-cad",
-          "revision": "587757e7e061ce6c6a0505e8f93a3b1c85ec57b2",
+          "revision": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
           "fork_repository": "saurabhmisal/text-to-cad",
           "fork_revision": "24573128ceaab564f497d7c12f995c41784c9539",
           "license": "MIT",
-          "reference_url": "https://github.com/earthtojake/text-to-cad/blob/587757e7e061ce6c6a0505e8f93a3b1c85ec57b2/README.md",
-          "readme_sha256": "231017cb3fa6d796d64b8f4275e71acbc77e93dce1b4722cf546cd650631dab1",
+          "reference_url": "https://github.com/earthtojake/text-to-cad/blob/351110a27ac65f5ce833bd8d8a120ae0077626eb/README.md",
+          "readme_sha256": "01a87cd2c815e37606574eb4d1060c0326c7f9c1d4f4bcfde8237f905c65fda2",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -1991,23 +1991,23 @@
         },
         {
           "repository": "lemomo-ai/lemo-opuscar",
-          "revision": "f9e204293930952b61ba921cd8944d05f121beee",
+          "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
           "fork_repository": "saurabhmisal/lemo-opuscar",
           "fork_revision": "bebbbe1aa92a3cb4bb6f83500e61b23a17d1aa00",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md",
-          "readme_sha256": "6911e2e3bc850db6282ef5c9f1bbc4de4d49cdd222f56cc46763d885f0447e87",
+          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md",
+          "readme_sha256": "66d5470cc2f02ff70e56fc9add8ab53572970c5165ad7f8efbdd3a779c966b7c",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "alchaincyf/huashu-art-motion",
-          "revision": "a97c45018d46e950d56d61981138e08f4e092909",
+          "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
           "fork_repository": "saurabhmisal/huashu-art-motion",
           "fork_revision": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
           "license": "MIT",
-          "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/a97c45018d46e950d56d61981138e08f4e092909/README.md",
-          "readme_sha256": "ec011996fb4ac0123848c4b17d8f1c465c555f4c318f02311ac05b6c43a456e0",
+          "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md",
+          "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -2056,12 +2056,12 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
         "Select one reviewed install method per host; inventory existing skills and hooks before adding agent harnesses. Shared workflow context does not imply shared credentials or permissions.",
-        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review.",
+        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task\u2019s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
         "superplane: Review repository/workspace boundaries, service credentials, provider configuration, licensing and failed-connection recovery before external orchestration. A retry or newly available component does not authorize a production write.",
         "langflow: Treat externally defined flows and code nodes as untrusted until their execution scope is reviewed. Keep provider credentials scoped to the chosen tool and record actual flow outputs rather than reporting a diagram as an executed pipeline."
       ],
@@ -2079,44 +2079,44 @@
         },
         {
           "repository": "HarnessMD/munder-difflin",
-          "revision": "87c21f4f13902de1b767b7306dec5288da58ca47",
+          "revision": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
           "fork_repository": "saurabhmisal/munder-difflin",
           "fork_revision": "70202a217f4843884b0c229ed3c6daae897316da",
           "license": "MIT",
-          "reference_url": "https://github.com/HarnessMD/munder-difflin/blob/87c21f4f13902de1b767b7306dec5288da58ca47/README.md",
+          "reference_url": "https://github.com/HarnessMD/munder-difflin/blob/384b92e9d5ccc98891b37d173b5acba285ce1b80/README.md",
           "readme_sha256": "8be26bdfd701d8cfd3b2435b42ab1f8f95ffab60b0893afba40dcacc7ff38a81",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "langflow-ai/langflow",
-          "revision": "21381e5b2964fb4c714dc91fcd5187d4cfc2a67f",
+          "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
           "fork_repository": "saurabhmisal/langflow",
           "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
           "license": "MIT",
-          "reference_url": "https://github.com/langflow-ai/langflow/blob/21381e5b2964fb4c714dc91fcd5187d4cfc2a67f/README.md",
+          "reference_url": "https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md",
           "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "EveryInc/compound-engineering-plugin",
-          "revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+          "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
           "fork_repository": "saurabhmisal/compound-engineering-plugin",
           "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
           "license": "MIT",
-          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/58d1a83d9207c96c9fb4934589b8b5967849dfdb/README.md",
-          "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41",
+          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
+          "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "superplanehq/superplane",
-          "revision": "e6deca313523335c4fdc7089a591a918b91c1414",
+          "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
           "fork_repository": "saurabhmisal/superplane",
           "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/superplanehq/superplane/blob/e6deca313523335c4fdc7089a591a918b91c1414/README.md",
+          "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
           "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2169,7 +2169,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2193,33 +2193,33 @@
         },
         {
           "repository": "Lethe044/hermes-life-os",
-          "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+          "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
           "fork_repository": "saurabhmisal/hermes-life-os",
           "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
           "license": "MIT",
-          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-          "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+          "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "langflow-ai/langflow",
-          "revision": "21381e5b2964fb4c714dc91fcd5187d4cfc2a67f",
+          "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
           "fork_repository": "saurabhmisal/langflow",
           "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
           "license": "MIT",
-          "reference_url": "https://github.com/langflow-ai/langflow/blob/21381e5b2964fb4c714dc91fcd5187d4cfc2a67f/README.md",
+          "reference_url": "https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md",
           "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "superplanehq/superplane",
-          "revision": "e6deca313523335c4fdc7089a591a918b91c1414",
+          "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
           "fork_repository": "saurabhmisal/superplane",
           "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/superplanehq/superplane/blob/e6deca313523335c4fdc7089a591a918b91c1414/README.md",
+          "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
           "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2263,7 +2263,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2274,12 +2274,12 @@
       "upstream_sources": [
         {
           "repository": "goodnight000/api-anything",
-          "revision": "cd8d773d6617df07dc473598b67dec4d612276bc",
+          "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
           "fork_repository": "saurabhmisal/api-anything",
           "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
           "license": "MIT",
-          "reference_url": "https://github.com/goodnight000/api-anything/blob/cd8d773d6617df07dc473598b67dec4d612276bc/README.md",
-          "readme_sha256": "1f6308d896f40c75f8c1f7efc41d5cab84ae280d8312bc396dda8a63f2de3d25",
+          "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
+          "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -2296,12 +2296,12 @@
         },
         {
           "repository": "Saffsanity/sill",
-          "revision": "c33d1057bd8886fe088741b557dfcaa4a1d194b6",
+          "revision": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
           "fork_repository": "saurabhmisal/sill",
           "fork_revision": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/Saffsanity/sill/blob/c33d1057bd8886fe088741b557dfcaa4a1d194b6/README.md",
-          "readme_sha256": "f8d871c0fb3810e130e3aba2fbf03d70d7c5258d04ab1a58725824ecb4af1bfe",
+          "reference_url": "https://github.com/Saffsanity/sill/blob/22ab5a3e36ca59cf08dcdc1587010a735ac87a28/README.md",
+          "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -2344,12 +2344,12 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
         "Select one reviewed install method per host; inventory existing skills and hooks before adding agent harnesses. Shared workflow context does not imply shared credentials or permissions.",
-        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review.",
+        "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task\u2019s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
         "superplane: Review repository/workspace boundaries, service credentials, provider configuration, licensing and failed-connection recovery before external orchestration. A retry or newly available component does not authorize a production write.",
         "langflow: Treat externally defined flows and code nodes as untrusted until their execution scope is reviewed. Keep provider credentials scoped to the chosen tool and record actual flow outputs rather than reporting a diagram as an executed pipeline.",
         "OmniRoute: Review the selected release branch, provider endpoints and key-health persistence before an external routing workflow. Current key-cooldown fixes are source evidence, not permission to alter provider credentials or claim a native runtime upgrade."
@@ -2357,55 +2357,55 @@
       "upstream_sources": [
         {
           "repository": "langflow-ai/langflow",
-          "revision": "21381e5b2964fb4c714dc91fcd5187d4cfc2a67f",
+          "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
           "fork_repository": "saurabhmisal/langflow",
           "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
           "license": "MIT",
-          "reference_url": "https://github.com/langflow-ai/langflow/blob/21381e5b2964fb4c714dc91fcd5187d4cfc2a67f/README.md",
+          "reference_url": "https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md",
           "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "cheaper-inference/OmniRoute",
-          "revision": "b748429cf5b3aeb142a708fd3e8751b6918b9dc8",
+          "revision": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
           "fork_repository": "saurabhmisal/OmniRoute",
           "fork_revision": "ae2ba35852d4e5a55486a1c0e6a779105564fd6d",
           "license": "MIT",
-          "reference_url": "https://github.com/cheaper-inference/OmniRoute/blob/b748429cf5b3aeb142a708fd3e8751b6918b9dc8/README.md",
-          "readme_sha256": "67985cdef9b3782f10af45dd8d956ce8e5a39e23c256165a2b2944ed658dea6b",
+          "reference_url": "https://github.com/cheaper-inference/OmniRoute/blob/92832ebb30c2ff0d6fc7d548b815684153df8fe4/README.md",
+          "readme_sha256": "9d5177b9b2b5f327eebc355c4ced5fa86368746a9846f5ebb398570ef8f49cfe",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "lyogavin/airllm",
-          "revision": "fd5c2780e497688ac66c83a95d99980c62390489",
+          "revision": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
           "fork_repository": "saurabhmisal/airllm",
           "fork_revision": "8df7eebe974a2c7cd120b334cd211cd25624cfdc",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/lyogavin/airllm/blob/fd5c2780e497688ac66c83a95d99980c62390489/README.md",
-          "readme_sha256": "1ee1ea96cfb4301a56f14f410d3383c0c24a469108d23ad03a8a5f24a6b04343",
+          "reference_url": "https://github.com/lyogavin/airllm/blob/88226b668376b088e2d4d0a0b7ece5b33fbe7633/README.md",
+          "readme_sha256": "6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "EveryInc/compound-engineering-plugin",
-          "revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+          "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
           "fork_repository": "saurabhmisal/compound-engineering-plugin",
           "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
           "license": "MIT",
-          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/58d1a83d9207c96c9fb4934589b8b5967849dfdb/README.md",
-          "readme_sha256": "b178000a6a17446e7a7a94ce0b76f59db42cd9d602abc379edc3986a8dffdc41",
+          "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
+          "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "superplanehq/superplane",
-          "revision": "e6deca313523335c4fdc7089a591a918b91c1414",
+          "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
           "fork_repository": "saurabhmisal/superplane",
           "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/superplanehq/superplane/blob/e6deca313523335c4fdc7089a591a918b91c1414/README.md",
+          "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
           "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2458,7 +2458,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2482,23 +2482,23 @@
         },
         {
           "repository": "goodnight000/api-anything",
-          "revision": "cd8d773d6617df07dc473598b67dec4d612276bc",
+          "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
           "fork_repository": "saurabhmisal/api-anything",
           "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
           "license": "MIT",
-          "reference_url": "https://github.com/goodnight000/api-anything/blob/cd8d773d6617df07dc473598b67dec4d612276bc/README.md",
-          "readme_sha256": "1f6308d896f40c75f8c1f7efc41d5cab84ae280d8312bc396dda8a63f2de3d25",
+          "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
+          "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Lethe044/hermes-life-os",
-          "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+          "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
           "fork_repository": "saurabhmisal/hermes-life-os",
           "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
           "license": "MIT",
-          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-          "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+          "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -2563,7 +2563,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2573,11 +2573,11 @@
       "upstream_sources": [
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2595,11 +2595,11 @@
         },
         {
           "repository": "umami-software/umami",
-          "revision": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+          "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
           "fork_repository": "saurabhmisal/umami",
           "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
           "license": "MIT",
-          "reference_url": "https://github.com/umami-software/umami/blob/aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4/README.md",
+          "reference_url": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md",
           "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2642,7 +2642,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2662,22 +2662,22 @@
         },
         {
           "repository": "Bennettxai/FounderOS",
-          "revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+          "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
           "fork_repository": "saurabhmisal/FounderOS-DEMO",
           "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
           "license": "MIT",
-          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/b44a3c5b418bb462e677a5f583f7e8e75da26590/README.md",
+          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md",
           "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "umami-software/umami",
-          "revision": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+          "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
           "fork_repository": "saurabhmisal/umami",
           "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
           "license": "MIT",
-          "reference_url": "https://github.com/umami-software/umami/blob/aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4/README.md",
+          "reference_url": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md",
           "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2726,7 +2726,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2737,33 +2737,33 @@
       "upstream_sources": [
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "umami-software/umami",
-          "revision": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+          "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
           "fork_repository": "saurabhmisal/umami",
           "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
           "license": "MIT",
-          "reference_url": "https://github.com/umami-software/umami/blob/aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4/README.md",
+          "reference_url": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md",
           "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2807,7 +2807,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2880,7 +2880,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -2901,11 +2901,11 @@
         },
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
@@ -2960,7 +2960,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested."
@@ -3021,7 +3021,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested."
@@ -3040,11 +3040,11 @@
         },
         {
           "repository": "Bennettxai/FounderOS",
-          "revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+          "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
           "fork_repository": "saurabhmisal/FounderOS-DEMO",
           "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
           "license": "MIT",
-          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/b44a3c5b418bb462e677a5f583f7e8e75da26590/README.md",
+          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md",
           "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
           "scope": "reference_only",
           "runtime_verified": false
@@ -3087,7 +3087,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3096,11 +3096,11 @@
       "upstream_sources": [
         {
           "repository": "Bennettxai/FounderOS",
-          "revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+          "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
           "fork_repository": "saurabhmisal/FounderOS-DEMO",
           "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
           "license": "MIT",
-          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/b44a3c5b418bb462e677a5f583f7e8e75da26590/README.md",
+          "reference_url": "https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md",
           "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
           "scope": "reference_only",
           "runtime_verified": false
@@ -3118,12 +3118,12 @@
         },
         {
           "repository": "spacedriveapp/spacedrive",
-          "revision": "a7655f2977807b8de06175bcbb4002e693e2bff9",
+          "revision": "d1eba92e514318862713b03d3e421e9a0ac916f5",
           "fork_repository": "saurabhmisal/spacedrive",
           "fork_revision": "4d41a379f612e23ac43a66ffd67df52ca77f57d4",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/spacedriveapp/spacedrive/blob/a7655f2977807b8de06175bcbb4002e693e2bff9/README.md",
-          "readme_sha256": "3d16668fe486267af75f1993281e6f6bff177bcd62834c398506adc9b3769af9",
+          "reference_url": "https://github.com/spacedriveapp/spacedrive/blob/d1eba92e514318862713b03d3e421e9a0ac916f5/README.md",
+          "readme_sha256": "9efa76721c026a98b545fdf486f9136236b89257aae29f187c1fa0c2c8bf7a79",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -3171,7 +3171,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3181,23 +3181,23 @@
       "upstream_sources": [
         {
           "repository": "anthropics/knowledge-work-plugins",
-          "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+          "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
           "fork_repository": "saurabhmisal/knowledge-work-plugins",
           "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+          "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
           "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Lethe044/hermes-life-os",
-          "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+          "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
           "fork_repository": "saurabhmisal/hermes-life-os",
           "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
           "license": "MIT",
-          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-          "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+          "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+          "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -3239,7 +3239,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3249,23 +3249,23 @@
       "upstream_sources": [
         {
           "repository": "debpalash/VoiceStudio",
-          "revision": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+          "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
           "fork_repository": "saurabhmisal/VoiceStudio",
           "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md",
-          "readme_sha256": "6bd01e05d87e1c249f0a83be7f69ba337977a591338a6bf6fe4519dc97d49714",
+          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
+          "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "DozenTwelve/Papermorph",
-          "revision": "839a62cad3c74446944a167faff07c994f33e5b7",
+          "revision": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
           "fork_repository": "saurabhmisal/Papermorph",
           "fork_revision": "c8d058f1871d7cc8ab0d6f29940b506538f10af5",
           "license": "MIT",
-          "reference_url": "https://github.com/DozenTwelve/Papermorph/blob/839a62cad3c74446944a167faff07c994f33e5b7/README.md",
-          "readme_sha256": "6d55f6040b04c2dc4f216f4dc3cb5006960da4c2a657d37ba001ddbb0be84d63",
+          "reference_url": "https://github.com/DozenTwelve/Papermorph/blob/3673495d5ada33ad224daa7a4fd9c0b121412c81/README.md",
+          "readme_sha256": "1fad31b1f0a1adebb0d6779ef1c1795c82d57ca24ecc77a4ad0c15dd9673cc16",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3319,7 +3319,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3352,12 +3352,12 @@
         },
         {
           "repository": "debpalash/VoiceStudio",
-          "revision": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+          "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
           "fork_repository": "saurabhmisal/VoiceStudio",
           "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md",
-          "readme_sha256": "6bd01e05d87e1c249f0a83be7f69ba337977a591338a6bf6fe4519dc97d49714",
+          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
+          "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3410,7 +3410,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3443,23 +3443,23 @@
         },
         {
           "repository": "debpalash/VoiceStudio",
-          "revision": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+          "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
           "fork_repository": "saurabhmisal/VoiceStudio",
           "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md",
-          "readme_sha256": "6bd01e05d87e1c249f0a83be7f69ba337977a591338a6bf6fe4519dc97d49714",
+          "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
+          "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "Ka1-S/LYNX-SHARE",
-          "revision": "88ec555ea2bce9714c92707cc06a5abfd317c900",
+          "revision": "211e6e78bc950fcc08509d18983d411e08ff91b0",
           "fork_repository": "saurabhmisal/LYNX-SHARE",
           "fork_revision": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/Ka1-S/LYNX-SHARE/blob/88ec555ea2bce9714c92707cc06a5abfd317c900/README.md",
-          "readme_sha256": "5edf387896ce5d1bb031a7581796ee77b712132cdbf4bc125f21c1f801867e52",
+          "reference_url": "https://github.com/Ka1-S/LYNX-SHARE/blob/211e6e78bc950fcc08509d18983d411e08ff91b0/README.md",
+          "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -3502,7 +3502,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3518,12 +3518,12 @@
       "upstream_sources": [
         {
           "repository": "webadderallorg/Recordly",
-          "revision": "4173d98312e088d5c650ed2f7e1b67fc5110dd6e",
+          "revision": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
           "fork_repository": "saurabhmisal/Recordly",
           "fork_revision": "535d1cfafa87cc318db6f2b57b70b6c1c1079862",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/webadderallorg/Recordly/blob/4173d98312e088d5c650ed2f7e1b67fc5110dd6e/README.md",
-          "readme_sha256": "d23a6c5c5e59239c1a318b5da577be298cd160b0081670418a474c36a20fe481",
+          "reference_url": "https://github.com/webadderallorg/Recordly/blob/e17a6f7021eee9f9144737ce12b1cd2a1e6da58b/README.md",
+          "readme_sha256": "454d3d2d618fa440de65bc9955d012af048a987d2fcd19085b38b6f24f3ac185",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3551,12 +3551,12 @@
         },
         {
           "repository": "lemomo-ai/lemo-opuscar",
-          "revision": "f9e204293930952b61ba921cd8944d05f121beee",
+          "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
           "fork_repository": "saurabhmisal/lemo-opuscar",
           "fork_revision": "bebbbe1aa92a3cb4bb6f83500e61b23a17d1aa00",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md",
-          "readme_sha256": "6911e2e3bc850db6282ef5c9f1bbc4de4d49cdd222f56cc46763d885f0447e87",
+          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md",
+          "readme_sha256": "66d5470cc2f02ff70e56fc9add8ab53572970c5165ad7f8efbdd3a779c966b7c",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3573,12 +3573,12 @@
         },
         {
           "repository": "alchaincyf/huashu-art-motion",
-          "revision": "a97c45018d46e950d56d61981138e08f4e092909",
+          "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
           "fork_repository": "saurabhmisal/huashu-art-motion",
           "fork_revision": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
           "license": "MIT",
-          "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/a97c45018d46e950d56d61981138e08f4e092909/README.md",
-          "readme_sha256": "ec011996fb4ac0123848c4b17d8f1c465c555f4c318f02311ac05b6c43a456e0",
+          "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md",
+          "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3595,22 +3595,22 @@
         },
         {
           "repository": "heygen-com/hyperframes",
-          "revision": "183bc10807b930158cc02ca4d928252ca8211d3e",
+          "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
           "fork_repository": "saurabhmisal/hyperframes",
           "fork_revision": "4371981b740d92f70e520cfbec34db68a1c93434",
           "license": "Apache-2.0",
-          "reference_url": "https://github.com/heygen-com/hyperframes/blob/183bc10807b930158cc02ca4d928252ca8211d3e/README.md",
-          "readme_sha256": "409fc0b760fe1343935e4e50bb79aa0f36e244c9024bfad67d6506d657daeb82",
+          "reference_url": "https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md",
+          "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "hypit-ai/hypit",
-          "revision": "9a6f688c39829857d50dc596fa1218565585a9da",
+          "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
           "fork_repository": "saurabhmisal/hypit",
           "fork_revision": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/hypit-ai/hypit/blob/9a6f688c39829857d50dc596fa1218565585a9da/README.md",
+          "reference_url": "https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md",
           "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
           "scope": "reference_only",
           "runtime_verified": false
@@ -3664,7 +3664,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3677,34 +3677,34 @@
       "upstream_sources": [
         {
           "repository": "every-app/open-seo",
-          "revision": "af3f995fe3ebbe21298df152465a5436842354ee",
+          "revision": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
           "fork_repository": "saurabhmisal/open-seo",
           "fork_revision": "89e5a00717cdf049b7c2b4e29646edb3a7d4995b",
           "license": "MIT",
-          "reference_url": "https://github.com/every-app/open-seo/blob/af3f995fe3ebbe21298df152465a5436842354ee/README.md",
+          "reference_url": "https://github.com/every-app/open-seo/blob/6f68494e92a695db17f4b22da25e84b9bf1e582c/README.md",
           "readme_sha256": "7edb25176050544ea51c143acac2eec0887eb12cee9e7aa428c6c3b56858b6a5",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "AgriciDaniel/claude-seo",
-          "revision": "468ed5b0d9e3249394783710e54abb02837e326b",
+          "revision": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
           "fork_repository": "saurabhmisal/claude-seo",
           "fork_revision": "6be93f45064ffbadced572b5d5c95f55fd263af0",
           "license": "MIT",
-          "reference_url": "https://github.com/AgriciDaniel/claude-seo/blob/468ed5b0d9e3249394783710e54abb02837e326b/README.md",
-          "readme_sha256": "70ad494bc22ff61906a227722adbb13d0cd92757671cdb6a613a50e0a0f6f3e2",
+          "reference_url": "https://github.com/AgriciDaniel/claude-seo/blob/5d7d85ef32ade08dd4265cb678af8357ca6e6098/README.md",
+          "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3763,7 +3763,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3775,11 +3775,11 @@
       "upstream_sources": [
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
@@ -3797,12 +3797,12 @@
         },
         {
           "repository": "ethanplusai/sellbird",
-          "revision": "b212385259da92246a56311d790d936e75dd70dd",
+          "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
           "fork_repository": "saurabhmisal/harvey",
           "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md",
-          "readme_sha256": "e2cfe6cd397f59473796793cdf59e7751dc18a5b222a170aa2d2d9d67e9f9d90",
+          "reference_url": "https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md",
+          "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -3845,7 +3845,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3859,11 +3859,11 @@
       "upstream_sources": [
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
@@ -3881,12 +3881,12 @@
         },
         {
           "repository": "lemomo-ai/lemo-opuscar",
-          "revision": "f9e204293930952b61ba921cd8944d05f121beee",
+          "revision": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
           "fork_repository": "saurabhmisal/lemo-opuscar",
           "fork_revision": "bebbbe1aa92a3cb4bb6f83500e61b23a17d1aa00",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md",
-          "readme_sha256": "6911e2e3bc850db6282ef5c9f1bbc4de4d49cdd222f56cc46763d885f0447e87",
+          "reference_url": "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md",
+          "readme_sha256": "66d5470cc2f02ff70e56fc9add8ab53572970c5165ad7f8efbdd3a779c966b7c",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -3903,23 +3903,23 @@
         },
         {
           "repository": "hypit-ai/hypit",
-          "revision": "9a6f688c39829857d50dc596fa1218565585a9da",
+          "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
           "fork_repository": "saurabhmisal/hypit",
           "fork_revision": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/hypit-ai/hypit/blob/9a6f688c39829857d50dc596fa1218565585a9da/README.md",
+          "reference_url": "https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md",
           "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "ethanplusai/sellbird",
-          "revision": "b212385259da92246a56311d790d936e75dd70dd",
+          "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
           "fork_repository": "saurabhmisal/harvey",
           "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
           "license": "AGPL-3.0",
-          "reference_url": "https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md",
-          "readme_sha256": "e2cfe6cd397f59473796793cdf59e7751dc18a5b222a170aa2d2d9d67e9f9d90",
+          "reference_url": "https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md",
+          "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -3965,7 +3965,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -3979,44 +3979,44 @@
       "upstream_sources": [
         {
           "repository": "coreyhaines31/marketingskills",
-          "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+          "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
           "fork_repository": "saurabhmisal/marketingskills",
           "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
           "license": "MIT",
-          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+          "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
           "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "every-app/open-seo",
-          "revision": "af3f995fe3ebbe21298df152465a5436842354ee",
+          "revision": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
           "fork_repository": "saurabhmisal/open-seo",
           "fork_revision": "89e5a00717cdf049b7c2b4e29646edb3a7d4995b",
           "license": "MIT",
-          "reference_url": "https://github.com/every-app/open-seo/blob/af3f995fe3ebbe21298df152465a5436842354ee/README.md",
+          "reference_url": "https://github.com/every-app/open-seo/blob/6f68494e92a695db17f4b22da25e84b9bf1e582c/README.md",
           "readme_sha256": "7edb25176050544ea51c143acac2eec0887eb12cee9e7aa428c6c3b56858b6a5",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "AgriciDaniel/claude-seo",
-          "revision": "468ed5b0d9e3249394783710e54abb02837e326b",
+          "revision": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
           "fork_repository": "saurabhmisal/claude-seo",
           "fork_revision": "6be93f45064ffbadced572b5d5c95f55fd263af0",
           "license": "MIT",
-          "reference_url": "https://github.com/AgriciDaniel/claude-seo/blob/468ed5b0d9e3249394783710e54abb02837e326b/README.md",
-          "readme_sha256": "70ad494bc22ff61906a227722adbb13d0cd92757671cdb6a613a50e0a0f6f3e2",
+          "reference_url": "https://github.com/AgriciDaniel/claude-seo/blob/5d7d85ef32ade08dd4265cb678af8357ca6e6098/README.md",
+          "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "umami-software/umami",
-          "revision": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+          "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
           "fork_repository": "saurabhmisal/umami",
           "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
           "license": "MIT",
-          "reference_url": "https://github.com/umami-software/umami/blob/aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4/README.md",
+          "reference_url": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md",
           "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
           "scope": "reference_only",
           "runtime_verified": false
@@ -4071,7 +4071,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -4081,23 +4081,23 @@
       "upstream_sources": [
         {
           "repository": "ai-job-search-dev/ai-job-search",
-          "revision": "d2afe00bfc9b7be8ffc2ee41acc22570970b76d4",
+          "revision": "f8934a4134a35fb5c80a268f15c271d0174c282d",
           "fork_repository": "saurabhmisal/ai-job-search",
           "fork_revision": "895c02191d28c8d88b8381ea68797ff6db599728",
           "license": "MIT",
-          "reference_url": "https://github.com/ai-job-search-dev/ai-job-search/blob/d2afe00bfc9b7be8ffc2ee41acc22570970b76d4/README.md",
-          "readme_sha256": "16db67f11e932cee33721a505e8a29dbb13a4f7afa6cb8e0f027bd09d0a889f6",
+          "reference_url": "https://github.com/ai-job-search-dev/ai-job-search/blob/f8934a4134a35fb5c80a268f15c271d0174c282d/README.md",
+          "readme_sha256": "f774e2eedb96a076e1247b2d5c6c9d137d70aafe7e98ac0b5801d2ee1d22e977",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "career-ops-hq/career-ops",
-          "revision": "b6e65a4801e545358a0e05686e72e51ea4e7e934",
+          "revision": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
           "fork_repository": "saurabhmisal/career-ops",
           "fork_revision": "4164109d85218b27719081c5cc8b7254886b90af",
           "license": "MIT",
-          "reference_url": "https://github.com/career-ops-hq/career-ops/blob/b6e65a4801e545358a0e05686e72e51ea4e7e934/README.md",
-          "readme_sha256": "c64d9829647e7ecae5f1855cf0d6a10d31451d7092eb3edb4cbd8cc9a682a06b",
+          "reference_url": "https://github.com/career-ops-hq/career-ops/blob/e1987a979163147a68bdaaa6a6d0bdecc3825480/README.md",
+          "readme_sha256": "5bb7556c8e2df0c9d9eef7bdf85a0db76f1eba3cd596c7bdfaa39ff47de3422b",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -4140,7 +4140,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -4151,33 +4151,33 @@
       "upstream_sources": [
         {
           "repository": "career-ops-hq/career-ops",
-          "revision": "b6e65a4801e545358a0e05686e72e51ea4e7e934",
+          "revision": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
           "fork_repository": "saurabhmisal/career-ops",
           "fork_revision": "4164109d85218b27719081c5cc8b7254886b90af",
           "license": "MIT",
-          "reference_url": "https://github.com/career-ops-hq/career-ops/blob/b6e65a4801e545358a0e05686e72e51ea4e7e934/README.md",
-          "readme_sha256": "c64d9829647e7ecae5f1855cf0d6a10d31451d7092eb3edb4cbd8cc9a682a06b",
+          "reference_url": "https://github.com/career-ops-hq/career-ops/blob/e1987a979163147a68bdaaa6a6d0bdecc3825480/README.md",
+          "readme_sha256": "5bb7556c8e2df0c9d9eef7bdf85a0db76f1eba3cd596c7bdfaa39ff47de3422b",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "ai-job-search-dev/ai-job-search",
-          "revision": "d2afe00bfc9b7be8ffc2ee41acc22570970b76d4",
+          "revision": "f8934a4134a35fb5c80a268f15c271d0174c282d",
           "fork_repository": "saurabhmisal/ai-job-search",
           "fork_revision": "895c02191d28c8d88b8381ea68797ff6db599728",
           "license": "MIT",
-          "reference_url": "https://github.com/ai-job-search-dev/ai-job-search/blob/d2afe00bfc9b7be8ffc2ee41acc22570970b76d4/README.md",
-          "readme_sha256": "16db67f11e932cee33721a505e8a29dbb13a4f7afa6cb8e0f027bd09d0a889f6",
+          "reference_url": "https://github.com/ai-job-search-dev/ai-job-search/blob/f8934a4134a35fb5c80a268f15c271d0174c282d/README.md",
+          "readme_sha256": "f774e2eedb96a076e1247b2d5c6c9d137d70aafe7e98ac0b5801d2ee1d22e977",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "virgiliojr94/book-to-skill",
-          "revision": "57f3db51ff338edfd940a255b885c60ac90e40fa",
+          "revision": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
           "fork_repository": "saurabhmisal/book-to-skill",
           "fork_revision": "a24e62f4d8caf2ee433f6e48d9073800f56f906e",
           "license": "MIT",
-          "reference_url": "https://github.com/virgiliojr94/book-to-skill/blob/57f3db51ff338edfd940a255b885c60ac90e40fa/README.md",
+          "reference_url": "https://github.com/virgiliojr94/book-to-skill/blob/79b3fa66d249635453f8e9bc517fe033ac9d5a91/README.md",
           "readme_sha256": "0ae36e22102ef2017ca82ecd8a6a550e7dfd8329c7dcd4b0ac44a0fd402c2752",
           "scope": "reference_only",
           "runtime_verified": false
@@ -4220,7 +4220,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -4229,23 +4229,23 @@
       "upstream_sources": [
         {
           "repository": "bilawalsidhu/gods-eye-view",
-          "revision": "84324ea678cbb0ec947e7b2f6009e597fc2d22b5",
+          "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
           "fork_repository": "saurabhmisal/gods-eye-view",
           "fork_revision": "591f299d11f38a612629a274463196d57ae3862e",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/84324ea678cbb0ec947e7b2f6009e597fc2d22b5/README.md",
-          "readme_sha256": "404df3d35eef1401436839d39d2e7a07d912575c099e5a69d7abb30798ae688b",
+          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c/README.md",
+          "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "anvaka/city-roads",
-          "revision": "4677b4e146190697c8d96d6ab901c7ac90fc633a",
+          "revision": "a665d3977796578c79b1561f48f142665f1abcf8",
           "fork_repository": "saurabhmisal/city-roads",
           "fork_revision": "0d89417bb942b34fa87775897cc8cf8437d17b79",
           "license": "MIT",
-          "reference_url": "https://github.com/anvaka/city-roads/blob/4677b4e146190697c8d96d6ab901c7ac90fc633a/README.md",
-          "readme_sha256": "b4ec5d31f9811e155d1becd373e411197f60ba7b880882bce7e0d34e2da46a50",
+          "reference_url": "https://github.com/anvaka/city-roads/blob/a665d3977796578c79b1561f48f142665f1abcf8/README.md",
+          "readme_sha256": "9433d5f5d73845767d17f7e5c9cd8bb19c24eeb6b2e3566201926536131bb416",
           "scope": "reference_only",
           "runtime_verified": false
         }
@@ -4287,7 +4287,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested."
@@ -4295,12 +4295,12 @@
       "upstream_sources": [
         {
           "repository": "anvaka/city-roads",
-          "revision": "4677b4e146190697c8d96d6ab901c7ac90fc633a",
+          "revision": "a665d3977796578c79b1561f48f142665f1abcf8",
           "fork_repository": "saurabhmisal/city-roads",
           "fork_revision": "0d89417bb942b34fa87775897cc8cf8437d17b79",
           "license": "MIT",
-          "reference_url": "https://github.com/anvaka/city-roads/blob/4677b4e146190697c8d96d6ab901c7ac90fc633a/README.md",
-          "readme_sha256": "b4ec5d31f9811e155d1becd373e411197f60ba7b880882bce7e0d34e2da46a50",
+          "reference_url": "https://github.com/anvaka/city-roads/blob/a665d3977796578c79b1561f48f142665f1abcf8/README.md",
+          "readme_sha256": "9433d5f5d73845767d17f7e5c9cd8bb19c24eeb6b2e3566201926536131bb416",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -4353,7 +4353,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -4362,12 +4362,12 @@
       "upstream_sources": [
         {
           "repository": "bilawalsidhu/gods-eye-view",
-          "revision": "84324ea678cbb0ec947e7b2f6009e597fc2d22b5",
+          "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
           "fork_repository": "saurabhmisal/gods-eye-view",
           "fork_revision": "591f299d11f38a612629a274463196d57ae3862e",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/84324ea678cbb0ec947e7b2f6009e597fc2d22b5/README.md",
-          "readme_sha256": "404df3d35eef1401436839d39d2e7a07d912575c099e5a69d7abb30798ae688b",
+          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c/README.md",
+          "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
           "scope": "reference_only",
           "runtime_verified": false
         },
@@ -4421,7 +4421,7 @@
         "network": "only_if_needed_and_authorized",
         "external_writes": "approval_required"
       },
-      "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+      "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
       "source_guidance": [
         "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
         "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
@@ -4430,23 +4430,23 @@
       "upstream_sources": [
         {
           "repository": "bilawalsidhu/gods-eye-view",
-          "revision": "84324ea678cbb0ec947e7b2f6009e597fc2d22b5",
+          "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
           "fork_repository": "saurabhmisal/gods-eye-view",
           "fork_revision": "591f299d11f38a612629a274463196d57ae3862e",
           "license": "NOASSERTION",
-          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/84324ea678cbb0ec947e7b2f6009e597fc2d22b5/README.md",
-          "readme_sha256": "404df3d35eef1401436839d39d2e7a07d912575c099e5a69d7abb30798ae688b",
+          "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c/README.md",
+          "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
           "scope": "reference_only",
           "runtime_verified": false
         },
         {
           "repository": "anvaka/city-roads",
-          "revision": "4677b4e146190697c8d96d6ab901c7ac90fc633a",
+          "revision": "a665d3977796578c79b1561f48f142665f1abcf8",
           "fork_repository": "saurabhmisal/city-roads",
           "fork_revision": "0d89417bb942b34fa87775897cc8cf8437d17b79",
           "license": "MIT",
-          "reference_url": "https://github.com/anvaka/city-roads/blob/4677b4e146190697c8d96d6ab901c7ac90fc633a/README.md",
-          "readme_sha256": "b4ec5d31f9811e155d1becd373e411197f60ba7b880882bce7e0d34e2da46a50",
+          "reference_url": "https://github.com/anvaka/city-roads/blob/a665d3977796578c79b1561f48f142665f1abcf8/README.md",
+          "readme_sha256": "9433d5f5d73845767d17f7e5c9cd8bb19c24eeb6b2e3566201926536131bb416",
           "scope": "reference_only",
           "runtime_verified": false
         }

@@ -801,6 +801,273 @@
           "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
         }
       ]
+    },
+    {
+      "date": "2026-11-28",
+      "comparison": "Compared with the previous published version.",
+      "baseline_commit": "2c8b72088f5aaf50f720471a15db9d9ef0857fb2",
+      "capabilities": [
+        {
+          "id": "01",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "02",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "03",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "04",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "05",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "06",
+          "kind": "guidance",
+          "summary": "Instructions now separate OCR code and model permissions, version-specific math defaults and benchmark settings. The processing engine is unchanged."
+        },
+        {
+          "id": "07",
+          "kind": "guidance",
+          "summary": "Instructions now check OCR model permissions and version-specific math defaults before use. No model download or engine change is included."
+        },
+        {
+          "id": "08",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "09",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "10",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "11",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "12",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "13",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "14",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "15",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "16",
+          "kind": "guidance",
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+        },
+        {
+          "id": "17",
+          "kind": "guidance",
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+        },
+        {
+          "id": "18",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "19",
+          "kind": "guidance",
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+        },
+        {
+          "id": "20",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "21",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "22",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "23",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "24",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "25",
+          "kind": "guidance",
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+        },
+        {
+          "id": "26",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "27",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "28",
+          "kind": "guidance",
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+        },
+        {
+          "id": "29",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "30",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "31",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "32",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "33",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "34",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "35",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "36",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "37",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "38",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "39",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "40",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "41",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "42",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "43",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "44",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "45",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "46",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "47",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "48",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "49",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "50",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "51",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        },
+        {
+          "id": "52",
+          "kind": "unchanged",
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+        }
+      ]
     }
   ]
 }

@@ -111,11 +111,11 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [goodnight000/api-anything at cd8d773d6617](https://github.com/goodnight000/api-anything/blob/cd8d773d6617df07dc473598b67dec4d612276bc/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [goodnight000/api-anything at bcaf2e4cbf2b](https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [adewaskar/jarvis at 9ae5ec846b6b](https://github.com/adewaskar/jarvis/blob/9ae5ec846b6b20a17b2d264e699d6234c4284b23/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [Saffsanity/sill at c33d1057bd88](https://github.com/Saffsanity/sill/blob/c33d1057bd8886fe088741b557dfcaa4a1d194b6/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [Saffsanity/sill at 22ab5a3e36ca](https://github.com/Saffsanity/sill/blob/22ab5a3e36ca59cf08dcdc1587010a735ac87a28/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

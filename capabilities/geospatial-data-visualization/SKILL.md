@@ -41,9 +41,9 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [bilawalsidhu/gods-eye-view at 84324ea678cb](https://github.com/bilawalsidhu/gods-eye-view/blob/84324ea678cbb0ec947e7b2f6009e597fc2d22b5/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [bilawalsidhu/gods-eye-view at 7a09f7a36eb4](https://github.com/bilawalsidhu/gods-eye-view/blob/7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 - [wheresryan22/anatomy at 1482e8469b0a](https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance

@@ -13,10 +13,10 @@
       "fork_sha": "1401c8b8030e023baeebb31781a6653fe8e93026",
       "fork_branch": "main",
       "upstream_repo": "addyosmani/agent-skills",
-      "upstream_sha": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+      "upstream_sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "upstream_branch": "main",
-      "upstream_release": "0.6.17",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "0.6.18",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/gstack",
@@ -28,10 +28,10 @@
       "fork_sha": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
       "fork_branch": "main",
       "upstream_repo": "garrytan/gstack",
-      "upstream_sha": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+      "upstream_sha": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
       "upstream_branch": "main",
-      "upstream_release": "v1.102.1.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v1.104.2.0",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/ECC",
@@ -58,10 +58,10 @@
       "fork_sha": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
       "fork_branch": "main",
       "upstream_repo": "coreyhaines31/marketingskills",
-      "upstream_sha": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "upstream_sha": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
       "upstream_branch": "main",
-      "upstream_release": "v2.14.25",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v2.14.29",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/knowledge-work-plugins",
@@ -73,10 +73,10 @@
       "fork_sha": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
       "fork_branch": "main",
       "upstream_repo": "anthropics/knowledge-work-plugins",
-      "upstream_sha": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+      "upstream_sha": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
       "upstream_branch": "main",
       "upstream_release": null,
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/replica-skill",
@@ -103,10 +103,10 @@
       "fork_sha": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
       "fork_branch": "main",
       "upstream_repo": "tt-a1i/archify",
-      "upstream_sha": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+      "upstream_sha": "b42e7d7fd769f47159b5894609b25201b4ce6064",
       "upstream_branch": "main",
-      "upstream_release": "v3.2.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v3.3.2",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/anatomy",
@@ -133,10 +133,10 @@
       "fork_sha": "c8d058f1871d7cc8ab0d6f29940b506538f10af5",
       "fork_branch": "main",
       "upstream_repo": "DozenTwelve/Papermorph",
-      "upstream_sha": "839a62cad3c74446944a167faff07c994f33e5b7",
+      "upstream_sha": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
       "upstream_branch": "main",
-      "upstream_release": "engine-v2.11",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "engine-v2.13",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/ponytail",
@@ -148,10 +148,10 @@
       "fork_sha": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
       "fork_branch": "main",
       "upstream_repo": "DietrichGebert/ponytail",
-      "upstream_sha": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
+      "upstream_sha": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
       "upstream_branch": "main",
       "upstream_release": "v5.3.3",
-      "updated_at": "2026-11-06T15:12:36.952Z"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/book-to-skill",
@@ -163,10 +163,10 @@
       "fork_sha": "a24e62f4d8caf2ee433f6e48d9073800f56f906e",
       "fork_branch": "master",
       "upstream_repo": "virgiliojr94/book-to-skill",
-      "upstream_sha": "57f3db51ff338edfd940a255b885c60ac90e40fa",
+      "upstream_sha": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
       "upstream_branch": "master",
       "upstream_release": "v2.0.1",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/text-to-cad",
@@ -178,10 +178,10 @@
       "fork_sha": "24573128ceaab564f497d7c12f995c41784c9539",
       "fork_branch": "main",
       "upstream_repo": "earthtojake/text-to-cad",
-      "upstream_sha": "587757e7e061ce6c6a0505e8f93a3b1c85ec57b2",
+      "upstream_sha": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
       "upstream_branch": "main",
-      "upstream_release": "v0.11.13",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.11.19",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/jarvis",
@@ -208,10 +208,10 @@
       "fork_sha": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
       "fork_branch": "main",
       "upstream_repo": "Lethe044/hermes-life-os",
-      "upstream_sha": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+      "upstream_sha": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
       "upstream_branch": "main",
-      "upstream_release": "v1.54.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v1.56.0",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/ai-job-search",
@@ -223,10 +223,10 @@
       "fork_sha": "895c02191d28c8d88b8381ea68797ff6db599728",
       "fork_branch": "master",
       "upstream_repo": "ai-job-search-dev/ai-job-search",
-      "upstream_sha": "d2afe00bfc9b7be8ffc2ee41acc22570970b76d4",
+      "upstream_sha": "f8934a4134a35fb5c80a268f15c271d0174c282d",
       "upstream_branch": "master",
-      "upstream_release": "v2.0.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v2.1.0",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/career-ops",
@@ -238,10 +238,10 @@
       "fork_sha": "4164109d85218b27719081c5cc8b7254886b90af",
       "fork_branch": "main",
       "upstream_repo": "career-ops-hq/career-ops",
-      "upstream_sha": "b6e65a4801e545358a0e05686e72e51ea4e7e934",
+      "upstream_sha": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
       "upstream_branch": "main",
       "upstream_release": "career-ops-v1.40.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/graphify",
@@ -253,10 +253,10 @@
       "fork_sha": "6478eb71237c86ee5fb6a35c702835e987ca445d",
       "fork_branch": "v8",
       "upstream_repo": "Graphify-Labs/graphify",
-      "upstream_sha": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+      "upstream_sha": "a7295bcaafb6ba003629dc7103178263d571f306",
       "upstream_branch": "v8",
-      "upstream_release": "v0.9.114",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.9.122",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/api-anything",
@@ -268,10 +268,10 @@
       "fork_sha": "0b556c36932b111ee8840c412008261abe717725",
       "fork_branch": "main",
       "upstream_repo": "goodnight000/api-anything",
-      "upstream_sha": "cd8d773d6617df07dc473598b67dec4d612276bc",
+      "upstream_sha": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
       "upstream_branch": "main",
       "upstream_release": null,
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/youtube-automation-agent",
@@ -328,10 +328,10 @@
       "fork_sha": "ae2ba35852d4e5a55486a1c0e6a779105564fd6d",
       "fork_branch": "release/v3.8.51",
       "upstream_repo": "cheaper-inference/OmniRoute",
-      "upstream_sha": "b748429cf5b3aeb142a708fd3e8751b6918b9dc8",
+      "upstream_sha": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
       "upstream_branch": "release/v3.8.55",
       "upstream_release": "v3.8.54",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/langflow",
@@ -343,10 +343,10 @@
       "fork_sha": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
       "fork_branch": "main",
       "upstream_repo": "langflow-ai/langflow",
-      "upstream_sha": "21381e5b2964fb4c714dc91fcd5187d4cfc2a67f",
+      "upstream_sha": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
       "upstream_branch": "main",
-      "upstream_release": "v1.13.3",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v1.13.4",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/airllm",
@@ -358,10 +358,10 @@
       "fork_sha": "8df7eebe974a2c7cd120b334cd211cd25624cfdc",
       "fork_branch": "main",
       "upstream_repo": "lyogavin/airllm",
-      "upstream_sha": "fd5c2780e497688ac66c83a95d99980c62390489",
+      "upstream_sha": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
       "upstream_branch": "main",
-      "upstream_release": "v4.0.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v4.0.1",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/turbovec",
@@ -418,10 +418,10 @@
       "fork_sha": "2def2f9560d393ac90946c5b7ce428e99088836d",
       "fork_branch": "main",
       "upstream_repo": "debpalash/VoiceStudio",
-      "upstream_sha": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+      "upstream_sha": "4a515946806a210c5f9ef7e265549dad520973b6",
       "upstream_branch": "main",
       "upstream_release": "v0.5.8",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/demucs",
@@ -493,10 +493,10 @@
       "fork_sha": "70202a217f4843884b0c229ed3c6daae897316da",
       "fork_branch": "main",
       "upstream_repo": "HarnessMD/munder-difflin",
-      "upstream_sha": "87c21f4f13902de1b767b7306dec5288da58ca47",
+      "upstream_sha": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
       "upstream_branch": "main",
       "upstream_release": "v0.5.5",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/FounderOS-DEMO",
@@ -508,10 +508,10 @@
       "fork_sha": "ef75fe898702bb803455937fcd145404ef0c8a4d",
       "fork_branch": "main",
       "upstream_repo": "Bennettxai/FounderOS",
-      "upstream_sha": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
+      "upstream_sha": "e26392ca2558eca8287b09a48bd04060b4003fb5",
       "upstream_branch": "main",
       "upstream_release": null,
-      "updated_at": "2026-11-14T02:39:03.121Z"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/Understand-Anything",
@@ -523,10 +523,10 @@
       "fork_sha": "f2d0164f72fe678805c34245a6df36acededfebd",
       "fork_branch": "main",
       "upstream_repo": "Egonex-AI/Understand-Anything",
-      "upstream_sha": "bb70fdb0489f8839ce55bf99dae0125ea067f712",
+      "upstream_sha": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
       "upstream_branch": "main",
       "upstream_release": "v2.9.8",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/open-seo",
@@ -538,10 +538,10 @@
       "fork_sha": "89e5a00717cdf049b7c2b4e29646edb3a7d4995b",
       "fork_branch": "main",
       "upstream_repo": "every-app/open-seo",
-      "upstream_sha": "af3f995fe3ebbe21298df152465a5436842354ee",
+      "upstream_sha": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
       "upstream_branch": "main",
-      "upstream_release": "v0.1.31",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.1.32",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/Recordly",
@@ -553,10 +553,10 @@
       "fork_sha": "535d1cfafa87cc318db6f2b57b70b6c1c1079862",
       "fork_branch": "main",
       "upstream_repo": "webadderallorg/Recordly",
-      "upstream_sha": "4173d98312e088d5c650ed2f7e1b67fc5110dd6e",
+      "upstream_sha": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
       "upstream_branch": "main",
       "upstream_release": "v1.4.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/spacedrive",
@@ -568,10 +568,10 @@
       "fork_sha": "4d41a379f612e23ac43a66ffd67df52ca77f57d4",
       "fork_branch": "main",
       "upstream_repo": "spacedriveapp/spacedrive",
-      "upstream_sha": "a7655f2977807b8de06175bcbb4002e693e2bff9",
+      "upstream_sha": "d1eba92e514318862713b03d3e421e9a0ac916f5",
       "upstream_branch": "main",
       "upstream_release": "0.4.3",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/openship",
@@ -583,10 +583,10 @@
       "fork_sha": "4e67e3c9a1d7e33e52fb2a611d8df1f361c4b76d",
       "fork_branch": "main",
       "upstream_repo": "oblien/openship",
-      "upstream_sha": "83f818bb8c3fd8957f4536ebcb6a7a5a6c07d034",
+      "upstream_sha": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
       "upstream_branch": "main",
-      "upstream_release": "v1.0.1",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v1.0.2",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/midday",
@@ -613,10 +613,10 @@
       "fork_sha": "0d89417bb942b34fa87775897cc8cf8437d17b79",
       "fork_branch": "main",
       "upstream_repo": "anvaka/city-roads",
-      "upstream_sha": "4677b4e146190697c8d96d6ab901c7ac90fc633a",
+      "upstream_sha": "a665d3977796578c79b1561f48f142665f1abcf8",
       "upstream_branch": "main",
       "upstream_release": null,
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/gods-eye-view",
@@ -628,10 +628,10 @@
       "fork_sha": "591f299d11f38a612629a274463196d57ae3862e",
       "fork_branch": "main",
       "upstream_repo": "bilawalsidhu/gods-eye-view",
-      "upstream_sha": "84324ea678cbb0ec947e7b2f6009e597fc2d22b5",
+      "upstream_sha": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
       "upstream_branch": "main",
       "upstream_release": "v0.3.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/rea",
@@ -643,10 +643,10 @@
       "fork_sha": "5a67c7fc540c494371de76dcdf353923656993d3",
       "fork_branch": "main",
       "upstream_repo": "morluto/rea",
-      "upstream_sha": "553ea84eb67303fc210041af5047fc94540c8bd9",
+      "upstream_sha": "26741b03bebb6e7d4624ea2265835bca02e7c780",
       "upstream_branch": "main",
       "upstream_release": "rea-agents-6.10.1",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/security-audit-skill",
@@ -673,10 +673,10 @@
       "fork_sha": "bebbbe1aa92a3cb4bb6f83500e61b23a17d1aa00",
       "fork_branch": "main",
       "upstream_repo": "lemomo-ai/lemo-opuscar",
-      "upstream_sha": "f9e204293930952b61ba921cd8944d05f121beee",
+      "upstream_sha": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
       "upstream_branch": "main",
       "upstream_release": "v2.0.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/LYNX-SHARE",
@@ -688,10 +688,10 @@
       "fork_sha": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
       "fork_branch": "main",
       "upstream_repo": "Ka1-S/LYNX-SHARE",
-      "upstream_sha": "88ec555ea2bce9714c92707cc06a5abfd317c900",
+      "upstream_sha": "211e6e78bc950fcc08509d18983d411e08ff91b0",
       "upstream_branch": "main",
       "upstream_release": null,
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/claude-seo",
@@ -703,10 +703,10 @@
       "fork_sha": "6be93f45064ffbadced572b5d5c95f55fd263af0",
       "fork_branch": "main",
       "upstream_repo": "AgriciDaniel/claude-seo",
-      "upstream_sha": "468ed5b0d9e3249394783710e54abb02837e326b",
+      "upstream_sha": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
       "upstream_branch": "main",
-      "upstream_release": "v2.6.2",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v2.6.3",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/reelkit",
@@ -718,10 +718,10 @@
       "fork_sha": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
       "fork_branch": "main",
       "upstream_repo": "KonstantinKai/reelkit",
-      "upstream_sha": "f273e1228e2de985af38939a25b957684503c5e3",
+      "upstream_sha": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
       "upstream_branch": "main",
       "upstream_release": "@reelkit/react-reel-player@0.6.7",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/roast-room",
@@ -763,10 +763,10 @@
       "fork_sha": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
       "fork_branch": "master",
       "upstream_repo": "umami-software/umami",
-      "upstream_sha": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+      "upstream_sha": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
       "upstream_branch": "master",
       "upstream_release": "v3.5.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/huashu-art-motion",
@@ -778,10 +778,10 @@
       "fork_sha": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
       "fork_branch": "main",
       "upstream_repo": "alchaincyf/huashu-art-motion",
-      "upstream_sha": "a97c45018d46e950d56d61981138e08f4e092909",
+      "upstream_sha": "9febcecee7e146cc2785beead188a5ae0e21eb65",
       "upstream_branch": "main",
       "upstream_release": "v1.3.1",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/onetake",
@@ -808,10 +808,10 @@
       "fork_sha": "4371981b740d92f70e520cfbec34db68a1c93434",
       "fork_branch": "main",
       "upstream_repo": "heygen-com/hyperframes",
-      "upstream_sha": "183bc10807b930158cc02ca4d928252ca8211d3e",
+      "upstream_sha": "4ea027eb2887d032589ad89a00cef06b0597167a",
       "upstream_branch": "main",
-      "upstream_release": "v0.9.74",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.9.104",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/geo-seo-claude",
@@ -838,10 +838,10 @@
       "fork_sha": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
       "fork_branch": "main",
       "upstream_repo": "hypit-ai/hypit",
-      "upstream_sha": "9a6f688c39829857d50dc596fa1218565585a9da",
+      "upstream_sha": "e4abc8b246e72600fc186d881fa831074e1060f5",
       "upstream_branch": "main",
-      "upstream_release": "v0.3.3",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.3.5",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/pentagi",
@@ -883,10 +883,10 @@
       "fork_sha": "55866a1830ea73b7d96127b10dc7ad38b838a663",
       "fork_branch": "main",
       "upstream_repo": "ethanplusai/sellbird",
-      "upstream_sha": "b212385259da92246a56311d790d936e75dd70dd",
+      "upstream_sha": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
       "upstream_branch": "main",
-      "upstream_release": "v0.4.0",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "v0.5.0",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/compound-engineering-plugin",
@@ -898,10 +898,10 @@
       "fork_sha": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
       "fork_branch": "main",
       "upstream_repo": "EveryInc/compound-engineering-plugin",
-      "upstream_sha": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+      "upstream_sha": "ee3695a24ae1ccb205e4334b79799cb25c060247",
       "upstream_branch": "main",
-      "upstream_release": "compound-engineering-v3.38.2",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "compound-engineering-v3.38.3",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/moonshine",
@@ -928,10 +928,10 @@
       "fork_sha": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
       "fork_branch": "main",
       "upstream_repo": "superplanehq/superplane",
-      "upstream_sha": "e6deca313523335c4fdc7089a591a918b91c1414",
+      "upstream_sha": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
       "upstream_branch": "main",
       "upstream_release": "fleet-manager/v0.1.7",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/indra",
@@ -943,10 +943,10 @@
       "fork_sha": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
       "fork_branch": "main",
       "upstream_repo": "datalab-to/indra",
-      "upstream_sha": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4",
+      "upstream_sha": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
       "upstream_branch": "main",
-      "upstream_release": "v1.1.2",
-      "updated_at": "2026-11-14T02:39:03.121Z"
+      "upstream_release": "v1.2.0",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/sill",
@@ -958,10 +958,10 @@
       "fork_sha": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
       "fork_branch": "main",
       "upstream_repo": "Saffsanity/sill",
-      "upstream_sha": "c33d1057bd8886fe088741b557dfcaa4a1d194b6",
+      "upstream_sha": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
       "upstream_branch": "main",
       "upstream_release": "v0.6.2",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/astryx",
@@ -973,10 +973,10 @@
       "fork_sha": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
       "fork_branch": "main",
       "upstream_repo": "meta/astryx",
-      "upstream_sha": "51d94100f703b70b46578b6ad6a5778831cc8f96",
+      "upstream_sha": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
       "upstream_branch": "main",
       "upstream_release": "v0.7.17",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     },
     {
       "repository": "saurabhmisal/impeccable",
@@ -988,10 +988,10 @@
       "fork_sha": "b4bff1626c344067788c2679f048a20057c7cc5a",
       "fork_branch": "main",
       "upstream_repo": "pbakaus/impeccable",
-      "upstream_sha": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "upstream_sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
       "upstream_branch": "main",
-      "upstream_release": "engine-v0.1.28",
-      "updated_at": "2026-11-21T02:42:03.908069+00:00"
+      "upstream_release": "engine-v0.1.32",
+      "updated_at": "2026-11-29T15:18:51.391371+00:00"
     }
   ]
 }

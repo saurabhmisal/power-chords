@@ -39,3 +39,8 @@ Existing exclusions remain excluded, including the prior Pencil distribution dec
 ## Unpublished follow-up: 21 November 2026
 
 The earlier naming release and 14 November references are already published. This new draft uses current remote main, including later owner changes. It retains 66 active references and all 14 exclusions. Authenticated paginated discovery reviewed 166 currently owned repositories and found no new repository since the prior inventory. Private source details remain local. Static source review confirmed current README/manifests, Git trees and selected delivery paths at 46 advanced original heads. No new executable integration or functionality is claimed. See WEEKLY_REFRESH_2026-11-21.md for the exact pending proposal, licensing notes, duplicate audit and validation.
+
+
+## Unpublished follow-up: 28 November 2026
+
+Current remote main includes the published 21 November release and later owner website refinements. This draft preserves them. Authenticated paginated discovery reviewed 166 owner repositories and found no new source candidates. All 66 active references and 14 exclusions remain. Selected static README, license, source-tree and change review is recorded in UPSTREAM_REFRESH.md and the local proposal. No new executable integration or source ownership is claimed.

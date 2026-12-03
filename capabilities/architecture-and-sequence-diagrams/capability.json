@@ -30,27 +30,27 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "tt-a1i/archify",
-      "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+      "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
       "fork_repository": "saurabhmisal/archify",
       "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-      "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+      "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+      "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "Graphify-Labs/graphify",
-      "revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+      "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
       "fork_repository": "saurabhmisal/graphify",
       "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/Graphify-Labs/graphify/blob/b582ad401aaef4378935ec6620e3b165ae8e03c1/README.md",
-      "readme_sha256": "4b6398089d672018a8b9cadc856a83c28f67b09e5612392e232ef26c3f13d978",
+      "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
+      "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
       "scope": "reference_only",
       "runtime_verified": false
     }

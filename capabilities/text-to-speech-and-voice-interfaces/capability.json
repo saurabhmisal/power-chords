@@ -31,7 +31,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "k2-fsa/OmniVoice",
@@ -57,12 +57,12 @@
     },
     {
       "repository": "debpalash/VoiceStudio",
-      "revision": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+      "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
       "fork_repository": "saurabhmisal/VoiceStudio",
       "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/d535c6b26a9822c79adf71e2094e44664a92b5d5/README.md",
-      "readme_sha256": "6bd01e05d87e1c249f0a83be7f69ba337977a591338a6bf6fe4519dc97d49714",
+      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
+      "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
       "scope": "reference_only",
       "runtime_verified": false
     },

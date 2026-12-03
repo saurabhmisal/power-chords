@@ -36,27 +36,27 @@
       "title": "Customer Discovery → PRD"
     }
   ],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "tt-a1i/archify",
-      "revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+      "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
       "fork_repository": "saurabhmisal/archify",
       "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/tt-a1i/archify/blob/8509a3d63e763b4d454ea9aafa1f939545fcb1ea/README.md",
-      "readme_sha256": "b27a2b23201ee9a61a0a0220f9fa9d8f271ddeb1daefb9632a83e30d56010827",
+      "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
+      "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "garrytan/gstack",
-      "revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+      "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
       "fork_repository": "saurabhmisal/gstack",
       "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
       "license": "MIT",
-      "reference_url": "https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md",
-      "readme_sha256": "45cd1a83a794b59c22da426aef6684e3a9bfecb86ae9f3ad096dbe5df00382ac",
+      "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
+      "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
       "scope": "reference_only",
       "runtime_verified": false
     }

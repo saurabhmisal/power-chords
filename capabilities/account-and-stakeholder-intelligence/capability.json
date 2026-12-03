@@ -36,38 +36,38 @@
       "title": "Customer Discovery → PRD"
     }
   ],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "anthropics/knowledge-work-plugins",
-      "revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+      "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
       "fork_repository": "saurabhmisal/knowledge-work-plugins",
       "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/0e0fcacddcc892eb92a1b7873ff9d68159c47571/README.md",
+      "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
       "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "Lethe044/hermes-life-os",
-      "revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+      "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
       "fork_repository": "saurabhmisal/hermes-life-os",
       "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
       "license": "MIT",
-      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/d344941e1af033dbef34da63e92ceab0fc47b7f0/README.md",
-      "readme_sha256": "7fc99fa4a8db8f71bf49488cebe6887e45e9c9da12a558418ec9269cbbee7973",
+      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
+      "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "ethanplusai/sellbird",
-      "revision": "b212385259da92246a56311d790d936e75dd70dd",
+      "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
       "fork_repository": "saurabhmisal/harvey",
       "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/ethanplusai/sellbird/blob/b212385259da92246a56311d790d936e75dd70dd/README.md",
-      "readme_sha256": "e2cfe6cd397f59473796793cdf59e7751dc18a5b222a170aa2d2d9d67e9f9d90",
+      "reference_url": "https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md",
+      "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
       "scope": "reference_only",
       "runtime_verified": false
     }

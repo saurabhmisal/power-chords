@@ -111,11 +111,11 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [garrytan/gstack at 41729a023ecf](https://github.com/garrytan/gstack/blob/41729a023ecf4c8c41d95ad69c666f2fd619c8fb/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [oblien/openship at 83f818bb8c3f](https://github.com/oblien/openship/blob/83f818bb8c3fd8957f4536ebcb6a7a5a6c07d034/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [superplanehq/superplane at e6deca313523](https://github.com/superplanehq/superplane/blob/e6deca313523335c4fdc7089a591a918b91c1414/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [garrytan/gstack at dfbdccf4c117](https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [oblien/openship at 1963f6c42be5](https://github.com/oblien/openship/blob/1963f6c42be54cfad70480e0b613443f7f8f9fc1/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [superplanehq/superplane at 48bb7fb603f2](https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

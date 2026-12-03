@@ -36,15 +36,15 @@
       "title": "Customer Discovery → PRD"
     }
   ],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "coreyhaines31/marketingskills",
-      "revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
       "fork_repository": "saurabhmisal/marketingskills",
       "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
       "license": "MIT",
-      "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md",
+      "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
       "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
       "scope": "reference_only",
       "runtime_verified": false

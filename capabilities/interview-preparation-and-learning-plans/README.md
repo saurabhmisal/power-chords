@@ -111,11 +111,11 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [career-ops-hq/career-ops at b6e65a4801e5](https://github.com/career-ops-hq/career-ops/blob/b6e65a4801e545358a0e05686e72e51ea4e7e934/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [ai-job-search-dev/ai-job-search at d2afe00bfc9b](https://github.com/ai-job-search-dev/ai-job-search/blob/d2afe00bfc9b7be8ffc2ee41acc22570970b76d4/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [virgiliojr94/book-to-skill at 57f3db51ff33](https://github.com/virgiliojr94/book-to-skill/blob/57f3db51ff338edfd940a255b885c60ac90e40fa/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [career-ops-hq/career-ops at e1987a979163](https://github.com/career-ops-hq/career-ops/blob/e1987a979163147a68bdaaa6a6d0bdecc3825480/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [ai-job-search-dev/ai-job-search at f8934a4134a3](https://github.com/ai-job-search-dev/ai-job-search/blob/f8934a4134a35fb5c80a268f15c271d0174c282d/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [virgiliojr94/book-to-skill at 79b3fa66d249](https://github.com/virgiliojr94/book-to-skill/blob/79b3fa66d249635453f8e9bc517fe033ac9d5a91/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

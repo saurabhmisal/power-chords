@@ -131,3 +131,7 @@ Existing attribution and license notices are retained. No repository SPDX classi
 ## Workflow interface icons
 
 The workflow pages use selected Lucide static icons, version 1.77.0, under the ISC license. Original project: https://lucide.dev/ and https://github.com/lucide-icons/lucide. Original icon files and the complete license are retained in `assets/workflow-icons/`. Icons are used as CSS masks without modifying their geometry.
+
+## 28 November 2026 source review
+
+Indra OCR's reviewed README now separates the Apache-2.0 application code from model weights under a modified OpenRAIL-M license. Its stated model commercial-use threshold changed from $20 million to $5 million funding/revenue. This is a source-documentation change, not a new license compatibility determination. Inspect the exact MODEL_LICENSE and applicable component notices before use. No Indra models, implementation or weights are bundled, installed or executed by this reference refresh. Other attribution, copyleft and unclear-license notices are preserved.

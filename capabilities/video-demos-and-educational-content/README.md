@@ -111,17 +111,17 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [webadderallorg/Recordly at 4173d98312e0](https://github.com/webadderallorg/Recordly/blob/4173d98312e088d5c650ed2f7e1b67fc5110dd6e/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
+- [webadderallorg/Recordly at e17a6f7021ee](https://github.com/webadderallorg/Recordly/blob/e17a6f7021eee9f9144737ce12b1cd2a1e6da58b/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
 - [raunakpatil/youtube-agentic-ai-studio at 22be5d044138](https://github.com/raunakpatil/youtube-agentic-ai-studio/blob/22be5d044138def44e96f0b26a2f1be66f491452/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [darkzOGx/youtube-automation-agent at b9da1af5c5e3](https://github.com/darkzOGx/youtube-automation-agent/blob/b9da1af5c5e3cb88a36ac21cb05c792f6878f482/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [lemomo-ai/lemo-opuscar at f9e204293930](https://github.com/lemomo-ai/lemo-opuscar/blob/f9e204293930952b61ba921cd8944d05f121beee/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [lemomo-ai/lemo-opuscar at 439b98af08b0](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 - [OpenMontageInc/OpenMontage at 2e003e65fa99](https://github.com/OpenMontageInc/OpenMontage/blob/2e003e65fa99a0f329478a2c1cdcf26bc481933a/README.md) — catalog license: AGPL-3.0; reference only, adapter execution not verified.
-- [alchaincyf/huashu-art-motion at a97c45018d46](https://github.com/alchaincyf/huashu-art-motion/blob/a97c45018d46e950d56d61981138e08f4e092909/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [alchaincyf/huashu-art-motion at 9febcecee7e1](https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [feitangyuan/onetake at 4e024be4c6c6](https://github.com/feitangyuan/onetake/blob/4e024be4c6c696b260f39a35aee6bd56d303b679/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
-- [heygen-com/hyperframes at 183bc10807b9](https://github.com/heygen-com/hyperframes/blob/183bc10807b930158cc02ca4d928252ca8211d3e/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [hypit-ai/hypit at 9a6f688c3982](https://github.com/hypit-ai/hypit/blob/9a6f688c39829857d50dc596fa1218565585a9da/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [heygen-com/hyperframes at 4ea027eb2887](https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [hypit-ai/hypit at e4abc8b246e7](https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 - [Wan-Video/Wan2.2 at 1ea34ff48f87](https://github.com/Wan-Video/Wan2.2/blob/1ea34ff48f87168174e12956e200b1d908b1c5ff/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance

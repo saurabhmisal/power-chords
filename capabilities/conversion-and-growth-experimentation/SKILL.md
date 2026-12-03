@@ -40,12 +40,12 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [coreyhaines31/marketingskills at 5b2b400eec1e](https://github.com/coreyhaines31/marketingskills/blob/5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [every-app/open-seo at af3f995fe3eb](https://github.com/every-app/open-seo/blob/af3f995fe3ebbe21298df152465a5436842354ee/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [AgriciDaniel/claude-seo at 468ed5b0d9e3](https://github.com/AgriciDaniel/claude-seo/blob/468ed5b0d9e3249394783710e54abb02837e326b/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [umami-software/umami at aad2c4cedd5c](https://github.com/umami-software/umami/blob/aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [coreyhaines31/marketingskills at 2bf95edb4ebd](https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [every-app/open-seo at 6f68494e92a6](https://github.com/every-app/open-seo/blob/6f68494e92a695db17f4b22da25e84b9bf1e582c/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [AgriciDaniel/claude-seo at 5d7d85ef32ad](https://github.com/AgriciDaniel/claude-seo/blob/5d7d85ef32ade08dd4265cb678af8357ca6e6098/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [umami-software/umami at dbb8d606fbd4](https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [zubair-trabzada/geo-seo-claude at 989cae01e8eb](https://github.com/zubair-trabzada/geo-seo-claude/blob/989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance

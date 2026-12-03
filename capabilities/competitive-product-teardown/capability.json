@@ -30,7 +30,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "Jakeschincariol/replica-skill",
@@ -45,12 +45,12 @@
     },
     {
       "repository": "morluto/rea",
-      "revision": "553ea84eb67303fc210041af5047fc94540c8bd9",
+      "revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
       "fork_repository": "saurabhmisal/rea",
       "fork_revision": "5a67c7fc540c494371de76dcdf353923656993d3",
       "license": "MIT",
-      "reference_url": "https://github.com/morluto/rea/blob/553ea84eb67303fc210041af5047fc94540c8bd9/README.md",
-      "readme_sha256": "c128de7632f81fb19501f420fd25b6755f69247d1351a7b60f26fd5eccfa08aa",
+      "reference_url": "https://github.com/morluto/rea/blob/26741b03bebb6e7d4624ea2265835bca02e7c780/README.md",
+      "readme_sha256": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
       "scope": "reference_only",
       "runtime_verified": false
     }

@@ -30,7 +30,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-21T02:42:03.908069+00:00",
+  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
   "upstream_sources": [
     {
       "repository": "baidu/Unlimited-OCR",
@@ -45,12 +45,12 @@
     },
     {
       "repository": "datalab-to/indra",
-      "revision": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4",
+      "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
       "fork_repository": "saurabhmisal/indra",
       "fork_revision": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/datalab-to/indra/blob/ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4/README.md",
-      "readme_sha256": "62e612a68c375ed19a3d6a353414b31c4fe11220223f55eef0ec3851eb6611ad",
+      "reference_url": "https://github.com/datalab-to/indra/blob/0bd59f72b31e2e4dbeded4b59fac80cc7eca3250/README.md",
+      "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
       "scope": "reference_only",
       "runtime_verified": false
     }
@@ -58,6 +58,6 @@
   "source_guidance": [
     "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
     "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
-    "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights."
+    "indra: Document intelligence adapter candidate; code license does not establish rights to all model weights. Check the code and model-weight licenses separately before selecting this OCR reference. The reviewed README changes the stated model commercial-use threshold and enables math recognition by default. Confirm the exact installed version, model permissions and math settings before use, and compare benchmark claims only with matching versions and settings. This does not change the Power Chords OCR engine or authorize a model download."
   ]
 }

@@ -40,10 +40,10 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-21T02:42:03.908069+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
 - [Jakeschincariol/replica-skill at 77c9436fb3d1](https://github.com/Jakeschincariol/replica-skill/blob/77c9436fb3d18c3d58169efb8caf4fe906b0dc51/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [morluto/rea at 553ea84eb673](https://github.com/morluto/rea/blob/553ea84eb67303fc210041af5047fc94540c8bd9/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [morluto/rea at 26741b03bebb](https://github.com/morluto/rea/blob/26741b03bebb6e7d4624ea2265835bca02e7c780/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 
