@@ -1,0 +1,26 @@
+{
+  "name": "pencil",
+  "version": "0.2.0",
+  "description": "Pencil work memory, projects, tasks, decisions and daily recaps inside Codex. Uses the Pencil engine with a separate local workspace. Desktop transfer is explicit import/export, not live synchronization.",
+  "author": { "name": "Saurabh Misal" },
+  "homepage": "https://pencil.lazo.tools",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Pencil",
+    "shortDescription": "Work memory, tasks and plans",
+    "longDescription": "Use Pencil inside Codex with source-linked memory, projects, tasks, calendar and focus scheduling, meeting notes, journals, documents, optional background refresh and selected-directory conversation capture. Open the interactive dashboard and graph in compatible hosts. Connect the separate Power Chords plugin using version-pinned evidence packets. Import and export provide explicit desktop transfer.",
+    "developerName": "Saurabh Misal",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://pencil.lazo.tools",
+    "composerIcon": "./assets/pencil.svg",
+    "logo": "./assets/pencil.svg",
+    "brandColor": "#163D32",
+    "defaultPrompt": [
+      "Show my Pencil daily brief and open tasks",
+      "Find what we decided in my Pencil knowledge",
+      "Save the decisions and next steps from this conversation in Pencil"
+    ]
+  }
+}

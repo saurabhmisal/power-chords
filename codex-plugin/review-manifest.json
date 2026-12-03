@@ -1,0 +1,371 @@
+{
+  "schema": "lazo-codex-review-v1",
+  "reviewId": "codex-plugin-suite-2026-12-03",
+  "createdAt": "2026-12-03T08:10:47.502367+00:00",
+  "publisher": "Saurabh Misal",
+  "packages": [
+    {
+      "name": "pencil",
+      "version": "0.2.0",
+      "tools": 64
+    },
+    {
+      "name": "power-chords",
+      "version": "0.1.0",
+      "tools": 15,
+      "capabilities": 52
+    }
+  ],
+  "files": [
+    {
+      "path": ".agents/plugins/marketplace.json",
+      "bytes": 498,
+      "sha256": "c0a7fc9047f1e44e02e49888030d2388766e463323076b2df200ef8bb60e5de7"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 183,
+      "sha256": "194f0723409cfe51d54eb84983a629c9dfb99d4d2a21d09a321ed9ce061350a1"
+    },
+    {
+      "path": "Install_Lazo_Codex.command",
+      "bytes": 1442,
+      "sha256": "04a34c171b73dbbbee86fd3abec36f5dbb4500bf48f7ee70bcaceabf0d4bc750"
+    },
+    {
+      "path": "Install_Pencil_Codex.command",
+      "bytes": 1264,
+      "sha256": "ceb53dac479fb197f0fb112291755dd9c2f6a839d981995cb9036685fdce2601"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11402,
+      "sha256": "3fd66f84e5e34229175b54d91e57177633b430ece8a2a4b68db4eca97b9df079"
+    },
+    {
+      "path": "downloads/SHA256SUMS",
+      "bytes": 172,
+      "sha256": "5dd736f29d32360e6522060e473b0bf5431dd1d6d1bead635a009a5051320e3c"
+    },
+    {
+      "path": "downloads/pencil-0.2.0.zip",
+      "bytes": 309724,
+      "sha256": "a7e24ff9fe76b5a31e792ef2697c7ac9ffd755e8bff4d3d73020c637aedf3827"
+    },
+    {
+      "path": "downloads/power-chords-0.1.0.zip",
+      "bytes": 121911,
+      "sha256": "3b96f621bf5f541a78902b58f8c14b254c6338fe6df0ef40c41396630341447d"
+    },
+    {
+      "path": "plugins/pencil/.codex-plugin/plugin.json",
+      "bytes": 1424,
+      "sha256": "d3c0b08935d2c9a8469c6668b1010a968282c11a9954f6b3395d24cf2620f524"
+    },
+    {
+      "path": "plugins/pencil/.mcp.json",
+      "bytes": 590,
+      "sha256": "04741e160a35d5c5e1ca63a2538465aa8def70b768a36d37f2271ed9ebcc809e"
+    },
+    {
+      "path": "plugins/pencil/LICENSE.txt",
+      "bytes": 420,
+      "sha256": "b66f283d84948bbe6faf5b253b119e0bb7e97646804521f2c4c40d7483ed9b6b"
+    },
+    {
+      "path": "plugins/pencil/README.md",
+      "bytes": 2296,
+      "sha256": "f7daf1ab078670b7b07dfe2cef3a53cc351b76713555c8492e77a61c1adf18bf"
+    },
+    {
+      "path": "plugins/pencil/THIRD_PARTY_NOTICES.txt",
+      "bytes": 25343,
+      "sha256": "40728a44cb1a41c3653a212558561a57a4ce933a8b27619ea1ec515272b0e4cb"
+    },
+    {
+      "path": "plugins/pencil/assets/pencil.svg",
+      "bytes": 341,
+      "sha256": "ea1c6aecf18ca0df50af1a3c44d8c415140a48313dd0b3619a81b23562904238"
+    },
+    {
+      "path": "plugins/pencil/background.mjs",
+      "bytes": 3099,
+      "sha256": "dbdf73dfdafbd1b52f73351ef049dfb114b573df71b11cc324a6a852e6c9c2b1"
+    },
+    {
+      "path": "plugins/pencil/browser.mjs",
+      "bytes": 8911,
+      "sha256": "08f271aa27c5acd721f85226c83046b5e5301ff2a81ef854954dbd15802b42bc"
+    },
+    {
+      "path": "plugins/pencil/checks/features.test.mjs",
+      "bytes": 17597,
+      "sha256": "ef8561a71d3b2e405fdf57f834ae3a48076b8be6f50e5dfe9bfa641c29503451"
+    },
+    {
+      "path": "plugins/pencil/checks/plugin.test.mjs",
+      "bytes": 14437,
+      "sha256": "b54e5f0343c91dccc0a087fb0c86f2e0f7f68534a517a1cf75bb5e7caece760d"
+    },
+    {
+      "path": "plugins/pencil/dist/browser-adapters.js",
+      "bytes": 17634,
+      "sha256": "4145be40fead5d0b4c2cf459669de957b6d3f747978bcc8d46be6aa7e64da666"
+    },
+    {
+      "path": "plugins/pencil/dist/engine.mjs",
+      "bytes": 746490,
+      "sha256": "616d073e99e4aebe5f9081e0e36821c355cf6d6e79814c3a79990986c0f45e3f"
+    },
+    {
+      "path": "plugins/pencil/dist/provenance.json",
+      "bytes": 6803,
+      "sha256": "637ee50dc3aad4f886c49d3bf3be2f53c7f729305396503529323fe8139e4b0a"
+    },
+    {
+      "path": "plugins/pencil/feature-tools.mjs",
+      "bytes": 12625,
+      "sha256": "4a7ea21d9c0dee97a96fdbc4271bf678f2f4c815bfc1a889010a8faf7447fc26"
+    },
+    {
+      "path": "plugins/pencil/features.mjs",
+      "bytes": 15356,
+      "sha256": "436c74a2618a4b48ca7426e5f7045a40e7b359684730b159485961fc6b50ed65"
+    },
+    {
+      "path": "plugins/pencil/hooks/capture.mjs",
+      "bytes": 1580,
+      "sha256": "9a4e3dedbe9a55f65e012af7c724b45a0614ac6fe3e3e13b231f7bda5ff70197"
+    },
+    {
+      "path": "plugins/pencil/hooks/hooks.json",
+      "bytes": 403,
+      "sha256": "b3f4ba454a6bd52c60f709e70a32d8092c2a0e253641c7a9484c1567dc23f7a8"
+    },
+    {
+      "path": "plugins/pencil/package.json",
+      "bytes": 221,
+      "sha256": "5ba9a20d5be2684f8d76427a56fc9ab4403c59eae7a77f569bbe1f9dd4cc788e"
+    },
+    {
+      "path": "plugins/pencil/records.mjs",
+      "bytes": 1079,
+      "sha256": "cf15eb24ed9c67352aa04539d5ce8f86d4e0cd81d6cea8bb7974e46599c58a9d"
+    },
+    {
+      "path": "plugins/pencil/server.mjs",
+      "bytes": 4653,
+      "sha256": "0b3b6eefd2f9b04817cdbb8ec27d1c10818e0a77cefc79f4a58e427839d02f6c"
+    },
+    {
+      "path": "plugins/pencil/service.mjs",
+      "bytes": 2950,
+      "sha256": "abc88ca2fd302061f1756e969115d1bc1fc14f3f61db14d02ed0f7a8eeaa88e9"
+    },
+    {
+      "path": "plugins/pencil/tools.mjs",
+      "bytes": 7408,
+      "sha256": "7f6d7f2099e92f2a698e8a473b9144d404c394ce696954cfd23b589a07707aa2"
+    },
+    {
+      "path": "plugins/pencil/ui/workspace.html",
+      "bytes": 14718,
+      "sha256": "9c2b20e1ca03230cd1883c7fb8d38002d21180ea88a92c1a36881fc01f79227e"
+    },
+    {
+      "path": "plugins/pencil/worker.mjs",
+      "bytes": 3577,
+      "sha256": "347d33a5e206fe88e4fe2c13de3968fe67fb0d34b211efa396b3cf0f4200f353"
+    },
+    {
+      "path": "plugins/pencil/workspace.mjs",
+      "bytes": 17674,
+      "sha256": "30f6733000292252c5cf82499d3cb195e966fc8ed375cf0b021acf0da7b9ffa3"
+    },
+    {
+      "path": "plugins/power-chords/.codex-plugin/plugin.json",
+      "bytes": 1096,
+      "sha256": "2c679f9993a5eca571c72d92694113fbc7a6ce5284ce5f019d85ee02b1553e47"
+    },
+    {
+      "path": "plugins/power-chords/.gitattributes",
+      "bytes": 109,
+      "sha256": "8495fe513586e0beb27f5169026fa51e2760cb91cec1311334e8dd4a9d8e139d"
+    },
+    {
+      "path": "plugins/power-chords/.mcp.json",
+      "bytes": 198,
+      "sha256": "251dd5153d973127230ed2fc8f066906c815956316346ff08415b13a5be5004c"
+    },
+    {
+      "path": "plugins/power-chords/AGENTS.md",
+      "bytes": 1933,
+      "sha256": "691643e4433b11845f169bb7695d38ce94fad077a5de389f26380b4aef627a57"
+    },
+    {
+      "path": "plugins/power-chords/LICENSE",
+      "bytes": 1070,
+      "sha256": "d3a05746ad701e44ed48ea9adb405b86b7d914a645778ee3357b347768aab84e"
+    },
+    {
+      "path": "plugins/power-chords/README.md",
+      "bytes": 2629,
+      "sha256": "c4bfa39bc34ed94ec297c775b31d7868465d126dd869de6f2953fd235187763d"
+    },
+    {
+      "path": "plugins/power-chords/THIRD_PARTY_NOTICES.md",
+      "bytes": 1073,
+      "sha256": "c5eb60e104cc6c923f66ae116d2bda12db08b0cbc1966f3cc723e83701551df4"
+    },
+    {
+      "path": "plugins/power-chords/checks/plugin.test.mjs",
+      "bytes": 10174,
+      "sha256": "74cfeb5aec682b8450b7823fee6b5f5d1b97674fd88ebb0780f6237043c2184d"
+    },
+    {
+      "path": "plugins/power-chords/data/capability-guides.json",
+      "bytes": 237789,
+      "sha256": "d6b9e7d787697f55f282a3351113d4ab77445ed909fd49103514adb8d3681623"
+    },
+    {
+      "path": "plugins/power-chords/data/capability-updates.json",
+      "bytes": 46346,
+      "sha256": "2d5debc581f188f88a4922d0e03496ac562f772728a8b3d9a5809354705dd996"
+    },
+    {
+      "path": "plugins/power-chords/editorial-policy.md",
+      "bytes": 2708,
+      "sha256": "eeeaa62aba43749c7a21d0640ec8f953f5ab50e3e50fcb8b357b6f969207c08d"
+    },
+    {
+      "path": "plugins/power-chords/knowledge/product-judgement/index.cjs",
+      "bytes": 144,
+      "sha256": "6ddcda8d4547cb2af4f671773c2acff05911349e154c2299e81f6ebffb4280c7"
+    },
+    {
+      "path": "plugins/power-chords/native.mjs",
+      "bytes": 4460,
+      "sha256": "22b6b88390d112f0da8a3fa3094b1f6687a635f3f5e741a9da283dbc1c7cfdef"
+    },
+    {
+      "path": "plugins/power-chords/package.json",
+      "bytes": 194,
+      "sha256": "1fa8086941553c5aeaf11816cacb443cab5c4e0817a65578f57cb458e7fe4de7"
+    },
+    {
+      "path": "plugins/power-chords/runtime.mjs",
+      "bytes": 11277,
+      "sha256": "f7641ee15b93651298c21a5ae86f9f9ba699d325a469f5b17ccb969e4959b9de"
+    },
+    {
+      "path": "plugins/power-chords/server.mjs",
+      "bytes": 4391,
+      "sha256": "4c900f6bba35788df0bc23ab691412b87787e2d9d1e3fa7f134daaa91c976a3a"
+    },
+    {
+      "path": "plugins/power-chords/source-lock.json",
+      "bytes": 1666,
+      "sha256": "a9d2f96022cd92d493474a771bfbc7b39266c39629044916f29043cc5677ab80"
+    },
+    {
+      "path": "plugins/power-chords/store.mjs",
+      "bytes": 5992,
+      "sha256": "62a5cd7abba08eebfd6bbacc35aca381a724d42e6c19fa462edf3b6c70048d33"
+    },
+    {
+      "path": "plugins/power-chords/tools.mjs",
+      "bytes": 7149,
+      "sha256": "8225d6fe043277db3d754463a9cda33686245992c2a475cf1e7f4c1d43b6f6e9"
+    },
+    {
+      "path": "plugins/power-chords/upstream/artifacts.mjs",
+      "bytes": 5572,
+      "sha256": "f4cb272e83ee3114aef08b95774fbdb1a1a0c08793a5e4847a81b1abe0ef3e16"
+    },
+    {
+      "path": "plugins/power-chords/upstream/judgement/core.cjs",
+      "bytes": 14212,
+      "sha256": "846af00da28d22b2abba72f8679bbaf36d006ce2b4ab4fbbfb3fed62cf92b9f9"
+    },
+    {
+      "path": "plugins/power-chords/upstream/judgement/decision-routes.json",
+      "bytes": 3775,
+      "sha256": "2df2e0fe9b23a29199b69bbe277bbc862ba227989b2737d983e98aabb9495116"
+    },
+    {
+      "path": "plugins/power-chords/upstream/judgement/graph.cjs",
+      "bytes": 5250,
+      "sha256": "0d98625c81a0e0fb84b637b945d5da454a9354ecb88092d5ce0078cede005a22"
+    },
+    {
+      "path": "plugins/power-chords/upstream/judgement/index.cjs",
+      "bytes": 789,
+      "sha256": "4207c618fe627c121abd14aa27b03321a45a719ae3e2beeecd00776e2df11a8f"
+    },
+    {
+      "path": "plugins/power-chords/upstream/judgement/pack.json",
+      "bytes": 83342,
+      "sha256": "ccf6c305a94afde95d1299eb3670f692b0c4088f73e4fbaa2779aa362c558e3c"
+    },
+    {
+      "path": "plugins/power-chords/upstream/native.py",
+      "bytes": 18316,
+      "sha256": "835e2e1e29d38ba316dbd931dd7e78b8597258d5dcf1fa3b6686fedea9b956cd"
+    },
+    {
+      "path": "plugins/power-chords/upstream/reversereel.mjs",
+      "bytes": 11788,
+      "sha256": "3c1bc06fdbb2a622990a2d2044561b571c0d915ada99acbccf5f568f190dc857"
+    },
+    {
+      "path": "plugins/power-chords/upstream/workroom.mjs",
+      "bytes": 18661,
+      "sha256": "6ba63b133d58ae869e33f5cc5ec2bd3edff1b112ed765fce742186e69bc556d3"
+    },
+    {
+      "path": "public-marketplace-verification.json",
+      "bytes": 998,
+      "sha256": "ab2e090448f9708e4d90e2d02eb44322140b0bcafde2d46fc44de9a92b6eb2fe"
+    },
+    {
+      "path": "publication-proposal.md",
+      "bytes": 2996,
+      "sha256": "719501f9596c7b51b80fcfc47eba74fb6d51a9839f53a653fdc7fb1012d2e720"
+    },
+    {
+      "path": "review-files/power-chords-README.md",
+      "bytes": 59147,
+      "sha256": "face8f70f2841ccc12b1be0f473c6122a110feb1d249af807fd17d9a17127541"
+    },
+    {
+      "path": "review-files/power-chords-marketplace.json",
+      "bytes": 506,
+      "sha256": "d14926c7f18fca22bf6d083b561cec574600c549b5a96b0b54e4cf9c6837668e"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "bytes": 5538,
+      "sha256": "dede3c287686668137ff966ef6c1ab0a25c7bd11621f80feb5198702508ae360"
+    },
+    {
+      "path": "scripts/package-release.py",
+      "bytes": 3728,
+      "sha256": "60e780fd8bd64ca2edf3c4a50c6f6c2699f024ba3d589db4a1a03f5e250991b9"
+    },
+    {
+      "path": "scripts/verify-install.mjs",
+      "bytes": 6892,
+      "sha256": "b2668872acba2daa51584c3aab2e1e480d62493eeda9feb71adaada49f482e18"
+    },
+    {
+      "path": "test-results.txt",
+      "bytes": 4585,
+      "sha256": "36b41dd68ce3c8e85748b79db9a8ef6b3f0322b35627a319c92cc518fa857a33"
+    },
+    {
+      "path": "verification.json",
+      "bytes": 998,
+      "sha256": "51e6bf71258cd5dabecdb72a9a061a2a3108e54a268e094c9b9115d6e2c56245"
+    }
+  ]
+}

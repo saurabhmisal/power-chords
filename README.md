@@ -1,5 +1,28 @@
 <div align="center">
 
+## Pencil and Power Chords for Codex
+
+Created by **[Saurabh Misal](https://github.com/saurabhmisal)**. Install these two plugins independently or use selected Pencil evidence with Power Chords workflows. Neither requires the Pencil desktop app or a separate model API key. Node.js 22.13 or newer and a Codex version with plugin support are required.
+
+| Plugin | Initial version | Included |
+| --- | --- | --- |
+| Pencil | 0.2.0 | 64 tools for work memory, tasks, decisions, calendar, journals and an optional dashboard |
+| Power Chords | 0.1.0 | 52 capability guides/prompts, 15 tools, four Workroom workflows, local processing and ReverseReel |
+
+```sh
+codex plugin marketplace add saurabhmisal/power-chords --ref codex-plugins
+codex plugin add pencil@saurabhmisal
+codex plugin add power-chords@saurabhmisal
+```
+
+[Download the repository ZIP](https://github.com/saurabhmisal/power-chords/archive/refs/heads/codex-plugins.zip), extract it and open `codex-plugin/Install_Lazo_Codex.command` on macOS to install both. [Pencil ZIP](codex-plugin/downloads/pencil-0.2.0.zip) and [Power Chords ZIP](codex-plugin/downloads/power-chords-0.1.0.zip) are also provided with [SHA-256 checksums](codex-plugin/downloads/SHA256SUMS).
+
+[Read setup, privacy and verification limits](codex-plugin/README.md). The packages passed 49 automated tests and isolated Codex installation and interoperability checks. Live account authorization, browser capture, actual host widget rendering and voice remain unverified. Specialist dependencies are optional and reported when missing. The plugins retain separate encrypted workspaces. Hook capture, account connections and background refresh require opt-in.
+
+This is Saurabh Misal's public GitHub marketplace. OpenAI's shared plugin directory is a separate review process. These plugins have not yet been submitted or listed there.
+
+---
+
 <img src="assets/power-chords-rockstar-hero-green.png" alt="Power Chords — open-source capabilities for product builders, featuring a builder in a green sweater at his workspace" width="100%" />
 
 # 🤘 POWER CHORDS

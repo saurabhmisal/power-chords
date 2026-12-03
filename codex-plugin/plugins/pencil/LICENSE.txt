@@ -1,0 +1,9 @@
+Copyright (c) 2026 Saurabh Misal. All rights reserved.
+
+Permission is granted to download, install and use this Pencil Codex plugin
+for personal and business work. This permission does not grant rights to
+relicense or distribute modified copies of the first-party Pencil code.
+
+Third-party components retain their own licenses. See THIRD_PARTY_NOTICES.txt.
+
+The plugin is provided as is, without warranties of any kind.

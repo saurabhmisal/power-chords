@@ -1,0 +1,212 @@
+{
+  "engineVersion": "0.9.6",
+  "pluginVersion": "0.2.0",
+  "bundleSha256": "616d073e99e4aebe5f9081e0e36821c355cf6d6e79814c3a79990986c0f45e3f",
+  "browserAdapterSha256": "4145be40fead5d0b4c2cf459669de957b6d3f747978bcc8d46be6aa7e64da666",
+  "adapters": [
+    "Static Everyday import for bundling",
+    "Engine version pinned at build time",
+    "Legacy conversion disabled; runtime backups only",
+    "Legacy calendar transport disabled; native Google adapter supplies reviewed external writes"
+  ],
+  "thirdParty": [
+    {
+      "name": "dom-serializer",
+      "version": "2.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "domelementtype",
+      "version": "2.3.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "domhandler",
+      "version": "5.0.3",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "domutils",
+      "version": "3.2.2",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "entities",
+      "version": "4.5.0",
+      "license": "BSD-2-Clause"
+    },
+    {
+      "name": "htmlparser2",
+      "version": "10.0.0",
+      "license": "MIT"
+    },
+    {
+      "name": "ical.js",
+      "version": "2.2.1",
+      "license": "MPL-2.0"
+    },
+    {
+      "name": "luxon",
+      "version": "3.7.2",
+      "license": "MIT"
+    }
+  ],
+  "inputs": [
+    {
+      "file": "desktop/google-calendar.cjs",
+      "sha256": "3ae8af6297be00fcbf10acbc754a9dbbf36f608f2a68c2557519cfff10247495"
+    },
+    {
+      "file": "engines/everyday/runtime/everyday.js",
+      "sha256": "fe3d3f3e18fd07c50889d6ea58e6302b064aa345489c14c70155db02fb506441"
+    },
+    {
+      "file": "engines/everyday/runtime/evidence.js",
+      "sha256": "405ced1f9b4725d2ee38c9beeba9bccdcca5c70f617055323a9c32c2faa0dfd3"
+    },
+    {
+      "file": "engines/everyday/runtime/focus-policy.js",
+      "sha256": "ceadd1e068327fa39624757becb76a10c6e9f8d91258a60e019c827335fd18fd"
+    },
+    {
+      "file": "engines/power-chords/src/workroom.mjs",
+      "sha256": "a644dec860d3046b7d6fbfbf4a98806bfe9c8daef83c851de04fc855ed52d560"
+    },
+    {
+      "file": "runtime/agent-rpc.mjs",
+      "sha256": "fa358fa2602dab3027bb3de15ffe0de6b040addadc479247c95e762949ccf7c8"
+    },
+    {
+      "file": "runtime/ai.mjs",
+      "sha256": "b785af33dfc6f142e4767b6e3570be215b8b7977e3307fc86aff3c2f3cb12bc8"
+    },
+    {
+      "file": "runtime/backup.mjs",
+      "sha256": "5fcca49e22ba6277ab3f77f4f53101f51dcbd4378ef61bf5ea43626f0f41877b"
+    },
+    {
+      "file": "runtime/calendars.mjs",
+      "sha256": "73ad587fcfef7e95ec6e29a824dfcb1b1f9a6bb60d4025ffd26542a432bdd719"
+    },
+    {
+      "file": "runtime/continuity.mjs",
+      "sha256": "bfcf3c0fe88e656fb2486edb1845a47c28a7840b9f44d37cc2993e24c9ecdfaa"
+    },
+    {
+      "file": "runtime/core.mjs",
+      "sha256": "df803a4841706aed7f28d47123c3bf126c5be5d51992686f908449f9c74fc733"
+    },
+    {
+      "file": "runtime/crypto.mjs",
+      "sha256": "261010b6239f907f3b146917dcb0ea45c97212c924b2d85705244241e0cd03ad"
+    },
+    {
+      "file": "runtime/google-calendar.mjs",
+      "sha256": "79433fc3442e8dca821cc2eceff3d9ae762b2d9d82366edb65a3e71201a9d2fe"
+    },
+    {
+      "file": "runtime/integration-analytics.mjs",
+      "sha256": "ede771f236b6e3ed8d4562b6531ac75badf3f489453bae2f0bf54bb8e1615046"
+    },
+    {
+      "file": "runtime/integration-atlassian.mjs",
+      "sha256": "3f7cd2640c81a6f0b90b212cca901668f4e48ef15f06069aa9e51a6c0c9de3ab"
+    },
+    {
+      "file": "runtime/integration-browser-jobs.mjs",
+      "sha256": "1f062f27f00e8136a71ea29c2605b2c94ecb9061a7a2ec239f4a2552a9d92b86"
+    },
+    {
+      "file": "runtime/integration-browser-policy.mjs",
+      "sha256": "3ba1ea1cac94e315305a01073897067f5ac0cae7acf9d8850b99fbed9f6d95d7"
+    },
+    {
+      "file": "runtime/integration-code-context.mjs",
+      "sha256": "bca3add527bd01e71c7dd7f488f2d2416b63d4f3b2b6f40215377076f3471ce8"
+    },
+    {
+      "file": "runtime/integration-contract.mjs",
+      "sha256": "40de200a6113f971ebbcfcfb1642c3f1489087c5012f5aa0a3ba9a4389378825"
+    },
+    {
+      "file": "runtime/integration-engineering.mjs",
+      "sha256": "cf0acfddc4ec5aa313cf26560d2521b5368d840a63f88f2f9fdfd590180c26b0"
+    },
+    {
+      "file": "runtime/integration-health.mjs",
+      "sha256": "f14dbd6f6f32219f2631cb70931a59d3032fc8ec746fd390996b325578e19772"
+    },
+    {
+      "file": "runtime/integration-mcp.mjs",
+      "sha256": "7ec422c37a8113506b5326faf2addfdc92644c9423f33d6bdb6674976148f552"
+    },
+    {
+      "file": "runtime/integration-oauth.mjs",
+      "sha256": "822b7375db2ec89a0db475d989d3452c76876328b16400d53eba099e5b8c5150"
+    },
+    {
+      "file": "runtime/integration-providers.mjs",
+      "sha256": "43b6b1dff05441108c024cc939e59c5641fdc8df8d6f67502bc52826e040c06b"
+    },
+    {
+      "file": "runtime/integration-repositories.mjs",
+      "sha256": "0a6d5ad6e3229d61ed8282854cb61fe7c9df4cb42c628d7c6d66b15c953eb3b4"
+    },
+    {
+      "file": "runtime/integration-transport.mjs",
+      "sha256": "0f7556fa753343d45e8743eb7343ddeacd03741dde9133ed5e5efe71c6ec2081"
+    },
+    {
+      "file": "runtime/integrations.mjs",
+      "sha256": "2b816520cf7cd6d4831b61d9a2667fbdcda45153c605ce1503a7fe3c50897795"
+    },
+    {
+      "file": "runtime/journal.mjs",
+      "sha256": "daeafadd79748347660ab5e1b865e6977e48cb95d6b0362771c91d83e823a506"
+    },
+    {
+      "file": "runtime/knowledge-files.mjs",
+      "sha256": "6f8b8d88a0da5681322e37e801eaa9c76335de432c17ce64095b38f8a596d7bd"
+    },
+    {
+      "file": "runtime/knowledge-import.mjs",
+      "sha256": "40e6009cf6c0d1ae6ea4dfe020c0e9e8ec887092de63730a50bb4a9c1fd7f5aa"
+    },
+    {
+      "file": "runtime/meetings.mjs",
+      "sha256": "069f996b48398e87bd9ba0197ed798272ca6a30dffa6c0b4f7c9e3aa65ab15b1"
+    },
+    {
+      "file": "runtime/operating-policy.cjs",
+      "sha256": "569700ea31f0881894fc4e7fab34b78cfbff68d95823a86d3e3364aee6962196"
+    },
+    {
+      "file": "src/lib/conversation-memory.js",
+      "sha256": "6544f0059f8ac985412030448314b5676e6f61d6db687f3dda2aebd8bec24d84"
+    },
+    {
+      "file": "src/lib/import-files.js",
+      "sha256": "1ff2279342f316356ec74cdd6cc2697b1a72265d48d6af1c1129905d3c1b2e39"
+    },
+    {
+      "file": "src/lib/integration-catalog.js",
+      "sha256": "9d1703c1da03d0b0ab739bda30145991e3938bc2835cb722df5d27d7ee75fc20"
+    },
+    {
+      "file": "src/lib/journal.js",
+      "sha256": "71c30aa60632298c5f1f88f7b3ae8d49863541b405252e6b43b76fc749a173b1"
+    },
+    {
+      "file": "src/lib/memory.js",
+      "sha256": "15b75ad96414c161612dfea84cda915df7a0fb2bf7f7bb4f4310939b686ce249"
+    },
+    {
+      "file": "src/lib/model.js",
+      "sha256": "d01bebcea7e9247a1a5bded2809ef0911098f4319e1f2eb2cb4bae4472d30a14"
+    },
+    {
+      "file": "src/lib/seed.js",
+      "sha256": "a1776adcaa4852ae6386be7538e9c44c12cbda73b101577e36c3af467bec00d7"
+    }
+  ]
+}

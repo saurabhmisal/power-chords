@@ -1,0 +1,7 @@
+{
+  "description": "Optional, opt-in capture for selected Pencil project directories. Review and trust these hooks in Codex before enabling capture.",
+  "hooks": {
+    "UserPromptSubmit": [{"hooks":[{"type":"command","command":"node \"$PLUGIN_ROOT/hooks/capture.mjs\"","timeout":10}]}],
+    "Stop": [{"hooks":[{"type":"command","command":"node \"$PLUGIN_ROOT/hooks/capture.mjs\"","timeout":10}]}]
+  }
+}

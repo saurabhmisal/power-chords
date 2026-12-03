@@ -1,0 +1,1 @@
+{"mcpServers":{"power_chords":{"command":"node","args":["./server.mjs"],"cwd":".","env_vars":["POWER_CHORDS_CODEX_DATA_DIR","POWER_CHORDS_PYTHON"],"startup_timeout_sec":20,"tool_timeout_sec":300}}}

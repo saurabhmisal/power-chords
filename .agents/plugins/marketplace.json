@@ -1,0 +1,15 @@
+{
+  "name":"saurabhmisal",
+  "interface":{"displayName":"Saurabh Misal"},
+  "plugins":[{
+    "name":"pencil",
+    "source":{"source":"local","path":"./codex-plugin/plugins/pencil"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Productivity"
+  },{
+    "name":"power-chords",
+    "source":{"source":"local","path":"./codex-plugin/plugins/power-chords"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Productivity"
+  }]
+}

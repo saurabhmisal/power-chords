@@ -1,0 +1,18 @@
+{
+  "name":"power-chords",
+  "version":"0.1.0",
+  "description":"52 version-pinned Power Chords capabilities, native processing, ReverseReel and product judgement inside Codex. Works independently or with selected Pencil evidence.",
+  "author":{"name":"Saurabh Misal"},
+  "license":"MIT",
+  "homepage":"https://powerchords.lazo.tools",
+  "mcpServers":"./.mcp.json",
+  "interface":{
+    "displayName":"Power Chords",
+    "shortDescription":"Agents and product workflows",
+    "longDescription":"Use 52 version-pinned capability guides and prompts, 15 tools, four native Workroom workflows, bounded local processing, ReverseReel and product judgement. Works independently or with selected, version-pinned Pencil evidence. Codex supplies reasoning. Specialist dependencies are optional and reported when missing.",
+    "developerName":"Saurabh Misal",
+    "category":"Productivity",
+    "capabilities":["Read","Write"],
+    "defaultPrompt":["Help me choose a Power Chords capability","Run a workflow using selected Pencil evidence","Turn this permitted short video into searchable knowledge"]
+  }
+}

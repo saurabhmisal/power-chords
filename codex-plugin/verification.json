@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-12-03T08:08:29.463Z",
+  "passed": true,
+  "plugins": [
+    {
+      "name": "pencil",
+      "version": "0.2.0",
+      "tools": 64
+    },
+    {
+      "name": "power-chords",
+      "version": "0.1.0",
+      "tools": 15,
+      "capabilities": 52,
+      "prompts": 52
+    }
+  ],
+  "checks": {
+    "actualCodexMarketplaceInstall": true,
+    "bothPluginsEnabled": true,
+    "allInstalledFilesMatchSource": true,
+    "mcpHandshakes": true,
+    "selectedEvidenceHandoff": true,
+    "reviewedResultWriteBack": true,
+    "readablePencilExportValidated": true,
+    "uiResourceAvailable": true,
+    "desktopRequired": false,
+    "productionWorkspaceModified": false
+  },
+  "limits": {
+    "activeProfileInstalled": false,
+    "liveProviderAccountsVerified": false,
+    "hookTrustGranted": false,
+    "actualHostWidgetRenderingVerified": false
+  },
+  "scope": "Clean isolated Codex profile and fictional data. No public publication, account authorization or production desktop change."
+}

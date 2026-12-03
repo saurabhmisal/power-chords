@@ -1,0 +1,58 @@
+{
+  "repository": "saurabhmisal/power-chords",
+  "commit": "2c8b72088f5aaf50f720471a15db9d9ef0857fb2",
+  "files": [
+    {
+      "file": "data/capability-guides.json",
+      "upstreamBlob": "5e3e6772cc16a1b5f120be30364eed0402b34e4f"
+    },
+    {
+      "file": "upstream/workroom.mjs",
+      "upstreamBlob": "a7a854f5f3feb3587250968798807b1b91763a44"
+    },
+    {
+      "file": "upstream/artifacts.mjs",
+      "upstreamBlob": "b2279494db037eb8253cd56b7240914cbaf6bb83"
+    },
+    {
+      "file": "upstream/native.py",
+      "upstreamBlob": "be2d56ba4f4c5a703b2e69bbbe693cd6a06e760c"
+    },
+    {
+      "file": "upstream/reversereel.mjs",
+      "upstreamBlob": "a849788872a28a10a594d3f67db0c5de6620fa7a"
+    },
+    {
+      "file": "upstream/judgement/index.cjs",
+      "upstreamBlob": "62a645198e4c305ffea8457f050faf39a6e5192b"
+    },
+    {
+      "file": "upstream/judgement/core.cjs",
+      "upstreamBlob": "28036787155ca560ac464a212075d60826f07073"
+    },
+    {
+      "file": "upstream/judgement/graph.cjs",
+      "upstreamBlob": "4a313b1f7a398c3f750b27ae1d871729a8addae4"
+    },
+    {
+      "file": "upstream/judgement/pack.json",
+      "upstreamBlob": "6ff881f03e20c83a743cc81e3e07d4f431e34afb"
+    },
+    {
+      "file": "upstream/judgement/decision-routes.json",
+      "upstreamBlob": "27bac8b9cd0ac6b8b50233313a31f7bc0d19285f"
+    },
+    {
+      "file": "editorial-policy.md",
+      "upstreamBlob": "b62ccf383fb6aa1ca49671f72ba1184f44539361"
+    },
+    {
+      "file": "LICENSE",
+      "upstreamBlob": "6f63de738b05723d7f34393439c2f142509ef474"
+    },
+    {
+      "file": "AGENTS.md",
+      "upstreamBlob": "207068c24d118bb0b2db40ef7d4bf6dd386118c7"
+    }
+  ]
+}

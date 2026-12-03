@@ -1,0 +1,8 @@
+.test-codex-home/
+.local-data/
+*.log
+node_modules/
+!plugins/pencil/dist/
+!plugins/pencil/dist/engine.mjs
+!plugins/pencil/dist/provenance.json
+!plugins/pencil/dist/browser-adapters.js
