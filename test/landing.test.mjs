@@ -16,8 +16,9 @@ test('landing builds include complete standalone instructions and valid capabili
     assert(!html.includes('{{'));
     assert(!html.includes('pc-source-card'));
     assert(!/Pause motion|Resume motion|Pause cover motion|pc-pause/.test(html));
-    assert.match(html,/data-cover-motion/);
-    assert.match(html,/src="cover-motion-[a-f0-9]{12}\.js"/);
+    assert.doesNotMatch(html,/data-cover-motion|cover-motion-|power-chords-cover-clean/);
+    assert.match(html,/power-chords-loop-pc-icon/);
+    for (const name of ['oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
     assert.equal((html.match(/class="capability-card"/g)||[]).length,6);

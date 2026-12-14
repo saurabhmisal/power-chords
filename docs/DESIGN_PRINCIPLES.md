@@ -1,5 +1,16 @@
 # Lazo design principles
 
+## Website direction for 14 December 2026
+
+These web rules replace earlier color, type and personal artwork guidance below. Retain the site structure, product logos and screenshots. Keep the original portrait outside the published files and sharing metadata.
+
+- Set page backgrounds in cream `#FCF4E9` and copy in near-black `#090908`. Use orange `#FD5904` for marks and the slanted headline highlight. Reserve white on orange for large bold display type. Use `#A83600` for small accent text on cream.
+- Use self-hosted Oswald 700 for headings and JetBrains Mono for text, navigation and controls. Keep sentences in mixed case. Keep both SIL licenses with the fonts.
+- Center landing headlines and set one phrase in a slanted band. Leave task screens, instructions, forms and legal copy left aligned. Keep focus states clear and respect reduced motion.
+- Build the common files with `npm run build:family` in lazo-tools. Copy both stylesheets, the WOFF2 files and the font licenses together.
+
+## Previous design notes
+
 Approved direction — 7 November 2026. Apply this standard to every Lazo landing page, supporting page, browser workspace and future app screen. Product personality comes from content, composition and illustration, with one shared visual language.
 
 ## One family, purposeful surfaces

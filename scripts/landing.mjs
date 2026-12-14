@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {icon,familyIcons} from './icons.mjs';
-import {buildCapabilityPages,statusLabel} from './capability-pages.mjs';
+import {buildCapabilityPages} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
 import {accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
 
@@ -17,7 +17,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await mkdir(join(directory,'assets'),{recursive:true});
   await mkdir(join(directory,'downloads'),{recursive:true});
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
-  for(const font of ['commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
+  for(const font of ['oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
   const styles={};
   for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css']){
     const css=await readFile(join(root,'landing',filename),'utf8');
@@ -27,7 +27,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
   function card(item){
     const index=featured.indexOf(item.slug);
-    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}"><span class="pc-icon">${icon(index>=0?featuredIcons[index]:familyIcons[item.family]||'grid')}</span><p class="pc-core">${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><span class="pc-badge ${item.implementation==='adapter_required'?'pc-badge-tool':''}">${statusLabel(item)}</span><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow →</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up workflow ↗</a></div></article>`;
+    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}"><span class="pc-icon">${icon(index>=0?featuredIcons[index]:familyIcons[item.family]||'grid')}</span><p class="pc-core">${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><span class="pc-summary-count">${item.steps.length} steps · ${item.outputs.length} ${item.outputs.length===1?'output':'outputs'}</span><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up workflow</a></div></article>`;
   }
   const replacements={
     FEATURED_CARDS:featured.map(slug=>card(capabilities.find(item=>item.slug===slug))).join('\n'),
@@ -44,17 +44,24 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   const scriptName=`landing-${createHash('sha256').update(browserScript).digest('hex').slice(0,12)}.js`;
   for(const filename of await readdir(directory))if(/^(?:landing|capability)-[a-f0-9]{12}\.js$/.test(filename)&&filename!==scriptName)await rm(join(directory,filename));
   await writeFile(join(directory,scriptName),browserScript);
-  const coverScript=await readFile(join(root,'landing/cover-motion.js'),'utf8');
-  const coverName=`cover-motion-${createHash('sha256').update(coverScript).digest('hex').slice(0,12)}.js`;
-  for(const filename of await readdir(directory))if(/^cover-motion-[a-f0-9]{12}\.js$/.test(filename)&&filename!==coverName)await rm(join(directory,filename));
-  await writeFile(join(directory,coverName),coverScript);
-  let html=template.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>replacements[key]).replace('src="landing.js"',`src="${scriptName}"`).replace('src="cover-motion.js"',`src="${coverName}"`);
+  for (const name of await readdir(directory)) {
+    if (/^cover-motion-[a-f0-9]{12}\.js$/.test(name)) await rm(join(directory, name));
+  }
+  for (const asset of await readdir(join(directory,'assets'))) {
+    if (asset === 'power-chords-cover-clean.jpg' || /^power-chords-rockstar-(hero|poster)/.test(asset)) {
+      await rm(join(directory,'assets',asset),{force:true});
+    }
+  }
+  let html=template.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>replacements[key]).replace('src="landing.js"',`src="${scriptName}"`);
   for(const [filename,versioned] of Object.entries(styles))html=html.replace(`href="${filename}"`,`href="${versioned}"`);
   await writeFile(join(directory,'index.html'),html);
   const libraryTemplate=await readFile(join(root,'landing/library.html'),'utf8');
-  let library=html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">'+libraryTemplate+'<a class="pc-button pc-wrap" href="index.html#pc-setup">Agent setup →</a></main>')
+  let library=html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">'+libraryTemplate+'<div class="pc-wrap pc-setup-link"><a class="pc-button" href="index.html#pc-setup">Agent setup →</a></div></main>')
     .replace('<title>Power Chords | Lazo</title>','<title>Workflows | Power Chords</title>')
     .replace('rel="canonical" href="https://powerchords.lazo.tools/"','rel="canonical" href="https://powerchords.lazo.tools/library.html"');
+  library=library.replace('property="og:title" content="Power Chords | Lazo"', 'property="og:title" content="Workflows | Power Chords"')
+    .replace('property="og:url" content="https://powerchords.lazo.tools/"','property="og:url" content="https://powerchords.lazo.tools/library.html"')
+    .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g, '<meta $1 content="Browse AI workflows by task or category. See the inputs, steps and example results before choosing one for your agent.">');
   library=library.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>replacements[key]);
   library=library.replaceAll('href="#pc-setup"','href="index.html#pc-setup"').replaceAll('data-install=','data-library-install=');
   library=library.replaceAll('href="#pc-how"','href="index.html#pc-how"').replace('class="pc-brand" href="#"','class="pc-brand" href="index.html"');
@@ -76,7 +83,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await writeFile(join(directory,verificationName),verificationScript);
   const verification=await readFile(join(root,'landing/verification.html'),'utf8');
   await writeFile(join(directory,'verification.html'),verification.replace('workspace.css',workspaceAssets['workspace.css']).replace('verification.js',verificationName));
-  for(const filename of ['lazo-mark.svg','power-chords-cover-clean.jpg','power-chords-loop-pc-icon.png','power-chords-loop-pc-logo.png','power-chords-favicon-32.png','power-chords-favicon-16.png','power-chords-apple-touch-icon.png'])await copyFile(join(root,'assets',filename),join(directory,'assets',filename));
+  for(const filename of ['lazo-mark.svg','power-chords-loop-pc-icon.png','power-chords-loop-pc-logo.png','power-chords-favicon-32.png','power-chords-favicon-16.png','power-chords-apple-touch-icon.png'])await copyFile(join(root,'assets',filename),join(directory,'assets',filename));
   for(const filename of await readdir(join(directory,'downloads')))if(filename.endsWith('.md')&&filename!=='power-chords-agent-guide.md')await rm(join(directory,'downloads',filename));
   const agentGuide=await readFile(join(root,'docs/PORTABLE_AGENT_GUIDE.md'),'utf8');
   const portableGuide=agentGuide.replace(/\]\((\.\.?\/[^)]+)\)/g,(_,target)=>']('+new URL(target,'https://github.com/saurabhmisal/power-chords/blob/main/docs/PORTABLE_AGENT_GUIDE.md').href+')');

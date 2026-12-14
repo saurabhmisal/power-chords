@@ -1,85 +1,119 @@
-"""Render original Power Chords schematic GIFs. Requires Pillow; no external media.
-
-Run locally: uv run --with pillow python scripts/render-capability-demos.py
-Tracked GIF/PNG assets are copied during the normal dependency-free Node site build.
-These are illustrative workflows, never presented as recorded tool execution.
+"""Build the self-contained workflow diagrams from the same data as the pages.
+Run with Python, Pillow, fonttools and brotli. Only the website's OFL fonts are used.
 """
-import json
 import hashlib
+import json
+from io import BytesIO
+from functools import lru_cache
 from pathlib import Path
+from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'assets/capability-demos'
+OUT = ROOT / "assets/capability-demos"
 OUT.mkdir(parents=True, exist_ok=True)
-FONT = '/System/Library/Fonts/Supplemental/Arial.ttf'
-if not Path(FONT).exists():
-    FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-def font(size):
-    return ImageFont.truetype(FONT, size)
-BG, PANEL, TEXT, MUTED, ACCENT, LINE = '#101a14', '#1b2b20', '#f1f3e9', '#b4c9b8', '#e4f778', '#3a5240'
-def lines(draw, text, width, face):
-    result, current = [], ''
-    for word in text.split():
-        candidate = (current + ' ' + word).strip()
-        if current and draw.textlength(candidate, font=face) > width:
-            result.append(current); current = word
-        else:
-            current = candidate
-    if current: result.append(current)
-    return result
-def textblock(draw, text, xy, width, size=17, color=TEXT, leading=24, max_lines=8):
-    face=font(size)
-    wrapped=lines(draw,text,width,face)
-    if len(wrapped)>max_lines:
-        wrapped=wrapped[:max_lines];wrapped[-1]=wrapped[-1].rstrip(' .')+'…'
-    for i, line in enumerate(wrapped): draw.text((xy[0],xy[1]+i*leading),line,font=face,fill=color)
-    return xy[1]+len(wrapped)*leading
-def draw_frame(c, phase, sub=0, poster=False):
-    im=Image.new('RGB',(800,450),BG);d=ImageDraw.Draw(im)
-    d.text((28,22),'POWER CHORDS  /  WORKFLOW WALKTHROUGH',font=font(12),fill=ACCENT)
-    textblock(d,c['name'],(28,51),744,size=29,leading=33,max_lines=2)
-    d.text((28,119),'ILLUSTRATIVE EXAMPLE · '+c['family'].upper(),font=font(11),fill=MUTED)
-    for i,(x,w,label) in enumerate([(28,214,'YOUR CONTEXT'),(278,244,'THE WORK'),(558,214,'YOUR DELIVERABLES')]):
-        active=(i==0 and phase==0) or (i==1 and 0<phase<=len(c['steps'])) or (i==2 and phase>len(c['steps']))
-        d.rounded_rectangle((x,146,x+w,376),radius=12,fill=PANEL,outline=ACCENT if active else LINE,width=2)
-        d.text((x+16,163),label,font=font(11),fill=ACCENT if active else MUTED)
-    textblock(d,c['inputs'][0],(44,192),180,size=19,max_lines=3)
-    textblock(d,c['example'],(44,253),180,size=14,color=MUTED,leading=20,max_lines=5)
-    step=max(0,min(len(c['steps'])-1,phase-1))
-    if poster:
-        textblock(d,'A clear path from inputs to reviewed output.',(294,196),210,size=20,leading=28,max_lines=4)
-        d.text((294,320),f"{len(c['steps'])} operating steps",font=font(14),fill=MUTED)
-    elif phase==0:
-        textblock(d,'Start with evidence, context and a clear objective.',(294,196),210,size=20,leading=28,max_lines=5)
-    elif phase>len(c['steps']):
-        textblock(d,'Review the result. Approve before any external action.',(294,196),210,size=20,leading=28,max_lines=5)
+INK, PAPER, PANEL, ACCENT, SMALL, LINE = "#090908", "#fcf4e9", "#fffaf2", "#fd5904", "#a83600", "#b3a696"
+
+@lru_cache(None)
+def font_bytes(display):
+    family = "oswald" if display else "jetbrains-mono"
+    font = TTFont(ROOT / f"assets/fonts/{family}-latin.woff2")
+    instantiateVariableFont(font, {"wght": 700 if display else 500}, inplace=True)
+    font.flavor = None
+    buffer = BytesIO()
+    font.save(buffer)
+    return buffer.getvalue()
+
+@lru_cache(None)
+def face(size, display=False):
+    return ImageFont.truetype(BytesIO(font_bytes(display)), size)
+
+def layout(draw, text, w, height, size):
+    """Fit complete words, including long workflow names, without clipping."""
+    for px in range(size, 12, -1):
+        font = face(px)
+        lines = []
+        for word in text.split():
+            if lines and draw.textlength(lines[-1]+" "+word, font=font) <= w:
+                lines[-1] += " "+word
+            else:
+                lines.append(word)
+        leading = round(px*1.34)
+        if len(lines)*leading <= height and all(draw.textlength(line,font=font)<=w for line in lines):
+            return lines, font, leading
+    raise ValueError(text)
+
+def frame(c, step=None):
+    image = Image.new("RGB",(1120,630),PAPER)
+    draw = ImageDraw.Draw(image)
+    def label(x,y,text,size=16,color=INK,display=False):
+        draw.text((x,y),text,fill=color,font=face(size,display),anchor="lt")
+    def paragraph(x,y,text,w,h,size=20,color=INK):
+        lines,font,leading = layout(draw,text,w,h,size)
+        for line in lines:
+            draw.text((x,y),line,font=font,anchor="lt",fill=color)
+            y += leading
+    label(38,31,"POWER CHORDS   /   "+c["family"].upper(),17,SMALL)
+    label(895,31,"WORKFLOW EXAMPLE",17)
+    draw.line((38,66,1082,66),fill=INK,width=2)
+    name = c["name"].upper()
+    px = 54
+    while draw.textlength(name,font=face(px,True)) > 1030:
+        px -= 1
+    label(38,88,name,px,display=True)
+    phases = len(c["steps"])+2
+    for i,(x,w,title) in enumerate([(38,300,"INPUT"),(372,376,"WORKFLOW"),(782,300,"OUTPUT")]):
+        active = (step==0 and i==0) or (step==phases-1 and i==2) or (i==1 and (step is None or 0<step<phases-1))
+        draw.rounded_rectangle((x,175,x+w,523),radius=9,fill=PANEL,outline=INK,width=2)
+        if active:
+            draw.rounded_rectangle((x+2,177,x+w-2,224),radius=7,fill=ACCENT)
+            draw.rectangle((x+2,211,x+w-2,225),fill=ACCENT)
+        label(x+18,192,"0"+str(i+1)+"   "+title,18)
+        draw.line((x,226,x+w,226),fill=INK,width=2)
+        if i<2:
+            r=x+w
+            draw.line((r+7,350,r+27,350),fill=INK,width=2)
+            draw.polygon([(r+27,350),(r+20,344),(r+20,356)],fill=INK)
+    paragraph(57,251,c["inputs"][0],264,81,21)
+    draw.line((57,346,319,346),fill=LINE)
+    paragraph(57,369,c["example"],264,138,17,SMALL)
+    if step is None:
+        label(393,258,"THE FIRST STEP",16,SMALL)
+        msg=c["steps"][0]
+    elif step==0:
+        label(393,258,"PREPARE",16,SMALL)
+        msg="Gather the inputs and describe the result you need."
+    elif step==phases-1:
+        label(393,258,"CHECK THE RESULT",16,SMALL)
+        msg=c["validation"]
     else:
-        d.text((294,194),f"STEP {step+1:02d}",font=font(13),fill=ACCENT)
-        textblock(d,c['steps'][step],(294,228),210,size=20,leading=28,max_lines=5)
-    y=194
-    for output in c['outputs'][:3]:
-        d.ellipse((574,y+4,579,y+9),fill=ACCENT)
-        y=textblock(d,output,(587,y),166,size=16,leading=22,max_lines=2)+14
-    for x in (250,530):
-        d.line((x,260,x+19,260),fill=ACCENT,width=2)
-        d.polygon([(x+19,260),(x+12,255),(x+12,265)],fill=ACCENT)
-        if not poster:d.ellipse((x+sub*4,268,x+sub*4+4,272),fill=MUTED)
-    total=len(c['steps'])+2
-    for i in range(total):
-        x=28+i*744/total
-        d.rounded_rectangle((x,395,x+744/total-5,399),radius=2,fill=ACCENT if i<=phase else LINE)
-    d.text((28,416),'EXAMPLE FLOW · NOT A RECORDING OF LIVE EXECUTION',font=font(11),fill=MUTED)
-    return im
+        label(393,258,f"STEP {step:02} / {phases-2:02}",16,SMALL)
+        msg=c["steps"][step-1]
+    paragraph(393,313,msg,334,182,25)
+    for i,item in enumerate(c["outputs"][:3]):
+        y=246+i*89
+        draw.line([(802,y+10),(808,y+16),(819,y+3)],fill=SMALL,width=3)
+        paragraph(829,y,item,235,83,20)
+    if step is not None:
+        for j in range(phases):
+            x=38+1048*j/phases
+            draw.rectangle((x,551,x+1048/phases-6,557),fill=ACCENT if j<=step else LINE)
+    else:
+        draw.line((38,552,1082,552),fill=LINE)
+    label(38,582,"Illustrative walkthrough",16)
+    label(838,582,"Review before use",16,SMALL)
+    return image
 
 manifest={}
-for c in json.loads((ROOT/'data/capability-guides.json').read_text())['capabilities']:
-    draw_frame(c,0,poster=True).save(OUT/(c['slug']+'.png'),optimize=True)
-    frames=[]
-    for phase in range(len(c['steps'])+2):
-        for sub in range(4):frames.append(draw_frame(c,phase,sub).quantize(colors=64))
-    frames[0].save(OUT/(c['slug']+'.gif'),save_all=True,append_images=frames[1:],duration=240,loop=0,optimize=True,disposal=2)
-    payload=[c['name'],c['family'],c['inputs'],c['steps'],c['outputs'],c['example']]
-    manifest[c['slug']]=hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-(OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-print('Rendered capability-specific GIFs and static posters for every Power Chords capability.')
+for c in json.loads((ROOT/"data/capability-guides.json").read_text())["capabilities"]:
+    name=c["slug"]
+    frame(c).save(OUT/(name+".png"),optimize=True)
+    frames=[frame(c,i) for i in range(len(c["steps"])+2)]
+    palette=frames[1].quantize(colors=128)
+    frames=[im.quantize(palette=palette,dither=Image.Dither.NONE) for im in frames]
+    frames[0].save(OUT/(name+".gif"),save_all=True,append_images=frames[1:],duration=3200,loop=0,disposal=1,optimize=True)
+    payload=[c["name"],c["family"],c["inputs"],c["steps"],c["outputs"],c["example"]]
+    manifest[name]=hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+(OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+print(f"Built {len(manifest)} walkthroughs and their static diagrams.")

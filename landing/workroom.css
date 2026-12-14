@@ -1,0 +1,37 @@
+/* Hosted Workroom only. The local execution application has its own bundle. */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);font-size:14px}
+.sidebar{padding:28px 18px;border-right:1px solid var(--rule)}
+.brand,.sidebar-foot,.topbar,.topright,.nav-item,.workroom-head,.header-row,.header-actions,.hero-footer,.card-top,.card-bottom,.toolbar,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand strong,.metric span{display:block;font:700 24px/1.2 var(--brand-display);text-transform:uppercase}
+.brand small,.nav-label,.sidebar-foot small,.metric small,.microcopy,.sub,.native-chip,.privacy,.section-eyebrow,.filter-heading,footer{font:500 12px/1.55 var(--brand-mono);color:var(--brand-muted)}
+.brand-mark,.avatar,.pulse-dot,.orb{display:none}
+.nav-label,.sidebar-foot{margin:32px 0 10px}
+.nav-item,.group{padding:9px;border-radius:5px;background:transparent;color:var(--ink);text-decoration:none}
+.active,.selected,.on,.status{background:var(--brand-tint);color:var(--orange-text)}
+.muted{color:var(--brand-muted)}
+.topbar,.header-row,footer,.toolbar,.workroom-head,.card-bottom{justify-content:space-between}
+.topbar{padding:18px 4%;border-bottom:1px solid var(--rule)}
+.content{width:min(92%,1180px);margin-inline:auto}
+.hero{padding:48px 0 32px}
+.hero h1{font-size:clamp(38px,5.2vw,74px);margin:14px 0 22px}
+.hero h1 em{display:inline-block;background:var(--orange);color:white;padding:.02em .2em .12em;transform:skew(-10deg);margin-top:.1em}
+.hero p,.workroom-head p,.header-row p{max-width:72ch}
+.hero-footer{gap:32px;margin-top:24px}
+.metric span{font-size:32px}
+.workroom,.header-row,.composer,footer{padding-block:32px;border-top:1px solid var(--rule)}
+.workroom h2,.header-row h2{font-size:clamp(26px,3vw,40px);margin:8px 0}
+.workroom-grid,.library,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
+.library{grid-template-columns:minmax(170px,23%) minmax(0,1fr);margin-bottom:36px}
+.cards{margin-top:0}
+.workroom-form,.workroom-output,.card,.groups,.composer{padding:22px;border:1px solid var(--rule);border-radius:8px;background:var(--brand-panel);min-width:0;overflow-wrap:anywhere}
+.workroom-form,.groups{display:flex;flex-direction:column;gap:9px}
+input,select,textarea,button{min-width:0;max-width:100%;border:1px solid var(--brand-line);padding:10px 14px;border-radius:5px;font:inherit}
+.workroom-form :is(input,select,textarea),.search input{width:100%}
+.search{flex:1}.group-wrap,.pkg-row,.native-power-row,.composer-input{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+button{cursor:pointer;background:var(--paper);color:var(--ink)}
+.primary,.primary-lite,.toggle.on{background:var(--ink);color:var(--paper)}
+button:disabled{cursor:default;opacity:.55}button:hover:not(:disabled){color:var(--ink);background:var(--orange)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.notice.show{position:fixed;bottom:16px;left:10%;max-width:80%;background:var(--ink);color:var(--paper);padding:12px 20px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.shell,.cards{grid-template-columns:1fr}.sidebar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}.sidebar .nav{display:flex}.sidebar :is(.muted,.sidebar-foot,.nav-label){display:none}}
+@media(max-width:740px){.workroom-grid,.library{grid-template-columns:1fr}.workroom-form,.workroom-output,.groups,.card{padding:16px}.hero-footer{gap:18px}.hero h1{font-size:8vw}}
