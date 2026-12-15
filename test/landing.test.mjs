@@ -26,6 +26,9 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.equal((library.match(/class="capability-card"/g)||[]).length,capabilities.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
+    const covers=new Set();
+    assert.equal((html.match(/class="skill-art"/g)||[]).length,6);
+    assert.equal((library.match(/class="skill-art"/g)||[]).length,capabilities.length);
     assert.match(library,/id="pc-library-search"/);
     assert.match(html,/href="library.html"/);
     const nav=html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
@@ -59,6 +62,15 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.match(page, /src="\.\.\/\.\.\/analytics-[a-f0-9]{12}\.js"/);
       assert.match(page, /href="\.\.\/\.\.\/brand-theme-[a-f0-9]{12}\.css"/);
       assert(!/pinned upstream|Your fork/.test(page));
+      const svg=page.match(/<svg class="skill-art"[^>]*>[\s\S]*?<\/svg>/)?.[0];
+      assert(svg && library.includes(svg),'Cover must match the illustration on the tile');
+      assert(svg.includes('id="dots-'+item.id+'"'));
+      assert.equal(new Set([...page.matchAll(/<pattern id="([^"]+)"/g)].map(m=>m[1])).size,(page.match(/class="skill-art"/g)||[]).length);
+      assert.match(svg,/viewBox="0 0 320 136"/);
+      assert.doesNotMatch(svg,/<script|<foreignObject|href=|undefined|NaN/);
+      const drawing=svg.replaceAll('dots-'+item.id,'dots');
+      assert(!covers.has(drawing),'Each workflow needs a distinct illustration');
+      covers.add(drawing);
       assert(page.includes('data-workflow-agent'));
       assert(page.includes('What to bring'));
       assert(page.includes('What you’ll get'));

@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcf4e9">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Reusable instructions for your AI agent. Turn a product brief into work you can review.">
+  <meta name="description" content="Give your AI agent a playbook. Find a workflow to turn interview notes into a brief, write a spec or build a prototype.">
   <meta property="og:title" content="Power Chords | Lazo">
-  <meta property="og:description" content="Give your AI agent a clear way to work.">
+  <meta property="og:description" content="Give your AI agent a playbook.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://powerchords.lazo.tools/assets/power-chords-loop-pc-icon.png">
   <meta property="og:url" content="https://powerchords.lazo.tools/">
@@ -25,45 +25,65 @@
   <script src="landing.js" defer></script>
 <link rel="stylesheet" href="brand-type.css?v=commissioner-20261107">
 <link rel="stylesheet" href="brand-theme.css?v=commissioner-20261107">
+<link rel="stylesheet" href="stories.css">
+<script src="stories.js" defer></script>
 </head>
 
 <body id="pc-site">
 <a class="pc-skip" href="#main">Skip to content</a>
-<header class="pc-nav pc-wrap">
+<header id="top" class="pc-nav pc-wrap">
   <a class="pc-brand" href="#"><img class="pc-brand-icon" src="assets/power-chords-loop-pc-icon.png" width="48" height="48" alt=""><span>Power Chords</span></a>
   <nav aria-label="Main navigation"><a href="library.html">Workflows</a><a href="#pc-how">How it works</a><a href="#pc-setup" data-open-setup>Get started</a></nav>
   <a class="pc-github" href="https://github.com/saurabhmisal/power-chords" target="_blank" rel="noopener">GitHub</a>
 </header>
 <main id="main">
-  <section class="pc-intro pc-wrap" aria-labelledby="pc-title">
-    <div><p class="pc-eyebrow">POWER CHORDS / BY LAZO</p><h1 id="pc-title">Practical workflows<br> <em>for your AI agent</em></h1></div>
-    <div><p class="pc-lead">Research a question. Draft a brief. Build a first version.</p><p class="pc-description">Choose a workflow, add your context and work with your agent. You review the result.</p><div class="pc-actions"><a class="pc-button pc-primary" href="library.html">Find a workflow</a><a data-analytics-cta="signup" class="pc-text-link" href="https://accounts.lazo.tools/signup?product=power-chords">Get Power Chords</a></div></div>
+  <section class="pc-intro pc-wrap story-hero" aria-labelledby="pc-title">
+    <div class="story-copy">
+      <p class="pc-eyebrow">POWER CHORDS / BY LAZO</p>
+      <h1 id="pc-title">Give your AI agent<br> <em>a playbook</em></h1>
+      <p class="pc-lead">Choose a workflow for your AI agent. Add your notes or files, then review the brief, prototype or report it creates.</p>
+      <div class="pc-actions"><a class="pc-button pc-primary" href="library.html"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>Find a workflow</a><a data-analytics-cta="signup" class="pc-text-link" href="https://accounts.lazo.tools/signup?product=power-chords">Get Power Chords</a></div>
+    </div>
+    <figure class="story-art" aria-label="Example. Customer discovery">
+    <figcaption><span>Example / Customer discovery</span><button hidden type="button" data-replay><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Replay</button></figcaption>
+    <ol>
+      <li><span class="scene-symbol"><svg aria-hidden="true" viewBox="0 0 54 54" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ff742e" d="M17 18H50V41H44V48L35 41H17Z"/><path fill="#fffaf2" d="M4 6H39V30H21L11 38V30H4Z"/><path class="penstroke" pathLength="1" d="M11 16H31M11 22H23"/></svg></span><div><strong>Interview note</strong><p>“Where do I invite my team?”</p></div></li>
+      <li><span class="scene-symbol"><svg aria-hidden="true" viewBox="0 0 54 54" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#fffaf2" d="M10 3H34L44 13V50H10Z"/><path fill="#ff742e" d="M34 3V14H44"/><path stroke="#ff6420" stroke-width="5" d="M18 21H35"/><path class="penstroke" pathLength="1" d="M18 30H36M18 37H29"/></svg></span><div><strong>Draft finding</strong><p>The invite button is hard to find.</p></div></li>
+      <li><span class="scene-symbol"><svg aria-hidden="true" viewBox="0 0 54 54" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle fill="#ff742e" cx="23" cy="23" r="18"/><path stroke-width="6" d="M36 36l12 12"/><path class="penstroke" pathLength="1" d="M15 23l6 6 11-13"/></svg></span><div><strong>Your review</strong><p>Check other interviews for the same issue.</p></div></li>
+    </ol>
+  </figure>
   </section>
-  <div class="pc-steps pc-wrap" aria-label="How it works"><p><b>01</b> Pick a workflow</p><span aria-hidden="true">→</span><p><b>02</b> Add your context</p><span aria-hidden="true">→</span><p><b>03</b> Review the result</p></div>
+  <div class="pc-steps pc-wrap" aria-label="How it works"><p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg> Pick a workflow</p><span aria-hidden="true">→</span><p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg> Add your context</p><span aria-hidden="true">→</span><p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4L22 4"/></svg> Review the result</p></div>
   <section class="pc-library pc-wrap" id="pc-capabilities" aria-labelledby="pc-library-title">
-    <div class="pc-section-heading"><div><p class="pc-eyebrow">A FEW PLACES TO START</p><h2 id="pc-library-title">What are you working on?</h2></div><a class="pc-text-link" href="library.html">View all workflows →</a></div>
+    <div class="pc-section-heading"><div><p class="pc-eyebrow"><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v10H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 17h7v4H3z"/></svg>FEATURED WORKFLOWS</p><h2 id="pc-library-title">What do you want to make?</h2></div><a class="pc-text-link" href="library.html">View all workflows →</a></div>
     <div class="pc-grid">{{FEATURED_CARDS}}</div>
   </section>
   <section class="pc-example pc-wrap" aria-labelledby="pc-example-title">
-    <div><p class="pc-eyebrow">ONE EXAMPLE</p><h2 id="pc-example-title">Notes into a useful brief</h2></div>
-    <div class="pc-example-flow"><p><strong>You bring</strong>Meeting notes, interview findings and a question.</p><span aria-hidden="true">→</span><p><strong>Your agent drafts</strong>A problem brief with evidence, open questions and next steps.</p><span aria-hidden="true">→</span><p><strong>You decide</strong>Check the sources. Edit the draft. Choose what happens next.</p></div>
+    <div><p class="pc-eyebrow"><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h5"/></svg>SAMPLE INTERVIEW</p><h2 id="pc-example-title">Notes into a useful brief</h2></div>
+    <div class="pc-example-flow">
+      <p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v13H9l-5 4zM8 9h8M8 13h5"/></svg><strong>Start with a quote</strong>“I had to ask a teammate where to invite people.”</p>
+      <span aria-hidden="true">→</span>
+      <p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM14 2v6h5M9 12h6M9 16h5"/></svg><strong>Read the draft finding</strong>The customer couldn’t find the invite button during setup.</p>
+      <span aria-hidden="true">→</span>
+      <p><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4L22 4"/></svg><strong>Check the evidence</strong>Look for similar comments. One interview alone can’t tell you how common the problem is.</p>
+    </div>
+    <a class="pc-text-link story-example-link" href="capabilities/customer-problem-discovery/index.html">See the discovery workflow →</a>
   </section>
   <section class="pc-how pc-wrap" id="pc-how" aria-labelledby="pc-how-title">
-    <p class="pc-eyebrow">HOW IT WORKS</p><h2 id="pc-how-title">Use the agent you already have</h2>
-    <div class="pc-how-grid"><div><span class="pc-icon">{{HOW_CONTEXT_ICON}}</span><h3>Start with your context</h3><p>Choose a workflow. Add the inputs it needs.</p></div><div><span class="pc-icon">{{HOW_WORK_ICON}}</span><h3>Work with your agent</h3><p>Works with Claude Code, Codex, Cursor and Gemini CLI. Your agent provides the model and tools.</p></div><div><span class="pc-icon">{{HOW_REVIEW_ICON}}</span><h3>Review before you act</h3><p>Check the evidence and outputs. You approve external actions.</p></div></div>
+    <p class="pc-eyebrow"><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>HOW IT WORKS</p><h2 id="pc-how-title">Use the agent you already have</h2>
+    <div class="pc-how-grid"><div><span class="pc-icon">{{HOW_CONTEXT_ICON}}</span><h3>Pick a workflow</h3><p>Check the example and gather the files listed under “What to bring”.</p></div><div><span class="pc-icon">{{HOW_WORK_ICON}}</span><h3>Add it to your agent</h3><p>Attach the workflow to a chat or install it in Codex, Claude Code, Cursor or Gemini CLI.</p></div><div><span class="pc-icon">{{HOW_REVIEW_ICON}}</span><h3>Review before you act</h3><p>Compare the draft with your sources. You decide what to change, share or publish.</p></div></div>
   </section>
   <details class="pc-setup pc-wrap" id="pc-setup">
-    <summary><span><strong>Get a workflow. Make it yours.</strong><small>One Lazo account. Use the agent you already have.</small></span><span class="pc-sign" aria-hidden="true">+</span></summary>
+    <summary><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13M7 10l5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg><span><strong>Set up a workflow</strong><small>Choose your workflow and the agent you use.</small></span><span class="pc-sign" aria-hidden="true">+</span></summary>
     <div class="pc-setup-body" data-account-origin="{{ACCOUNT_ORIGIN}}">
-      <p>Choose a workflow, download it and add it to your AI agent.</p>
       <div class="pc-setup-grid">
-       <div><label class="pc-field">Choose a workflow<select id="pc-capability" aria-label="Choose a workflow">{{INSTALL_OPTIONS}}</select></label><label class="pc-field">Your AI agent<select id="pc-platform" aria-label="Your AI agent"><option value="other">ChatGPT or Claude chat</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option></select></label><p class="wf-setup-note" id="pc-setup-guide">Attach your downloaded file to a new chat. Add your notes and ask your agent to use the workflow.</p></div>
-       <div class="wf-setup-download"><h3>One account. Every workflow.</h3><p>Use the same Lazo account you use for Pencil and Power Chords. New users verify their email before downloading.</p><a id="pc-download" class="pc-button pc-primary" data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;workflow=prd-and-specification-writing"><span class="wf-symbol wf-icon-download" aria-hidden="true"></span>Download workflow</a><p>Your notes and files go in your AI agent. Your AI provider may charge separately.</p></div>
+       <div><label class="pc-field"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Choose a workflow<select id="pc-capability" aria-label="Choose a workflow">{{INSTALL_OPTIONS}}</select></label><label class="pc-field"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/></svg>Your AI agent<select id="pc-platform" aria-label="Your AI agent"><option value="other">ChatGPT or Claude chat</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="cursor">Cursor</option><option value="gemini">Gemini CLI</option></select></label><p class="wf-setup-note" id="pc-setup-guide">Attach your downloaded file to a new chat. Add your notes and ask your agent to use the workflow.</p></div>
+       <div class="wf-setup-download"><h3><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/></svg>Your Lazo account</h3><p>Use the same Lazo account you use for Pencil and Power Chords. New users verify their email before downloading.</p><a id="pc-download" class="pc-button pc-primary" data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;workflow=prd-and-specification-writing"><span class="wf-symbol wf-icon-download" aria-hidden="true"></span>Download workflow</a><p>Your notes and files go in your AI agent. Your AI provider may charge separately.</p></div>
       </div>
-      <details class="wf-advanced"><summary>Install in a project</summary><p>For developer tools. Requires Node.js 24.x and Git.</p><pre class="pc-terminal" id="pc-command">Choose your workflow and agent above.</pre><button type="button" class="pc-button" id="copy-install" aria-live="polite">Copy commands</button><p>Replace <code>../my-project</code> with your project folder.</p></details>
+      <details class="wf-advanced"><summary><span class="wf-symbol wf-icon-square-terminal" aria-hidden="true"></span> Install in a project</summary><p>For developer tools. Requires Node.js 24.x and Git.</p><pre class="pc-terminal" id="pc-command">Choose your workflow and agent above.</pre><button type="button" class="pc-button" id="copy-install" aria-live="polite">Copy commands</button><p>Replace <code>../my-project</code> with your project folder.</p></details>
     </div>
   </details>
 </main>
-<footer class="pc-wrap"><p><img class="pc-footer-icon" src="assets/power-chords-loop-pc-icon.png" width="28" height="28" alt="Power Chords"> Part of <a href="https://lazo.tools/" target="_blank" rel="noopener"><img src="assets/lazo-mark.svg" width="20" height="20" alt=""> Lazo</a></p><div><a href="https://pencil.lazo.tools/">Pencil</a><a href="https://github.com/saurabhmisal/power-chords" target="_blank" rel="noopener">GitHub</a><a href="third-party-notices.html">Licenses & attribution</a><a href="https://github.com/saurabhmisal/power-chords/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a></div><a href="https://lazo.tools/terms/">Terms &amp; Conditions</a><a href="https://accounts.lazo.tools/privacy">Privacy</a></footer>
+{{STORY_FOOTER}}
 </body>
 </html>

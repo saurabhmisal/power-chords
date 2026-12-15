@@ -1,14 +1,15 @@
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {icon,familyIcons} from './icons.mjs';
-import {buildCapabilityPages} from './capability-pages.mjs';
+import {illustration,subjectIcon} from './skill-art.mjs';
+import {icon} from './icons.mjs';
+import {buildCapabilityPages,footer} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
-import {accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
+import {experiences,symbol,accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const featured=['customer-problem-discovery','prd-and-specification-writing','rapid-application-prototyping','sql-and-structured-data-analysis','campaigns-and-content-production','launch-and-channel-planning'];
-const featuredIcons=['search','document','layers','target','plug','rocket'];
+
 
 export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   accountOrigin=checkedAccountOrigin(accountOrigin);
@@ -25,11 +26,12 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
     await writeFile(join(directory,styles[filename]),css);
   }
   for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
+  const workflows=await experiences(root,capabilities);
   function card(item){
-    const index=featured.indexOf(item.slug);
-    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}"><span class="pc-icon">${icon(index>=0?featuredIcons[index]:familyIcons[item.family]||'grid')}</span><p class="pc-core">${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><span class="pc-summary-count">${item.steps.length} steps · ${item.outputs.length} ${item.outputs.length===1?'output':'outputs'}</span><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up workflow</a></div></article>`;
+    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}">${illustration(item)}<p class="pc-core"><span class="pc-icon">${symbol(workflows[item.slug].icon)}</span>${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><dl class="pc-sample"><div><dt>${symbol(subjectIcon(item.inputs[0]))}Input</dt><dd>${escape(item.inputs[0])}</dd></div><div><dt>${symbol(subjectIcon(item.outputs[0],'file-check'))}Result</dt><dd>${escape(item.outputs[0])}</dd></div></dl><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow ${symbol('arrow-right')}</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up</a></div></article>`;
   }
   const replacements={
+    STORY_FOOTER:footer(''),
     FEATURED_CARDS:featured.map(slug=>card(capabilities.find(item=>item.slug===slug))).join('\n'),
     CAPABILITY_CARDS:[...featured.map(slug=>capabilities.find(item=>item.slug===slug)),...capabilities.filter(item=>!featured.includes(item.slug))].map(card).join('\n'),
     FAMILY_OPTIONS:[...new Set(capabilities.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
@@ -93,11 +95,14 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await buildCapabilityPages(root,directory,capabilities,styles,{accountOrigin});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
-  for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css']) {
+  for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js']) {
     const content = await readFile(join(root,'landing',filename),'utf8');
     const versioned = filename.replace(/\.(js|css)$/,(_,ext)=>`-${createHash('sha256').update(content).digest('hex').slice(0,12)}.${ext}`);
     familyAssets[filename] = versioned;
     await writeFile(join(directory,versioned),content);
+  }
+  for (const file of await readdir(directory)) {
+    if (/^stories-[a-f0-9]{12}\.(css|js)$/.test(file) && !Object.values(familyAssets).includes(file)) await rm(join(directory,file));
   }
   async function updatePages(folder) {
     for (const entry of await readdir(folder,{withFileTypes:true})) {
