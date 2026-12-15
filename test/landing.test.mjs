@@ -26,7 +26,7 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.equal((library.match(/class="capability-card"/g)||[]).length,capabilities.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
-    const covers=new Set();
+    const covers=new Set(),journeys=new Set();
     assert.equal((html.match(/class="skill-art"/g)||[]).length,6);
     assert.equal((library.match(/class="skill-art"/g)||[]).length,capabilities.length);
     assert.match(library,/id="pc-library-search"/);
@@ -71,6 +71,18 @@ test('landing builds include complete standalone instructions and valid capabili
       const drawing=svg.replaceAll('dots-'+item.id,'dots');
       assert(!covers.has(drawing),'Each workflow needs a distinct illustration');
       covers.add(drawing);
+      const journey=page.match(/<ol class="wf-journey"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+      assert(journey,item.slug);
+      for(const label of [item.inputs[0],item.outputs[0]])assert(journey.includes('<strong>'+label.replaceAll('&','&amp;')+'</strong>'));
+      const art=[...journey.matchAll(/<svg class="wf-spot"[\s\S]*?<\/svg>/g)].map(m=>m[0]);
+      assert.equal(new Set(art).size,3,item.slug);
+      assert(!journeys.has(art.join('')),'Each guide needs its own visual sequence');
+      journeys.add(art.join(''));
+      for(const id of ['inputs-heading','workflow','outputs-heading']){
+        assert(journey.includes('href="#'+id+'"')&&page.includes('id="'+id+'"'));
+      }
+      assert.equal((page.match(/class="wf-spot"/g)||[]).length,6);
+      assert.doesNotMatch(journey,/<script|<foreignObject|undefined|NaN/);
       assert(page.includes('data-workflow-agent'));
       assert(page.includes('What to bring'));
       assert(page.includes('What you’ll get'));

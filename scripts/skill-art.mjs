@@ -174,3 +174,120 @@ const subjects=[
 export function subjectIcon(label,fallback='folder-open') {
   return subjects.find(([pattern])=>pattern.test(label))?.[1] || fallback;
 }
+
+// Each overview pairs the guide's first input and output with a concrete action.
+// Reuse the objects from the covers so the visitor can follow them into the guide.
+const marked=(object,mark)=>at(-6,-3,object,-6,.94)+at(31,23,mark,6,.95);
+const inspect=object=>lensOver(object,tick);
+const profile=sheet(at(-21,0,user)+at(18,0,text));
+const audience=at(-23,-7,user)+at(23,-7,user)+at(0,10,user,0,1.23);
+const transcript=marked(notes,clock);
+const stems=repeat(3,i=>at(0,32*(i-1),rect(-46,-13,92,26,i===1?orange:white,5)+at(0,0,audio,0,.6)));
+const flows={
+ '01':[marked(notes,at(0,0,chat(text,orange),0,.65)), 'Check observations', inspect(at(0,0,bubbles,0,.72)), marked(notes,user)],
+ '02':[audience, 'Compare estimates', sheet(bars), marked(notes,pie)],
+ '03':[at(0,0,comparison,0,.86), 'Check pricing', lensOver(layout,money), table],
+ '04':[marked(notes,at(0,0,briefcase,0,.72)), 'Map decision makers', tree, profile],
+ '05':[notes, 'Check the evidence', inspect(checklist), tree],
+ '06':[at(-12,0,notes,-11)+at(12,0,file(image),8), 'Extract text', lensOver(notes,lines), board],
+ '07':[file(image), 'Read the fields', lensOver(receipt,text), file(code)],
+ '08':[at(-13,-3,notes,-12)+at(14,3,notes,10), 'Identify entities', lensOver(notes,user), tree],
+ '09':[marked(database,lock), 'Check access', marked(book,lock), marked(chat(lines),ok)],
+ '10':[marked(notes,user), 'Define requirements', board, pencilPage],
+ '11':[audience, 'Trace each action', layout+mouse, map+route],
+ '12':[target, 'Group opportunities', tree, sheet(timeline)],
+ '13':[checklist, 'Weigh the evidence', inspect(notes), table],
+ '14':[flask, 'Select participants', marked(audience,ok), marked(notes,flask)],
+ '15':[tree, 'Map requests', app(arrows), marked(checklist,code)],
+ '16':[notes, 'Sketch the interface', marked(layout,at(0,0,edit,25)), app(code)+mouse],
+ '17':[app(code), 'Trace requests', lensOver(tree,code), marked(book,chip(code))],
+ '18':[board, 'Map components', tree, marked(notes,at(0,0,cube,0,.65))],
+ '19':[marked(notes,bug), 'Reproduce the bug', lensOver(layout,bug), marked(checklist,bug)],
+ '20':[marked(notes,at(0,0,rocket,0,.68)), 'Verify release checks', inspect(board), marked(board,ok)],
+ '21':[profile, 'Sketch alternatives', at(0,0,comparison,0,.86), marked(notes,image)],
+ '22':[marked(notes,pointer), 'Connect screens', layout+mouse, phone(image)+at(24,18,pointer)],
+ '23':[cube, 'Name participants', marked(profile,edit), app(at(0,0,tree,0,.68))],
+ '24':[cube, 'Define materials', lensOver(cube,plus), app(at(0,0,cube,0,.57))],
+ '25':[target, 'Break down tasks', board, tree],
+ '26':[clock, 'List the actions', checklist, marked(board,clock)],
+ '27':[marked(layout,lock), 'Choose an API', inspect(app(code)), marked(board,at(0,0,bot,0,.75))],
+ '28':[at(-12,0,flag,0,1.45), 'Check available tools', marked(bot,ok), tree],
+ '29':[audience, 'Limit access', marked(profile,lock), marked(grid,lock)],
+ '30':[database, 'Find duplicates', lensOver(grid,lines), app(code)],
+ '31':[grid, 'Define metrics', gauge, chart],
+ '32':[database, 'Check event tracking', inspect(timeline), funnel],
+ '33':[chat(text,orange), 'Build test cases', marked(board,flask), marked(checklist,at(0,0,bot,0,.75))],
+ '34':[grid, 'Compare scenarios', sheet(graph), chart],
+ '35':[profile, 'Check tax rules', lensOver(receipt,money), marked(receipt,ok)],
+ '36':[at(0,0,money,0,1.8), 'Calculate margins', marked(grid,money), sheet(graph)],
+ '37':[target, 'Assign owners', marked(board,user), chart],
+ '38':[sheet(timeline), 'Check availability', marked(calendar,clock), calendar],
+ '39':[mic, 'Transcribe speech', chat(audio), transcript],
+ '40':[marked(notes,ok), 'Choose a voice', marked(chat(audio),user), file(audio)],
+ '41':[file(audio), 'Separate tracks', app(waveTrack), stems],
+ '42':[pencilPage, 'Gather footage', poster, sheet(at(-20,-8,image,0,.74)+at(20,-8,play,0,.74)+path('M-35 17H-5M6 17H35'))],
+ '43':[layout, 'Match search terms', lensOver(chat(text),lines), marked(board,at(0,0,globe,0,.65))],
+ '44':[audience, 'Choose channels', horn, marked(calendar,at(0,0,rocket,0,.68))],
+ '45':[chat(text,orange), 'Write channel copy', pencilPage, marked(notes,at(0,0,horn,0,.77))],
+ '46':[funnel, 'Find drop-offs', lensOver(funnel,graph), marked(board,flask)],
+ '47':[profile, 'Review openings', lensOver(briefcase,user), marked(checklist,at(0,0,briefcase,0,.72))],
+ '48':[marked(notes,at(0,0,briefcase,0,.72)), 'Draft real examples', marked(chat(lines),edit), marked(book,user)],
+ '49':[globePin, 'Locate sources', lensOver(map,pin), marked(notes,pin)],
+ '50':[map+route, 'Check connections', lensOver(route,plus), marked(map+route,ok)],
+ '51':[marked(grid,pin), 'Choose a projection', globe, map+locations],
+ '52':[map+locations, 'Group by region', globePin, marked(board,pin)]
+};
+
+function spot(object) {
+  return `<svg class="wf-spot" aria-hidden="true" focusable="false" viewBox="-90 -66 180 132" width="126" height="92" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+    ${disk(0,0,54,'#ffdec1',0)}${at(-75,27,plus,0,.77)}${at(73,-39,spark,0,.75)}
+    <g class="wf-object">${object}</g>
+  </svg>`;
+}
+export function workflowStory(id) {
+  if (!flows[id]) throw new Error('Missing illustrated workflow '+id);
+  const [start,action,middle,end]=flows[id];
+  return {action,art:[start,middle,end].map(spot)};
+}
+
+const downloadArrow=path('M0-18V11M-13-1L0 13 13-1','none',5)+path('M-21 10V21H21V10','none',3);
+export const startArt=[
+  marked(notes,disk(0,0,25,orange)+at(0,0,downloadArrow,0,.76)),
+  at(-16,5,bot)+at(34,-18,chat(text,orange),5,.72),
+  at(-20,-4,file(image),-9)+at(21,4,pencilPage,7,.9)
+].map(spot);
+
+// Method rows describe actions. Prefer a verb over the broad family icon.
+const actionIcons=[
+ [/eligibility|target users|actors and trust/i,'users'],
+ [/guardrails|specify auth|trust boundaries/i,'shield-check'],
+ [/success metrics|rollback metrics|chart types/i,'chart-no-axes-combined'],
+ [/KPIs|denominators/i,'calculator'],
+ [/go\/no-go|stopping and decision|staged verification/i,'clipboard-check'],
+ [/error handling/i,'bug'],
+ [/dependencies/i,'network'],
+ [/declare intervention/i,'flask-conical'],
+ [/audiences and channels/i,'megaphone'],
+ [/^(?:draft UI|sketch|design|render|draw)|navigable screens/i,'panels-top-left'],
+ [/scaffolding|source code|sql quer/i,'code'],
+ [/error paths|bugs?|reproduce/i,'bug'],
+ [/^(?:define|clarify|constrain|specify|narrow|establish|choose|pick|select|state)/i,'compass'],
+ [/^(?:identify|find|locate|inspect|cross-check|review|retrieve)/i,'search'],
+ [/^(?:separate|distinguish|deduplicate|segment|restrict|prioritize|normalize)/i,'filter'],
+ [/^(?:map|trace|route|sequence|link|bind|join)/i,'waypoints'],
+ [/^(?:write|draft|edit|document|summarize|annotate|record)/i,'notebook-pen'],
+ [/^(?:compare|score|rank|profile|assess|evaluate|analyze|interpret)/i,'chart-no-axes-combined'],
+ [/^(?:check|verify|validate|confirm|reconcile|critique)/i,'clipboard-check'],
+ [/^(?:test|stress-test|model|run)/i,'flask-conical'],
+ [/^(?:add|inventory|gather|collect|capture|attach)/i,'files'],
+ [/^(?:build|implement|create|generate|convert|form|group|decompose)/i,'blocks'],
+ [/^(?:explain|recommend|propose|cite|show|surface)/i,'messages-square'],
+ [/^(?:plan|list|prepare|enumerate|assign)/i,'list-ordered'],
+ [/^(?:calculate|estimate)/i,'calculator'],
+ [/^(?:flag|preserve|apply)/i,'shield-check'],
+ [/^(?:extract|mark)/i,'scan-text'],
+ [/^(?:export|pass)/i,'send']
+];
+export function actionIcon(step,fallback) {
+  return actionIcons.find(([pattern])=>pattern.test(step))?.[1] || subjectIcon(step,fallback);
+}

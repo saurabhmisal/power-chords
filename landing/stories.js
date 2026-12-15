@@ -8,7 +8,7 @@
       observer.unobserve(entry.target);
     }
   }, {threshold: 0.35});
-  document.querySelectorAll('.skill-art, .spot, .pc-icon, .wf-results li .wf-symbol, .wf-method li .wf-symbol, .wf-family-mark, .wf-file-icon, .wf-start .wf-symbol, .wf-byline .wf-symbol, .pc-sample .wf-symbol, .wf-input-icon, .wf-page .pc-eyebrow .wf-symbol, .wf-related-icon, summary .wf-symbol:first-child, .pc-update-icon svg, #related-heading .wf-symbol').forEach(node => observer.observe(node));
+  document.querySelectorAll('.wf-journey, .wf-start .wf-spot, .skill-art, .spot, .pc-icon, .wf-results li .wf-symbol, .wf-method li .wf-symbol, .wf-family-mark, .wf-file-icon, .pc-sample .wf-symbol, .wf-input-icon, .wf-page .pc-eyebrow .wf-symbol, .wf-related-icon, summary .wf-symbol:first-child, .pc-update-icon svg, #related-heading .wf-symbol').forEach(node => observer.observe(node));
 })();
 // Replay only on request. Motion preference changes take effect without a reload.
 ;(() => {

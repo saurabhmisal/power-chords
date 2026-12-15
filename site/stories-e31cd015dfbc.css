@@ -264,3 +264,68 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  #pc-site :is(.capability-card,.wf-related a):is(:hover,:focus-within) .skill-art {transform:translateY(-3px) scale(1.035)}
 }
 @keyframes showSkill {from {opacity:.5;transform:translateY(5px)}}
+
+/* An illustrated index into each skill guide. */
+#pc-site .wf-journey {
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;
+ margin:20px 0 24px;padding:0;max-width:590px;gap:12px;
+}
+#pc-site .wf-journey li {position:relative;container-type:inline-size;--delay:0s}
+#pc-site .wf-journey li:nth-child(2) {--delay:.38s}
+#pc-site .wf-journey li:last-child {--delay:.76s}
+#pc-site .wf-journey a {
+ display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;
+ color:var(--brand-text);text-decoration:none;text-align:center;
+}
+#pc-site .wf-spot {display:block;width:74%;height:auto;max-width:128px;flex:none}
+#pc-site .wf-journey span {
+ font-size:12px;line-height:1.5;font-weight:650;text-transform:uppercase;
+ letter-spacing:.06em;color:var(--orange-text);border-bottom:2px solid #ff671c;
+}
+#pc-site .wf-journey strong {font-size:15px;line-height:1.45;font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
+#pc-site .wf-journey a:is(:hover,:focus-visible) strong {color:var(--orange-text)}
+#pc-site .wf-journey li:not(:last-child)::after {
+ content:"";position:absolute;top:min(27.13cqw,46px);left:calc(90% + 6px);
+ width:20%;height:13px;background:var(--orange-text);transform:translateY(-50%);
+ clip-path:polygon(0 42%,calc(100% - 5px) 42%,calc(100% - 9px) 10%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 9px) 90%,calc(100% - 5px) 58%,0 58%);
+}
+#pc-site .wf-start .wf-spot {width:clamp(76px,7.7vw,105px)}
+#pc-site .wf-page .wf-step-number {font:600 14px/1.4 var(--brand-font);color:var(--orange-text);padding:0}
+#pc-site .wf-page .wf-agent-steps {max-width:none;padding:0;list-style:none;counter-reset:instruction;gap:18px}
+#pc-site .wf-agent-steps li {
+ display:flex;gap:14px;align-items:center;counter-increment:instruction;padding:0;max-width:76ch;
+}
+#pc-site .wf-agent-steps li::before {content:counter(instruction,decimal-leading-zero);font-size:14px;font-weight:600}
+#pc-site .wf-agent-steps .wf-symbol {width:21px;height:21px;flex:none;color:var(--orange-text)}
+#pc-site .wf-method ol {gap:0}
+#pc-site .wf-method li {position:relative;align-items:flex-start;gap:14px;padding-bottom:20px}
+#pc-site .wf-method li>span:first-child {min-width:14px;font-size:14px}
+#pc-site .wf-method li .wf-symbol {width:23px;height:23px;flex:none;margin:0}
+#pc-site .wf-method li:not(:last-child)::after {
+ content:"";position:absolute;top:28px;bottom:5px;left:39px;border-left:1px dashed var(--orange-text);
+}
+#pc-site .wf-page :is(#inputs-heading,#outputs-heading,#workflow) {scroll-margin-top:28px}
+@media(max-width:1100px) and (min-width:681px) {
+ #pc-site .wf-start>li {flex-direction:column;gap:4px}
+}
+@media(max-width:975px) and (min-width:681px), (max-width:490px) {
+ #pc-site .wf-page .wf-journey {grid-template-columns:1fr;gap:12px}
+ #pc-site .wf-journey a {display:grid;grid-template-columns:84px 1fr;text-align:left;gap:2px 14px;justify-items:start}
+ #pc-site .wf-journey .wf-spot {width:100%;grid-row:span 2}
+ #pc-site .wf-journey span {align-self:end}
+ #pc-site .wf-journey strong {align-self:start;text-wrap:pretty}
+ #pc-site .wf-journey li:not(:last-child)::after {width:14px;left:35px;top:calc(100% + 6px);transform:translateY(-50%) rotate(90deg)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ #pc-site .wf-journey.in-view .wf-object,#pc-site .wf-start .wf-spot.in-view .wf-object {
+  transform-box:fill-box;transform-origin:center;animation:wf-unfold .48s var(--delay,0s) ease-out backwards;
+ }
+ #pc-site .wf-journey.in-view li:not(:last-child)::after {animation:wf-link .3s calc(var(--delay) + .24s) ease-out backwards}
+ #pc-site .wf-journey .wf-spot {transition:transform .2s}
+ #pc-site .wf-journey a:is(:hover,:focus-visible) .wf-spot {transform:translateY(-3px) rotate(-4deg)}
+}
+@keyframes wf-unfold {
+ from {transform:scale(.78) rotate(-10deg);opacity:.25}
+ 65% {transform:scale(1.06) rotate(2deg)}
+}
+@keyframes wf-link {from {opacity:0;scale:.45 1}}

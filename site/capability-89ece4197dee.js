@@ -41,6 +41,15 @@
  }
  const testMode=new URLSearchParams(location.search).get('analytics');
  if(['test','exclude','off'].includes(testMode))for(const link of document.querySelectorAll('a[data-analytics-cta="download"]')){const target=new URL(link.href);target.searchParams.set('analytics',testMode);link.href=target.href;}
+ const method=document.querySelector('#workflow');
+ if(method){
+   const revealMethod=()=>{if(location.hash==='#workflow')method.open=true;};
+   window.addEventListener('hashchange',revealMethod);
+   revealMethod();
+   document.querySelector('.wf-journey a[href="#workflow"]')?.addEventListener('click',event=>{
+     if(!event.metaKey && !event.ctrlKey && !event.shiftKey)method.open=true;
+   });
+ }
  const slug=document.querySelector('[data-workflow]')?.dataset.workflow;
  const agent=document.querySelector('[data-workflow-agent]');
  const directions={
@@ -54,8 +63,13 @@
   const update=()=>{
    const copied = document.querySelector('[data-copy-setup] span:last-child');
    if(copied && copied.textContent === 'Copied') copied.textContent='Copy command';
-   const list=document.querySelector('[data-agent-steps]');list.replaceChildren();
-   for(const text of directions[agent.value]||directions.chat){const li=document.createElement('li');li.textContent=text;list.append(li);}
+   const items=document.querySelectorAll('[data-agent-steps] li');
+   const instructions=directions[agent.value]||directions.chat;
+   const icons=agent.value==='chat'?['messages-square','file-text']:['folder-open','package'];
+   items.forEach((item,i)=>{
+     item.lastElementChild.textContent=instructions[i];
+     if(icons[i])item.firstElementChild.className='wf-symbol wf-icon-'+icons[i];
+   });
    const platform=agent.value==='chat'?'codex':agent.value;
    document.querySelector('[data-workflow-command]').textContent='git clone https://github.com/saurabhmisal/power-chords.git\ncd power-chords\nnode scripts/capabilities-cli.mjs install '+slug+' --agent '+platform+' --project ../my-project';
   };
