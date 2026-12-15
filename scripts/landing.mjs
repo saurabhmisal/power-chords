@@ -1,7 +1,7 @@
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {illustration,subjectIcon} from './skill-art.mjs';
-import {icon} from './icons.mjs';
+import {setupArt,setupScenes,gifControl} from './setup-art.mjs';
 import {buildCapabilityPages,footer} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
 import {experiences,symbol,accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
@@ -26,6 +26,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
     await writeFile(join(directory,styles[filename]),css);
   }
   for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
+  await mkdir(join(directory,'assets/setup'),{recursive:true});
+  for(const scene of setupScenes)for(const type of ['gif','png']){
+    const file='assets/setup/'+scene+'.'+type;
+    await copyFile(join(root,file),join(directory,file));
+  }
   const workflows=await experiences(root,capabilities);
   function card(item){
     return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}">${illustration(item)}<p class="pc-core"><span class="pc-icon">${symbol(workflows[item.slug].icon)}</span>${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><dl class="pc-sample"><div><dt>${symbol(subjectIcon(item.inputs[0]))}Input</dt><dd>${escape(item.inputs[0])}</dd></div><div><dt>${symbol(subjectIcon(item.outputs[0],'file-check'))}Result</dt><dd>${escape(item.outputs[0])}</dd></div></dl><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow ${symbol('arrow-right')}</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up</a></div></article>`;
@@ -35,7 +40,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
     FEATURED_CARDS:featured.map(slug=>card(capabilities.find(item=>item.slug===slug))).join('\n'),
     CAPABILITY_CARDS:[...featured.map(slug=>capabilities.find(item=>item.slug===slug)),...capabilities.filter(item=>!featured.includes(item.slug))].map(card).join('\n'),
     FAMILY_OPTIONS:[...new Set(capabilities.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
-    HOW_CONTEXT_ICON:icon('document'),HOW_WORK_ICON:icon('branch'),HOW_REVIEW_ICON:icon('check'),
+    HOW_PICK:setupArt('pick'),HOW_CHAT:setupArt('chat'),HOW_REVIEW:setupArt('review'),GIF_CONTROL:gifControl,
     ACCOUNT_ORIGIN:accountOrigin,
     INSTALL_OPTIONS:capabilities.map(item=>`<option value="${escape(item.slug)}"${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
     WORKROOM_URL:hosted?'workroom.html':'https://github.com/saurabhmisal/power-chords#readme',

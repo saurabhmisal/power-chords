@@ -289,7 +289,7 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  width:20%;height:13px;background:var(--orange-text);transform:translateY(-50%);
  clip-path:polygon(0 42%,calc(100% - 5px) 42%,calc(100% - 9px) 10%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 9px) 90%,calc(100% - 5px) 58%,0 58%);
 }
-#pc-site .wf-start .wf-spot {width:clamp(76px,7.7vw,105px)}
+#pc-site .wf-start .setup-gif {width:clamp(88px,8.8vw,122px);margin-top:5px}
 #pc-site .wf-page .wf-step-number {font:600 14px/1.4 var(--brand-font);color:var(--orange-text);padding:0}
 #pc-site .wf-page .wf-agent-steps {max-width:none;padding:0;list-style:none;counter-reset:instruction;gap:18px}
 #pc-site .wf-agent-steps li {
@@ -317,7 +317,7 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  #pc-site .wf-journey li:not(:last-child)::after {width:14px;left:35px;top:calc(100% + 6px);transform:translateY(-50%) rotate(90deg)}
 }
 @media(prefers-reduced-motion:no-preference) {
- #pc-site .wf-journey.in-view .wf-object,#pc-site .wf-start .wf-spot.in-view .wf-object {
+ #pc-site .wf-journey.in-view .wf-object {
   transform-box:fill-box;transform-origin:center;animation:wf-unfold .48s var(--delay,0s) ease-out backwards;
  }
  #pc-site .wf-journey.in-view li:not(:last-child)::after {animation:wf-link .3s calc(var(--delay) + .24s) ease-out backwards}
@@ -329,3 +329,35 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  65% {transform:scale(1.06) rotate(2deg)}
 }
 @keyframes wf-link {from {opacity:0;scale:.45 1}}
+
+/* Small setup demonstrations share the surrounding paper and type. */
+#pc-site .setup-gif {display:block;width:140px;height:auto;flex:none;object-fit:contain}
+#pc-site .pc-how-grid .setup-gif {margin:0 0 16px -8px}
+#pc-site .how-title {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#pc-site .how-title h2 {margin:0}
+#pc-site button.gif-control {
+ display:inline-flex;gap:9px;align-items:center;justify-content:center;
+ min-height:40px;border:0;padding:5px 4px;background:none;box-shadow:none;cursor:pointer;
+ color:var(--brand-text);font:550 13px/1.4 var(--brand-mono);white-space:nowrap;
+}
+#pc-site button.gif-control[hidden] {display:none}
+#pc-site button.gif-control::before {
+ content:"";width:10px;height:13px;border-inline:3px solid var(--orange-text);box-sizing:border-box;
+}
+#pc-site button.gif-control:hover {text-decoration:underline;text-underline-offset:4px}
+#pc-site .agent-art {display:grid;justify-items:center}
+#pc-site .agent-art .setup-gif {width:110px}
+#pc-site .pc-setup .wf-setup-note {display:flex;align-items:center;gap:14px;padding:14px;background:var(--brand-bg);border-radius:0;border-top:1px solid var(--brand-line)}
+#pc-site #pc-setup-guide {margin:0;font-size:15px;line-height:1.65}
+#pc-site .wf-directions {border-bottom:1px solid var(--brand-line)}
+#pc-site .wf-page .wf-directions .wf-start {padding-bottom:8px;border-bottom:0}
+#pc-site .wf-directions .gif-control {display:flex;margin:0 0 10px auto}
+@media(max-width:700px) {
+ #pc-site .pc-how-grid>div {padding-left:0}
+ #pc-site .pc-how-grid .setup-gif {width:112px;margin-bottom:10px}
+}
+@media(max-width:480px), (min-width:801px) and (max-width:1030px) {
+ #pc-site .pc-setup .wf-setup-note {flex-direction:column;padding-inline:0;align-items:stretch}
+ #pc-site .agent-art {display:flex;justify-content:space-between;gap:10px}
+}
+#pc-site button.gif-control.is-paused::before {border:0;background:var(--orange-text);clip-path:polygon(0 0,100% 50%,0 100%)}

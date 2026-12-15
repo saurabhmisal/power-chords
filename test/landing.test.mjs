@@ -26,6 +26,14 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.equal((library.match(/class="capability-card"/g)||[]).length,capabilities.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
+    assert.equal((html.match(/class="setup-gif"/g)||[]).length,4);
+    for(const scene of ['pick','download','chat','project','notes','review']){
+      const path=join(destination,'assets/setup',scene);
+      const gif=await readFile(path+'.gif');
+      assert.equal(gif.toString('ascii',0,6),'GIF89a');
+      assert(gif.includes('NETSCAPE2.0')&&gif.length<128*1024,scene);
+      assert((await stat(path+'.png')).size>500);
+    }
     const covers=new Set(),journeys=new Set();
     assert.equal((html.match(/class="skill-art"/g)||[]).length,6);
     assert.equal((library.match(/class="skill-art"/g)||[]).length,capabilities.length);
@@ -81,7 +89,10 @@ test('landing builds include complete standalone instructions and valid capabili
       for(const id of ['inputs-heading','workflow','outputs-heading']){
         assert(journey.includes('href="#'+id+'"')&&page.includes('id="'+id+'"'));
       }
-      assert.equal((page.match(/class="wf-spot"/g)||[]).length,6);
+      assert.equal((page.match(/class="wf-spot"/g)||[]).length,3);
+      assert.equal((page.match(/class="setup-gif"/g)||[]).length,3);
+      for(const scene of ['download','chat','notes'])assert(page.includes('data-scene="../../assets/setup/'+scene+'"'));
+      assert(page.includes('data-project="../../assets/setup/project"'));
       assert.doesNotMatch(journey,/<script|<foreignObject|undefined|NaN/);
       assert(page.includes('data-workflow-agent'));
       assert(page.includes('What to bring'));

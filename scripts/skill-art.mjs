@@ -250,13 +250,6 @@ export function workflowStory(id) {
   return {action,art:[start,middle,end].map(spot)};
 }
 
-const downloadArrow=path('M0-18V11M-13-1L0 13 13-1','none',5)+path('M-21 10V21H21V10','none',3);
-export const startArt=[
-  marked(notes,disk(0,0,25,orange)+at(0,0,downloadArrow,0,.76)),
-  at(-16,5,bot)+at(34,-18,chat(text,orange),5,.72),
-  at(-20,-4,file(image),-9)+at(21,4,pencilPage,7,.9)
-].map(spot);
-
 // Method rows describe actions. Prefer a verb over the broad family icon.
 const actionIcons=[
  [/eligibility|target users|actors and trust/i,'users'],
