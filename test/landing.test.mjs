@@ -61,6 +61,12 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(page.includes('name="color-scheme" content="light"'));
       assert(page.includes(item.name.replaceAll('&','&amp;')));
       assert(page.includes('id="workflow"'));
+      const demoPosition=page.indexOf('id="demo"');
+      assert(page.includes('href="#demo"')&&page.includes('data-app="'+item.id+'"'));
+      assert(page.indexOf('class="wf-hero"') < demoPosition && demoPosition < page.indexOf('class="wf-directions"'));
+      assert.match(page,/app-demo-[a-f0-9]{12}\.css/);
+      assert.equal((page.match(/data-sample hidden/g)||[]).length,1);
+      assert(page.includes('data-restart') && page.includes('data-toggle'));
       assert(page.includes('Illustrated workflow'));
       assert(page.includes('data-demo-toggle'));
       assert(!page.includes('Download GIF'));

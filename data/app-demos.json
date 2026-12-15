@@ -1,0 +1,784 @@
+{
+  "01": {
+    "slug": "customer-problem-discovery",
+    "name": "PacePal",
+    "app": "fitness coaching",
+    "task": "What stops a PacePal member from finishing a workout?",
+    "work": "I’m grouping six comments by the obstacle each person mentioned.",
+    "choices": [
+      "All feedback",
+      "No equipment"
+    ],
+    "results": [
+      "Three members mentioned equipment. This sample can guide interviews, but it can’t tell us how common the problem is.",
+      "Three people lacked equipment. I’d ask what they use at home before designing a new workout."
+    ]
+  },
+  "02": {
+    "slug": "market-landscape-analysis",
+    "name": "LunchLoop",
+    "app": "office lunches",
+    "task": "Estimate trial orders for LunchLoop from 800 reachable workers.",
+    "work": "I’m counting only the workers in delivery range.",
+    "choices": [
+      "10% uptake",
+      "15% uptake"
+    ],
+    "results": [
+      "At 10% uptake, 800 reachable workers could place 80 trial orders.",
+      "Five extra percentage points would mean 40 more trial orders. Uptake is still an assumption."
+    ]
+  },
+  "03": {
+    "slug": "competitive-product-teardown",
+    "name": "StayScout",
+    "app": "hotel comparison",
+    "task": "Compare booking fees and cancellation terms for StayScout.",
+    "work": "I’m matching each claim to the booking screen where it appears.",
+    "choices": [
+      "Fee visibility",
+      "Free cancellation"
+    ],
+    "results": [
+      "Only Pine Inn shows fees in the search results. The other two reveal them later.",
+      "Two stays list a policy. Harbour House leaves it out, so I’ve marked it unknown."
+    ]
+  },
+  "04": {
+    "slug": "account-and-stakeholder-intelligence",
+    "name": "ClassCircle",
+    "app": "school communications",
+    "task": "Who can approve ClassCircle for a school?",
+    "work": "I’m linking each role to the notes from the school meeting.",
+    "choices": [
+      "Buying team",
+      "Finance lead"
+    ],
+    "results": [
+      "The principal can approve the request after finance reviews it.",
+      "The equipment budget is open. Ask the finance lead whether it covers software."
+    ]
+  },
+  "05": {
+    "slug": "evidence-triangulation-and-opportunity-mapping",
+    "name": "PantryPlan",
+    "app": "meal planning",
+    "task": "Why do cooks skip recipes in PantryPlan?",
+    "work": "I’m following the evidence from skipped meals to a possible feature.",
+    "choices": [
+      "All evidence",
+      "Hide survey"
+    ],
+    "results": [
+      "Both sources point to missing ingredients. Test substitutions before building them.",
+      "The log shows skipped recipes, but it doesn’t explain why. The substitution idea needs more evidence."
+    ]
+  },
+  "06": {
+    "slug": "multi-format-document-ingestion",
+    "name": "HomeFile",
+    "app": "home records",
+    "task": "Index the warranty, receipt and manual in HomeFile.",
+    "work": "I’m keeping a page reference for every indexed item.",
+    "choices": [
+      "All records",
+      "Repairs"
+    ],
+    "results": [
+      "I found three documents for the same washer. Each entry points back to its source.",
+      "Check the service terms on page 2, then follow the drain check on page 18."
+    ]
+  },
+  "07": {
+    "slug": "ocr-and-structured-extraction",
+    "name": "SnapClaim",
+    "app": "expense receipts",
+    "task": "Read a smudged taxi receipt for SnapClaim.",
+    "work": "I’m comparing the scan with a clearer crop before filling the total.",
+    "choices": [
+      "Original scan",
+      "Confirm ₹480"
+    ],
+    "results": [
+      "One digit is unclear. I’ve left the amount blank for review.",
+      "The clearer crop reads ₹480. I’ve added the confirmed amount to the record."
+    ]
+  },
+  "08": {
+    "slug": "knowledge-graph-construction",
+    "name": "KinBook",
+    "app": "family history",
+    "task": "Connect the people named in two KinBook letters.",
+    "work": "I’m linking each relationship to the words in the letters.",
+    "choices": [
+      "Family graph",
+      "Inspect link"
+    ],
+    "results": [
+      "The letters confirm one sibling link. The dotted line is an open question.",
+      "Both letters mention Leela, but neither names her parent. I’ll keep that link uncertain."
+    ]
+  },
+  "09": {
+    "slug": "semantic-and-context-aware-retrieval",
+    "name": "PawPages",
+    "app": "pet care records",
+    "task": "Find the last grooming visit in PawPages.",
+    "work": "I’m searching dated receipts and appointment notes for Milo.",
+    "choices": [
+      "Last visit",
+      "Next visit"
+    ],
+    "results": [
+      "The receipt confirms a grooming visit on 6 May.",
+      "The note suggests a return in June. It doesn’t confirm a booking."
+    ]
+  },
+  "10": {
+    "slug": "prd-and-specification-writing",
+    "name": "SplitTable",
+    "app": "shared restaurant bills",
+    "task": "Define itemized bill splitting for SplitTable.",
+    "work": "I’m turning a diner’s complaint into a rule the team can test.",
+    "choices": [
+      "Own items",
+      "Shared starter"
+    ],
+    "results": [
+      "Each person pays only for their items. The shares must add up to the bill.",
+      "Divide the ₹180 starter equally. Both diners pay ₹90 extra and the bill still balances."
+    ]
+  },
+  "11": {
+    "slug": "end-to-end-journey-and-workflow-mapping",
+    "name": "ParcelPath",
+    "app": "parcel returns",
+    "task": "Compare two return journeys for ParcelPath.",
+    "work": "I’m lining up the shopper’s actions with the courier’s handoffs.",
+    "choices": [
+      "Home pickup",
+      "Locker drop-off"
+    ],
+    "results": [
+      "The shopper waits again when the courier misses the pickup.",
+      "The shopper now scans a code at the locker. The courier collects it later."
+    ]
+  },
+  "12": {
+    "slug": "outcome-oriented-roadmapping",
+    "name": "PageTurn",
+    "app": "ebook reading",
+    "task": "Plan PageTurn features around a reading goal.",
+    "work": "I’m sorting feature ideas by the reading habit they support.",
+    "choices": [
+      "Finish books",
+      "Start books"
+    ],
+    "results": [
+      "A saved position makes a timely reminder useful. Build that first.",
+      "A sample chapter helps readers start. Prepare previews before adding recommendations."
+    ]
+  },
+  "13": {
+    "slug": "opportunity-sizing-and-prioritization",
+    "name": "BasketBuddy",
+    "app": "shared groceries",
+    "task": "Rank three improvements to BasketBuddy grocery lists.",
+    "work": "I’m using the sample ratings for impact and effort.",
+    "choices": [
+      "Favor impact",
+      "Favor ease"
+    ],
+    "results": [
+      "Shared lists lead when customer impact counts twice.",
+      "Repeat orders move up when effort counts twice. The team estimates one point of effort."
+    ]
+  },
+  "14": {
+    "slug": "hypothesis-and-experiment-design",
+    "name": "SeatSpark",
+    "app": "cinema booking",
+    "task": "Design a test of two cinema seat maps for SeatSpark.",
+    "work": "I’m keeping the same visitor in one group throughout the test.",
+    "choices": [
+      "All visitors",
+      "First visits"
+    ],
+    "results": [
+      "Measure completed bookings per eligible visitor across both layouts.",
+      "Exclude returning visitors before assignment. Record first visits so we can verify eligibility."
+    ]
+  },
+  "15": {
+    "slug": "api-design-and-integration-planning",
+    "name": "BreezePass",
+    "app": "bus tickets",
+    "task": "Plan how BreezePass reserves a bus seat without duplicates.",
+    "work": "I’m tracing the reservation key through the request and response.",
+    "choices": [
+      "Confirmed",
+      "Timeout"
+    ],
+    "results": [
+      "The service returned a reservation ID. The app can request the ticket.",
+      "Check the existing key before retrying. A delayed reply could otherwise create two bookings."
+    ]
+  },
+  "16": {
+    "slug": "rapid-application-prototyping",
+    "name": "SupperDash",
+    "app": "food delivery",
+    "task": "Prototype delivery and pickup checkout for SupperDash.",
+    "work": "I’m connecting a sample menu to the basket and checkout.",
+    "choices": [
+      "Delivery",
+      "Pickup"
+    ],
+    "results": [
+      "The preview adds a ₹40 fee and asks for a delivery address.",
+      "Pickup removes the address field and saves ₹40. The basket items stay the same."
+    ]
+  },
+  "17": {
+    "slug": "codebase-navigation-and-explanation",
+    "name": "TuneShelf",
+    "app": "podcast queues",
+    "task": "Trace how TuneShelf saves a podcast episode.",
+    "work": "I’m following the tap through the sample code to the queue.",
+    "choices": [
+      "Save episode",
+      "Remove episode"
+    ],
+    "results": [
+      "Save adds the episode through the queue store. Both actions share the same write function.",
+      "Remove filters the episode out before writing the same queue to storage."
+    ]
+  },
+  "18": {
+    "slug": "system-architecture-and-data-flow-mapping",
+    "name": "CloudAlbum",
+    "app": "photo backup",
+    "task": "Design a backup path for CloudAlbum photos.",
+    "work": "I’m tracing when a photo is safe to show as backed up.",
+    "choices": [
+      "Online only",
+      "Offline queue"
+    ],
+    "results": [
+      "The phone waits for storage to confirm the upload before it requests a thumbnail.",
+      "A local queue holds the photo offline. Retry with the same key when the connection returns."
+    ]
+  },
+  "19": {
+    "slug": "debugging-testing-and-qa",
+    "name": "ChatterBox",
+    "app": "group messaging",
+    "task": "Diagnose duplicate ChatterBox messages after a retry.",
+    "work": "I’m comparing retry events with the IDs in the chat log.",
+    "choices": [
+      "Reproduce",
+      "Stable ID"
+    ],
+    "results": [
+      "The retry used a new ID. The chat treated it as a second message.",
+      "Reusing the ID should leave one copy. Add a retry test before calling it fixed."
+    ]
+  },
+  "20": {
+    "slug": "deployment-and-release-readiness",
+    "name": "GateReady",
+    "app": "event entry",
+    "task": "Review a GateReady scanner release against entry checks.",
+    "work": "I’m checking ticket scans with and without a connection.",
+    "choices": [
+      "All checks pass",
+      "Fail offline test"
+    ],
+    "results": [
+      "The sample checks pass. An operator still needs to approve the release.",
+      "Hold the release. Keep the previous scanner version available and repeat the offline test."
+    ]
+  },
+  "21": {
+    "slug": "wireframing-and-ux-exploration",
+    "name": "WashDay",
+    "app": "laundry pickup",
+    "task": "Sketch a quicker pickup form for WashDay.",
+    "work": "I’m comparing the taps needed for a first booking and a repeat.",
+    "choices": [
+      "New customer",
+      "Returning"
+    ],
+    "results": [
+      "A first booking needs an address and a time slot.",
+      "The concept reuses the last address and slot. Test whether returning customers notice the edit option."
+    ]
+  },
+  "22": {
+    "slug": "interactive-prototype-construction",
+    "name": "CourtTime",
+    "app": "sports court booking",
+    "task": "Prototype a CourtTime reservation when a slot disappears.",
+    "work": "I’m walking through the booking and its recovery path.",
+    "choices": [
+      "Reserve 6 pm",
+      "Slot taken",
+      "Try 7 pm"
+    ],
+    "results": [
+      "The sample booking confirms Court 2 at 6 pm.",
+      "That time just filled up. Choose the suggested slot to finish without starting over.",
+      "The preview keeps Court 2 and confirms the new time."
+    ]
+  },
+  "23": {
+    "slug": "architecture-and-sequence-diagrams",
+    "name": "Doorbell",
+    "app": "visitor passes",
+    "task": "Diagram how Doorbell handles a guest at the gate.",
+    "work": "I’m tracking who sends each message and who gets the reply.",
+    "choices": [
+      "Approved",
+      "No reply"
+    ],
+    "results": [
+      "The desk receives the resident’s approval before issuing a pass.",
+      "The request expires. The desk receives a notice and no pass is issued."
+    ]
+  },
+  "24": {
+    "slug": "technical-illustrations-and-cad-assets",
+    "name": "ShelfFit",
+    "app": "furniture planning",
+    "task": "Check the fit of a ShelfFit cabinet in a 90 cm alcove.",
+    "work": "I’m comparing the cabinet width with the measured opening.",
+    "choices": [
+      "84 cm wide",
+      "94 cm wide"
+    ],
+    "results": [
+      "That leaves 6 cm total clearance, or 3 cm on each side if centered.",
+      "The cabinet extends 4 cm beyond the opening. Choose a narrower unit."
+    ]
+  },
+  "25": {
+    "slug": "multi-agent-task-decomposition",
+    "name": "GatherRound",
+    "app": "party planning",
+    "task": "Plan the work behind a GatherRound birthday party.",
+    "work": "I’m separating independent tasks from those waiting on a decision.",
+    "choices": [
+      "12 guests",
+      "30 guests"
+    ],
+    "results": [
+      "The room fits 12. Catering and invitations can proceed in parallel once approved.",
+      "The room only fits 20. Recheck the venue before releasing the invitations."
+    ]
+  },
+  "26": {
+    "slug": "task-and-routine-orchestration",
+    "name": "PlantClock",
+    "app": "houseplant care",
+    "task": "Plan a PlantClock reminder that checks soil moisture.",
+    "work": "I’m tracing the condition that decides when to remind you.",
+    "choices": [
+      "Soil dry",
+      "Still damp"
+    ],
+    "results": [
+      "The preview recommends watering today. No live reminder is scheduled.",
+      "Skip today’s watering. The plan checks moisture again tomorrow."
+    ]
+  },
+  "27": {
+    "slug": "browser-and-api-task-automation",
+    "name": "BillPocket",
+    "app": "utility statements",
+    "task": "Preview a BillPocket statement download with a sign-in check.",
+    "work": "I’m checking the session and statement month before the download step.",
+    "choices": [
+      "Signed in",
+      "Session expired"
+    ],
+    "results": [
+      "The sample month matches. The plan names the file and checks for duplicates.",
+      "Stop before downloading. The account owner needs to sign in again."
+    ]
+  },
+  "28": {
+    "slug": "composable-tool-and-workflow-chains",
+    "name": "TripBinder",
+    "app": "travel itineraries",
+    "task": "Turn TripBinder flight emails into calendar drafts.",
+    "work": "I’m checking the flight details before drafting an event.",
+    "choices": [
+      "Complete email",
+      "Time missing"
+    ],
+    "results": [
+      "The email contains a date, time and airport. The calendar draft is ready to review.",
+      "The departure time is missing. I’ve held this entry instead of guessing."
+    ]
+  },
+  "29": {
+    "slug": "permission-scoped-execution-and-controls",
+    "name": "FlatShare",
+    "app": "household management",
+    "task": "Compare access to shared records in FlatShare.",
+    "work": "I’m matching household roles to the actions allowed on each record.",
+    "choices": [
+      "Resident view",
+      "Guest view"
+    ],
+    "results": [
+      "Residents can edit chores and see their own rent records.",
+      "Guests can read the chores list. The rent ledger stays private."
+    ]
+  },
+  "30": {
+    "slug": "sql-and-structured-data-analysis",
+    "name": "SpendSketch",
+    "app": "personal expenses",
+    "task": "Group SpendSketch purchases and exclude refunded orders.",
+    "work": "I’m grouping the sample rows by category and showing the matching query.",
+    "choices": [
+      "All purchases",
+      "Exclude refunds"
+    ],
+    "results": [
+      "The sample includes a refunded ₹400 purchase. Check whether it belongs in spend.",
+      "Removing the refunded row cuts shopping by ₹400. The food total stays unchanged."
+    ]
+  },
+  "31": {
+    "slug": "dashboards-and-visual-reporting",
+    "name": "WattWatch",
+    "app": "home electricity",
+    "task": "Build a WattWatch chart from seven evening meter readings.",
+    "work": "I’m lining up the evening readings for one week.",
+    "choices": [
+      "Energy",
+      "Cost"
+    ],
+    "results": [
+      "Friday has the highest reading at 8 kWh.",
+      "At the sample tariff of ₹6 per kWh, Friday evening costs ₹48."
+    ]
+  },
+  "32": {
+    "slug": "funnel-retention-and-operational-diagnostics",
+    "name": "LearnLane",
+    "app": "language lessons",
+    "task": "Find where LearnLane students leave their first lesson.",
+    "work": "I’m comparing the number of learners who reach each step.",
+    "choices": [
+      "All learners",
+      "Mobile only"
+    ],
+    "results": [
+      "Half the starters miss the first review. The counts alone can’t tell us why.",
+      "Mobile review logs are incomplete. Check tracking before drawing a conclusion."
+    ]
+  },
+  "33": {
+    "slug": "llm-and-agent-evaluation",
+    "name": "HelpDesklet",
+    "app": "shopping support",
+    "task": "Compare two HelpDesklet replies against a return policy.",
+    "work": "I’m checking the promised refund window against the sample policy.",
+    "choices": [
+      "Check accuracy",
+      "Require citation"
+    ],
+    "results": [
+      "Reply A matches the policy. Reply B promises an instant refund without support.",
+      "Reply A is accurate but still needs a citation to section 3."
+    ]
+  },
+  "34": {
+    "slug": "forecasting-and-scenario-modeling",
+    "name": "FareWindow",
+    "app": "flight planning",
+    "task": "Model a family flight budget with FareWindow.",
+    "work": "I’m applying the same low, typical and high fare to each traveller.",
+    "choices": [
+      "2 travellers",
+      "4 travellers"
+    ],
+    "results": [
+      "Two typical fares total ₹12,000. These are scenarios, not live quotes.",
+      "Twice as many travellers doubles the budget. The fare per person stays the same."
+    ]
+  },
+  "35": {
+    "slug": "billing-and-invoicing-workflows",
+    "name": "StudioPass",
+    "app": "dance classes",
+    "task": "Trace a StudioPass membership renewal after a payment attempt.",
+    "work": "I’m matching the invoice state to the payment event.",
+    "choices": [
+      "Payment accepted",
+      "Payment failed"
+    ],
+    "results": [
+      "The sample payment closes the invoice. No money changes hands.",
+      "The invoice stays open. Check payment status before offering a retry."
+    ]
+  },
+  "36": {
+    "slug": "unit-economics-and-financial-modeling",
+    "name": "BakerBench",
+    "app": "home bakery",
+    "task": "Calculate the contribution from a BakerBench cake order.",
+    "work": "I’m subtracting only costs that belong to this order.",
+    "choices": [
+      "₹50 delivery",
+      "₹80 delivery"
+    ],
+    "results": [
+      "This order leaves ₹150 toward fixed costs. That’s 30% of revenue.",
+      "The extra ₹30 in delivery costs drops contribution to ₹120, or 24% of revenue."
+    ]
+  },
+  "37": {
+    "slug": "operational-command-center-design",
+    "name": "FixQueue",
+    "app": "home repairs",
+    "task": "Organize overdue home repairs for FixQueue.",
+    "work": "I’m matching repair requests to owners and due times.",
+    "choices": [
+      "Full team",
+      "Dev unavailable"
+    ],
+    "results": [
+      "Dev owns the overdue leak repair. Check that job first.",
+      "Two jobs need owners. Review the suggested replacements before changing assignments."
+    ]
+  },
+  "38": {
+    "slug": "time-and-resource-planning",
+    "name": "ShiftCup",
+    "app": "café staffing",
+    "task": "Plan ShiftCup café shifts around the morning rush.",
+    "work": "I’m comparing scheduled staff with the people needed in each time slot.",
+    "choices": [
+      "Original shift",
+      "Move 2h earlier"
+    ],
+    "results": [
+      "The morning counter needs one more person from 8 to 10.",
+      "The earlier shift covers breakfast but leaves one person short at lunch."
+    ]
+  },
+  "39": {
+    "slug": "speech-transcription-and-meeting-notes",
+    "name": "HuddleNotes",
+    "app": "club meetings",
+    "task": "Turn a HuddleNotes meeting excerpt into follow-ups.",
+    "work": "I’m matching each commitment to a line in the sample transcript.",
+    "choices": [
+      "Meeting notes",
+      "Find follow-up"
+    ],
+    "results": [
+      "The club chose Saturday. Maya offered to book the hall.",
+      "At 00:14 Maya says she’ll book the hall by Friday. That line supports the task."
+    ]
+  },
+  "40": {
+    "slug": "text-to-speech-and-voice-interfaces",
+    "name": "StorySpeaker",
+    "app": "read-aloud stories",
+    "task": "Plan narration timing for a StorySpeaker bedtime story.",
+    "work": "I’m marking pauses and showing how the words line up over time.",
+    "choices": [
+      "Normal pace",
+      "Slower pace"
+    ],
+    "results": [
+      "The illustrated reading lasts about 8 seconds, including a pause after Mira.",
+      "The slower reading adds 4 seconds. The word highlights follow the longer timing."
+    ]
+  },
+  "41": {
+    "slug": "audio-separation-and-editing",
+    "name": "JamRoom",
+    "app": "music practice",
+    "task": "Compare the vocal and backing tracks in JamRoom.",
+    "work": "I’m marking the chorus on two simulated waveforms.",
+    "choices": [
+      "Both tracks",
+      "Show backing track"
+    ],
+    "results": [
+      "The chorus starts at 00:12. The labels show where the parts overlap.",
+      "The backing track now fills the view. Follow the beat through the chorus."
+    ]
+  },
+  "42": {
+    "slug": "video-demos-and-educational-content",
+    "name": "ClipKitchen",
+    "app": "recipe videos",
+    "task": "Turn a ClipKitchen recipe into a timed storyboard.",
+    "work": "I’m pairing each recipe step with a shot and caption.",
+    "choices": [
+      "30 seconds",
+      "15 seconds"
+    ],
+    "results": [
+      "The long cut gives each prep step a separate shot.",
+      "Combine prep into one quick shot and keep the final reveal."
+    ]
+  },
+  "43": {
+    "slug": "seo-and-discoverability-research",
+    "name": "TrailNotes",
+    "app": "hiking guides",
+    "task": "Audit a TrailNotes hike page against a search phrase.",
+    "work": "I’m checking which details a reader would expect from the title.",
+    "choices": [
+      "Weekend hikes",
+      "Easy with kids"
+    ],
+    "results": [
+      "The title fits a weekend search. Add distance and trail access near the top.",
+      "Families need terrain, length and rest stops. The sample page is missing two of those."
+    ]
+  },
+  "44": {
+    "slug": "launch-and-channel-planning",
+    "name": "WheelWeek",
+    "app": "bike sharing",
+    "task": "Plan a WheelWeek launch for a new rider group.",
+    "work": "I’m connecting each audience to a message and a readiness check.",
+    "choices": [
+      "Commuters",
+      "Students"
+    ],
+    "results": [
+      "Start at stations after confirming bike availability at rush hour.",
+      "Move outreach to campus and verify bike parking before opening."
+    ]
+  },
+  "45": {
+    "slug": "campaigns-and-content-production",
+    "name": "BloomPost",
+    "app": "flower orders",
+    "task": "Adapt a BloomPost bouquet offer for two channels.",
+    "work": "I’m preserving the order deadline while changing the format.",
+    "choices": [
+      "Email",
+      "Notification"
+    ],
+    "results": [
+      "The email has room for delivery details and a clear action.",
+      "The phone alert keeps the 2 pm cutoff and drops the extra description."
+    ]
+  },
+  "46": {
+    "slug": "conversion-and-growth-experimentation",
+    "name": "ClosetLoop",
+    "app": "clothing resale",
+    "task": "Propose a test for abandoned ClosetLoop listings.",
+    "work": "I’m comparing the steps where sellers leave before publishing.",
+    "choices": [
+      "New sellers",
+      "Repeat sellers"
+    ],
+    "results": [
+      "Try a photo guide and measure photo completion. An experiment can test the cause.",
+      "Test reuse of the previous listing. Measure time to publish for repeat sellers."
+    ]
+  },
+  "47": {
+    "slug": "career-and-opportunity-research",
+    "name": "JobHarbor",
+    "app": "job search",
+    "task": "Shortlist JobHarbor openings for a fictional designer.",
+    "work": "I’m comparing stated skills and work locations across four listings.",
+    "choices": [
+      "All roles",
+      "Remote only"
+    ],
+    "results": [
+      "Two roles match the profile closely. One listing omits its work location.",
+      "One role explicitly allows remote work. I’ve kept the unknown location separate for review."
+    ]
+  },
+  "48": {
+    "slug": "interview-preparation-and-learning-plans",
+    "name": "PracticePitch",
+    "app": "interview practice",
+    "task": "Prepare a PracticePitch interview answer from a sample profile.",
+    "work": "I’m matching the question to evidence in the candidate’s notes.",
+    "choices": [
+      "Problem solving",
+      "Leadership"
+    ],
+    "results": [
+      "The sample documents a shorter wait after the candidate simplified intake.",
+      "The notes support the team decision but omit its effect. Ask what changed before adding a result."
+    ]
+  },
+  "49": {
+    "slug": "location-and-map-based-research",
+    "name": "StudyNook",
+    "app": "study spaces",
+    "task": "Compare evening study spaces for StudyNook.",
+    "work": "I’m checking the sample closing times before ranking distance.",
+    "choices": [
+      "All libraries",
+      "After 7 pm"
+    ],
+    "results": [
+      "West Library is closest, but it closes at 6 pm.",
+      "Only Lake Library stays open past 7 pm. Its sample listing shows a 9 pm close."
+    ]
+  },
+  "50": {
+    "slug": "road-and-network-visualization",
+    "name": "RoadRibbon",
+    "app": "driving routes",
+    "task": "Compare two RoadRibbon routes across a toll junction.",
+    "work": "I’m tracing both paths from the station to the park.",
+    "choices": [
+      "Fastest",
+      "Avoid tolls"
+    ],
+    "results": [
+      "The toll road takes 24 minutes and costs ₹120.",
+      "The local road saves ₹120 and adds 12 minutes. Both routes reach the same park."
+    ]
+  },
+  "51": {
+    "slug": "geospatial-data-visualization",
+    "name": "ShadeMap",
+    "app": "park discovery",
+    "task": "Compare park counts and shade coverage in ShadeMap.",
+    "work": "I’m grouping park and tree records by neighbourhood.",
+    "choices": [
+      "Park count",
+      "Shade coverage"
+    ],
+    "results": [
+      "North has the most parks. The count doesn’t tell us how much shade they offer.",
+      "West leads on shade at 68%. The legend now measures coverage instead of park count."
+    ]
+  },
+  "52": {
+    "slug": "location-driven-field-insights",
+    "name": "RefillWalk",
+    "app": "water refill stations",
+    "task": "Turn RefillWalk station visits into a field test.",
+    "work": "I’m separating maintenance problems from signs people missed.",
+    "choices": [
+      "All visits",
+      "Hard to find"
+    ],
+    "results": [
+      "The notes describe two different issues. Repairing taps won’t make signs easier to find.",
+      "Try a sign at the entrance. Compare how many visitors find the station unaided."
+    ]
+  }
+}

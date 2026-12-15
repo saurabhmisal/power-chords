@@ -20,12 +20,12 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
   for(const font of ['oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
   const styles={};
-  for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css']){
+  for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css','app-demo.css']){
     const css=await readFile(join(root,'landing',filename),'utf8');
     styles[filename]=filename.replace('.css',`-${createHash('sha256').update(css).digest('hex').slice(0,12)}.css`);
     await writeFile(join(directory,styles[filename]),css);
   }
-  for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
+  for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons|app-demo)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
   await mkdir(join(directory,'assets/setup'),{recursive:true});
   for(const scene of setupScenes)for(const type of ['gif','png']){
     const file='assets/setup/'+scene+'.'+type;

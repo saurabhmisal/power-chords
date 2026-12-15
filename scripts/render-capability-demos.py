@@ -105,9 +105,11 @@ def frame(c, step=None):
     label(838,582,"Review before use",16,SMALL)
     return image
 
+apps=json.loads((ROOT/"data/app-demos.json").read_text())
 manifest={}
 for c in json.loads((ROOT/"data/capability-guides.json").read_text())["capabilities"]:
     name=c["slug"]
+    c["example"]=apps[c["id"]]["task"]
     frame(c).save(OUT/(name+".png"),optimize=True)
     frames=[frame(c,i) for i in range(len(c["steps"])+2)]
     palette=frames[1].quantize(colors=128)
