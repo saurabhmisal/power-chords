@@ -1,6 +1,6 @@
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
-import {commandList,reviewSection,companionIntro,pageLinks,escape} from './skill-sections.mjs';
+import {commandList,reviewSection,companionIntro,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -8,9 +8,9 @@ import {writeFile,mkdir,copyFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {illustration,subjectIcon,actionIcon,workflowStory} from './skill-art.mjs';
-import {setupArt,gifControl} from './setup-art.mjs';
+import {setupArt} from './setup-art.mjs';
 import {capabilityUpdates,validateCapabilityUpdates} from './capability-updates.mjs';
-import {symbol,experiences,workflowDownload} from './workflow-experience.mjs';
+import {symbol,experiences} from './workflow-experience.mjs';
 export const plainLabel=value=>value
     .replaceAll('Workflow DAG','Steps and handoffs').replaceAll('Capability bindings','Tools for each step')
     .replaceAll('Authorized knowledge corpus','Documents you can search').replaceAll('Retrieval trace','Where each answer came from')
@@ -19,7 +19,7 @@ export const plainLabel=value=>value
 export {escape};
 
 function pipeline(c,fallback='workflow'){
- return `<details class="wf-method" id="workflow" open><summary>${symbol('workflow')} Pipeline, step by step ${symbol('chevron-down')}</summary>
+ return `<details class="wf-method" id="workflow"${c.id?'':' open'}><summary>${symbol('workflow')} Pipeline, step by step ${symbol('chevron-down')}</summary>
   <ol>${c.steps.map((step,i)=>`<li><span>${i+1}</span>${symbol(actionIcon(step,fallback))}<div>${escape(step)}</div></li>`).join('')}</ol>
  </details>`;
 }
@@ -65,9 +65,8 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const exampleTask=c.id==='45'?'Turn today’s bouquet offer into two short messages.':app.task;
   const sample=values.length===6?[0,2,4].map(i=>values[i]+' · '+values[i+1]):values;
   const prompt=c.id==='45'?'Use the writing skill to draft a WhatsApp message and an email for my flower shop. Customers can reply by 2 pm to get a bouquet delivered today. Keep both drafts for my review.':`Use Power Chords ${c.name}.\n\n${app.task}\n\nFictional sample · ${source}\n${sample.join('\n')}\n\nReturn ${c.outputs.join(', ')}. Show supporting evidence, assumptions, validation and next actions. Ask for my approval before any external write or publication.`;
-  const flow=[{label:'INPUT',text:c.inputs.join(' · '),className:'pc-flow-input'},...c.steps.map((text,i)=>({label:`STEP ${String(i+1).padStart(2,'0')}`,text,className:''})),{label:'REVIEW',text:c.validation,className:''},{label:'OUTPUT',text:c.outputs.join(' · '),className:'pc-flow-output'}];
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
-  const meta=experience[c.slug],get=workflowDownload(c.slug,accountOrigin);
+  const meta=experience[c.slug];
   const {action,art}=workflowStory(c.id);
   if(c.id==='45'){
     view.inputs=['Your offer','How you usually write','Customer feedback','Your audience'];
@@ -81,21 +80,60 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   ];
   if(c.id==='45')stages[1][3]='Write both messages';
   const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a></li>`).join('');
-  const inputList=view.inputs.map((label,i)=>`<li><span class="wf-input-icon">${symbol(subjectIcon(label))}</span><div><h3>${escape(label.charAt(0).toUpperCase()+label.slice(1))}</h3><p>${escape(meta.sources[i])}.</p></div></li>`).join('');
-  const steps=[['download','Get the skill','Choose your app and download the file.'],['chat','Open a chat','Follow the setup steps for your app.'],['notes','Try it','Add your details and check the result.']];
-  const html=head(c.name,c.outcome+'.',prefix,`capabilities/${c.slug}/`,styles)+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page" data-workflow="${escape(c.slug)}">
-   <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${escape(c.family)}</span></nav>
-   <section class="wf-hero" aria-labelledby="workflow-title"><div class="wf-hero-copy"><span class="wf-family-mark">${symbol(meta.icon)}</span><p class="pc-eyebrow">${escape(c.family)}</p><h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1><p class="wf-outcome">${escape(view.outcome)}.</p><ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>${pageLinks()}</div>
-   <aside class="wf-download-card" aria-label="Get this workflow">${illustration(c)}<h2>Use this skill</h2><p>Choose ChatGPT, Claude, Codex or Gemini.</p><a class="pc-button pc-primary wf-download" href="#use-it">${symbol('plug')} Choose your app</a><a data-analytics-cta="download" href="${escape(get)}">Download just this skill</a><a data-analytics-cta="download" href="${accountOrigin}/signup?product=power-chords&amp;format=all">All 52 skills (ZIP)</a></aside></section>
-   ${appDemo(c,app,meta.icon)}
-   <div class="wf-directions"><ol class="wf-start" aria-label="How to use this workflow">${steps.map(([scene,title,body],i)=>`<li>${setupArt(scene,prefix)}<div><h2><span class="wf-step-number">${String(i+1).padStart(2,'0')}</span>${title}</h2><p>${body}</p></div></li>`).join('')}</ol></div>
-   <section class="wf-preparation" aria-labelledby="inputs-heading"><div><p class="pc-eyebrow">${symbol('files')} INPUTS</p><h2 id="inputs-heading">What to bring</h2><p class="wf-section-note">Add these in your AI agent when you start.</p><ul class="wf-inputs">${inputList}</ul></div><aside class="wf-results"><p class="pc-eyebrow">${symbol('file-check')} OUTPUTS</p><h2 id="outputs-heading">What you’ll get</h2><ul>${view.outputs.map(text=>`<li>${symbol(subjectIcon(text,'file-check'))}<span>${escape(text.charAt(0).toUpperCase()+text.slice(1))}</span></li>`).join('')}</ul><p>Check the sources and review the result. Some tasks need extra tools in your app.</p><div class="wf-privacy-note">${symbol('lock-keyhole')}<span>Share only what your AI app is allowed to use.</span></div></aside></section>
-   <section class="wf-use" id="use-it" aria-labelledby="use-heading"><div class="wf-section-heading"><div><p class="pc-eyebrow">${symbol('plug')} SETUP</p><h2 id="use-heading">Get this skill</h2></div></div>${getSkill(accountOrigin,c.slug)}</section>
-   ${commandList(c,review)}
-   <section class="wf-example" id="example" aria-labelledby="example-heading"><div><p class="pc-eyebrow">${symbol('messages-square')} EXAMPLE</p><h2 id="example-heading">Try this prompt</h2><p class="wf-example-request">${escape(exampleTask)}</p><p class="wf-section-note">Replace this example with your task and sources.</p><button class="pc-button" type="button" data-copy-prompt>${symbol('copy')}<span>Copy starter prompt</span></button><p data-copy-status role="status" class="wf-copy-status"></p><pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre></div><figure class="pc-demo"><picture><source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span>Illustrated workflow · <a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Open diagram ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure></section>
+  const step=(number,scene,title,id)=>`<div class="guide-heading">${setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
+  const items=(labels,fallback)=>`<ul class="guide-items">${labels.map(text=>`<li>${symbol(subjectIcon(text,fallback))}${escape(text.charAt(0).toUpperCase()+text.slice(1))}</li>`).join('')}</ul>`;
+  const html=head(c.name,c.outcome+'.',prefix,`capabilities/${c.slug}/`,styles)+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
+   <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${symbol(meta.icon)} ${escape(c.family)}</span></nav>
+   <section class="wf-hero" aria-labelledby="workflow-title">
+     <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
+     ${illustration(c)}
+     <p class="wf-outcome">${escape(view.outcome)}.</p>
+     <div class="guide-actions">
+       <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get skill</a>
+       <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
+     </div>
+     <div class="skill-links"><a href="#commands">${symbol('square-terminal')} Slash commands</a><a href="#checks">${symbol('shield-check')} Checks &amp; evals</a></div>
+   </section>
+   <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
+   <section class="guide-step" id="use-it" aria-labelledby="use-heading">
+     ${step(1,'download','Choose your app','use-heading')}
+     ${getSkill(accountOrigin,c.slug,{guided:true})}
+   </section>
+   <section class="guide-step" id="example" aria-labelledby="example-heading">
+     ${step(2,'chat','Start a chat','example-heading')}
+     <div>
+       <div class="guide-example">
+         <div>
+           <h3 id="inputs-heading">What to bring</h3>
+           ${items(view.inputs,'files')}
+           <details class="guide-hints">
+             <summary>${symbol('circle-help')} Where to find these ${symbol('chevron-down')}</summary>
+             ${view.inputs.map((label,i)=>`<p><strong>${escape(label)}</strong> · ${escape(meta.sources[i])}.</p>`).join('')}
+           </details>
+           <p class="guide-privacy">${symbol('lock-keyhole')} Share only material your app is allowed to use.</p>
+           <blockquote>${escape(exampleTask)}</blockquote>
+           <p>Replace the sample with your own details.</p>
+           <button class="pc-button" type="button" data-copy-prompt>${symbol('copy')}<span>Copy starter prompt</span></button>
+           <p data-copy-status role="status" class="wf-copy-status"></p>
+           <details class="guide-prompt"><summary>${symbol('file-text')} View full prompt ${symbol('chevron-down')}</summary>
+             <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
+           </details>
+         </div>
+         <div class="wf-example"><figure class="pc-demo"><picture><source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure>${pipeline(view,meta.icon)}</div>
+       </div>
+       ${commandList(c,review)}
+     </div>
+   </section>
    <dialog class="workflow-viewer" aria-label="Workflow diagram"><div class="diagram-tools"><button type="button" data-diagram-zoom aria-pressed="false">Zoom in</button><button type="button" autofocus data-diagram-close>Close ×</button></div><div class="diagram-viewport"><img alt="${escape(c.name)} diagram" width="1120" height="630"></div></dialog>
-   ${pipeline(view,meta.icon)}
-   ${reviewSection(c,review)}
+   <section class="guide-step" id="checks" aria-labelledby="checks-title">
+     ${step(3,'notes','Review your result','checks-title')}
+     <div>
+       <h3 id="outputs-heading">What you’ll get</h3>
+       ${items(view.outputs,'file-check')}
+       ${reviewSection(c,review)}
+     </div>
+   </section>
+   ${appDemo(c,app,meta.icon)}
    <details class="wf-review-history"><summary>${symbol('calendar-clock')} Latest workflow review ${symbol('chevron-down')}</summary>${capabilityUpdates(c,updates)}</details>
    <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(item.outcome)}.</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;

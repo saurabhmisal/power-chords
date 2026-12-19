@@ -69,6 +69,39 @@
      });
    });
  }
+// Build the selector from the published commands. Without JS the full list stays visible.
+ const filter=document.querySelector('[data-command-filter]');
+ if(filter){
+   const select=filter.querySelector('select');
+   const rows=Array.from(document.querySelectorAll('#agent-shortcuts > li'));
+   const custom=document.querySelector('#commands .skill-more');
+   for(const row of rows){
+     const agent=row.querySelector('h3').textContent.trim();
+     row.dataset.agent=agent;
+     select.add(new Option(agent,agent));
+   }
+   const showCommands=()=>{
+     for(const row of rows)row.hidden=Boolean(select.value && row.dataset.agent!==select.value);
+     custom.hidden=Boolean(select.value && select.value!=='Gemini CLI');
+   };
+   const agents={chatgpt:'ChatGPT',claude:'Claude chat',codex:'Codex CLI / IDE',gemini:'Gemini web'};
+   const choose=button=>{
+     select.value=agents[button.dataset.appName]||'';
+     showCommands();
+   };
+   for(const button of document.querySelectorAll('[data-app-name]')){
+     button.addEventListener('click',()=>choose(button));
+     if(button.getAttribute('aria-pressed')==='true')choose(button);
+   }
+   select.addEventListener('change',showCommands);
+   filter.hidden=false;
+ }
+ const examples=document.querySelector('details#evals');
+ if(examples){
+   const revealCases=()=>{if(location.hash==='#evals')examples.open=true;};
+   window.addEventListener('hashchange',revealCases);
+   revealCases();
+ }
  const method=document.querySelector('#workflow');
  if(method){
    const revealMethod=()=>{if(location.hash==='#workflow')method.open=true;};
@@ -83,6 +116,8 @@
    const button=event.currentTarget,label=button.querySelector('span:last-child')||button,status=document.querySelector('[data-copy-status]');
    try{await navigator.clipboard.writeText(document.querySelector(target).textContent);try{window.lazoAnalytics?.trackEvent?.('copy_success',{product:'power-chords',method:'chat',scope:'one'});}catch{}label.textContent='Copied';if(status)status.textContent=message;}
    catch {
+     const panel=document.querySelector(target).closest('details');
+     if(panel)panel.open=true;
      const range=document.createRange(),selection=window.getSelection();
      range.selectNodeContents(document.querySelector(target));
      selection.removeAllRanges();selection.addRange(range);

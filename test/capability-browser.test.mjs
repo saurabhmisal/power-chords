@@ -106,3 +106,30 @@ test('unverified listings stay hidden and a listing must use its own vendor doma
  }
  assert.match(directoryLinks({LAZO_CHATGPT_LISTING:'https://chatgpt.com/a-test-listing'}),/data-listing="chatgpt" hidden/);
 });
+
+test('the agent picker follows setup and can show every shortcut or Gemini CLI setup',()=>{
+ const control={options:[],add(option){this.options.push(option)},addEventListener(event,fn){this[event]=fn}};
+ const filter={hidden:true,querySelector:()=>control};
+ const custom={};
+ const rows=['Claude chat','Codex CLI / IDE','Gemini CLI','ChatGPT'].map(textContent=>({dataset:{},querySelector:()=>({textContent})}));
+ const buttons=['chatgpt','codex','claude'].map(appName=>({
+   dataset:{appName},getAttribute:()=>String(appName==='chatgpt'),addEventListener(event,fn){this[event]=fn}
+ }));
+ const document={
+   querySelector:s=>({'[data-command-filter]':filter,'#commands .skill-more':custom}[s]||null),
+   querySelectorAll:s=>({'#agent-shortcuts > li':rows,'[data-app-name]':buttons}[s]||[])
+ };
+ const visible=()=>rows.filter(row=>!row.hidden).map(row=>row.dataset.agent);
+ runInContext(script,createContext({URLSearchParams,document,location:{search:''},window:{matchMedia:()=>({})},Option:class{constructor(text,value){this.value=value}}}));
+ assert.equal(filter.hidden,false);
+ assert.equal(control.options.length,rows.length);
+ assert.deepEqual(visible(),['ChatGPT']);
+ buttons[1].click();
+ assert.deepEqual(visible(),['Codex CLI / IDE']);
+ assert(custom.hidden);
+ control.value='Gemini CLI';control.change();
+ assert.deepEqual(visible(),['Gemini CLI']);
+ assert(!custom.hidden);
+ control.value='';control.change();
+ assert.equal(visible().length,rows.length);
+});

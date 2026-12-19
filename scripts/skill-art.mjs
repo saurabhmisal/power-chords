@@ -238,8 +238,8 @@ const flows={
  '52':[map+locations, 'Group by region', globePin, marked(board,pin)]
 };
 
-function spot(object) {
-  return `<svg class="wf-spot" aria-hidden="true" focusable="false" viewBox="-90 -66 180 132" width="126" height="92" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+function spot(object,kind='wf-spot') {
+  return `<svg class="${kind}" aria-hidden="true" focusable="false" viewBox="-90 -66 180 132" width="126" height="92" fill="none" stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
     ${disk(0,0,54,'#ffdec1',0)}${at(-75,27,plus,0,.77)}${at(73,-39,spark,0,.75)}
     <g class="wf-object">${object}</g>
   </svg>`;
@@ -247,7 +247,7 @@ function spot(object) {
 export function workflowStory(id) {
   if (!flows[id]) throw new Error('Missing illustrated workflow '+id);
   const [start,action,middle,end]=flows[id];
-  return {action,art:[start,middle,end].map(spot)};
+  return {action,art:[start,middle,end].map(object=>spot(object))};
 }
 
 // Method rows describe actions. Prefer a verb over the broad family icon.
@@ -284,3 +284,7 @@ const actionIcons=[
 export function actionIcon(step,fallback) {
   return actionIcons.find(([pattern])=>pattern.test(step))?.[1] || subjectIcon(step,fallback);
 }
+
+// Small illustrations for the shortcut picker and the evidence panel.
+export const shortcutArt=spot(at(-4,0,app(path('M-40-10L-26 1 -40 12M-16 13H6','none',5)),-6,.88)+at(34,20,pointer,0,1.15),'guide-art');
+export const evidenceArt=spot(at(-9,2,notes,-9,.95)+at(14,1,disk(0,0,23,peach)+lens+at(0,2,tick,0,.95),7,1.15),'guide-art');

@@ -26,13 +26,12 @@ export function support(){
   }
   return links.join(' ')||'<a href="https://lazo.tools/discord/">Account and setup help</a>';
 }
-export function getSkill(origin,slug='prd-and-specification-writing'){
+export function getSkill(origin,slug='prd-and-specification-writing',{guided=false}={}){
   const host=accountOrigin(origin);
   const single=workflowDownload(slug,host).replaceAll('&','&amp;');
   const bundle=host+'/signup?product=power-chords&amp;format=all';
   return `<div class="pc-get" data-get-skill="${slug}" data-account-origin="${host}">
-  <h3>Choose your app</h3>
-  <div class="get-apps" data-workflow-agent role="group" aria-label="Choose your app">${providers.map((name,i)=>`<button type="button" data-app-name="${name.toLowerCase()}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
+${guided?'':'  <h3>Choose your app</h3>\n'}  <div class="get-apps" data-workflow-agent role="group" aria-label="Choose your app">${providers.map((name,i)=>`<button type="button" data-app-name="${name.toLowerCase()}" aria-pressed="${!i}">${guided?symbol(['messages-square','sparkles','square-terminal','globe'][i]):''}${name}</button>`).join('')}</div>
   <div class="get-main">
     <div class="get-actions">
       ${directoryLinks()}<a class="pc-button pc-primary" data-get-one data-analytics-cta="download" href="${single}">${symbol('download')} <span>Download this skill</span></a>
@@ -44,7 +43,7 @@ export function getSkill(origin,slug='prd-and-specification-writing'){
       <p data-save>If your workspace supports Skills, use Skills → Add → Upload from your computer.</p>
     </div>
   </div>
-  <details class="get-extra" data-plugin hidden><summary>Get the plugin</summary><p data-plugin-help></p>
+${guided?`  <details class="get-options"><summary>${symbol('puzzle')} Plugins, terminal and setup help ${symbol('chevron-down')}</summary>\n`:''}  <details class="get-extra" data-plugin hidden><summary>Get the plugin</summary><p data-plugin-help></p>
     <a data-plugin-file data-analytics-cta="download" href="${bundle}">Download plugin ZIP</a></details>
   <details class="get-extra"><summary>${symbol('square-terminal')} Terminal guide</summary>
     <p>Download all 52 skills above. Unzip the file and open a terminal inside Power-Chords. Use Node.js 24.</p>
@@ -57,5 +56,5 @@ export function getSkill(origin,slug='prd-and-specification-writing'){
     <p>Open a new session and check the skill list. To check the files, change the second “install” to “verify”. Use “remove” to uninstall.</p>
   </details>
   <details class="get-extra"><summary>Setup help</summary><p>If your app blocks uploads, open the Markdown file and paste the instructions in your chat. Add only files you have permission to share.</p>${support()}</details>
-  </div>`;
+${guided?'  </details>\n':''}  </div>`;
 }

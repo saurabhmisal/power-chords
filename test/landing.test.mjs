@@ -74,9 +74,14 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(page.includes('name="color-scheme" content="light"'));
       assert(page.includes(item.name.replaceAll('&','&amp;')));
       assert(page.includes('id="workflow"'));
-      const demoPosition=page.indexOf('id="demo"');
       assert(page.includes('href="#demo"')&&page.includes('data-app="'+item.id+'"'));
-      assert(page.indexOf('class="wf-hero"') < demoPosition && demoPosition < page.indexOf('class="wf-directions"'));
+      const order=['class="wf-hero"','id="use-it"','id="example"','id="commands"','id="checks"','id="demo"'];
+      assert(order.every((part,i)=>page.includes(part)&&(!i||page.indexOf(part)>page.indexOf(order[i-1]))));
+      assert.equal((page.match(/class="guide-step"/g)||[]).length,3);
+      assert.equal((page.match(/<svg class="guide-art"/g)||[]).length,2);
+      assert(page.indexOf('class="skill-live-run"')<page.indexOf('class="guide-evidence"'));
+      assert(page.includes('<details class="guide-prompt">')&&page.includes('<details class="get-options">'));
+      assert(page.includes('data-command-filter')&&page.includes('id="live-eval"'));
       assert.match(page,/app-demo-[a-f0-9]{12}\.css/);
       assert.equal((page.match(/data-sample hidden/g)||[]).length,1);
       assert(page.includes('data-restart') && page.includes('data-toggle'));

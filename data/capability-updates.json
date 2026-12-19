@@ -1337,7 +1337,7 @@
     },
     {
       "date": "2026-12-19",
-      "comparison": "This review covers the 19 December instruction updates and live evaluations.",
+      "comparison": "This review covers the 19 December instruction updates and live evaluations. Each skill page groups setup, prompts and review into three illustrated steps.",
       "capabilities": [
         {
           "id": "01",
