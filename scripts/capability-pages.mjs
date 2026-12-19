@@ -1,3 +1,4 @@
+import {buildReleasePages} from './release-notes.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -23,7 +24,7 @@ export const footer=prefix=>`<footer class="story-footer">
   <div class="foot-links">
    <div class="foot-intro"><a href="https://lazo.tools/"><img src="${prefix}assets/lazo-mark.svg" width="46" height="46" alt="">Lazo</a><p>Workflows for your AI agent.</p></div>
    <nav aria-label="Footer Power Chords"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Power Chords</strong><a href="${prefix}library.html">All workflows</a><a href="${prefix}index.html#pc-how">How it works</a><a href="${prefix}index.html#pc-setup">Get started</a></nav>
-   <nav aria-label="Footer Resources"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></svg>Resources</strong>${support()}<a href="${prefix}index.html#pc-setup">Installation guide</a><a href="${prefix}third-party-notices.html">Licenses &amp; attribution</a></nav>
+   <nav aria-label="Footer Resources"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></svg>Resources</strong>${support()}<a href="${prefix}index.html#pc-setup">Installation guide</a><a href="${prefix}updates/index.html">Release notes</a><a href="${prefix}third-party-notices.html">Licenses &amp; attribution</a></nav>
    <nav aria-label="Footer Explore Lazo"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5a3 3 0 1 1 6 0 3 3 0 0 1-6 0M2 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0M13 19a3 3 0 1 1 6 0 3 3 0 0 1-6 0M8 11l5-4M8 13l5 4"/></svg>Explore Lazo</strong><a href="https://lazo.tools/">Lazo home</a><a href="https://pencil.lazo.tools/">Pencil</a></nav>
   </div>
   <div class="foot-end"><small>© 2026 Lazo</small><a href="https://lazo.tools/terms/">Terms &amp; Conditions</a><a href="https://accounts.lazo.tools/privacy">Privacy</a><a class="up" href="#top">Back to top <svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div>
@@ -88,6 +89,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;
   await writeFile(join(path,'index.html'),html);
  }
+ await buildReleasePages(root,directory,{head,header,footer,styles});
  const license=await readFile(join(root,'LICENSE'),'utf8');
  const notices=(await readFile(join(root,'THIRD_PARTY_NOTICES.md'),'utf8'))
    .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/([^/]+)\/([^)]+)\)/gi,'$2/$3')
