@@ -361,3 +361,45 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  #pc-site .agent-art {display:flex;justify-content:space-between;gap:10px}
 }
 #pc-site button.gif-control.is-paused::before {border:0;background:var(--orange-text);clip-path:polygon(0 0,100% 50%,0 100%)}
+
+/* Keep Discord branding on the join link only. */
+body#pc-site :is(.story-footer, .get-extra) a[data-help="discord"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #5865f2;
+  color: white;
+  font: 600 14px/1.65 var(--brand-mono);
+  text-decoration: none;
+  text-wrap: balance;
+}
+body#pc-site a[data-help="discord"]::before {
+  content: "";
+  flex: none;
+  width: 24px;
+  height: 18px;
+  background: url("assets/discord-symbol-white.svg") center / contain no-repeat;
+}
+body#pc-site a[data-help="discord"]::after {
+  content: "↗" / "";
+  font-size: 20px;
+  line-height: 1;
+}
+body#pc-site :is(.story-footer, .get-extra) a[data-help="discord"]:hover { background: black; }
+#pc-site .get-extra a[data-help="discord"] { margin: 4px 8px 4px 0; }
+
+@media (max-width: 430px) {
+  body#pc-site .story-footer a[data-help="discord"] {
+    gap: 4px;
+    padding: 8px 5px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  body#pc-site .story-footer a[data-help="discord"]::before { width: 18px; }
+  body#pc-site .story-footer a[data-help="discord"]::after { font-size: 16px; }
+}
