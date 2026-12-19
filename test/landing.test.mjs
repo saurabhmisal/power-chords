@@ -57,7 +57,15 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.match(html,/href="#pc-setup" data-open-setup>Get started/);
     assert(!nav.includes('ReverseReel'),'Individual capability names must never appear in site navigation');
     for(const item of capabilities)assert(!nav.includes(item.name),`Capability ${item.name} must not appear in navigation`);
-    assert.match(html,/<h2 id="pc-example-title">Notes into a useful brief<\/h2>/);
+    assert.match(html,/href="capabilities\/customer-problem-discovery\/index.html#demo"/);
+    assert(html.indexOf('id="pc-how"')<html.indexOf('id="pc-capabilities"'));
+    for(const page of [html,library]){
+      assert.match(page,/class="catalog-art"/);
+      assert.match(page,/href="catalog-[a-f0-9]{12}\.css"/);
+      assert(!page.includes('{{'));
+    }
+    assert.equal((library.match(/class="catalog-preview"/g)||[]).length,capabilities.length);
+    assert(library.includes('data-more')&&library.includes('data-expand'));
     assert(!/<h[1-6][^>]*>ReverseReel<\/h[1-6]>/i.test(html),'Capability-specific names belong in catalog content, not page headings');
     assert(!/52 capabilities|52 repos/i.test(html));
     assert(!html.includes('href="workroom.html"'));

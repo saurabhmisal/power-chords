@@ -19,6 +19,16 @@ export const plainLabel=value=>value
     .replaceAll('Define failure taxonomy','List the ways an answer can go wrong').replaceAll('Compare revisions on holdouts','Compare versions on new examples');
 export {escape};
 
+export function guideView(c){
+  const view={...c,inputs:c.inputs.map(plainLabel),steps:c.steps.map(plainLabel),outputs:c.outputs.map(plainLabel)};
+  if(c.id==='45'){
+    view.inputs=['Your offer','How you usually write','Customer feedback','Your audience'];
+    view.outputs=['Campaign outline','Drafts for each channel','Ideas for images and other assets'];
+    view.outcome='Turn one offer into an email and a WhatsApp message';
+  }
+  return view;
+}
+
 function pipeline(c,fallback='workflow'){
  return `<details class="wf-method" id="workflow"${c.id?'':' open'}><summary>${symbol('workflow')} Pipeline, step by step ${symbol('chevron-down')}</summary>
   <ol>${c.steps.map((step,i)=>`<li><span>${i+1}</span>${symbol(actionIcon(step,fallback))}<div>${escape(step)}</div></li>`).join('')}</ol>
@@ -69,7 +79,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task])).digest('hex');
   if(demos[c.slug]!==signature)throw Error(`Outdated or missing workflow GIF for ${c.name}; regenerate the original demo assets before building.`);
   for(const ext of ['gif','png'])await copyFile(join(root,'assets/capability-demos',c.slug+'.'+ext),join(directory,'assets/capability-demos',c.slug+'.'+ext));
-  const view={...c,inputs:c.inputs.map(plainLabel),steps:c.steps.map(plainLabel),outputs:c.outputs.map(plainLabel)};
+  const view=guideView(c);
   const prefix='../../';const path=join(directory,'capabilities',c.slug);await mkdir(path,{recursive:true});
   const demo=`${prefix}assets/capability-demos/${c.slug}`;
   const [source,...values]=samples[c.id];
@@ -79,11 +89,6 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
   const meta=experience[c.slug];
   const {action,art}=workflowStory(c.id);
-  if(c.id==='45'){
-    view.inputs=['Your offer','How you usually write','Customer feedback','Your audience'];
-    view.outputs=['Campaign outline','Drafts for each channel','Ideas for images and other assets'];
-    view.outcome='Turn one offer into an email and a WhatsApp message';
-  }
   const stages=[
     ['inputs-heading',view.inputs.length,'input',view.inputs[0]],
     ['workflow',view.steps.length,'step',action],

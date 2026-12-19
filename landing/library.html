@@ -1,14 +1,32 @@
-  <section class="pc-library pc-wrap" id="pc-library" aria-labelledby="pc-library-title">
-    <div class="pc-section-heading"><div><p class="pc-eyebrow"><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>WHAT YOU CAN DO</p><h1 id="pc-library-title">All workflows</h1></div><p>Search by task, input or output.</p></div>
-    <span id="pc-sources" aria-hidden="true"></span>
-
-    <div class="pc-library-filters"><label class="pc-field"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>Search workflows<input id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results skill-extras" placeholder="Try sales research, PRD, OCR, or video…"></label><label class="pc-field">Category<select id="pc-library-family" aria-label="Category"><option value="all">All categories</option>{{FAMILY_OPTIONS}}<option value="Additional workflows">Additional workflows</option></select></label><button id="pc-library-reset" class="pc-button" type="button">Reset filters</button></div>
-    <p id="pc-library-results" class="pc-library-status" role="status">Choose a workflow.</p>
-    <div class="pc-grid" id="workflow-results">{{CAPABILITY_CARDS}}</div>
-    <p id="pc-library-empty" hidden>No workflows match. Try another search or reset the filters.</p>
-    <aside class="skill-extras" id="skill-extras" aria-label="Additional workflows">
-      <h2>Additional workflows</h2><p>These use separate installers and are outside the 52-skill ZIP.</p>
-      <div data-extra="writing prose editing editorial audit"><a href="workflows/no-ai-slop/index.html">No AI Slop</a> <span>Review or edit a passage</span></div>
-      <div data-extra="video reel to knowledge captions transcript"><a href="workflows/reel-to-knowledge/index.html">ReverseReel</a> <span>Turn video into searchable notes</span></div>
-    </aside>
-  </section>
+<section class="catalog-library pc-wrap" id="pc-library" aria-labelledby="pc-library-title">
+  <div class="catalog-head">
+    <h1 id="pc-library-title">Skill <em>library</em></h1>
+    <p>Open a skill for a demo, a starter prompt and a checklist.</p>
+    {{LIBRARY_ART}}
+  </div>
+  <span id="pc-sources" aria-hidden="true"></span>
+  <div class="catalog-filters">
+    <label>{{SEARCH}}<input aria-label="Search skills by task, input or output" id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results skill-extras" placeholder="Try PRD, SQL or video"></label>
+    <label>{{FILTER}}<select id="pc-library-family" aria-label="Category" aria-controls="workflow-results skill-extras"><option value="all">All categories</option>{{FAMILY_OPTIONS}}<option value="Additional workflows">Additional workflows</option></select></label>
+    <button id="pc-library-reset" class="pc-button" type="button">Reset</button>
+  </div>
+  <div class="catalog-count">
+    <p id="pc-library-results" role="status">{{COUNT}} skills and 2 additional workflows</p>
+    <button type="button" data-expand hidden aria-controls="workflow-results">Show all</button>
+  </div>
+  <h2 class="catalog-sr">Skills</h2>
+  <div class="pc-grid catalog-grid" id="workflow-results">{{CAPABILITY_CARDS}}</div>
+  <div class="catalog-paging" hidden>
+    <button class="pc-button" type="button" data-more aria-controls="workflow-results">{{DOWN}} Show more skills</button>
+    <a href="#pc-library">Back to search ↑</a>
+  </div>
+  <div id="pc-library-empty" hidden>{{SEARCH}} <p>No matches. Try a shorter search or another category.</p></div>
+  <aside class="skill-extras" id="skill-extras" aria-labelledby="extras-heading">
+    <h2 id="extras-heading">Additional workflows</h2>
+    <p>These have separate installers and aren’t in the {{COUNT}}-skill download.</p>
+    <div class="catalog-extra-grid">
+      <a data-extra="writing prose editing editorial audit" href="workflows/no-ai-slop/index.html">{{WRITE}}<span><strong>No AI Slop</strong>Review or edit a passage</span>{{NEXT}}</a>
+      <a data-extra="video reel to knowledge captions transcript" href="workflows/reel-to-knowledge/index.html">{{VIDEO}}<span><strong>ReverseReel</strong>Turn video into searchable notes</span>{{NEXT}}</a>
+    </div>
+  </aside>
+</section>

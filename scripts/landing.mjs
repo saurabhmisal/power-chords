@@ -1,9 +1,9 @@
 import {getSkill} from './get-skill.mjs';
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {illustration,subjectIcon} from './skill-art.mjs';
+import {illustration,subjectIcon,homeArt,libraryArt} from './skill-art.mjs';
 import {setupArt,setupScenes,gifControl} from './setup-art.mjs';
-import {buildCapabilityPages,footer} from './capability-pages.mjs';
+import {buildCapabilityPages,footer,guideView} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
 import {experiences,symbol,accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
 
@@ -21,25 +21,46 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
   for(const font of ['oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
   const styles={};
-  for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css','app-demo.css']){
+  for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css','app-demo.css','catalog.css']){
     const css=await readFile(join(root,'landing',filename),'utf8')+(filename==='workflow.css'?await readFile(join(root,'landing/get-skill.css'),'utf8')+await readFile(join(root,'landing/skill-review.css'),'utf8'):'');
     styles[filename]=filename.replace('.css',`-${createHash('sha256').update(css).digest('hex').slice(0,12)}.css`);
     await writeFile(join(directory,styles[filename]),css);
   }
-  for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons|app-demo)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
+  for(const filename of await readdir(directory))if(/^(?:landing|capabilities|workflow|workflow-icons|app-demo|catalog)-[a-f0-9]{12}\.css$/.test(filename)&&!Object.values(styles).includes(filename))await rm(join(directory,filename));
   await mkdir(join(directory,'assets/setup'),{recursive:true});
   for(const scene of setupScenes)for(const type of ['gif','png']){
     const file='assets/setup/'+scene+'.'+type;
     await copyFile(join(root,file),join(directory,file));
   }
   const workflows=await experiences(root,capabilities);
-  function card(item){
-    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' '))}">${illustration(item)}<p class="pc-core"><span class="pc-icon">${symbol(workflows[item.slug].icon)}</span>${escape(item.family)}</p><h3>${escape(item.name)}</h3><p>${escape(item.outcome)}.</p><dl class="pc-sample"><div><dt>${symbol(subjectIcon(item.inputs[0]))}Input</dt><dd>${escape(item.inputs[0])}</dd></div><div><dt>${symbol(subjectIcon(item.outputs[0],'file-check'))}Result</dt><dd>${escape(item.outputs[0])}</dd></div></dl><div class="pc-card-actions"><a href="capabilities/${item.slug}/index.html" aria-label="Explore ${escape(item.name)}">See workflow ${symbol('arrow-right')}</a><a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${escape(item.name)}">Set up</a></div></article>`;
+  function card(item,showMaterials=false){
+    const view=guideView(item);
+    const name=escape(item.name);
+    const materials=labels=>labels.map(label=>`<dd>${escape(label)}</dd>`).join('');
+    const preview=showMaterials?`<details class="catalog-preview">
+      <summary>${symbol('files')} Inputs &amp; outputs ${symbol('chevron-down')}</summary>
+      <dl>
+        <div><dt>${symbol(subjectIcon(item.inputs[0]))} Bring</dt>${materials(view.inputs)}</div>
+        <div><dt>${symbol(subjectIcon(item.outputs[0],'file-check'))} Get</dt>${materials(view.outputs)}</div>
+      </dl>
+    </details>`:`<a href="capabilities/${item.slug}/index.html#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`;
+    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' ')+' '+view.inputs.join(' ')+' '+view.outputs.join(' '))}">
+      ${illustration(item)}
+      <div class="catalog-info">
+        <p class="catalog-family">${symbol(workflows[item.slug].icon)}${escape(item.family)}</p>
+        <h3><a href="capabilities/${item.slug}/index.html">${name} ${symbol('arrow-right')}</a></h3>
+        <p>${escape(view.outcome)}.</p>
+      </div>
+      <div class="catalog-tools">${preview}<a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
+    </article>`;
   }
   const replacements={
-    STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin),
+    STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true}),
+    HOME_ART:homeArt(),LIBRARY_ART:libraryArt(),COUNT:capabilities.length,
+    SEARCH:symbol('search'),PLAY:symbol('play'),PLUG:symbol('plug'),NEXT:symbol('arrow-right'),
+    FILTER:symbol('filter'),DOWN:symbol('chevron-down'),WRITE:symbol('notebook-pen'),VIDEO:symbol('clapperboard'),
     FEATURED_CARDS:featured.map(slug=>card(capabilities.find(item=>item.slug===slug))).join('\n'),
-    CAPABILITY_CARDS:[...featured.map(slug=>capabilities.find(item=>item.slug===slug)),...capabilities.filter(item=>!featured.includes(item.slug))].map(card).join('\n'),
+    CAPABILITY_CARDS:[...featured.map(slug=>capabilities.find(item=>item.slug===slug)),...capabilities.filter(item=>!featured.includes(item.slug))].map(item=>card(item,true)).join('\n'),
     FAMILY_OPTIONS:[...new Set(capabilities.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
     HOW_PICK:setupArt('pick'),HOW_CHAT:setupArt('chat'),HOW_REVIEW:setupArt('review'),GIF_CONTROL:gifControl,
     ACCOUNT_ORIGIN:accountOrigin,
@@ -64,10 +85,10 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   for(const [filename,versioned] of Object.entries(styles))html=html.replace(`href="${filename}"`,`href="${versioned}"`);
   await writeFile(join(directory,'index.html'),html);
   const libraryTemplate=await readFile(join(root,'landing/library.html'),'utf8');
-  let library=html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">'+libraryTemplate+'<div class="pc-wrap pc-setup-link"><a class="pc-button" href="index.html#pc-setup">Agent setup →</a></div></main>')
-    .replace('<title>Power Chords | Lazo</title>','<title>Workflows | Power Chords</title>')
+  let library=html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main">'+libraryTemplate+'</main>')
+    .replace('<title>Power Chords | Lazo</title>','<title>Skill library | Power Chords</title>')
     .replace('rel="canonical" href="https://powerchords.lazo.tools/"','rel="canonical" href="https://powerchords.lazo.tools/library.html"');
-  library=library.replace('property="og:title" content="Power Chords | Lazo"', 'property="og:title" content="Workflows | Power Chords"')
+  library=library.replace('property="og:title" content="Power Chords | Lazo"', 'property="og:title" content="Skill library | Power Chords"')
     .replace('property="og:url" content="https://powerchords.lazo.tools/"','property="og:url" content="https://powerchords.lazo.tools/library.html"')
     .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g, '<meta $1 content="Browse AI workflows by task or category. See the inputs, steps and example results before choosing one for your agent.">');
   library=library.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>replacements[key]);

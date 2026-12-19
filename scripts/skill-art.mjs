@@ -288,3 +288,62 @@ export function actionIcon(step,fallback) {
 // Small illustrations for the shortcut picker and the evidence panel.
 export const shortcutArt=spot(at(-4,0,app(path('M-40-10L-26 1 -40 12M-16 13H6','none',5)),-6,.88)+at(34,20,pointer,0,1.15),'guide-art');
 export const evidenceArt=spot(at(-9,2,notes,-9,.95)+at(14,1,disk(0,0,23,peach)+lens+at(0,2,tick,0,.95),7,1.15),'guide-art');
+
+// Original illustrations for the homepage and library.
+function catalogArt(name,width,height,art){
+  return `<svg class="catalog-art" aria-hidden="true" focusable="false" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
+    <defs><pattern id="${name}-screen" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="${orange}" stroke="none"/></pattern></defs>
+    ${art}
+  </svg>`;
+}
+
+export function homeArt(){
+  const stroke=(d,w,color=ink)=>`<path d="${d}" stroke-width="${w}" stroke="${color}"/>`;
+  const band='M-91 3V-6C-91-102 91-102 91-6V3';
+  const helmet=stroke(band,13)+stroke(band,5,orange)+stroke('M0-66V-88',5)+disk(0,-92,8,orange,4)
+    +rect(-86,-58,172,120,white,44,4)+rect(-69,-39,138,83,ink,32,3)
+    +[-1,1].map(side=>at(92*side,7,rect(-11,-26,22,52,orange,9,4)+path('M0-12V11','none',3))).join('')
+    +[-30,30].map(x=>rect(x-7,-18,14,27,white,7,0)+rect(x-11,15,22,5,orange,3,0)).join('')
+    +stroke('M-11 9Q0 23 11 9',4,white)+stroke('M-30-48H8M18-48H23',3);
+  const guitar=path('M-55-46C-24-46-27-25 3-31Q21-43 35-37Q45-32 35-26Q13-18 34-7V11Q9 21 35 34Q43 42 30 44Q17 45 6 38C-19 23-28 54-61 50C-109 45-108-45-55-46Z',orange,4)
+    +path('M-64-22Q-32-31 4-14L22-9V10L6 22Q-22 35-64 24Z',white,3)
+    +rect(1,-11,189,22,peach,1,3)+repeat(11,i=>stroke(`M${13+15*i}-10V10`,1.8))
+    +path('M188-11L235-24Q249-23 246-9L220 10H188Z',orange,3)
+    +repeat(4,i=>disk(197+i*12,-15-i*3.3,4,white,2))
+    +rect(-69,-13,9,29,ink,2)+rect(-35,-12,10,25,orange,2)
+    +repeat(3,i=>stroke(`M-63 ${i*5-5}H194`,1.4))
+    +disk(-46,36,4)+disk(-30,32,4)
+    +at(120,9,rect(-19,-6,39,25,white,11,3.4)+repeat(3,i=>rect(-19+i*12,-17,14,22,white,7,3)));
+  const boot=rect(-13,-17,26,31,ink,6)+path('M-34 17V11Q-32-6-11-5H9Q18-4 18 17Z',white,3.8)+path('M-33 10H17M-16-3V3M-7-3V3');
+  const amp=rect(-49,-43,98,88,orange,7,3.5)+rect(-39,-17,78,50,ink,4)
+    +rect(-23,-52,46,9,ink,3)+repeat(4,i=>disk(-30+17*i,-30,4))
+    +repeat(5,i=>stroke(`M-29 ${i*8-8}H29`,1.4,peach));
+  const music=stroke('M-9 8V-15L16-20V4M-8-8L15-13',4)+disk(-15,9,7,ink)+disk(10,5,7,ink);
+  const arm=d=>stroke(d,35)+stroke(d,27,white);
+  return catalogArt('stage',540,368,
+    disk(258,181,152,'#ffdec1',0)+disk(377,167,102,'url(#stage-screen)',0)+disk(136,205,89,'url(#stage-screen)',0)
+    +stroke('M43 338H455M467 338H488M196 350H328',3)
+    +at(82,292,amp)+stroke('M110 263Q130 248 146 273C154 305 108 332 148 336Q180 339 175 301',4)
+    +at(277,319,boot,0,1.03)+at(195,319,boot,0,1.03)
+    +rect(172,163,122,140,white,38,4)+rect(200,168,63,23,orange,6,4)
+    +arm('M281 231Q322 258 342 218')
+    +at(231,116,helmet,-7)+at(231,263,guitar,-24)
+    +arm('M175 206Q128 226 185 256')
+    +at(197,258,rect(-19,-16,39,32,white,13,3.8)+path('M18-4H7M18 5H9'),20)
+    +at(83,123,chat(code),-12,.86)+at(400,69,board,13,.87)
+    +at(119,50,music,-14,.75)+at(422,279,music,12,1.1)
+    +at(337,50,spark,0,1.25)+at(48,206,spark,0,1.35)+at(475,227,spark)+at(479,75,plus)+at(365,306,plus)
+    +at(476,133,rays,41,.94));
+}
+
+export function libraryArt(){
+  return catalogArt('shelf',358,162,
+    disk(161,81,78,'#ffdec1',0)+disk(232,92,61,'url(#shelf-screen)',0)
+    +at(172,79,path('M-92 60V-35Q-92-43-83-43H-36L-20-27H81Q91-27 91-19V60Z',orange,3)
+      +at(-45,-2,notes,-14)+at(3,-15,board,3)+at(52,-4,file(code),15)
+      +path('M-94 60L-104-1Q-105-9-98-9H-37L-23 3H95Q103 3 102 11L92 60Z',peach,3)
+      +rect(-28,19,56,23,white,4)+path('M-15 30H15','none',3))
+    +at(263,88,disk(0,0,23,white)+lens+at(0,0,tick,0,.85),-4,1.46)
+    +path('M38 140H279M292 140H322M141 150H230')
+    +at(44,72,spark)+at(298,42,spark)+at(72,21,plus)+at(321,82,plus));
+}

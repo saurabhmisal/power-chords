@@ -1,0 +1,131 @@
+/* Homepage and skill library. Scoped separately from the individual guides. */
+#pc-site #main [hidden] {display:none!important}
+#pc-site .catalog-art {display:block;width:100%;height:auto}
+#pc-site .catalog-hero {display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:center;gap:24px;padding-block:42px}
+#pc-site .catalog-hero h1 {font-size:clamp(44px,5.2vw,76px);line-height:1.08}
+#pc-site .catalog-hero em,#pc-site .catalog-head em {color:var(--orange-text);font-style:normal}
+#pc-site .catalog-hero em {display:block}
+#pc-site .catalog-hero p {margin:20px 0 24px;max-width:46ch;font-size:clamp(16px,1.35vw,19px);line-height:1.6}
+#pc-site :is(.catalog-actions,.catalog-actions a,.catalog-heading a,.catalog-paging,.catalog-paging button,.catalog-count,.catalog-hero .catalog-apps,.get-apps button,.get-options>summary) {display:flex;align-items:center;gap:10px}
+#pc-site .catalog-actions {flex-wrap:wrap;gap:14px}
+#pc-site .catalog-actions .pc-button {min-height:50px;font-size:16px;border-color:var(--ink)}
+#pc-site .catalog-hero .catalog-apps {font-size:14px;color:#554b41;margin:18px 0 0}
+#pc-site .catalog-apps .wf-symbol,#pc-site .pc-setup summary>.wf-symbol {color:var(--orange-text)}
+#pc-site .catalog-steps {border-block:1px solid var(--rule);background:var(--brand-panel)}
+#pc-site .catalog-steps ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;gap:3%;padding:24px 16px;margin:0}
+#pc-site .catalog-steps li {display:flex;align-items:center;gap:14px}
+#pc-site .catalog-steps img {width:27%;height:auto;flex:none}
+#pc-site .catalog-steps h2 {display:flex;gap:10px;align-items:center;font-size:clamp(20px,1.75vw,25px)}
+#pc-site .catalog-steps h2 span {font:700 14px var(--brand-mono);color:var(--orange-text)}
+#pc-site .catalog-steps p {font-size:14px;line-height:1.5;margin:8px 0 0}
+#pc-site .catalog-featured {padding-block:42px}
+#pc-site .catalog-heading {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:24px}
+#pc-site .catalog-heading h2 {font-size:clamp(29px,3vw,42px)}
+#pc-site :is(.catalog-heading a,.catalog-count button,.catalog-paging a) {font:600 14px var(--brand-mono);text-decoration:underline 2px var(--orange);text-underline-offset:5px;min-height:44px}
+#pc-site .catalog-heading a .wf-symbol,#pc-site .catalog-info h3 .wf-symbol {color:var(--orange-text)}
+#pc-site .pc-grid.catalog-grid {gap:18px}
+#pc-site .catalog-grid .capability-card {position:relative;padding:14px 20px 6px;scroll-margin:20px;border-radius:7px;min-width:0}
+#pc-site .catalog-grid .capability-card .skill-art {height:112px;margin:0 0 12px}
+#pc-site .catalog-grid .capability-card .catalog-family {display:flex;align-items:center;gap:8px;font:600 12px/1.4 var(--brand-mono);letter-spacing:.025em;color:var(--orange-text);text-transform:uppercase;margin:0 0 9px}
+#pc-site .catalog-grid .wf-symbol {width:17px;height:17px}
+#pc-site .catalog-grid .capability-card h3 {font:700 18px/1.34 var(--brand-mono);letter-spacing:-.04em;margin:0}
+#pc-site .catalog-grid h3 a::after {content:'';position:absolute;inset:0}
+#pc-site .catalog-grid h3 a:is(:hover,:focus-visible) {color:var(--orange-text)}
+#pc-site .catalog-grid .capability-card h3+p {font-size:14px;line-height:1.55;margin:8px 0 16px;color:#50483f}
+#pc-site .catalog-tools {margin-top:auto;border-top:1px solid #c8bcaf;display:flex;justify-content:space-between;align-items:start;gap:6px;font-size:13px}
+#pc-site .catalog-tools :is(summary,a) {display:flex;align-items:center;gap:7px;min-height:44px;font-weight:600;cursor:pointer;position:relative;white-space:nowrap}
+#pc-site .catalog-tools :is(summary,a):hover {color:var(--orange-text)}
+#pc-site .catalog-tools .wf-symbol {color:var(--orange-text)}
+#pc-site .catalog-preview[open] summary .wf-icon-chevron-down {transform:rotate(180deg)}
+#pc-site .catalog-preview[open] {width:100%}
+#pc-site .catalog-tools:has(details[open]) {flex-wrap:wrap}
+#pc-site .catalog-preview dl {position:relative;margin:0;padding:10px;background:#ffe9d7}
+#pc-site .catalog-preview dl div {display:grid;grid-template-columns:70px 1fr;gap:6px;padding:6px 0}
+#pc-site .catalog-preview dt {flex:none;width:68px;font-weight:600}
+#pc-site .catalog-preview dd {margin:0;grid-column:2;overflow-wrap:anywhere}
+#pc-site #pc-setup summary {padding-block:18px}
+#pc-site #pc-setup .get-apps button {justify-content:center}
+#pc-site #pc-setup .get-options {border-top:1px solid var(--rule)}
+#pc-site #pc-setup .get-options>summary {font-size:15px}
+#pc-site #pc-setup .get-options>summary .wf-symbol:last-child {margin-left:auto}
+#pc-site #pc-setup .get-options[open] .wf-icon-chevron-down {transform:rotate(180deg)}
+#pc-site #pc-setup .pc-setup-body>h3 {font-size:18px;margin-bottom:12px}
+#pc-site .catalog-library {padding:28px 0 48px}
+#pc-site .catalog-head {display:grid;grid-template-columns:minmax(0,1fr) 27%;align-items:center;gap:12px 18px;margin-bottom:24px}
+#pc-site .catalog-head h1 {align-self:end;font-size:clamp(44px,5vw,70px)}
+#pc-site .catalog-head p {align-self:start;font-size:16px;margin:0}
+#pc-site .catalog-head svg {grid-column:2;grid-row:1/3;max-height:146px}
+#pc-site .catalog-filters {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr) auto;gap:12px}
+#pc-site .catalog-filters label {position:relative;min-width:0}
+#pc-site .catalog-filters .wf-symbol {position:absolute;top:50%;left:14px;transform:translateY(-50%);color:var(--orange-text);pointer-events:none}
+#pc-site .catalog-filters :is(select,input,button) {display:block;margin:0;width:100%;min-height:50px;border:1px solid var(--rule);border-radius:6px;background:var(--brand-panel);color:var(--ink);font:500 15px var(--brand-mono);padding:10px 12px 10px 44px}
+#pc-site .catalog-filters button {padding-inline:20px;cursor:pointer}
+#pc-site .catalog-count {justify-content:space-between;gap:6px;margin:8px 0 14px;min-height:44px}
+#pc-site .catalog-count p {margin:0;font-size:14px}
+#pc-site .catalog-count button {background:none;border:0;padding:0;color:var(--ink);cursor:pointer;flex:none}
+#pc-site .catalog-paging {justify-content:center;gap:24px;margin-top:24px}
+#pc-site .catalog-paging a {display:flex;align-items:center}
+#pc-site .catalog-filters button:hover,#pc-site .catalog-paging button:hover {background:var(--ink);color:var(--paper)}
+#pc-site #pc-library-empty {display:flex;gap:14px;align-items:center;min-height:110px;border-top:1px solid var(--rule)}
+#pc-site #pc-library-empty p {margin:0}
+#pc-site .catalog-library .skill-extras {margin-top:32px;padding-top:24px}
+#pc-site .catalog-library .skill-extras h2 {font-size:28px;margin-bottom:8px}
+#pc-site .catalog-library .catalog-extra-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#pc-site .catalog-extra-grid a {display:flex;align-items:center;gap:14px;text-decoration:none;border:1px solid var(--rule);border-radius:6px;background:var(--brand-panel);padding:16px;font-size:14px;font-weight:400}
+#pc-site .catalog-extra-grid strong {display:block;font-size:17px}
+#pc-site .catalog-extra-grid .wf-symbol {color:var(--orange-text);width:28px;height:28px}
+#pc-site .catalog-extra-grid .wf-icon-arrow-right {margin-left:auto;width:20px}
+@media(max-width:980px){
+  #pc-site .catalog-hero {gap:12px}
+  #pc-site .catalog-actions {gap:10px}
+  #pc-site .catalog-actions .pc-button {padding:10px;font-size:14px}
+  #pc-site .catalog-steps li {flex-direction:column;text-align:center;gap:8px}
+  #pc-site .catalog-steps img {width:88px}
+  #pc-site .catalog-steps h2 {justify-content:center}
+  #pc-site .pc-grid.catalog-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  #pc-site .catalog-hero {grid-template-columns:1fr;gap:14px;padding-block:24px}
+  #pc-site .catalog-hero .catalog-art {max-width:320px;justify-self:center}
+  #pc-site .catalog-hero p {margin:14px 0 18px;font-size:15px}
+  #pc-site .catalog-hero .catalog-apps {font-size:13px;gap:6px;margin:12px 0 0}
+  #pc-site .catalog-hero h1 {font-size:clamp(32px,9.3vw,50px)}
+  #pc-site .catalog-hero .catalog-actions a.pc-button {min-width:0;flex:1 1 auto;width:auto;gap:6px;font-size:13px;padding:9px 6px;min-height:46px}
+  #pc-site .catalog-steps ol {grid-template-columns:1fr;gap:16px;padding:18px 8px}
+  #pc-site .catalog-steps li {flex-direction:row;text-align:left;gap:12px}
+  #pc-site .catalog-steps img {width:76px}
+  #pc-site .catalog-steps h2 {justify-content:start}
+  #pc-site .catalog-steps p {margin:4px 0 0;font-size:13px}
+  #pc-site .catalog-featured {padding-block:24px}
+  #pc-site .catalog-heading {margin-bottom:14px}
+  #pc-site .catalog-library {padding:22px 0}
+  #pc-site .catalog-head {grid-template-columns:1fr 31%;gap:8px;margin-bottom:16px}
+  #pc-site .catalog-head h1 {align-self:center;font-size:clamp(30px,8.8vw,45px)}
+  #pc-site .catalog-head svg {grid-row:1}
+  #pc-site .catalog-head p {grid-column:1/-1;font-size:14px;line-height:1.5}
+  #pc-site .catalog-filters {grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  #pc-site .catalog-filters label:first-child {grid-column:1/-1}
+  #pc-site .catalog-filters :is(select,input,button) {font-size:14px;min-height:46px}
+  #pc-site .catalog-count p,#pc-site .catalog-count button {font-size:13px}
+  #pc-site .catalog-library .catalog-extra-grid {grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  #pc-site .pc-grid.catalog-grid {grid-template-columns:1fr;gap:14px}
+  #pc-site .catalog-grid .capability-card {display:grid;grid-template-columns:29% minmax(0,1fr);gap:12px;padding:16px 14px 3px}
+  #pc-site .catalog-grid .capability-card .skill-art {align-self:center;margin:0;width:128%;max-width:none;margin-left:-14%;height:auto}
+  #pc-site .catalog-grid .capability-card .catalog-family {font-size:11px;gap:6px;margin:0 0 7px}
+  #pc-site .catalog-grid .capability-card h3 {font-size:16px}
+  #pc-site .catalog-grid .capability-card h3+p {font-size:13px;margin:5px 0 0}
+  #pc-site .catalog-tools {grid-column:1/-1}
+}
+@media(max-width:370px){
+  #pc-site .catalog-filters button {padding-inline:12px}
+  #pc-site .catalog-filters select {padding-right:4px}
+  #pc-site .catalog-preview summary .wf-icon-files {display:none}
+  #pc-site .catalog-tools {font-size:12px}
+  #pc-site .catalog-hero .catalog-actions a.pc-button {font-size:12px;gap:4px}
+}
+#pc-site .catalog-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pc-site #pc-setup .pc-sign {display:grid;place-items:center;width:26px;height:26px;line-height:1;margin-right:7px}
+#pc-site .catalog-preview dd::first-letter {text-transform:uppercase}
+#pc-site .catalog-preview summary:focus-visible {outline-offset:-2px}
