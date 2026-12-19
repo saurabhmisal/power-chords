@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Prism · Product Sense · Power Chords</title>
+  <link rel="stylesheet" href="/agents/prism.css">
+  <script type="module" src="/agents/prism.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">POWER CHORDS <span>/ Agents</span></a><span class="local">PRIVATE LOCAL PREVIEW</span></header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">YOUR PRODUCT SENSE AGENT</div><h1>Prism<span>.</span></h1><p class="lede">See the decision clearly.</p><p class="description">Work through a product decision, challenge your assumptions, or practice your judgment. Keep the evidence and its limits in view.</p></div>
+      <aside class="identity"><span class="agent-mark" aria-hidden="true">△</span><div><strong>Product Sense</strong><p>Decisions · Critiques · Practice</p><code>/prism</code><code>/product-sense</code></div></aside>
+    </section>
+    <div class="workspace">
+      <section class="compose" aria-labelledby="task-heading">
+        <div class="section-label">01 / THE QUESTION</div><h2 id="task-heading">What are you working through?</h2>
+        <form id="prism-form">
+          <label for="operation">I want to</label>
+          <select id="operation"><option value="decide">Make a product decision</option><option value="critique">Critique my thinking</option><option value="practice">Practice product sense</option><option value="sources">Inspect source coverage</option><option value="gaps">Review knowledge gaps</option><option value="refresh">Draft a research backlog</option></select>
+          <label for="question">Your question or draft</label><textarea id="question" rows="5" maxlength="16000" placeholder="How should we evaluate an AI assistant before launching it to customers?"></textarea>
+          <details><summary>Add selected context</summary><label for="context">Evidence, constraints, and what you already know</label><textarea id="context" rows="4" maxlength="6000" placeholder="Paste context you want Prism to use for this run."></textarea></details>
+          <div class="actions"><button type="button" class="secondary" id="prepare">Inspect evidence</button><button type="submit" id="run">Run Prism <span aria-hidden="true">↗</span></button></div>
+          <p id="connection" class="hint">Checking your existing Codex connection…</p>
+        </form>
+        <div class="command-help"><strong>Try a command</strong><button type="button" data-example="/prism decide How should we evaluate an AI product?">/prism decide</button><button type="button" data-example="/prism critique We plan to ship an AI assistant because the demo impressed executives. We have not tested real customer tasks.">/prism critique</button><button type="button" data-example="/prism sources">/prism sources</button><button type="button" data-example="/prism refresh">/prism refresh</button></div>
+      </section>
+      <section class="output" aria-labelledby="output-heading">
+        <div class="section-label">02 / THE WORK</div><div class="output-head"><h2 id="output-heading">Evidence before conviction.</h2><span class="badge" id="result-state">Ready</span></div>
+        <p id="result-note">Inspect the relevant evidence first, or run an analysis using your existing Codex connection.</p>
+        <p id="error" role="alert" hidden></p>
+        <div id="source-cards"></div>
+        <div id="result" hidden><a id="download" hidden download>Download the full result ↓</a><pre id="result-content"></pre></div>
+        <div class="empty" id="empty"><span aria-hidden="true">△</span><h3>A recommendation you can question.</h3><p>Expect alternatives, a counterargument, a validation step, and what would change the decision.</p></div>
+      </section>
+    </div>
+    <section class="coverage" aria-labelledby="coverage-heading"><div><div class="section-label">03 / WHAT PRISM KNOWS</div><h2 id="coverage-heading">A working knowledge base.</h2><p id="pack-note">Loading the local pack…</p></div><div class="stats"><div><strong id="card-count">—</strong><span>research cards</span></div><div><strong id="competency-count">—</strong><span>competencies</span></div><div><strong id="leader-count">—</strong><span>author pointers</span></div></div><div class="table-wrap"><table><thead><tr><th>Source family</th><th>Reviewed cards</th><th>Author pointers</th><th>Coverage</th></tr></thead><tbody id="coverage-body"></tbody></table></div><p class="hint">Cards retain reading scope and applicability limits. Author pointers are reading leads. Software checks do not establish product decision quality.</p></section>
+    <footer><span>Prism · Power Chords</span><span>Human judgment stays in the loop.</span></footer>
+  </main>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</body>
+</html>

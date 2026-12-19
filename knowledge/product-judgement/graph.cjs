@@ -48,7 +48,7 @@ function createEvidenceGraph(pack, routes) {
       const {title, acronym, url} = route.work;
       const cards = route.cards.filter(id => outgoing.get(id).some(edge => edge.relation === 'cites' && edge.to === 'source:' + url));
       if (!normalize(title) || !/^[A-Z]{2,12}$/.test(acronym) || !cards.length) throw Error('Invalid source for ' + route.id);
-      const acronymReference = new RegExp('\\b' + acronym + '\\s+(?:paper|study|framework)\\b(?!\\s+models?\\b)');
+      const acronymReference = new RegExp('\\b' + acronym + '\\s+(?:paper|study|framework)\\b(?!\\s+models?\\b)', 'i');
       works.push({title: normalize(title), acronymReference, cards});
     }
   }
