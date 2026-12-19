@@ -2,6 +2,8 @@
 
 Completed 20 December 2026. The final focused suite passes all 51 tests. The shareable skill uses the host's own model and contains its evidence snapshot, so it can be installed without the Power Chords app or a Codex connection.
 
+After publication to [PR #5](https://github.com/saurabhmisal/power-chords/pull/5), [GitHub CI on Node v24.24.0](https://github.com/saurabhmisal/power-chords/actions/runs/50528626347) passed the full repository check: 393 tests were discovered, 382 passed, 11 were skipped and none failed. Catalog validation, capability validation, the site build and reproducibility check also passed. Live host-session verification remains outstanding.
+
 ## Executed checks
 
 | Check | Executed scope | Result |
@@ -47,7 +49,7 @@ The source pack's metadata and content remain version `2026.10.26.2`, reviewed 2
 
 ## Verification limits
 
-The tests validate local code, installation layouts, archive integrity and selected behavior. Live Claude Code, Codex, Cursor and Gemini session discovery and generated-answer parity were not executed. The optional helper's minimum supported Node version is 20, while execution here used 26. The repository's Node 24 CI remains a separate check. A real browser/transport test and a live Power Chords Codex-adapter run remain unverified in this environment.
+The tests validate local code, installation layouts, archive integrity and selected behavior. Live Claude Code, Codex, Cursor and Gemini session discovery and generated-answer parity were not executed. The optional helper's minimum supported Node version is 20, while local execution used 26 and CI used 24. The 11 CI skips are not claimed as passing tests. A real browser/transport test and a live Power Chords Codex-adapter run remain unverified in the local environment.
 
 The bundled skill-creator quick validator could not run because its PyYAML dependency is absent. Independent tests checked the simple metadata, skill naming, supporting links and evidence hashes. No provider SDK, model binaries or dependencies were installed to manufacture a host-compatibility claim.
 
