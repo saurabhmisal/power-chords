@@ -60,7 +60,9 @@ elif operation=='ingest':
   p=confined(item['path']);ext=p.suffix.lower()
   if ext=='.pdf':
    from pypdf import PdfReader
-   pages=PdfReader(p).pages;text='\n'.join((page.extract_text() or '') for page in pages[:100])
+   pages=PdfReader(p).pages
+   if len(pages)>100:raise ValueError('Split PDFs into sections of up to 100 pages.')
+   text='\n'.join((page.extract_text() or '') for page in pages[:100])
    if not text.strip():
     import pypdfium2 as pdfium
     document=pdfium.PdfDocument(str(p));parts=[]
@@ -83,20 +85,15 @@ elif operation=='ingest':
    text=ocr_file(p)['text']
   else:raise ValueError('Unsupported document type: '+ext)
   if not text.strip():raise ValueError('No extractable text in '+p.name+'; use OCR for scanned documents.')
-  documents.append({'name':item.get('name',p.name),'text':text[:100000],'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
+  if len(text)>100000:raise ValueError('Split documents into sections of up to 100,000 characters.')
+  documents.append({'name':item.get('name',p.name),'text':text,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
  result={'documents':documents};artifacts.append(write('document-index.json',result))
 elif operation=='ocr':
  p=confined(data['file']);result=ocr_file(p);artifacts.append(write('extraction.json',result))
 elif operation=='semantic':
- from fastembed import TextEmbedding
- texts=data.get('documents',[])
- if len(texts)<1 or len(texts)>200:raise ValueError('Supply 1–200 text passages.')
- documents=[x if isinstance(x,str) else x['text'] for x in texts]
- model=TextEmbedding(model_name='sentence-transformers/all-MiniLM-L6-v2',cache_dir=str(ROOT/'.local/runtime-models/embeddings'),threads=2)
- vectors=list(model.embed(documents));query=list(model.embed([data['query']]))[0]
- import numpy as np
- scored=[{'document':i+1,'text':text,'similarity':float(np.dot(query,vec)/(np.linalg.norm(query)*np.linalg.norm(vec)))} for i,(text,vec) in enumerate(zip(documents,vectors))]
- result={'engine':'MiniLM ONNX embeddings','matches':sorted(scored,key=lambda x:-x['similarity'])[:5]};artifacts.append(write('retrieval-trace.json',result))
+ from retrieval import retrieve
+ result=retrieve(data,ROOT/'.local/runtime-models/embeddings')
+ artifacts.append(write('retrieval-trace.json',result))
 elif operation in ['data','forecast','funnel','finance','dashboard']:
  records=rows()
  if not records:raise ValueError('Supply CSV or structured rows to calculate results.')

@@ -15,6 +15,7 @@ export async function exportWorkflowDownloads(destination,{sourceRevision}={}){
   const bytes=Buffer.from(content);workflows.push({slug:c.slug,name:c.name,outcome:c.outcome,filename:`power-chords-${c.slug}.md`,content,size:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')});
  }
  const manifest={schemaVersion:1,sourceRevision:revision,workflows};
+ if(destination===null)return manifest;
  await mkdir(dirname(resolve(destination)),{recursive:true});await writeFile(destination,JSON.stringify(manifest,null,2)+'\n');return manifest;
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

@@ -99,7 +99,7 @@
 @media(max-width:900px){#pc-site .wf-hero{gap:30px;grid-template-columns:minmax(0,1.2fr) minmax(270px,1fr)}#pc-site .wf-preparation{gap:30px}#pc-site .wf-download-card{padding:24px}#pc-site .wf-example{gap:26px}#pc-site .wf-start{gap:18px}}
 @media(max-width:680px){#pc-site .wf-page{padding-top:18px}#pc-site .wf-hero,#pc-site .wf-preparation,#pc-site .wf-example{grid-template-columns:1fr;gap:26px}#pc-site .wf-page .pc-breadcrumb{margin-bottom:28px;font-size:12px}#pc-site .wf-page h1{font-size:clamp(34px,9.2vw,44px);max-width:17ch}#pc-site .wf-outcome{font-size:18px}#pc-site .wf-hero{padding-bottom:30px}#pc-site .wf-family-mark{width:44px;height:44px;margin-bottom:16px}#pc-site .wf-download-card h2{font-size:24px}#pc-site .wf-start{grid-template-columns:1fr;padding-block:23px;gap:21px}#pc-site .wf-start p{max-width:45ch;font-size:14px}#pc-site .wf-start h2{font-size:16px}#pc-site .wf-step-number{min-width:19px}#pc-site .wf-preparation{padding-block:36px}#pc-site .wf-results{padding:24px}#pc-site .wf-use{padding:22px;margin-bottom:36px}#pc-site .wf-section-heading{align-items:start;gap:12px}#pc-site .wf-use .wf-section-heading{display:block}#pc-site .wf-section-heading>p{max-width:none;margin-top:0}#pc-site select[data-workflow-agent]{max-width:none}#pc-site .wf-page h2{font-size:27px}#pc-site .wf-related>div:last-child{grid-template-columns:1fr}#pc-site .wf-related .wf-section-heading{align-items:center}#pc-site .wf-related .wf-section-heading>a{white-space:nowrap;font-size:12px}#pc-site .wf-example .pc-demo{max-width:100%}}
 @media(prefers-reduced-motion:no-preference){#pc-site .wf-related>div:last-child>a,#pc-site .wf-download{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}}
-@media(max-width:700px){body#pc-site .pc-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:8px;padding-block:16px}body#pc-site .pc-nav nav{grid-column:1/-1;order:initial;justify-content:flex-start;gap:24px;align-items:center}body#pc-site .pc-nav nav a:last-child{display:inline-flex}body#pc-site .pc-brand{font-size:clamp(16px,4.7vw,20px);gap:8px}body#pc-site .pc-brand img{width:36px;height:36px}body#pc-site .pc-github{font-size:12px;padding:8px;min-height:40px}}
+@media(max-width:700px){body#pc-site .pc-nav{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:8px;padding-block:16px}body#pc-site .pc-nav nav{grid-column:1/-1;order:initial;justify-content:flex-start;gap:24px;align-items:center}body#pc-site .pc-nav nav a:last-child{display:inline-flex}body#pc-site .pc-brand{font-size:clamp(16px,4.7vw,20px);gap:8px}body#pc-site .pc-brand img{width:36px;height:36px}body#pc-site .pc-setup-cta{font-size:12px;padding:8px;min-height:40px}}
 
 /* Walkthrough artwork spans the reading area, with prompt controls above it. */
 #pc-site .wf-page h1 { font-weight:550; }
@@ -121,3 +121,37 @@
  #pc-site .wf-example .pc-demo figcaption { font-size:13px; padding:8px 12px; }
  #pc-site .wf-motion { font-size:13px; }
 }
+/* Existing Lazo paper, ink and orange. Keep advanced options collapsed. */
+#pc-site .pc-get{--accent:#fd5904;max-width:880px;margin:0 auto;display:grid;gap:20px;min-width:0;font:400 16px/1.65 var(--brand-mono,monospace);color:#090908}
+#pc-site .pc-get h3{font:600 19px/1.4 var(--brand-mono,monospace);margin:0}
+#pc-site .pc-get [hidden]{display:none!important}
+#pc-site .get-apps{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#pc-site .get-apps button,#pc-site .terminal-fields select{font:inherit;min-height:48px;border:1px solid #090908;color:#090908;border-radius:6px;background:transparent;cursor:pointer;padding:9px;min-width:0}
+#pc-site .get-apps button[aria-pressed=true]{background:#fffaf2;box-shadow:inset 0 -4px var(--accent);font-weight:700}
+#pc-site .get-apps button:hover{background:#fffaf2}
+#pc-site .get-main{display:grid;gap:clamp(18px,4vw,52px);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;margin:6px 0 12px}
+#pc-site .get-actions{display:grid;gap:12px;justify-items:start;min-width:0}
+#pc-site .get-actions .pc-button{font-size:15px;max-width:100%;padding:13px 18px;white-space:normal}
+#pc-site .get-actions small,#pc-site .get-notes [data-save]{font:400 14px/1.6 var(--brand-mono,monospace);color:#514c46}
+#pc-site .get-notes p,#pc-site .get-extra p{margin:0 0 12px;font:inherit}
+#pc-site .pc-get a:not(.pc-button),#pc-site .wf-download-card a:not(.pc-button){color:#090908;text-decoration:underline 2px #fd5904;text-underline-offset:4px;display:inline-block;margin:4px 14px 4px 0}
+#pc-site .pc-get .get-extra{border:0;border-top:1px solid #938777;border-radius:0;background:none;padding:0;margin:0;min-width:0}
+#pc-site .get-extra summary{cursor:pointer;display:flex;justify-content:start;align-items:center;gap:10px;min-height:46px;font:600 15px/1.45 var(--brand-mono,monospace);padding:13px 0 0}
+#pc-site .get-extra summary::after{content:'+';margin-left:auto;font-size:20px}
+#pc-site .get-extra[open] summary::after{content:'−'}
+#pc-site .get-extra[open] summary{padding-bottom:15px}
+#pc-site .terminal-fields{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+#pc-site .terminal-fields label{display:grid;gap:5px;flex:1 1 190px}
+#pc-site .pc-get pre{white-space:pre-wrap;overflow-wrap:anywhere;display:block;max-width:100%;background:#fffaf2;border:1px solid #948a7e;color:#090908;font:400 14px/1.7 var(--brand-mono,monospace);padding:16px;border-radius:6px}
+#pc-site .get-extra button{margin-bottom:12px}
+#pc-site .pc-setup-body{max-width:880px;margin:auto}
+#pc-site .pc-setup-body>.pc-field{display:grid;width:100%;margin-bottom:22px;gap:10px}
+#pc-site .pc-setup-body>.pc-field select{width:100%;min-width:0}
+#pc-site .wf-use .wf-section-heading{max-width:880px;margin-inline:auto}
+#pc-site .wf-use,#pc-site .pc-get{scroll-margin:30px}
+#pc-site .wf-download-card .pc-button{margin-bottom:10px}
+#pc-site #demo .sd-script>[data-line="0"]{margin-bottom:13px}
+#pc-site .pc-how-grid h3{margin-top:8px}
+#pc-site .pc-how-grid p{max-width:32ch}
+#pc-site .pc-notices{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){#pc-site .get-main{grid-template-columns:minmax(0,1fr)}#pc-site .get-actions{justify-items:stretch}#pc-site .get-apps{grid-template-columns:repeat(2,minmax(0,1fr))}#pc-site .pc-get{gap:14px;font-size:15px}#pc-site .get-apps button{font-size:14px}#pc-site .get-actions .pc-button{justify-content:center}}

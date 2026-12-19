@@ -807,7 +807,11 @@
 #pc-site .sd-script {
   display: grid;
 }
+/* Keep the task above a reserved result row, even when the draft changes. */
 #pc-site .sd-script > [data-line] {
+  grid-area: 2/1;
+}
+#pc-site .sd-script > [data-line="0"] {
   grid-area: 1/1;
 }
 #pc-site .sd .sd-script > [data-line][hidden] {

@@ -2,10 +2,10 @@
 // Each excerpt uses fictional data. Keep it short enough to read in the scene.
 export const samples = {
   '01': [
-    'Interview excerpts',
-    'P1 · “I only have a mat.”',
-    'P2 · “My shift ends late.”',
-    'P3 · “No weights here.”',
+    'Six interviews',
+    'Equipment · P1 mat only, P3 no weights, P6 no gear',
+    'Timing · P2 late shift, P4 night shift',
+    'Pace · P5 too fast',
   ],
   '02': ['Lunch survey', 'Nearby workers', '2,000', 'In range', '800', 'Trial assumption', '10%'],
   '03': [
@@ -20,8 +20,8 @@ export const samples = {
   '04': [
     'Meeting notes',
     'Teacher · “Can we try one class?”',
-    'Finance · “Which budget pays?”',
-    'Principal · “Send me the review.”',
+    'Finance · “Can our equipment budget cover software?”',
+    'Principal · “I approve requests after finance reviews them.”',
   ],
   '05': [
     'Kitchen diary',
@@ -100,10 +100,10 @@ export const samples = {
     'Sample replies',
     'A · “Refunds take 3 to 5 days.”',
     'B · “We refund instantly.”',
-    'Policy `3 · 3 to 5 days',
+    'Section 3 · 3 to 5 days',
   ],
   34: ['Return fare per person', 'Low', '₹4,000', 'Typical', '₹6,000', 'High', '₹8,000'],
-  35: ['Membership invoice', 'Billing period', 'June', 'Monthly charge', '₹1,200', 'Status', 'Pending'],
+  35: ['Membership invoice', 'Billing period', 'June', 'Monthly charge', '₹1,200', 'Payment result', 'Accepted or failed'],
   36: ['Order breakdown', 'Cake sale', '₹500', 'Ingredients + box', '₹300', 'Delivery quote', '₹50'],
   37: ['Repair requests', 'Dev · Leak', 'Overdue', 'Dev · Fan', '2 pm', 'Tara · Lock', '4 pm'],
   38: ['Café rota', 'Needed per slot', '3 people', '8 am start', '2 people', 'Noon start', '3 people'],

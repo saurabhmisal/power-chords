@@ -227,7 +227,7 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
 @media(max-width:365px) {
  body#pc-site header.pc-nav .pc-brand {font-size:16px;gap:5px}
  body#pc-site header.pc-nav .pc-brand img {width:29px;height:29px}
- body#pc-site header.pc-nav .pc-github {padding-inline:6px}
+ body#pc-site header.pc-nav .pc-setup-cta {padding-inline:6px}
 }
 
 /* The same compact cover identifies a skill throughout the catalog. */

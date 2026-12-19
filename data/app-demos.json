@@ -56,7 +56,7 @@
     ],
     "results": [
       "The principal can approve the request after finance reviews it.",
-      "The equipment budget is open. Ask the finance lead whether it covers software."
+      "Confirm with finance whether the equipment budget covers software."
     ]
   },
   "05": {
@@ -522,7 +522,7 @@
       "Payment failed"
     ],
     "results": [
-      "The sample payment closes the invoice. No money changes hands.",
+      "If payment succeeds, the invoice closes. This example moves no money.",
       "The invoice stays open. Check payment status before offering a retry."
     ]
   },
@@ -669,11 +669,11 @@
     "work": "I’m preserving the order deadline while changing the format.",
     "choices": [
       "Email",
-      "Notification"
+      "WhatsApp"
     ],
     "results": [
       "The email has room for delivery details and a clear action.",
-      "The phone alert keeps the 2 pm cutoff and drops the extra description."
+      "The WhatsApp message keeps the deadline and tells customers how to order."
     ]
   },
   "46": {

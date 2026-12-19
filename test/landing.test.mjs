@@ -4,9 +4,19 @@ import {mkdtemp,readFile,rm,stat} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
+import {plainLabel} from '../scripts/capability-pages.mjs';
 import {buildLanding} from '../scripts/landing.mjs';
 
 const root=resolve(import.meta.dirname,'..');
+function isLocalAsset(match){
+  const url=match[1];
+  if(url.startsWith('https://'))return false;
+  if(!url.startsWith('mailto:'))return true;
+  assert(match[0].startsWith('href='),'Email must be a link');
+  assert(process.env.LAZO_SUPPORT_EMAIL);
+  assert.equal(url,'mailto:'+process.env.LAZO_SUPPORT_EMAIL);
+  return false;
+}
 const {capabilities}=JSON.parse(await readFile(join(root,'data/capability-guides.json'),'utf8'));
 test('landing builds include complete standalone instructions and valid capability pages and assets',async()=>{
   const destination=await mkdtemp(join(tmpdir(),'power-chords-landing-'));
@@ -26,7 +36,9 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.equal((library.match(/class="capability-card"/g)||[]).length,capabilities.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
-    assert.equal((html.match(/class="setup-gif"/g)||[]).length,4);
+    assert.equal((html.match(/class="setup-gif"/g)||[]).length,3);
+    for(const name of ["pick","chat","review"])assert(html.includes("assets/setup/"+name+".png"));
+    assert.doesNotMatch(html+library+await readFile(join(destination,"third-party-notices.html"),"utf8"), /github\.com/i);
     for(const scene of ['pick','download','chat','project','notes','review']){
       const path=join(destination,'assets/setup',scene);
       const gif=await readFile(path+'.gif');
@@ -41,7 +53,8 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.match(html,/href="library.html"/);
     const nav=html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav,'Main navigation must exist');
-    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match=>match[1]),['Workflows','How it works','Get started']);
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match=>match[1]),['Workflows','How it works']);
+    assert.match(html,/href="#pc-setup" data-open-setup>Get started/);
     assert(!nav.includes('ReverseReel'),'Individual capability names must never appear in site navigation');
     for(const item of capabilities)assert(!nav.includes(item.name),`Capability ${item.name} must not appear in navigation`);
     assert.match(html,/<h2 id="pc-example-title">Notes into a useful brief<\/h2>/);
@@ -87,7 +100,7 @@ test('landing builds include complete standalone instructions and valid capabili
       covers.add(drawing);
       const journey=page.match(/<ol class="wf-journey"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
       assert(journey,item.slug);
-      for(const label of [item.inputs[0],item.outputs[0]])assert(journey.includes('<strong>'+label.replaceAll('&','&amp;')+'</strong>'));
+      for(const label of (item.id==="45"?["Your offer","Campaign outline"]:[item.inputs[0],item.outputs[0]].map(plainLabel)))assert(journey.includes('<strong>'+label.replaceAll('&','&amp;')+'</strong>'));
       const art=[...journey.matchAll(/<svg class="wf-spot"[\s\S]*?<\/svg>/g)].map(m=>m[0]);
       assert.equal(new Set(art).size,3,item.slug);
       assert(!journeys.has(art.join('')),'Each guide needs its own visual sequence');
@@ -98,7 +111,9 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.equal((page.match(/class="wf-spot"/g)||[]).length,3);
       assert.equal((page.match(/class="setup-gif"/g)||[]).length,3);
       for(const scene of ['download','chat','notes'])assert(page.includes('data-scene="../../assets/setup/'+scene+'"'));
-      assert(page.includes('data-project="../../assets/setup/project"'));
+      assert.doesNotMatch(page,/github\.com|assets\/setup\/[^"]+\.gif/i);
+      assert.equal((page.match(/data-app-name=/g)||[]).length,4);
+      for(const attr of ['data-get-one','data-get-all','data-plugin-file','data-get-copy'])assert(page.includes(attr));
       assert.doesNotMatch(journey,/<script|<foreignObject|undefined|NaN/);
       assert(page.includes('data-workflow-agent'));
       assert(page.includes('What to bring'));
@@ -109,12 +124,12 @@ test('landing builds include complete standalone instructions and valid capabili
       const gif=await readFile(join(destination,'assets/capability-demos',item.slug+'.gif'));
       assert.equal(gif.toString('ascii',0,6),'GIF89a');
       for(const match of page.matchAll(/(?:href|src|data-gif|data-poster)="([^"#]+)"/g)){
-        if(!match[1].startsWith('https://'))await stat(resolve(destination,'capabilities',item.slug,match[1].split(/[?#]/)[0]));
+        if(isLocalAsset(match))await stat(resolve(destination,'capabilities',item.slug,match[1].split(/[?#]/)[0]));
       }
       await assert.rejects(stat(join(destination,'downloads',item.slug+'.md')),error=>error.code==='ENOENT','Workflow files must be served by the verified account service.');
     }
     for(const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)){
-      if(!match[1].startsWith('https://'))await stat(join(destination,match[1].split(/[?#]/)[0]));
+      if(isLocalAsset(match))await stat(join(destination,match[1].split(/[?#]/)[0]));
     }
     await buildLanding(destination,{hosted:true});
     assert(!(await readFile(join(destination,'index.html'),'utf8')).includes('href="workspace.html'));

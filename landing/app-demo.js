@@ -11,9 +11,9 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false,
     timer,
-    phase = reduced.matches ? 2 : 0,
-    mode = reduced.matches ? 'finished' : 'auto';
-  const durations = [3200, 3900];
+    phase = 2,
+    mode = 'finished';
+  const durations = [9000, 12000];
   let remaining = durations[0],
     started = 0;
 
@@ -47,7 +47,7 @@
   function render(selected) {
     root.dataset.phase = String(phase);
     root.dataset.mode = mode;
-    lines.forEach((line, i) => (line.hidden = i !== phase + selected));
+    lines.forEach((line, i) => (line.hidden = i !== 0 && i !== phase + selected));
     one('[data-sample]').hidden = phase !== 0;
     views.forEach((view, i) => (view.hidden = phase === 0 || i !== selected));
     choices.forEach((button, i) => {
@@ -63,7 +63,8 @@
     sync();
   }
 
-  function choose(index) {
+  function choose(index,manual=true) {
+    if(manual)try{window.lazoAnalytics?.trackEvent?.('example_changed',{product:'power-chords'});}catch{}
     stop();
     mode = 'manual';
     phase = 2;
@@ -85,7 +86,7 @@
   one('.sd-actions').hidden = false;
   one('.sd-playback').hidden = false;
   reduced.addEventListener?.('change', (event) => {
-    if (event.matches && phase !== 2) choose(0);
+    if (event.matches && phase !== 2) choose(0,false);
   });
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) {

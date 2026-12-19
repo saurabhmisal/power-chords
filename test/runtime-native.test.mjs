@@ -2,11 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {mkdtemp,rm,readFile} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
+import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {native} from '../src/runtime/native.mjs';
-const root=resolve(import.meta.dirname,'..');
-const configured=existsSync(join(root,'.local/runtime-python/bin/python'));
+import {native,runtimePython} from '../src/runtime/native.mjs';
+const configured=existsSync(runtimePython);
 test('native SQL executes actual aggregates and blocks database writes and file attachment',{skip:!configured},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'pc-sql-'));
  try{const rows=[{partner:'A',revenue:12},{partner:'A',revenue:8},{partner:'B',revenue:5}];const result=await native('sql',{rows,query:'SELECT partner,SUM(revenue) AS total FROM data GROUP BY partner ORDER BY partner'},dir);assert.deepEqual(result.result.rows,[{partner:'A',total:20},{partner:'B',total:5}]);await assert.rejects(native('sql',{rows,query:'DROP TABLE data'},dir),/not authorized/);await assert.rejects(native('sql',{rows,query:"ATTACH DATABASE '/tmp/pc-unsafe.sqlite' AS external"},dir),/not authorized/);}finally{await rm(dir,{recursive:true,force:true});}

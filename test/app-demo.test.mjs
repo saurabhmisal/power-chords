@@ -86,7 +86,8 @@ function player(reduce = false, count = 2) {
     sample,
     motion,
     document,
-    active: () => lines.findIndex((x) => !x.hidden),
+    active: () => lines.findLastIndex((x) => !x.hidden),
+    taskVisible: () => !lines[0].hidden,
     visible: (on) => observer([{ isIntersecting: on, intersectionRatio: on ? 1 : 0 }]),
     tick(ms) {
       const end = now + ms;
@@ -102,6 +103,13 @@ function player(reduce = false, count = 2) {
 }
 test('scroll, page visibility and pause preserve remaining playback time', () => {
   const p = player();
+  assert.equal(p.active(), 2);
+  assert(p.taskVisible());
+  p.visible(true);
+  p.tick(60000);
+  assert.equal(p.active(), 2);
+  p.visible(false);
+  p.restart.click();
   p.tick(9000);
   assert.equal(p.active(), 0);
   p.visible(true);
@@ -110,7 +118,9 @@ test('scroll, page visibility and pause preserve remaining playback time', () =>
   p.tick(18000);
   assert.equal(p.active(), 0);
   p.toggle.click();
-  p.tick(201);
+  p.tick(5999);
+  assert.equal(p.active(), 0);
+  p.tick(2);
   assert.equal(p.active(), 1);
   p.visible(false);
   p.tick(5000);
@@ -122,13 +132,16 @@ test('scroll, page visibility and pause preserve remaining playback time', () =>
   assert.equal(p.active(), 1);
   p.document.hidden = false;
   p.document.visibilitychange();
-  p.tick(3900);
+  p.tick(11998);
+  assert.equal(p.active(), 1);
+  p.tick(2);
   assert.equal(p.active(), 2);
   assert.equal(p.root.dataset.mode, 'finished');
 });
 test('taking over at any point cancels playback until explicit replay', () => {
   for (const elapsed of [0, 1500, 3400, 7100, 10000]) {
     const p = player(false, 3);
+    p.restart.click();
     p.visible(true);
     p.tick(elapsed);
     p.choices[1].click();
@@ -141,6 +154,7 @@ test('taking over at any point cancels playback until explicit replay', () => {
     assert.equal(p.views[1].hidden, false);
     p.choices[2].click();
     assert.equal(p.active(), 4);
+    assert(p.taskVisible());
     p.restart.click();
     assert.equal(p.active(), 0);
     assert(!p.sample.hidden);
@@ -157,7 +171,7 @@ test('reduced motion starts on a still example and preserves manual results', ()
   p.motion.change({ matches: true });
   assert.equal(p.active(), 3);
   p.restart.click();
-  p.tick(3300);
+  p.tick(9001);
   assert.equal(p.active(), 1);
   p.motion.change({ matches: true });
   assert.equal(p.active(), 2);

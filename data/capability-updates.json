@@ -2,6 +2,272 @@
   "schema_version": 1,
   "weeks": [
     {
+      "date": "2026-12-18",
+      "comparison": "Compared with the 15 December skill pages.",
+      "capabilities": [
+        {
+          "id": "01",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "02",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "03",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "04",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "05",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "06",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "07",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "08",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "09",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "10",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "11",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "12",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "13",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "14",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "15",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "16",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "17",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "18",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "19",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "20",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "21",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "22",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "23",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "24",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "25",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "26",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "27",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "28",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "29",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "30",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "31",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "32",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "33",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "34",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "35",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "36",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "37",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "38",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "39",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "40",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "41",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "42",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "43",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "44",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "45",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "46",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "47",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "48",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "49",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "50",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "51",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        },
+        {
+          "id": "52",
+          "kind": "workflow",
+          "summary": "Choose your app, download one skill or all 52, and read the example at your own pace."
+        }
+      ]
+    },
+    {
       "date": "2026-11-07",
       "comparison": "Compared with the previous published version.",
       "baseline_commit": "5d636f55acf5968ea8cbb282f5501bfec6620856",
@@ -14,7 +280,7 @@
         {
           "id": "02",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "03",
@@ -29,7 +295,7 @@
         {
           "id": "05",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "06",
@@ -39,12 +305,12 @@
         {
           "id": "07",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "08",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "09",
@@ -69,7 +335,7 @@
         {
           "id": "13",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "14",
@@ -94,7 +360,7 @@
         {
           "id": "18",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "19",
@@ -119,12 +385,12 @@
         {
           "id": "23",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "24",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "25",
@@ -159,7 +425,7 @@
         {
           "id": "31",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "32",
@@ -169,7 +435,7 @@
         {
           "id": "33",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "34",
@@ -179,17 +445,17 @@
         {
           "id": "35",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "36",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "37",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "38",
@@ -254,7 +520,7 @@
         {
           "id": "50",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No changes to this skill\u2019s instructions or workflow."
+          "summary": "Reviewed this week. No changes to this skill’s instructions or workflow."
         },
         {
           "id": "51",
@@ -281,7 +547,7 @@
         {
           "id": "02",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "03",
@@ -301,12 +567,12 @@
         {
           "id": "06",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "07",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "08",
@@ -336,7 +602,7 @@
         {
           "id": "13",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "14",
@@ -436,7 +702,7 @@
         {
           "id": "33",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "34",
@@ -446,12 +712,12 @@
         {
           "id": "35",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "36",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "37",
@@ -521,7 +787,7 @@
         {
           "id": "50",
           "kind": "unchanged",
-          "summary": "Reviewed this week. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed this week. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "51",
@@ -543,27 +809,27 @@
         {
           "id": "01",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "02",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "03",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "04",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "05",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "06",
@@ -573,7 +839,7 @@
         {
           "id": "07",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "08",
@@ -583,27 +849,27 @@
         {
           "id": "09",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "10",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "11",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "12",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "13",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "14",
@@ -628,7 +894,7 @@
         {
           "id": "18",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "19",
@@ -653,7 +919,7 @@
         {
           "id": "23",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "24",
@@ -688,12 +954,12 @@
         {
           "id": "30",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "31",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "32",
@@ -703,27 +969,27 @@
         {
           "id": "33",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "34",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "35",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "36",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "37",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "38",
@@ -783,22 +1049,22 @@
         {
           "id": "49",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "50",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "51",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         },
         {
           "id": "52",
           "kind": "unchanged",
-          "summary": "Reviewed current source references and duplicate instructions. No change to this skill\u2019s workflow or operating guidance."
+          "summary": "Reviewed current source references and duplicate instructions. No change to this skill’s workflow or operating guidance."
         }
       ]
     },
@@ -810,27 +1076,27 @@
         {
           "id": "01",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "02",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "03",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "04",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "05",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "06",
@@ -845,227 +1111,227 @@
         {
           "id": "08",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "09",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "10",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "11",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "12",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "13",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "14",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "15",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "16",
           "kind": "guidance",
-          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task’s message file. Publishing still requires approval."
         },
         {
           "id": "17",
           "kind": "guidance",
-          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task’s message file. Publishing still requires approval."
         },
         {
           "id": "18",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "19",
           "kind": "guidance",
-          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task’s message file. Publishing still requires approval."
         },
         {
           "id": "20",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "21",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "22",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "23",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "24",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "25",
           "kind": "guidance",
-          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task’s message file. Publishing still requires approval."
         },
         {
           "id": "26",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "27",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "28",
           "kind": "guidance",
-          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task\u2019s message file. Publishing still requires approval."
+          "summary": "Instructions now protect unrelated staged work and pass commit messages literally without sharing another task’s message file. Publishing still requires approval."
         },
         {
           "id": "29",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "30",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "31",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "32",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "33",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "34",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "35",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "36",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "37",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "38",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "39",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "40",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "41",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "42",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "43",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "44",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "45",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "46",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "47",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "48",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "49",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "50",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "51",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         },
         {
           "id": "52",
           "kind": "unchanged",
-          "summary": "Reviewed source references and duplicate instructions. No change to this capability\u2019s workflow or operating guidance."
+          "summary": "Reviewed source references and duplicate instructions. No change to this capability’s workflow or operating guidance."
         }
       ]
     }

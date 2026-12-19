@@ -33,7 +33,7 @@ const contexts={
  '30':'Dataset contains partner, revenue and cost. Aggregate revenue and cost by partner and calculate contribution. Use the supplied rows, execute SQL and return the reproducible query and results.',
  '31':'Create a readable revenue dashboard from the actual supplied rows. Show the chart, source records, definitions and data limitations. Table filtering should work in the resulting HTML.',
  '32':'Analyze the supplied funnel stages, compute conversion and drop-off, and identify the largest loss. These synthetic counts are a fixture, not real conversion measurements.',
- '33':'Execute the supplied evaluation cases against the current Codex connection. Score the literal expectedIncludes criteria and explain why this small fixture is not a broad quality benchmark.',
+ '33':'Execute the supplied evaluation cases against the current Codex connection. Score the exact answer criteria and explain why this small fixture is not a broad quality benchmark.',
  '34':'Fit a simple trend to the supplied monthly revenue. Calculate the next observation and transparent low/base/high scenarios. Do not characterize scenario assumptions as confidence intervals.',
  '35':'Create an invoice from the supplied line items and operator-provided tax rate. Exercise draft → issued → paid. Do not charge a payment method or determine jurisdictional tax compliance.',
  '36':'Calculate contribution and contribution margin from the supplied revenue and cost rows. Explain assumptions and identify which additional inputs are needed for CAC or LTV.',
@@ -69,7 +69,7 @@ export async function exampleFor(id,{origin='http://127.0.0.1:4333',includeFiles
  if(id==='28')body.inputs={chain:[{capabilityId:'30',task:'Aggregate revenue by partner from these rows.',inputs:{rows:revenue,query:'SELECT partner,SUM(revenue) AS revenue FROM data GROUP BY partner ORDER BY partner'}},{capabilityId:'31',task:'Build a dashboard of the actual aggregated revenue by partner.'}]};
  if(['30','31','34','36'].includes(id))body.inputs={rows:revenue,value_column:'revenue',...(id==='30'?{query:'SELECT partner,SUM(revenue) AS revenue,SUM(cost) AS cost,SUM(revenue-cost) AS contribution FROM data GROUP BY partner ORDER BY partner'}:{})};
  if(id==='32')body.inputs={rows:[{stage:'Visit',count:1000},{stage:'Signup',count:250},{stage:'API setup',count:75},{stage:'Activated',count:60}],value_column:'count'};
- if(id==='33')body.inputs={cases:[{prompt:'What is two plus two? Answer with the numeral only.',expectedIncludes:'4'},{prompt:'Complete the phrase: least privilege means granting only the minimum ____ needed. Use the word permissions.',expectedIncludes:'permissions'}]};
+ if(id==='33')body.inputs={cases:[{prompt:'What is two plus two? Answer with the numeral only.',expectedEquals:'4'},{prompt:'Complete the phrase: least privilege means granting only the minimum ____ needed. Answer with only the single missing plural word.',expectedEquals:'permissions'}]};
  if(id==='35')body.inputs={number:'PC-204',customer:'Synthetic Example Company',currency:'USD',tax_rate:.1,items:[{description:'Pilot setup',quantity:1,unit_price:1000},{description:'Support hours',quantity:2,unit_price:125}],events:['issue','pay']};
  if(id==='37')body.inputs={rows:[{incident:'I-01',status:'Open',owner:'Operations',age_hours:3},{incident:'I-02',status:'Review',owner:'Platform',age_hours:1}]};
  if(id==='40')body.inputs={text:'Power Chords turns customer evidence into a clear product plan. The team will review the prototype on Friday.'};

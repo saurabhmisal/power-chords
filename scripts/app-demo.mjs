@@ -22,7 +22,8 @@ const guide = `<svg class="sd-guide" aria-hidden="true" viewBox="0 0 150 117" wi
 </svg>`;
 
 export function appDemo(c, app, icon) {
-  const { name, task, work, results, choices } = app;
+  const { name, work, results, choices } = app;
+  const task = c.id === '45' ? 'Write an email and a WhatsApp message for my flower shop. Orders by 2 pm arrive today.' : app.task;
   if (app.slug !== c.slug || choices.length !== results.length || choices.length < 2)
     throw Error('Invalid app demo for ' + c.id);
   const labels = ['The task', 'In progress', 'The result'];
@@ -31,7 +32,7 @@ export function appDemo(c, app, icon) {
       <div class="sd-kicker">${symbol('play')} Interactive demo</div>
       <div class="sd-profile">${guide}<div><strong>Power Chords</strong><span>Workflow agent</span></div></div>
       <div class="sd-script" aria-live="polite" aria-atomic="true">
-        ${[task, work, ...results].map((text, i) => `<div data-line="${i}" ${i === 2 ? '' : 'hidden'}><span>${labels[Math.min(2, i)]}</span><p>${escape(text)}</p></div>`).join('')}
+        ${[task, work, ...results].map((text, i) => `<div data-line="${i}" ${i === 2 || i === 0 ? '' : 'hidden'}><span>${labels[Math.min(2, i)]}</span><p>${escape(text)}</p></div>`).join('')}
       </div>
       <div class="sd-playback" hidden>
         <div class="sd-progress" aria-hidden="true"><i></i><i></i><i></i></div>

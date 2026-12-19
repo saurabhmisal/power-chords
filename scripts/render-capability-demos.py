@@ -114,7 +114,7 @@ for c in json.loads((ROOT/"data/capability-guides.json").read_text())["capabilit
     frames=[frame(c,i) for i in range(len(c["steps"])+2)]
     palette=frames[1].quantize(colors=128)
     frames=[im.quantize(palette=palette,dither=Image.Dither.NONE) for im in frames]
-    frames[0].save(OUT/(name+".gif"),save_all=True,append_images=frames[1:],duration=3200,loop=0,disposal=1,optimize=True)
+    frames[0].save(OUT/(name+".gif"),save_all=True,append_images=frames[1:],duration=9000,loop=0,disposal=1,optimize=True)
     payload=[c["name"],c["family"],c["inputs"],c["steps"],c["outputs"],c["example"]]
     manifest[name]=hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
 (OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")

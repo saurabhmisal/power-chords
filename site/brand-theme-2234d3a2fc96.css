@@ -77,7 +77,7 @@ body .hash { overflow-wrap:anywhere; }
  #pc-site .pc-nav { gap:12px; flex-wrap:wrap; padding-block:16px; }
  #pc-site .pc-nav nav { order:3; width:100%; justify-content:space-between; margin:0; font-size:15px; }
  #pc-site .pc-nav nav a:last-child { display:initial; }
- #pc-site .pc-github { margin-left:auto; }
+ #pc-site .pc-setup-cta { margin-left:auto; }
  #pc-site .pc-grid { grid-template-columns:1fr; }
  #pc-site .pc-library-filters { grid-template-columns:1fr; }
  #pc-site :is(h1,.pc-title) { font-size:clamp(38px,8vw,56px); }
@@ -205,7 +205,7 @@ html[data-brand=zero] .brand,.simple-site .simple-footer .footer-brand {
   font:700 26px/1.08 var(--brand-display); text-transform:uppercase; letter-spacing:-.025em;
 }
 html body>header .brand>span {color:inherit}
-.simple-site .simple-nav a,html .header nav a,#pc-site .pc-nav nav a,#pc-site .pc-nav .pc-github,
+.simple-site .simple-nav a,html .header nav a,#pc-site .pc-nav nav a,#pc-site .pc-nav .pc-setup-cta,
 html[data-brand=account] body>header>a:last-child {
   color:var(--ink); font:550 14px/1.45 var(--brand-mono); text-decoration:none;
 }
@@ -337,8 +337,8 @@ html[data-brand=pencil] .feature-grid dt {font-size:18px;letter-spacing:-.03em}
 html[data-brand=pencil] :is(.feature-grid dd,.development-status,.section-heading p,.preview-bottom p) {font-size:15px}
 /* Power Chords and generated workflows */
 #pc-site .pc-intro.pc-wrap {padding-bottom:clamp(44px,5vw,72px); border-bottom:1px solid var(--rule)}
-#pc-site .pc-nav .pc-github {font-weight:600;background:transparent;padding:10px 16px;border:1px solid var(--rule);border-radius:6px}
-#pc-site .pc-nav .pc-github:hover {background:var(--ink);color:var(--paper)}
+#pc-site .pc-nav .pc-setup-cta {font-weight:600;background:transparent;padding:10px 16px;border:1px solid var(--rule);border-radius:6px}
+#pc-site .pc-nav .pc-setup-cta:hover {background:var(--ink);color:var(--paper)}
 #pc-site .pc-grid .capability-card {border:1px solid var(--rule);border-radius:8px;box-shadow:none;background:transparent;padding:24px}
 #pc-site .pc-grid .capability-card h3,#pc-site .pc-how-grid h3 {font:650 20px/1.3 var(--brand-mono);letter-spacing:-.04em}
 #pc-site .pc-grid .capability-card p {font-size:15px}
@@ -403,7 +403,7 @@ html[data-brand=zero] aside a:hover {background:var(--brand-tint)}
   .simple-site.simple-site .nav-brand,html body>header .brand,#pc-site .pc-nav .pc-brand {font-size:22px;gap:8px}
   #pc-site .pc-nav {flex-wrap:wrap;gap:8px 16px}
   #pc-site .pc-nav nav {display:flex;order:3;gap:8px;width:100%;justify-content:space-between;margin-left:0}
-  #pc-site .pc-nav .pc-github {margin-left:auto;font-size:13px;padding:9px 13px}
+  #pc-site .pc-nav .pc-setup-cta {margin-left:auto;font-size:13px;padding:9px 13px}
   html .simple-site .simple-nav .button,html[data-brand=pencil] body .header-cta {padding:10px 14px;min-height:42px;font-size:13px}
   html[data-brand=pencil] .hero-workspace {margin:32px auto 38px;padding:6px}
   #pc-site .pc-intro.pc-wrap {padding-bottom:36px}
@@ -430,7 +430,7 @@ html[data-brand=power-chords] body:not(#pc-site) :is(.panel,.card,.box,.block) {
 @media(max-width:740px) {
   body#pc-site header.pc-nav.pc-wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:10px 0 4px}
   body#pc-site header.pc-nav .pc-brand {grid-column:1;grid-row:1;justify-self:start}
-  body#pc-site header.pc-nav .pc-github {grid-column:2;grid-row:1;min-height:40px;padding:8px 12px}
+  body#pc-site header.pc-nav .pc-setup-cta {grid-column:2;grid-row:1;min-height:40px;padding:8px 12px}
   body#pc-site header.pc-nav nav {grid-column:1/-1;grid-row:2;display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap}
   body#pc-site header.pc-nav nav a {white-space:nowrap;min-height:42px}
   .simple-site.simple-site .hero .home-tools-links {grid-template-columns:1fr}
@@ -438,7 +438,7 @@ html[data-brand=power-chords] body:not(#pc-site) :is(.panel,.card,.box,.block) {
 @media(max-width:390px) {
   body#pc-site header.pc-nav nav a {font-size:12px}
   body#pc-site header.pc-nav .pc-brand {font-size:19px;gap:6px}
-  body#pc-site header.pc-nav .pc-github {font-size:12px;padding-inline:9px}
+  body#pc-site header.pc-nav .pc-setup-cta {font-size:12px;padding-inline:9px}
   .simple-site.simple-site .hero .hero-product-note {font-size:11.5px;column-gap:10px}
   .simple-site.simple-site .hero .simple-launch {letter-spacing:-.025em}
   .simple-site .simple-launch::before,.simple-site .simple-launch::after {width:20px}
@@ -487,3 +487,6 @@ html[data-brand=account] body :is(.selected-workflow-note,.selected-workflow,.de
 html[data-brand=account] .selected-workflow-note {overflow-wrap:anywhere}
 html[data-brand=account] .selected-workflow>img {filter:grayscale(1) contrast(1.28)}
 html[data-brand=account] .dev-banner {font:500 13px/1.6 var(--brand-mono);border-radius:5px}
+
+/* Use the same charcoal and orange mark as the favicon. */
+#pc-site .pc-brand-icon, .simple-site .home-tool-link img[src*="power-chords-loop-pc"] {filter:none}

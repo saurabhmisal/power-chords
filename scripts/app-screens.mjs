@@ -232,7 +232,7 @@ const scenes = {
         ? rows(
             ['messages-square', '“I only have a mat.”', 'P1'],
             ['messages-square', '“No weights here.”', 'P3'],
-            ['messages-square', '“I travel light.”', 'P6'],
+            ['messages-square', '“No gear at home.”', 'P6'],
           ) + note('What could you use at home?')
         : bars(
             [
@@ -619,7 +619,7 @@ const scenes = {
   33: (v) =>
     screen(
       'Returns · Reply check',
-      quote('Policy `3', 'Refunds take 3 to 5 days.') +
+      quote('Section 3', 'Refunds take 3 to 5 days.') +
         rows(
           [v ? 'circle-help' : 'check', 'A · 3 to 5 days', v ? 'Add citation' : 'Accurate', true],
           ['bug', 'B · Instant', 'Unsupported'],
@@ -749,12 +749,12 @@ const scenes = {
     screen(
       'Same-day flowers · Draft',
       group('snippet', [
-        row(v ? 'messages-square' : 'send', v ? 'Phone alert' : 'Email draft', 'BloomPost'),
-        `<strong>${v ? 'Flowers today? Order by 2 pm.' : 'A bouquet on their doorstep today'}</strong>`,
+        row(v ? 'messages-square' : 'send', v ? 'WhatsApp' : 'Email draft', 'BloomPost'),
+        `<strong>${v ? 'Fresh bouquets today. Reply by 2 pm to order.' : 'A bouquet on their doorstep today'}</strong>`,
         note(
           v
             ? 'Same-day delivery'
-            : 'Pick a bouquet by 2 pm and add a gift note. We’ll deliver it locally this evening.',
+            : 'Reply by 2 pm to order fresh flowers for delivery today.',
         ),
       ]) + note('Offer · Same-day delivery · 2 pm cutoff'),
     ),

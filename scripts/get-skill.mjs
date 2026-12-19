@@ -1,0 +1,61 @@
+import {accountOrigin,symbol,workflowDownload} from './workflow-experience.mjs';
+const providers = ['ChatGPT','Claude','Codex','Gemini'];
+// Values are supplied only after a directory review and a signed-in acceptance check.
+export function directoryLinks(env=process.env){
+  const origins={chatgpt:['chatgpt.com'],codex:['chatgpt.com','openai.com'],claude:['claude.ai','claude.com'],gemini:['gemini.google.com']};
+  const links=[];
+  for(const display of providers){
+    const name=display.toLowerCase(), value=env['LAZO_'+name.toUpperCase()+'_LISTING'];
+    if(!value)continue;
+    const url=new URL(value);
+    if(url.protocol!=='https:'||!origins[name].includes(url.hostname)||url.port||url.username||url.password||url.search||url.hash||!/^\/[\w./-]+$/.test(url.pathname))throw Error('Invalid '+display+' listing.');
+    links.push(`<a class="pc-button" data-listing="${name}" hidden href="${url.href}" rel="noreferrer">Open in ${display}</a>`);
+  }
+  return links.join('');
+}
+export function support(){
+  const links=[];
+  const discord=process.env.LAZO_DISCORD_URL, mail=process.env.LAZO_SUPPORT_EMAIL;
+  if(discord){
+    if(!/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[\w-]+$/.test(discord))throw Error('Invalid Discord invite');
+    links.push(`<a data-help="discord" href="https://lazo.tools/discord/">Join Lazo on Discord</a>`);
+  }
+  if(mail){
+    if(!/^[a-z0-9._+-]+@lazo\.tools$/i.test(mail))throw Error('Invalid support address');
+    links.push(`<a data-help="email" href="mailto:${mail}">Email support</a>`);
+  }
+  return links.join(' ')||'<a href="https://lazo.tools/discord/">Account and setup help</a>';
+}
+export function getSkill(origin,slug='prd-and-specification-writing'){
+  const host=accountOrigin(origin);
+  const single=workflowDownload(slug,host).replaceAll('&','&amp;');
+  const bundle=host+'/signup?product=power-chords&amp;format=all';
+  return `<div class="pc-get" data-get-skill="${slug}" data-account-origin="${host}">
+  <h3>Choose your app</h3>
+  <div class="get-apps" data-workflow-agent role="group" aria-label="Choose your app">${providers.map((name,i)=>`<button type="button" data-app-name="${name.toLowerCase()}" aria-pressed="${!i}">${name}</button>`).join('')}</div>
+  <div class="get-main">
+    <div class="get-actions">
+      ${directoryLinks()}<a class="pc-button pc-primary" data-get-one data-analytics-cta="download" href="${single}">${symbol('download')} <span>Download this skill</span></a>
+      <a class="get-bundle" data-get-all data-analytics-cta="download" href="${bundle}">All 52 skills (ZIP)</a>
+      <small>Free with your Lazo account. Verify your email on your first visit.</small>
+    </div>
+    <div class="get-notes" aria-live="polite">
+      <p data-guide>Attach the file in a new ChatGPT chat. Paste your notes and describe the result you want.</p>
+      <p data-save>If your workspace supports Skills, use Skills → Add → Upload from your computer.</p>
+    </div>
+  </div>
+  <details class="get-extra" data-plugin hidden><summary>Get the plugin</summary><p data-plugin-help></p>
+    <a data-plugin-file data-analytics-cta="download" href="${bundle}">Download plugin ZIP</a></details>
+  <details class="get-extra"><summary>${symbol('square-terminal')} Terminal guide</summary>
+    <p>Download all 52 skills above. Unzip the file and open a terminal inside Power-Chords. Use Node.js 24.</p>
+    <div class="terminal-fields"><label>App<select data-cli><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="gemini">Gemini CLI</option><option value="antigravity">Antigravity</option><option value="cursor">Cursor</option></select></label>
+    <label>Install<select data-scope><option value="one">This skill</option><option value="all">All 52 skills</option></select></label></div>
+    <p>Replace ../my-project with your project folder.</p>
+    <p data-gemini-trust hidden>Gemini CLI skips skills in untrusted folders. Open a project you trust and run gemini skills list --all.</p>
+    <pre class="pc-terminal" data-workflow-command>node install.mjs install ${slug} --agent codex --project ../my-project</pre>
+    <button type="button" class="pc-button" data-get-copy aria-live="polite">Copy command</button>
+    <p>Open a new session and check the skill list. To check the files, change the second “install” to “verify”. Use “remove” to uninstall.</p>
+  </details>
+  <details class="get-extra"><summary>Setup help</summary><p>If your app blocks uploads, open the Markdown file and paste the instructions in your chat. Add only files you have permission to share.</p>${support()}</details>
+  </div>`;
+}
