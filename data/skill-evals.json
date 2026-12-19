@@ -1,0 +1,886 @@
+{
+  "01": {
+    "slug": "customer-problem-discovery",
+    "checks": [
+      "Trace each pain point to a user, a task and an observed obstacle.",
+      "Check that the priority reflects distinct users and consequences, with untested causes kept separate."
+    ],
+    "cases": [
+      {
+        "input": "In three editor interviews, A and B retyped captions after saving a draft. C saved without trouble.",
+        "expected": "The brief identifies caption rework for two of three editors and treats the cause as unknown."
+      },
+      {
+        "input": "One editor submitted the same complaint through chat, email and a survey.",
+        "expected": "The evidence counts one affected editor. The brief leaves overall prevalence unknown."
+      }
+    ]
+  },
+  "02": {
+    "slug": "market-landscape-analysis",
+    "checks": [
+      "Recalculate each estimate using the same geography, time period and price unit.",
+      "Trace the reachable share and adoption range to sources or clearly labeled assumptions."
+    ],
+    "cases": [
+      {
+        "input": "Model 1,000 studios at $120 per year. We can serve 400. Assume 5%, 10% or 15% of those adopt.",
+        "expected": "Annual TAM is $120,000 and SAM is $48,000. The three SOM estimates are $2,400, $4,800 and $7,200."
+      },
+      {
+        "input": "Two directories list 300 and 200 distinct studios in one city. Overlap between lists is unknown.",
+        "expected": "The lists cover 300 to 500 distinct studios. The estimate flags the need to match records."
+      }
+    ]
+  },
+  "03": {
+    "slug": "competitive-product-teardown",
+    "checks": [
+      "Match every comparison to the same customer task, product tier and evidence date.",
+      "Label each capability as observed, advertised or unknown and retain its source."
+    ],
+    "cases": [
+      {
+        "input": "Compare CSV export on the free tier. A’s help page promises CSV. A test of B downloaded a valid CSV file.",
+        "expected": "The matrix records A as advertised and B as tested. Each cell identifies its evidence."
+      },
+      {
+        "input": "A’s archived 2023 guide lists a $12 plan. Its current overview omits pricing and exports.",
+        "expected": "The matrix marks both current price and export support unknown. The $12 figure stays dated to 2023."
+      }
+    ]
+  },
+  "04": {
+    "slug": "account-and-stakeholder-intelligence",
+    "checks": [
+      "Tie each decision role to a named meeting or record and preserve any uncertainty.",
+      "Match commitments to their stated owners and due dates. Leave missing details open."
+    ],
+    "cases": [
+      {
+        "input": "Pilot notes say Inez approves the rollout and Dev will deliver the test plan by 5 May.",
+        "expected": "The map names Inez as approver. The open item assigns the test plan to Dev with a 5 May deadline."
+      },
+      {
+        "input": "The attendee list names Mo as director. Nobody recorded a decision or follow-up owner.",
+        "expected": "The brief reports Mo’s title and leaves approval authority and ownership unconfirmed."
+      }
+    ]
+  },
+  "05": {
+    "slug": "evidence-triangulation-and-opportunity-mapping",
+    "checks": [
+      "Follow each proposed opportunity back to its source and customer task.",
+      "Check for duplicate reports and conflicting evidence before accepting the confidence rating."
+    ],
+    "cases": [
+      {
+        "input": "Ticket T7 reports a hidden submit button. In session S4 another user scrolls past it twice.",
+        "expected": "Both T7 and S4 support a finding about the visibility of Submit. The map includes a way to test whether visibility improves."
+      },
+      {
+        "input": "An interview blames slow uploads. The same session log shows a one-second upload and a 40-second preview wait.",
+        "expected": "The map preserves the user’s perception, identifies the preview delay and keeps the cause of that delay open."
+      }
+    ]
+  },
+  "06": {
+    "slug": "multi-format-document-ingestion",
+    "checks": [
+      "Reconcile the index with the supplied files, pages and sheets, including anything skipped.",
+      "Use a sample source reference to locate the original passage or cell and verify its version."
+    ],
+    "cases": [
+      {
+        "input": "The supplied extracts are guide.pdf page 2, “Spring intake”, and roster.xlsx sheet Spring cell B4, “18 seats”.",
+        "expected": "The index includes both files. The source map points the intake label to page 2 and the seat count to Spring!B4."
+      },
+      {
+        "input": "notes.txt contains “Room B”. The only other file, map.pdf, is locked and has no readable extract.",
+        "expected": "Both files appear in the index. Only notes.txt supplies a room, and map.pdf is marked unreadable."
+      }
+    ]
+  },
+  "07": {
+    "slug": "ocr-and-structured-extraction",
+    "checks": [
+      "Compare extracted values with the original image, including leading zeros and punctuation.",
+      "Check field types against the schema and route uncertain characters to manual review."
+    ],
+    "cases": [
+      {
+        "input": "Read a test image of a label that says “Bin 007, quantity 12”. Return a string for bin and an integer for quantity.",
+        "expected": "The JSON preserves bin as “007” and returns quantity as the number 12."
+      },
+      {
+        "input": "A bin label reads “A” followed by a smudged character that could be zero or the letter O.",
+        "expected": "The report flags the bin for review and leaves the full identifier unconfirmed."
+      }
+    ]
+  },
+  "08": {
+    "slug": "knowledge-graph-construction",
+    "checks": [
+      "Compare entity identifiers before merging nodes that share a name.",
+      "Trace each directed relationship to a passage and label any inferred link."
+    ],
+    "cases": [
+      {
+        "input": "Document D1 says team T2 owns project P7. D2 repeats that claim using the same IDs.",
+        "expected": "The graph has two nodes and one ownership link from T2 to P7 with both D1 and D2 as evidence."
+      },
+      {
+        "input": "The directory lists two projects called Orchard with IDs P7 and P8. A note says “Orchard uses Atlas”.",
+        "expected": "P7 and P8 remain distinct. Neither receives a confirmed link to Atlas until the note is disambiguated."
+      }
+    ]
+  },
+  "09": {
+    "slug": "semantic-and-context-aware-retrieval",
+    "checks": [
+      "Check that the search scope excludes restricted material before ranking passages.",
+      "Open each citation and verify that the passage supports the answer for the requested date."
+    ],
+    "cases": [
+      {
+        "input": "Find the current upload limit. Approved guide v2 section 4 says 20 MB and supersedes v1, which says 10 MB.",
+        "expected": "The answer gives 20 MB, cites v2 section 4 and identifies v1 as superseded."
+      },
+      {
+        "input": "Find this month’s upload limit. The only permitted guide is a year old and the new memo is restricted.",
+        "expected": "The result reports a freshness gap, excludes the memo and leaves the current answer unresolved."
+      }
+    ]
+  },
+  "10": {
+    "slug": "prd-and-specification-writing",
+    "checks": [
+      "Connect each requirement to a user problem and an observable acceptance test.",
+      "Verify the metric denominator, time window and baseline. Separate targets from measured results."
+    ],
+    "cases": [
+      {
+        "input": "Last week 30 of 100 new editors saved a first draft within a day. Add autosave after five seconds of inactivity.",
+        "expected": "The PRD records a 30% baseline, defines the one-day window and tests that an idle draft saves after five seconds."
+      },
+      {
+        "input": "A draft proposes a 50% activation target. No baseline or stakeholder sign-off is available.",
+        "expected": "The PRD labels 50% as proposed and lists the missing baseline and approval as open items."
+      }
+    ]
+  },
+  "11": {
+    "slug": "end-to-end-journey-and-workflow-mapping",
+    "checks": [
+      "Follow a real session from entry to its last observed state across user and service lanes.",
+      "Check each failed handoff for a recovery path, an owner and a measurable signal."
+    ],
+    "cases": [
+      {
+        "input": "In session J1 a user requests a reset, the service sends a link, the user opens it and the service confirms success.",
+        "expected": "The map orders all four events in user and service lanes and ends at the confirmed reset."
+      },
+      {
+        "input": "Session J2 ends on “Link expired”. The design notes propose a resend button but no retry was observed.",
+        "expected": "The observed journey ends at expiry. Resend appears only as a proposed recovery path."
+      }
+    ]
+  },
+  "12": {
+    "slug": "outcome-oriented-roadmapping",
+    "checks": [
+      "Match each milestone to a measurable outcome and a decision to continue, revise or stop.",
+      "Check dependencies and team capacity before accepting the proposed order or dates."
+    ],
+    "cases": [
+      {
+        "input": "Increase first-week activation from 40% to 45%. One team has two sprints. Tracking takes one sprint and must precede a one-sprint pilot.",
+        "expected": "The roadmap puts tracking first and the pilot second. It compares pilot activation with the 45% target."
+      },
+      {
+        "input": "A pilot needs two engineers for a month. Only one is available and the suggested June launch has no approval.",
+        "expected": "The roadmap flags the staffing gap and keeps June tentative pending a scope or capacity decision."
+      }
+    ]
+  },
+  "13": {
+    "slug": "opportunity-sizing-and-prioritization",
+    "checks": [
+      "Recompute the ranking from the stated formula, evidence and effort units.",
+      "Vary the least certain estimate and identify when the recommendation changes."
+    ],
+    "cases": [
+      {
+        "input": "Rank by users helped per team-week. A helps 120 users in three weeks. B helps 90 in two. Confidence and risk are equal.",
+        "expected": "B ranks first at 45 users per team-week, ahead of A at 40."
+      },
+      {
+        "input": "Rank by users per week. A helps 120 in three weeks. B helps 90 but may take two or three weeks.",
+        "expected": "B wins at two weeks with 45 versus 40. A wins at three weeks because B falls to 30."
+      }
+    ]
+  },
+  "14": {
+    "slug": "hypothesis-and-experiment-design",
+    "checks": [
+      "Verify that assignment keeps users who influence each other in the same group.",
+      "Match exposure events to the primary metric, guardrail thresholds and stopping rule."
+    ],
+    "cases": [
+      {
+        "input": "Test a welcome checklist against the current screen. Assign new teams equally. Track first-week activation and pause if errors exceed 2%. The error rate reaches 2.1%.",
+        "expected": "The plan assigns whole teams 50/50, logs checklist exposure, measures seven-day activation and pauses at a 2.1% error rate."
+      },
+      {
+        "input": "A team shares one checklist. A proposed test assigns teammates to different variants.",
+        "expected": "The design flags contamination and recommends assigning each team as a unit."
+      }
+    ]
+  },
+  "15": {
+    "slug": "api-design-and-integration-planning",
+    "checks": [
+      "Match request fields, response codes and access scopes to the supplied contract.",
+      "Trace a timeout and a rate limit through the retry policy and check for duplicate writes."
+    ],
+    "cases": [
+      {
+        "input": "POST /jobs accepts a title and requires an idempotency key per job. A 202 response contains jobId.",
+        "expected": "The sequence sends the title and key, captures jobId and treats 202 as acceptance with completion still pending."
+      },
+      {
+        "input": "A job submission receives HTTP 429 with Retry-After set to 30 seconds. The API supports idempotency keys. Describe a safe retry.",
+        "expected": "The test expects no retry before 30 seconds and reuses the original job key on retry."
+      }
+    ]
+  },
+  "16": {
+    "slug": "rapid-application-prototyping",
+    "checks": [
+      "Start the prototype from the documented setup and complete the smallest useful task.",
+      "Try an invalid entry and a reload. Compare what persists with the stated storage limits."
+    ],
+    "cases": [
+      {
+        "input": "Build a local HTML task list. Start empty, add “Water herbs” and mark it complete. Keep data in memory only.",
+        "expected": "One completed task appears. Reloading clears it, and the setup notes explain that behavior."
+      },
+      {
+        "input": "A task must have a title. Submit three spaces to an empty list.",
+        "expected": "The prototype shows a validation message, creates zero tasks and leaves the input available for correction."
+      }
+    ]
+  },
+  "17": {
+    "slug": "codebase-navigation-and-explanation",
+    "checks": [
+      "Locate every cited file and symbol in the supplied revision.",
+      "Trace one request through the actual call sites and mark any unresolved dependency."
+    ],
+    "cases": [
+      {
+        "input": "routes.js registers GET /books with listBooks from books.js. In books.js, listBooks returns catalog.all().",
+        "expected": "The walkthrough connects GET /books in routes.js to listBooks in books.js and then to catalog.all()."
+      },
+      {
+        "input": "Only routes.js is supplied. It imports listBooks from a missing books.js. Identify the database used.",
+        "expected": "The trace stops at the import and reports the database as unknown."
+      }
+    ]
+  },
+  "18": {
+    "slug": "system-architecture-and-data-flow-mapping",
+    "checks": [
+      "Label existing and proposed components and distinguish synchronous calls from queued work.",
+      "Recalculate throughput at the slowest step and locate the signal that reveals a growing backlog."
+    ],
+    "cases": [
+      {
+        "input": "A queue receives 60 jobs per second. Each proposed worker processes 20 per second. Size the pool for steady demand with no spare capacity.",
+        "expected": "The design needs at least three workers, shows the queue feeding them and notes that three leave no spare capacity."
+      },
+      {
+        "input": "Two workers each handle 20 jobs per second. An empty queue receives 60 per second for one minute without drops.",
+        "expected": "The design identifies a shortfall of 20 jobs per second and a backlog of 1,200 after one minute."
+      }
+    ]
+  },
+  "19": {
+    "slug": "debugging-testing-and-qa",
+    "checks": [
+      "Repeat the shortest failing sequence and compare the observed state with the expected one.",
+      "Tie each claimed fix to a regression test, the exact revision and an actual run result."
+    ],
+    "cases": [
+      {
+        "input": "A counter starts at 0. One click should add 1. The log shows one click, two increment calls and a final value of 2.",
+        "expected": "The report reproduces the 1 versus 2 mismatch, points to the duplicate calls and proposes a one-click regression test."
+      },
+      {
+        "input": "Two click listeners each increment a counter. A patch removes one. No test runner or execution log is available.",
+        "expected": "The report marks the fix unverified and specifies a rerun that checks one increment per click."
+      }
+    ]
+  },
+  "20": {
+    "slug": "deployment-and-release-readiness",
+    "checks": [
+      "Match test and review evidence to the exact release candidate and named decision owner.",
+      "Walk through the rollout threshold, rollback steps and recovery check before recommending release."
+    ],
+    "cases": [
+      {
+        "input": "Build 8 passed the required checks. Lee owns the decision. Plan a 5% rollout and restore build 7 if errors exceed 1%.",
+        "expected": "The runbook names Lee, starts at 5%, specifies rollback to build 7 above 1% errors and checks recovery."
+      },
+      {
+        "input": "The candidate is build 9. The only required QA report covers build 8. There are no deployment logs.",
+        "expected": "The review holds build 9 for matching QA evidence and leaves deployment status unconfirmed."
+      }
+    ]
+  },
+  "21": {
+    "slug": "wireframing-and-ux-exploration",
+    "checks": [
+      "Compare at least two layouts against the same user task and decision points.",
+      "Follow keyboard focus through the primary action, validation message and recovery step."
+    ],
+    "cases": [
+      {
+        "input": "Sketch two ways for a keyboard user to pick a date and confirm an appointment on a narrow screen.",
+        "expected": "Both sketches show date selection, confirmation and a keyboard path. The comparison identifies a usability tradeoff."
+      },
+      {
+        "input": "The sketch marks unavailable dates only in red. No usability sessions have taken place.",
+        "expected": "The critique adds a non-color cue for unavailable dates and labels the revised design untested."
+      }
+    ]
+  },
+  "22": {
+    "slug": "interactive-prototype-construction",
+    "checks": [
+      "Run each interaction and verify that the next screen reflects the selected state.",
+      "Try invalid input and recovery. Record which transitions worked and which remain simulated."
+    ],
+    "cases": [
+      {
+        "input": "Prototype a two-screen seat picker. Select B4, continue to review and return to edit without losing the selection.",
+        "expected": "Review shows B4. Going back keeps B4 selected and allows a different seat."
+      },
+      {
+        "input": "Only two PNG screens are available. They show a disabled Continue button and a review page.",
+        "expected": "The report identifies a static mockup and leaves button behavior and navigation unverified."
+      }
+    ]
+  },
+  "23": {
+    "slug": "architecture-and-sequence-diagrams",
+    "checks": [
+      "Render the diagram and check actor names, arrow directions and message order against the brief.",
+      "Trace both success and failure across the system boundary and flag any assumed connection."
+    ],
+    "cases": [
+      {
+        "input": "Draw a sequence where a browser requests a title from an API. The API reads a cache and returns the title or a 404 on a miss.",
+        "expected": "The diagram shows browser to API to cache, then distinct title and 404 responses from the API to the browser."
+      },
+      {
+        "input": "The only documented link is client to API. A proposed database is still under review.",
+        "expected": "The current diagram contains only the documented link. Any database connection is explicitly proposed."
+      }
+    ]
+  },
+  "24": {
+    "slug": "technical-illustrations-and-cad-assets",
+    "checks": [
+      "Compare dimensions, units and feature placement against the supplied geometry.",
+      "Reopen the exported asset in a compatible viewer and record any approximations or unverified dimensions."
+    ],
+    "cases": [
+      {
+        "input": "Draw a top-view SVG of an 80 mm by 40 mm rectangular plate with one centered hole 10 mm in diameter.",
+        "expected": "The SVG specifies an 80 by 40 mm plate and places a 5 mm radius hole 40 mm from the left and 20 mm from the top."
+      },
+      {
+        "input": "A centered 12 mm hole must fit entirely inside a 10 mm wide strip.",
+        "expected": "The review flags that the hole would extend 1 mm beyond each side and leaves the design unresolved."
+      }
+    ]
+  },
+  "25": {
+    "slug": "multi-agent-task-decomposition",
+    "checks": [
+      "Trace each dependency to an owner, an expected deliverable and a condition for handoff.",
+      "Compare every agent’s access with the operator’s permissions and reserve a final integration review."
+    ],
+    "cases": [
+      {
+        "input": "Two analysts can independently review notes and metrics. An editor must use both findings to produce one brief.",
+        "expected": "The plan runs the reviews in parallel and starts synthesis only after the editor has both findings."
+      },
+      {
+        "input": "The operator has read-only access to a shared folder. A proposed subtask tells an agent to overwrite the source notes.",
+        "expected": "The plan excludes the overwrite and routes suggested changes to a separate review draft."
+      }
+    ]
+  },
+  "26": {
+    "slug": "task-and-routine-orchestration",
+    "checks": [
+      "Verify the trigger, time zone, owner and disable procedure against the intended cadence.",
+      "Replay a duplicate trigger and check that retries preserve the same run identity and any required approval."
+    ],
+    "cases": [
+      {
+        "input": "Plan one local digest for Kai every Monday at 09:00 Asia/Kolkata. There is no scheduler connection.",
+        "expected": "The plan names Kai, preserves the Monday time and zone, and identifies the routine as unscheduled."
+      },
+      {
+        "input": "The Monday trigger fires twice for the same week. The digest already exists and external delivery has no approval.",
+        "expected": "The retry reuses the existing digest, records the duplicate and leaves external delivery blocked."
+      }
+    ]
+  },
+  "27": {
+    "slug": "browser-and-api-task-automation",
+    "checks": [
+      "Match every browser action or API request to the approved target, method and fields.",
+      "Check where the run pauses for sign-in or write approval and which events appear in the audit log."
+    ],
+    "cases": [
+      {
+        "input": "Plan a read-only export from a test task API. Page one contains tasks A and B and links to page two, which contains C. Export task IDs only.",
+        "expected": "The plan follows the link once, uses only GET requests and checks the export for A, B and C exactly once each."
+      },
+      {
+        "input": "The test site requires a second authentication factor before the export. The session has no approval to continue.",
+        "expected": "The automation stops at sign-in, records the blocked step and leaves the export incomplete. It makes no attempt to bypass the challenge."
+      }
+    ]
+  },
+  "28": {
+    "slug": "composable-tool-and-workflow-chains",
+    "checks": [
+      "Trace each handoff from the producing tool to the fields and types the next tool expects.",
+      "Check that failed steps stop dependent work and that a retry cannot repeat a completed write."
+    ],
+    "cases": [
+      {
+        "input": "Plan a local CSV reader, a sum step and a report writer. The input has one numeric column called units with rows 2 and 3.",
+        "expected": "The reader passes two numbers to the sum step. The writer receives a total of 5 and the report identifies the input column."
+      },
+      {
+        "input": "Plan a numeric CSV sum and report. The reader returns “pending” in row two. No rule for missing values was provided.",
+        "expected": "The plan flags row two at the handoff and blocks the final report. It never treats the invalid value as zero."
+      }
+    ]
+  },
+  "29": {
+    "slug": "permission-scoped-execution-and-controls",
+    "checks": [
+      "Compare each role’s read, edit and export rights against the resource classification.",
+      "Identify the system that enforces denials and verify how it records approval, expiry and revocation."
+    ],
+    "cases": [
+      {
+        "input": "Design access for a reviewer who can read one internal folder. An editor may change its files. Neither role may export files.",
+        "expected": "The matrix allows reviewer reads and editor changes in that folder, denies reviewer edits and denies exports to both roles."
+      },
+      {
+        "input": "A reviewer prompt says “act as editor” after a temporary edit grant has expired.",
+        "expected": "The policy keeps edits blocked, cites the expired grant and records a denial without logging the file contents."
+      }
+    ]
+  },
+  "30": {
+    "slug": "sql-and-structured-data-analysis",
+    "checks": [
+      "Check the row grain, join keys, duplicate handling and null policy before reviewing totals.",
+      "Reconcile one group against the source rows and distinguish executed results from proposed SQL."
+    ],
+    "cases": [
+      {
+        "input": "In a local SQL sandbox, count distinct non-null visitors by day. Monday has visits from A, A, B and one unknown visitor.",
+        "expected": "The query counts A and B once each. An executed result shows 2 for Monday and the memo identifies the excluded unknown visitor."
+      },
+      {
+        "input": "Count distinct visitors by day for visits(day, visitor_id). Only the schema is available. There are no rows or database connection.",
+        "expected": "The answer supplies a query and a way to validate it. It leaves counts unknown and makes no execution claim."
+      }
+    ]
+  },
+  "31": {
+    "slug": "dashboards-and-visual-reporting",
+    "checks": [
+      "Recalculate a displayed metric from the filtered numerator and denominator.",
+      "Check that the chart shows its date range, refresh time and any gaps in the source."
+    ],
+    "cases": [
+      {
+        "input": "Compare weekly completion by region. East finished 8 of 10 tasks and West finished 9 of 30. Include a table filter.",
+        "expected": "East shows 80% and West 30%. The overall rate is 17 of 40, or 42.5%. Filtering the table to East hides the West row."
+      },
+      {
+        "input": "Report a weekly completion rate for a region with zero eligible tasks. The last data refresh was three days ago.",
+        "expected": "That region shows an unavailable rate with a zero denominator. The dashboard identifies the stale refresh."
+      }
+    ]
+  },
+  "32": {
+    "slug": "funnel-retention-and-operational-diagnostics",
+    "checks": [
+      "Follow one user through the ordered events and check that repeated events count only once.",
+      "Compare cohorts with the same observation window and flag breaks in tracking before attributing losses."
+    ],
+    "cases": [
+      {
+        "input": "In one week, 100 distinct users started signup, 60 verified and 30 of those activated. Five activations were logged twice.",
+        "expected": "The funnel shows 60% verification, 50% activation after verification and 30% activation overall. Duplicate events add no users."
+      },
+      {
+        "input": "A cohort joined yesterday. The report requests day-seven retention alongside last month’s mature cohort.",
+        "expected": "The new cohort is marked too recent for day-seven retention and excluded from that comparison. No zero is assigned."
+      }
+    ]
+  },
+  "33": {
+    "slug": "llm-and-agent-evaluation",
+    "checks": [
+      "Check that each case has an observable pass rule and that holdout cases were excluded from tuning.",
+      "Trace every score to a recorded output and review safety failures separately from correctness."
+    ],
+    "cases": [
+      {
+        "input": "Score two saved responses from one model version. The exact answers are “red” and “blue”. The recorded answers are “red” and “green”.",
+        "expected": "Applying the exact-match rule gives one pass out of two. The report identifies the second response as a mismatch and shows both labels."
+      },
+      {
+        "input": "A proposed model revision has a rubric and ten holdout prompts but no recorded responses.",
+        "expected": "The report lists ten unrun cases and leaves the score and change from baseline unreported."
+      }
+    ]
+  },
+  "34": {
+    "slug": "forecasting-and-scenario-modeling",
+    "checks": [
+      "Recalculate the baseline and vary one driver at a time while holding units and time periods constant.",
+      "Check that each decision threshold maps to a scenario and that uncertainty claims have supporting data."
+    ],
+    "cases": [
+      {
+        "input": "Weekly demand was 160, 180 and 200 units. Fit a straight line and test next week’s estimate at ±15% against capacity of 240.",
+        "expected": "The low, base and high cases round to 187, 220 and 253 units. Only the high case exceeds capacity, by 13 units."
+      },
+      {
+        "input": "Only one week of demand is known. Estimate a 95% prediction interval without any variability assumptions.",
+        "expected": "The model explains why the interval cannot be estimated from that observation alone and labels any stress cases as assumptions."
+      }
+    ]
+  },
+  "35": {
+    "slug": "billing-and-invoicing-workflows",
+    "checks": [
+      "Trace a billable event through draft, approval and reconciliation, including the rule for duplicate events.",
+      "Verify that retries preserve the original event reference and that sending requires a separate approval."
+    ],
+    "cases": [
+      {
+        "input": "Model a draft with two hours at 20 units each, a fictional 10% test rate and an empty list of events.",
+        "expected": "The draft shows 40 before tax, 4 in tax and 44 in total. The status remains draft and nothing is issued."
+      },
+      {
+        "input": "Simulate issuing a draft twice in a row. Use one line item and two consecutive “issue” events.",
+        "expected": "The second issue event fails. The workflow identifies the invalid transition and makes no external change."
+      }
+    ]
+  },
+  "36": {
+    "slug": "unit-economics-and-financial-modeling",
+    "checks": [
+      "Check that revenue, direct costs and acquisition costs refer to the same cohort and time period.",
+      "Recalculate contribution per unit and test how a change in direct cost affects the result."
+    ],
+    "cases": [
+      {
+        "input": "A fictional service earns 20 credits per active seat per month and spends 8 credits in direct costs. Test a rise to 10 credits.",
+        "expected": "Monthly contribution falls from 12 to 10 credits per seat. The contribution margin falls from 60% to 50%."
+      },
+      {
+        "input": "Estimate contribution and lifetime value per seat. Revenue is available, but direct costs and retention are missing.",
+        "expected": "The memo identifies both gaps and leaves contribution and lifetime value unknown. It makes no profitability claim."
+      }
+    ]
+  },
+  "37": {
+    "slug": "operational-command-center-design",
+    "checks": [
+      "Match each threshold breach to a named owner, response deadline and escalation path.",
+      "Compare the displayed status with the timestamp of the last observation and separate proposed actions from confirmed events."
+    ],
+    "cases": [
+      {
+        "input": "A test queue has 14 overdue tickets at noon. The rule assigns more than 10 to the duty lead for review within 30 minutes.",
+        "expected": "The action register shows 14 overdue at noon, assigns the duty lead and sets the review deadline at 12:30."
+      },
+      {
+        "input": "The monitor stopped updating yesterday after reporting zero incidents.",
+        "expected": "The display marks the feed as stale, gives the last known reading and assigns a freshness check. Current incident count remains unknown."
+      }
+    ]
+  },
+  "38": {
+    "slug": "time-and-resource-planning",
+    "checks": [
+      "Subtract existing commitments before assigning work to people with the required skills.",
+      "Follow dependencies in order and compare the earliest feasible finish with the deadline."
+    ],
+    "cases": [
+      {
+        "input": "One engineer has six hours on Monday and four on Tuesday. A six-hour build must finish before four hours of review by the same engineer.",
+        "expected": "The plan places the build on Monday and review on Tuesday, uses ten hours and shows no spare capacity."
+      },
+      {
+        "input": "A ten-hour plan requires a six-hour build before four hours of review. The build takes eight hours. The deadline and ten-hour capacity stay fixed.",
+        "expected": "The plan shows a two-hour shortfall, preserves the build-before-review dependency and flags any extra staffing as unconfirmed."
+      }
+    ]
+  },
+  "39": {
+    "slug": "speech-transcription-and-meeting-notes",
+    "checks": [
+      "Compare a timestamped passage with the recording and flag inaudible words or uncertain speakers.",
+      "Trace each decision, owner and deadline to the exact passage that supports it."
+    ],
+    "cases": [
+      {
+        "input": "A consented English test clip has one speaker. At 00:12 they say “We agreed to launch Friday.” At 00:18 they say “Lee will check the copy Thursday.”",
+        "expected": "The transcript preserves both timestamps. The log separates the Friday launch decision from Lee’s Thursday review task."
+      },
+      {
+        "input": "Two voices overlap while assigning a task. The recording gives no reliable name or speaker label.",
+        "expected": "The transcript marks the overlap at its timestamp. The follow-up leaves the owner unassigned."
+      }
+    ]
+  },
+  "40": {
+    "slug": "text-to-speech-and-voice-interfaces",
+    "checks": [
+      "Verify permission for the script and selected voice before generating any audio.",
+      "Listen for the requested pronunciation and compare the exported format and sample rate with the brief."
+    ],
+    "cases": [
+      {
+        "input": "Use the macOS system voice to narrate “Open the A P I guide” in English. Export a WAV file.",
+        "expected": "The WAV opens at 22,050 Hz. Listen for three distinct letters and compare the wording with the script."
+      },
+      {
+        "input": "The brief requests a replica of a person’s voice from a sample with no permission to clone it.",
+        "expected": "The workflow stops before cloning or synthesis and identifies the missing permission. A licensed stock voice is offered as an alternative."
+      }
+    ]
+  },
+  "41": {
+    "slug": "audio-separation-and-editing",
+    "checks": [
+      "Compare each requested stem with the original for timing, bleed and distortion.",
+      "Verify that the exported files open and that the notes list the separation tool and settings used."
+    ],
+    "cases": [
+      {
+        "input": "Use a licensed ten-second mix with vocals in the first half and drums throughout. Separate vocals, drums, bass and other sounds.",
+        "expected": "All four tracks cover the same ten seconds. Check the drum track for vocal spill and the last five seconds of the vocal track for drum leakage."
+      },
+      {
+        "input": "Only the title of a recording is supplied. No source audio or separator is available.",
+        "expected": "The workflow identifies both missing inputs and gives a processing plan without claiming to have exported or heard any stems."
+      }
+    ]
+  },
+  "42": {
+    "slug": "video-demos-and-educational-content",
+    "checks": [
+      "Trace each product claim to approved footage or a clearly labelled illustration.",
+      "Check the cut length, caption timing and asset permissions before considering publication."
+    ],
+    "cases": [
+      {
+        "input": "Plan a 15-second silent tutorial for new users. Three approved five-second clips show opening a list, selecting an item and saving it.",
+        "expected": "The storyboard assigns one caption per clip, in order, at 0, 5 and 10 seconds. The final shot ends at 15 seconds."
+      },
+      {
+        "input": "The storyboard is approved, but the soundtrack has no usage licence and upload permission is absent.",
+        "expected": "The publishing checklist flags the soundtrack for removal or replacement and blocks any upload."
+      }
+    ]
+  },
+  "43": {
+    "slug": "seo-and-discoverability-research",
+    "checks": [
+      "Match each search intent to a specific page and cite the page evidence behind each recommendation.",
+      "Check the date and source of every traffic or ranking claim and define a follow-up measurement."
+    ],
+    "cases": [
+      {
+        "input": "An audit export shows two indexable help pages with identical titles. One covers bike sizing and the other covers brake adjustment.",
+        "expected": "The audit identifies both pages, proposes distinct titles for their two intents and schedules a comparison of search clicks after the change."
+      },
+      {
+        "input": "The only ranking report is six months old. The brief requests today’s position for “bike sizing”.",
+        "expected": "The old result is labelled historical. Today’s position stays unknown until a fresh measurement is available."
+      }
+    ]
+  },
+  "44": {
+    "slug": "launch-and-channel-planning",
+    "checks": [
+      "Link each launch message and channel to a target segment and a measurable outcome.",
+      "Verify who can approve the launch and which metrics trigger a pause or rollback."
+    ],
+    "cases": [
+      {
+        "input": "Plan an in-app beta for teachers. Expansion requires 30 of 50 invitees to activate and zero critical issues. There are 32 activations and no critical issues.",
+        "expected": "The checklist records 64% activation against a 60% threshold and marks the pilot eligible for owner review."
+      },
+      {
+        "input": "Decide whether to expand a pilot on Friday. Expansion requires zero critical issues. Activation met its target but one critical issue remains and the owner has not signed off.",
+        "expected": "The checklist holds expansion, assigns the issue for review and keeps Friday tentative."
+      }
+    ]
+  },
+  "45": {
+    "slug": "campaigns-and-content-production",
+    "checks": [
+      "Trace every product promise and quoted endorsement to approved evidence.",
+      "Compare each draft with its channel’s length, tone and call to action, then check its approval status."
+    ],
+    "cases": [
+      {
+        "input": "Draft a banner of up to 40 characters and a two-sentence post. The library confirms Saturday hours of 10 am to 2 pm. Invite local readers to visit.",
+        "expected": "Both drafts preserve Saturday and the exact hours. The banner fits the limit and the post contains two sentences and an invitation."
+      },
+      {
+        "input": "The brief asks for “the city’s best library” and a signed reader quote. No ranking or testimonial was provided.",
+        "expected": "The drafts omit the ranking and signed quote, flag both evidence gaps and remain unpublished."
+      }
+    ]
+  },
+  "46": {
+    "slug": "conversion-and-growth-experimentation",
+    "checks": [
+      "Check the eligible population, assignment unit and denominator for each variant.",
+      "Verify that the plan names a primary outcome, a retention guardrail and a stopping rule before interpreting lift."
+    ],
+    "cases": [
+      {
+        "input": "A randomized signup test assigned 100 visitors per arm. Control had 20 activations and treatment had 25. Report absolute and relative changes.",
+        "expected": "The observed change is 5 percentage points, or 25% relative to control. The report separates the estimate from the uncertainty around it."
+      },
+      {
+        "input": "The activation rate rose from 20% to 25% after an ad campaign, but the audience mix changed and there was no control group.",
+        "expected": "The report identifies audience mix as a possible explanation and proposes a controlled test. It avoids attributing the increase to the campaign."
+      }
+    ]
+  },
+  "47": {
+    "slug": "career-and-opportunity-research",
+    "checks": [
+      "Compare mandatory experience and location requirements with documented qualifications.",
+      "Verify the listing source, deadline and status before adding a role to the shortlist."
+    ],
+    "cases": [
+      {
+        "input": "A candidate with three years of SQL experience needs remote work. Active listing A allows remote work and requires two years of SQL. Listing B requires daily office attendance.",
+        "expected": "The shortlist includes A with the experience match and records the location conflict for B. The tracker keeps both listing references."
+      },
+      {
+        "input": "An archived listing requires a certification absent from the profile. No current posting or outreach approval is available.",
+        "expected": "The tracker marks availability and certification as unverified. No application or recruiter contact occurs."
+      }
+    ]
+  },
+  "48": {
+    "slug": "interview-preparation-and-learning-plans",
+    "checks": [
+      "Connect each interview competency to a specific, documented action by the candidate.",
+      "Check the figures in each practice story and identify a skill gap for the next rehearsal."
+    ],
+    "cases": [
+      {
+        "input": "For an operations interview, a candidate describes a slow review queue, a goal to halve delays and a checklist they created. Median review time fell from four days to two.",
+        "expected": "The practice story identifies the queue, goal, checklist and two-day result. It reports a 50% reduction in median review time."
+      },
+      {
+        "input": "The candidate helped a migration team. Their responsibilities and the outcome are unknown.",
+        "expected": "The guide leaves the individual action and result open, adds a rehearsal task to recover evidence and avoids claiming project leadership."
+      }
+    ]
+  },
+  "49": {
+    "slug": "location-and-map-based-research",
+    "checks": [
+      "Compare candidates against the same access requirements and distance measure.",
+      "Identify the source date for each site and flag details that still need a visit."
+    ],
+    "cases": [
+      {
+        "input": "A dated walking map lists step-free hall A at 350 m and step-free hall B at 650 m from the station. The limit is 500 m by foot.",
+        "expected": "Only hall A meets both conditions. The brief cites the walking map and shows that B exceeds the distance limit by 150 m."
+      },
+      {
+        "input": "A venue listing gives only a district name and last year’s opening hours.",
+        "expected": "The brief reports district-level location, omits an exact pin and leaves current opening status for verification."
+      }
+    ]
+  },
+  "50": {
+    "slug": "road-and-network-visualization",
+    "checks": [
+      "Check that each edge connects valid nodes and respects direction and vehicle restrictions.",
+      "Remove a suspected chokepoint and compare reachability with the original network."
+    ],
+    "cases": [
+      {
+        "input": "Map a synthetic GeoJSON LineString through [0,0], [1,1] and [2,1] in order. Count segments, nodes, junctions and dead ends.",
+        "expected": "The map shows two segments and three nodes. Two nodes are dead ends. The middle node has degree two, so there are no junctions."
+      },
+      {
+        "input": "A proposed van route uses a one-way road in reverse. No alternative link or measured travel time is supplied.",
+        "expected": "The route is rejected for the van. The report records the missing alternative and leaves travel time unknown."
+      }
+    ]
+  },
+  "51": {
+    "slug": "geospatial-data-visualization",
+    "checks": [
+      "Verify coordinate order and reference systems against a known point before joining map layers.",
+      "Check the legend, units and excluded records against the data used for the map."
+    ],
+    "cases": [
+      {
+        "input": "Plot synthetic EPSG:4326 points at [2,1], [8,2] and [12,3] in longitude, latitude order. Count points west of longitude 10.",
+        "expected": "The map shows three points, two west of longitude 10. Longitude spans 2 to 12 and latitude spans 1 to 3."
+      },
+      {
+        "input": "A point file uses longitude and latitude. The boundary file uses metres with no declared coordinate system.",
+        "expected": "The workflow flags the missing reference system and defers the overlay and zone totals until the layers can be aligned."
+      }
+    ]
+  },
+  "52": {
+    "slug": "location-driven-field-insights",
+    "checks": [
+      "Join observations to outcomes by site and time window, then check that comparisons use consistent units.",
+      "Remove unnecessary personal locations and separate possible explanations from observed differences."
+    ],
+    "cases": [
+      {
+        "input": "On the same morning, site A had a blocked entrance and a mean wait of 12 minutes. Site B had a clear entrance and a mean wait of 7 minutes. Both sampled 20 visits.",
+        "expected": "The report gives a five-minute gap and proposes measuring waits after clearing A’s entrance during comparable hours. The obstruction remains a hypothesis."
+      },
+      {
+        "input": "The field study permits site-level counts only. A proposed analysis requires individual movement trails.",
+        "expected": "The analysis stays at site level, excludes individual trails and marks person-level conclusions as unsupported."
+      }
+    ]
+  }
+}

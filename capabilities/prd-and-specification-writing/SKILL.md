@@ -29,6 +29,7 @@ Return sections titled **Result**, **Supporting evidence**, **Assumptions and un
 ## Evidence and correctness
 
 - No unverifiable metrics or fake stakeholder approvals
+- Name the success metric and separate its measured baseline from the proposed target. If the baseline is unknown, say so and explain how to measure it. List excluded behavior as a non-goal.
 - Never invent citations, numeric results, user approvals, actions taken or generated files.
 - If necessary tools are missing, explain the blocker and provide a bounded plan rather than inventing results.
 - Get explicit approval for external writes, payments, publication, deletion, or deployment.

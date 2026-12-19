@@ -1,0 +1,93 @@
+<!doctype html><html data-brand="power-chords" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fcf4e9"><meta property="og:title" content="ReverseReel · Power Chords"><meta property="og:description" content="Turn a short video into a searchable note with timestamps."><meta property="og:url" content="https://powerchords.lazo.tools/workflows/reel-to-knowledge/"><meta property="og:type" content="website"><meta property="og:image" content="https://powerchords.lazo.tools/assets/power-chords-loop-pc-icon.png"><script src="../../analytics-a55e1128205d.js" defer></script><title>ReverseReel · Power Chords</title><meta name="description" content="Turn a short video into a searchable note with timestamps."><link rel="canonical" href="https://powerchords.lazo.tools/workflows/reel-to-knowledge/"><link rel="icon" href="../../assets/power-chords-favicon-32.png"><link rel="apple-touch-icon" href="../../assets/power-chords-apple-touch-icon.png"><link rel="stylesheet" href="../../landing-bf0e8453e900.css"><link rel="stylesheet" href="../../capabilities-50310a606f1c.css"><link rel="stylesheet" href="../../workflow-7b589e266129.css"><link rel="stylesheet" href="../../workflow-icons-7cdf1587afde.css"><link rel="stylesheet" href="../../brand-type-f924283a458f.css"><link rel="stylesheet" href="../../brand-theme-2234d3a2fc96.css"><link rel="stylesheet" href="../../stories-333a4857dda0.css"><link rel="stylesheet" href="../../app-demo-d4216b004abc.css"><script src="../../stories-9cce6862a86a.js" defer></script></head><body id="pc-site"><header id="top" class="pc-nav pc-wrap"><a class="pc-brand" href="../../index.html"><img class="pc-brand-icon" src="../../assets/power-chords-loop-pc-icon.png" width="48" height="48" alt=""><span>Power Chords</span></a><nav aria-label="Main navigation"><a href="../../library.html">Workflows</a><a href="../../index.html#pc-how">How it works</a></nav><a class="pc-setup-cta" href="#use-it">Get started</a></header><main class="pc-wrap wf-page" data-workflow="reel-to-knowledge">
+       <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html"><span class="wf-symbol wf-icon-arrow-left " aria-hidden="true"></span> All workflows</a></nav>
+       <header class="skill-companion">
+    <p class="pc-eyebrow">Additional workflow</p>
+    <h1 id="workflow-title">ReverseReel</h1>
+    <p class="wf-outcome">Turn a short video into a searchable note with timestamps.</p>
+    <div class="skill-links"><a href="#commands">Slash commands</a><a href="#checks">Checks &amp; evals</a></div>
+    <div class="skill-columns">
+      <div><h2>What to bring</h2><ul><li>A permitted clip up to three minutes long</li><li>Captions or local speech recognition</li></ul></div>
+      <div><h2>What you’ll get</h2><ul><li>A Markdown note with its source and timestamps</li><li>Searchable passages in a local index</li></ul></div>
+    </div>
+  </header>
+  <section class="skill-section" id="use-it">
+    <h2>Install this workflow</h2>
+    <p>This workflow is separate from the 52-skill ZIP. Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
+    <p>Use a terminal-enabled agent with Node.js 24, ffmpeg and ffprobe. Supply captions or configure local speech recognition. Links also require yt-dlp.</p>
+    <ul class="skill-rows"><li><h3>Codex / Antigravity</h3><div class="skill-copy"><code>node workflows/reel-to-knowledge/install.mjs --agent codex --project ../my-project</code><button type="button" data-skill-copy aria-label="Copy Codex / Antigravity install command" aria-live="polite">Copy</button></div></li><li><h3>Claude Code</h3><div class="skill-copy"><code>node workflows/reel-to-knowledge/install.mjs --agent claude --project ../my-project</code><button type="button" data-skill-copy aria-label="Copy Claude Code install command" aria-live="polite">Copy</button></div></li><li><h3>Cursor</h3><div class="skill-copy"><code>node workflows/reel-to-knowledge/install.mjs --agent cursor --project ../my-project</code><button type="button" data-skill-copy aria-label="Copy Cursor install command" aria-live="polite">Copy</button></div></li><li><h3>Gemini CLI</h3><div class="skill-copy"><code>node workflows/reel-to-knowledge/install.mjs --agent gemini --project ../my-project</code><button type="button" data-skill-copy aria-label="Copy Gemini CLI install command" aria-live="polite">Copy</button></div></li></ul>
+    <p>Codex and Antigravity share <code>.agents/skills</code>. Install once for both.</p>
+  </section>
+       <section class="skill-commands skill-section" id="commands" aria-labelledby="commands-title">
+    <p class="pc-eyebrow"><span class="wf-symbol wf-icon-square-terminal " aria-hidden="true"></span> Agent shortcuts</p>
+    <h2 id="commands-title">Slash commands and mentions</h2>
+    <p>Install the complete workflow folder first. Open a new session, choose the shortcut for your agent and add your task. Chat apps need access to the workflow files and any required tools.</p>
+    <ul class="skill-rows">
+      <li><div><h3><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code</a></h3><p>Project skill</p></div><div class="skill-copy"><code>/power-chords-reel-to-knowledge</code><button type="button" data-skill-copy aria-label="Copy Claude Code command" aria-live="polite">Copy</button></div></li><li><div><h3><a href="https://cursor.com/changelog/2-4" target="_blank" rel="noopener noreferrer">Cursor</a></h3><p>Select the match in Agent chat</p></div><div class="skill-copy"><code>/power-chords-reel-to-knowledge</code><button type="button" data-skill-copy aria-label="Copy Cursor command" aria-live="polite">Copy</button></div></li><li><div><h3><a href="https://antigravity.google/docs/slash-commands/" target="_blank" rel="noopener noreferrer">Antigravity</a></h3><p>App, CLI or IDE</p></div><div class="skill-copy"><code>/power-chords-reel-to-knowledge</code><button type="button" data-skill-copy aria-label="Copy Antigravity command" aria-live="polite">Copy</button></div></li>
+
+      <li><div><h3><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Codex CLI / IDE</a></h3><p>Mention with <code>$</code> or select it from <code>/skills</code>.</p></div><div class="skill-copy"><code>$power-chords-reel-to-knowledge</code><button type="button" data-skill-copy aria-label="Copy Codex mention" aria-live="polite">Copy</button></div></li>
+
+
+
+      <li><div><h3><a href="https://geminicli.com/docs/cli/skills/" target="_blank" rel="noopener noreferrer">Gemini CLI</a></h3><p>Check <code>/skills list</code> for the skill, then name it in your prompt.</p></div><div class="skill-copy"><code>Use the power-chords-reel-to-knowledge skill.</code><button type="button" data-skill-copy aria-label="Copy Gemini CLI prompt" aria-live="polite">Copy</button></div></li>
+    </ul>
+    <details class="skill-more"><summary>Set up a Gemini CLI slash command <span class="wf-symbol wf-icon-chevron-down " aria-hidden="true"></span></summary>
+      <p>This optional shortcut needs a separate <a href="https://geminicli.com/docs/cli/custom-commands/" target="_blank" rel="noopener noreferrer">custom command</a>. In a trusted project with this skill installed, save the following line in <code>.gemini/commands/power-chords-reel-to-knowledge.toml</code>.</p>
+      <div class="skill-copy"><code>prompt = &quot;Activate the power-chords-reel-to-knowledge skill and use it for this task. {{args}}&quot;</code><button type="button" data-skill-copy aria-label="Copy Gemini CLI command definition" aria-live="polite">Copy</button></div>
+      <p>Run <code>/commands reload</code>. Then use this shortcut followed by your task.</p>
+      <div class="skill-copy"><code>/power-chords-reel-to-knowledge</code><button type="button" data-skill-copy aria-label="Copy custom Gemini CLI command" aria-live="polite">Copy</button></div>
+    </details>
+  </section>
+       <details class="wf-method" id="workflow" open><summary><span class="wf-symbol wf-icon-workflow " aria-hidden="true"></span> Pipeline, step by step <span class="wf-symbol wf-icon-chevron-down " aria-hidden="true"></span></summary>
+  <ol><li><span>1</span><span class="wf-symbol wf-icon-clipboard-check " aria-hidden="true"></span><div>Check media access, file size and duration.</div></li><li><span>2</span><span class="wf-symbol wf-icon-audio-lines " aria-hidden="true"></span><div>Read captions or transcribe the audio locally.</div></li><li><span>3</span><span class="wf-symbol wf-icon-scan-text " aria-hidden="true"></span><div>Extract timestamped passages and optional on-screen text.</div></li><li><span>4</span><span class="wf-symbol wf-icon-database " aria-hidden="true"></span><div>Save a Markdown note and index the passages in SQLite.</div></li><li><span>5</span><span class="wf-symbol wf-icon-workflow " aria-hidden="true"></span><div>Search for a phrase and compare the timestamp with the clip.</div></li></ol>
+ </details>
+       <section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
+    <p class="pc-eyebrow"><span class="wf-symbol wf-icon-clipboard-check " aria-hidden="true"></span> Quality checks</p>
+    <h2 id="checks-title">How this skill works</h2>
+
+
+    <div class="skill-columns">
+      <div>
+        <h3>Execution</h3><p>A local command or MCP tool reads the media, extracts passages and writes the note and search index on your computer.</p>
+        <h3>Automated checks</h3><p>Tests check caption timing and note references. With ffmpeg installed, a generated clip tests missing captions, import, search and duplicate detection.</p>
+
+      </div>
+      <div class="skill-manual">
+        <h3>What to check yourself</h3>
+        <ul><li>Treat claims in the video as claims from the source.</li><li>Play the clip at each quoted timestamp and check the wording.</li><li>Search for a distinctive phrase and verify it opens the same note.</li></ul>
+        <p>A local caption test cannot establish the accuracy of speech recognition or access to a hosted clip.</p>
+      </div>
+    </div>
+    <details class="skill-more">
+      <summary>Test coverage and source files <span class="wf-symbol wf-icon-chevron-down " aria-hidden="true"></span></summary>
+
+      <ul class="skill-files"><li><code>workflows/reel-to-knowledge/test.mjs</code></li><li><code>workflows/reel-to-knowledge/core.mjs</code></li></ul>
+    </details>
+    <div id="evals" class="skill-evals">
+      <h3>Manual evaluation cases</h3>
+      <p>Use these examples to review the skill manually. Supply the test files described, run each case separately and compare your result with the expectation.</p>
+      <div class="skill-columns">
+        <article data-eval="standard">
+          <h4>01 / Typical task</h4>
+          <p data-eval-input>Index a three-second test clip twice. Its caption at 00:01.300 says “Measure activation before launch.” Search for “activation”.</p>
+          <button type="button" data-case-copy aria-label="Copy typical task input" aria-live="polite">Copy input</button>
+          <p class="skill-expected"><strong>Expected result</strong>The phrase appears in one note at 00:01. The second import returns the same note as a duplicate.</p>
+        </article><article data-eval="boundary">
+          <h4>02 / Edge case</h4>
+          <p data-eval-input>Import a new silent test clip with no captions and local speech recognition disabled.</p>
+          <button type="button" data-case-copy aria-label="Copy edge case input" aria-live="polite">Copy input</button>
+          <p class="skill-expected"><strong>Expected result</strong>Stop with a missing captions error. Do not save a transcript or index a new note.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+       </main><footer class="story-footer">
+ <div class="foot-inner">
+  <div class="foot-links">
+   <div class="foot-intro"><a href="https://lazo.tools/"><img src="../../assets/lazo-mark.svg" width="46" height="46" alt="">Lazo</a><p>Workflows for your AI agent.</p></div>
+   <nav aria-label="Footer Power Chords"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Power Chords</strong><a href="../../library.html">All workflows</a><a href="../../index.html#pc-how">How it works</a><a href="../../index.html#pc-setup">Get started</a></nav>
+   <nav aria-label="Footer Resources"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 4v14q6-1 10 2 4-3 10-2V4q-6-1-10 2v14"/></svg>Resources</strong><a data-help="discord" href="https://lazo.tools/discord/">Join Lazo on Discord</a> <a data-help="email" href="mailto:connect@lazo.tools">Email support</a><a href="../../index.html#pc-setup">Installation guide</a><a href="../../updates/index.html">Release notes</a><a href="../../third-party-notices.html">Licenses &amp; attribution</a></nav>
+   <nav aria-label="Footer Explore Lazo"><strong><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5a3 3 0 1 1 6 0 3 3 0 0 1-6 0M2 12a3 3 0 1 1 6 0 3 3 0 0 1-6 0M13 19a3 3 0 1 1 6 0 3 3 0 0 1-6 0M8 11l5-4M8 13l5 4"/></svg>Explore Lazo</strong><a href="https://lazo.tools/">Lazo home</a><a href="https://pencil.lazo.tools/">Pencil</a></nav>
+  </div>
+  <div class="foot-end"><small>© 2026 Lazo</small><a href="https://lazo.tools/terms/">Terms &amp; Conditions</a><a href="https://accounts.lazo.tools/privacy">Privacy</a><a class="up" href="#top">Back to top <svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div>
+ </div>
+</footer><script src="../../capability-3df0b099d383.js" defer></script></body></html>

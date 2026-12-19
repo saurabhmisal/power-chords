@@ -9,8 +9,11 @@ test('Extractive note identifies cited content',()=>{const x=makeNote({title:'De
 test('real local ingest, search, download, and deduplication',async t=>{
  if(spawnSync('ffmpeg',['-version']).status!==0){t.skip('ffmpeg unavailable');return;}
  const dir=await mkdtemp(join(tmpdir(),'pc-rtk-test-'));const db=new KnowledgeBase(join(dir,'db'));
- try{const video=join(dir,'clip.mp4'),sub=join(dir,'clip.srt');await writeFile(sub,srt);
+ try{const video=join(dir,'clip.mp4'),sub=join(dir,'clip.srt');
    const ff=spawnSync('ffmpeg',['-loglevel','error','-f','lavfi','-i','color=c=black:s=320x240:r=1:d=3','-c:v','mpeg4','-y',video]);assert.equal(ff.status,0,String(ff.stderr));
+   await assert.rejects(db.ingest({source:video,stt:'none'}), /No captions found/);
+   assert.equal(db.search('activation').length,0);
+   await writeFile(sub,srt);
    const n=await db.ingest({source:video,stt:'none'});assert.match(await readFile(n.note_path,'utf8'),/activation/);assert.equal(db.search('onboarding').length,1);assert.equal((await db.ingest({source:video,stt:'none'})).duplicate,true);assert.equal((await db.get(n.id)).id,n.id);
  }finally{db.close();await rm(dir,{recursive:true,force:true});}
 });

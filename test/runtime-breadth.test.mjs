@@ -88,7 +88,12 @@ test('fresh verifier ignores old successes, detects artifact changes and isolate
  const dir=await scratch(t);
  const data=join(dir,'data'),output=join(dir,'.local/runtime'),script=join(dir,'scripts/verify-runtime.mjs');
  for(const path of [data,output,join(dir,'scripts')])await mkdir(path,{recursive:true});
- await copyFile(join(import.meta.dirname,'../scripts/verify-runtime.mjs'),script);
+ for(const file of ['live-checks','live-research','live-delivery','live-field','verify-runtime']){
+   await copyFile(join(import.meta.dirname,'../scripts',file+'.mjs'),join(dir,'scripts',file+'.mjs'));
+ }
+ await mkdir(join(dir,'src/runtime'),{recursive:true});
+ await copyFile(join(import.meta.dirname,'../src/runtime/examples.mjs'),join(dir,'src/runtime/examples.mjs'));
+ await copyFile(join(import.meta.dirname,'../src/runtime/engine.mjs'),join(dir,'src/runtime/engine.mjs'));
  const capabilities=guides.capabilities.slice(0,2);
  await writeFile(join(data,'capability-guides.json'),JSON.stringify({capabilities}));
  const prior=JSON.stringify({passed:2,cases:capabilities.map(({id})=>({id,passed:true}))});
@@ -101,7 +106,7 @@ test('fresh verifier ignores old successes, detects artifact changes and isolate
   if(url==='/workspace.html'){res.setHeader('Set-Cookie','fixture=1');return res.end('fixture');}
   if(url==='/api/runtime/examples/01')return res.end('{}');
   if(url==='/api/runtime/jobs'&&req.method==='POST'){calls++;return res.end('{"id":"fixture"}');}
-  if(url==='/api/runtime/jobs/fixture')return res.end(JSON.stringify({files,receipts:[{provider:'Codex',completed:true}],status:'completed'}));
+  if(url==='/api/runtime/jobs/fixture')return res.end(JSON.stringify({capabilityId:'01',external_writes:false,deliverables:{output_1:'Six of eight dispatchers use spreadsheets. Median time was 18 minutes.'},files,receipts:[{provider:'Codex',completed:true}],status:'completed'}));
   if(url.startsWith('/files/'))return res.end(artifacts[url.slice(7)]);
   res.writeHead(404);res.end();
  });

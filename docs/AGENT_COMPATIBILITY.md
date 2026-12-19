@@ -14,13 +14,20 @@ node scripts/capabilities-cli.mjs show 10
 node scripts/capabilities-cli.mjs install 10 --agent codex --project ./my-project
 ```
 
-| Agent | Default project-relative skill folder | Invocation |
+## Invoke an installed skill
+
+The [workflow library](../site/library.html) links to the commands, checks and review cases for every skill. These examples use PRD Blueprint. Replace the identifier with the exact name shown on your skill page. The installer name and the display title can differ.
+
+| Agent | Project folder | How to start PRD Blueprint |
 |---|---|---|
-| Codex | `.agents/skills/` | Ask agent to use Power Chords skill; verify it is discovered |
-| Claude Code | `.claude/skills/` | Ask agent to use Power Chords skill; verify it is discovered |
-| Cursor | `.cursor/skills/` | Ask agent to use Power Chords skill; verify it is discovered |
-| Gemini CLI | `.gemini/skills/` | Ask agent to use Power Chords skill; verify it is discovered |
-| Other compatible agents | Custom `--dest <directory>` | Point agent to the installed `SKILL.md` |
+| [Codex CLI or IDE](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/` | Mention `$power-chords-prd-and-specification-writing` or choose it from `/skills`. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | Use `/power-chords-prd-and-specification-writing`. The full Claude plugin uses `/power-chords:power-chords-prd-and-specification-writing`. |
+| [Cursor](https://cursor.com/changelog/2-4) | `.cursor/skills/` | Type `/power-chords-prd-and-specification-writing` and select the match in Agent chat. |
+| [Antigravity](https://antigravity.google/docs/slash-commands/) | `.agents/skills/` | Use `/power-chords-prd-and-specification-writing`. The portable installer shares this folder with Codex. |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` | Check `/skills list` and name the skill in your prompt. The page includes an optional [custom command](https://geminicli.com/docs/cli/custom-commands/) definition. |
+| Other compatible agents | Custom `--dest <directory>` | Point the agent to the installed `SKILL.md`. |
+
+For [ChatGPT](https://learn.chatgpt.com/docs/build-skills), use `@` to select an installed skill. In [Claude chat](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), `/` opens the plugin menu. In [Gemini web](https://support.google.com/gemini/answer/18560919?hl=en), name the saved skill in a task. Attaching a file for a single conversation does not register commands.
 
 Agent skill discovery can change with product versions and configuration. These default paths are provided as common layouts; if your agent uses another path, specify `--dest` and follow that agent's documentation.
 

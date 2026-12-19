@@ -1,0 +1,30 @@
+{
+  "fullFinished": "2026-12-19T14:01:55.151Z",
+  "snapshot": {
+    "schema": 1,
+    "suite": "ca628254f75a389be04d780ae94a087435b6287893838d83510182bfba47fe06",
+    "criteria": "dcefafe7c3df5097271d71f8d75bbab03ff0ed80de9e111e54326f2670ac6baa",
+    "started": "2026-12-19T14:06:24.176Z",
+    "finished": "2026-12-19T14:07:12.438Z",
+    "results": [
+      {
+        "id": "44",
+        "slug": "launch-and-channel-planning",
+        "completed": "2026-12-19T14:07:12.390Z",
+        "stage": "complete",
+        "modelCalls": 1,
+        "toolCalls": 0,
+        "files": 3
+      },
+      {
+        "id": "52",
+        "slug": "location-driven-field-insights",
+        "completed": "2026-12-19T14:06:56.307Z",
+        "stage": "complete",
+        "modelCalls": 1,
+        "toolCalls": 1,
+        "files": 5
+      }
+    ]
+  }
+}

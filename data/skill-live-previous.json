@@ -1,0 +1,477 @@
+{
+  "schema": 1,
+  "suite": "ca628254f75a389be04d780ae94a087435b6287893838d83510182bfba47fe06",
+  "criteria": "dcefafe7c3df5097271d71f8d75bbab03ff0ed80de9e111e54326f2670ac6baa",
+  "started": "2026-12-19T14:42:05.368Z",
+  "finished": "2026-12-19T14:54:17.505Z",
+  "results": [
+    {
+      "id": "01",
+      "slug": "customer-problem-discovery",
+      "completed": "2026-12-19T14:42:43.130Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "02",
+      "slug": "market-landscape-analysis",
+      "completed": "2026-12-19T14:42:52.126Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "03",
+      "slug": "competitive-product-teardown",
+      "completed": "2026-12-19T14:42:37.899Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "04",
+      "slug": "account-and-stakeholder-intelligence",
+      "completed": "2026-12-19T14:42:35.196Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "05",
+      "slug": "evidence-triangulation-and-opportunity-mapping",
+      "completed": "2026-12-19T14:43:19.435Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "06",
+      "slug": "multi-format-document-ingestion",
+      "completed": "2026-12-19T14:43:06.059Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 4
+    },
+    {
+      "id": "07",
+      "slug": "ocr-and-structured-extraction",
+      "completed": "2026-12-19T14:43:06.231Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 4
+    },
+    {
+      "id": "08",
+      "slug": "knowledge-graph-construction",
+      "completed": "2026-12-19T14:43:23.399Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "09",
+      "slug": "semantic-and-context-aware-retrieval",
+      "completed": "2026-12-19T14:43:21.209Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 4
+    },
+    {
+      "id": "10",
+      "slug": "prd-and-specification-writing",
+      "completed": "2026-12-19T14:43:43.520Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "11",
+      "slug": "end-to-end-journey-and-workflow-mapping",
+      "completed": "2026-12-19T14:44:00.705Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "12",
+      "slug": "outcome-oriented-roadmapping",
+      "completed": "2026-12-19T14:44:04.411Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "13",
+      "slug": "opportunity-sizing-and-prioritization",
+      "completed": "2026-12-19T14:43:47.524Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "14",
+      "slug": "hypothesis-and-experiment-design",
+      "completed": "2026-12-19T14:44:40.675Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "15",
+      "slug": "api-design-and-integration-planning",
+      "completed": "2026-12-19T14:44:50.697Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "16",
+      "slug": "rapid-application-prototyping",
+      "completed": "2026-12-19T14:45:45.938Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "17",
+      "slug": "codebase-navigation-and-explanation",
+      "completed": "2026-12-19T14:44:29.477Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "18",
+      "slug": "system-architecture-and-data-flow-mapping",
+      "completed": "2026-12-19T14:45:46.658Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "19",
+      "slug": "debugging-testing-and-qa",
+      "completed": "2026-12-19T14:45:14.743Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 2,
+      "files": 6
+    },
+    {
+      "id": "20",
+      "slug": "deployment-and-release-readiness",
+      "completed": "2026-12-19T14:45:34.783Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "21",
+      "slug": "wireframing-and-ux-exploration",
+      "completed": "2026-12-19T14:47:09.008Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "22",
+      "slug": "interactive-prototype-construction",
+      "completed": "2026-12-19T14:47:01.991Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "23",
+      "slug": "architecture-and-sequence-diagrams",
+      "completed": "2026-12-19T14:46:04.999Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "24",
+      "slug": "technical-illustrations-and-cad-assets",
+      "completed": "2026-12-19T14:46:12.747Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 6
+    },
+    {
+      "id": "25",
+      "slug": "multi-agent-task-decomposition",
+      "completed": "2026-12-19T14:47:11.215Z",
+      "stage": "complete",
+      "modelCalls": 2,
+      "toolCalls": 0,
+      "files": 5
+    },
+    {
+      "id": "26",
+      "slug": "task-and-routine-orchestration",
+      "completed": "2026-12-19T14:46:42.848Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "27",
+      "slug": "browser-and-api-task-automation",
+      "completed": "2026-12-19T14:47:09.928Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 5
+    },
+    {
+      "id": "28",
+      "slug": "composable-tool-and-workflow-chains",
+      "completed": "2026-12-19T14:49:02.431Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 7
+    },
+    {
+      "id": "29",
+      "slug": "permission-scoped-execution-and-controls",
+      "completed": "2026-12-19T14:47:30.122Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "30",
+      "slug": "sql-and-structured-data-analysis",
+      "completed": "2026-12-19T14:47:28.084Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 7
+    },
+    {
+      "id": "31",
+      "slug": "dashboards-and-visual-reporting",
+      "completed": "2026-12-19T14:48:28.495Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 7
+    },
+    {
+      "id": "32",
+      "slug": "funnel-retention-and-operational-diagnostics",
+      "completed": "2026-12-19T14:47:54.191Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "33",
+      "slug": "llm-and-agent-evaluation",
+      "completed": "2026-12-19T14:47:56.216Z",
+      "stage": "complete",
+      "modelCalls": 3,
+      "toolCalls": 0,
+      "files": 4
+    },
+    {
+      "id": "34",
+      "slug": "forecasting-and-scenario-modeling",
+      "completed": "2026-12-19T14:48:22.282Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "35",
+      "slug": "billing-and-invoicing-workflows",
+      "completed": "2026-12-19T14:48:33.327Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "36",
+      "slug": "unit-economics-and-financial-modeling",
+      "completed": "2026-12-19T14:49:00.425Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "37",
+      "slug": "operational-command-center-design",
+      "completed": "2026-12-19T14:48:57.599Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 6
+    },
+    {
+      "id": "38",
+      "slug": "time-and-resource-planning",
+      "completed": "2026-12-19T14:49:01.427Z",
+      "stage": "specific",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "39",
+      "slug": "speech-transcription-and-meeting-notes",
+      "completed": "2026-12-19T14:49:14.679Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "40",
+      "slug": "text-to-speech-and-voice-interfaces",
+      "completed": "2026-12-19T14:49:13.500Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "41",
+      "slug": "audio-separation-and-editing",
+      "completed": "2026-12-19T14:49:22.572Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 8
+    },
+    {
+      "id": "42",
+      "slug": "video-demos-and-educational-content",
+      "completed": "2026-12-19T14:49:18.521Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 6
+    },
+    {
+      "id": "43",
+      "slug": "seo-and-discoverability-research",
+      "completed": "2026-12-19T14:53:14.299Z",
+      "stage": "runtime",
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "files": 0
+    },
+    {
+      "id": "44",
+      "slug": "launch-and-channel-planning",
+      "completed": "2026-12-19T14:53:15.491Z",
+      "stage": "runtime",
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "files": 0
+    },
+    {
+      "id": "45",
+      "slug": "campaigns-and-content-production",
+      "completed": "2026-12-19T14:53:19.314Z",
+      "stage": "runtime",
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "files": 0
+    },
+    {
+      "id": "46",
+      "slug": "conversion-and-growth-experimentation",
+      "completed": "2026-12-19T14:53:23.362Z",
+      "stage": "runtime",
+      "modelCalls": 0,
+      "toolCalls": 0,
+      "files": 0
+    },
+    {
+      "id": "47",
+      "slug": "career-and-opportunity-research",
+      "completed": "2026-12-19T14:53:39.368Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "48",
+      "slug": "interview-preparation-and-learning-plans",
+      "completed": "2026-12-19T14:54:08.657Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "files": 3
+    },
+    {
+      "id": "49",
+      "slug": "location-and-map-based-research",
+      "completed": "2026-12-19T14:53:43.381Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    },
+    {
+      "id": "50",
+      "slug": "road-and-network-visualization",
+      "completed": "2026-12-19T14:54:09.514Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 6
+    },
+    {
+      "id": "51",
+      "slug": "geospatial-data-visualization",
+      "completed": "2026-12-19T14:54:17.483Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 6
+    },
+    {
+      "id": "52",
+      "slug": "location-driven-field-insights",
+      "completed": "2026-12-19T14:54:17.482Z",
+      "stage": "complete",
+      "modelCalls": 1,
+      "toolCalls": 1,
+      "files": 5
+    }
+  ]
+}

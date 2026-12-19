@@ -29,6 +29,7 @@ Return sections titled **Result**, **Supporting evidence**, **Assumptions and un
 ## Evidence and correctness
 
 - Do not present dates or resources as committed without approval
+- State the planning horizon and headcount by role in the written roadmap. Explain how available capacity and named dependencies affect sequencing. Flag missing estimates and unapproved commitments.
 - Never invent citations, numeric results, user approvals, actions taken or generated files.
 - If necessary tools are missing, explain the blocker and provide a bounded plan rather than inventing results.
 - Get explicit approval for external writes, payments, publication, deletion, or deployment.

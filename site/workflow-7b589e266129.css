@@ -155,3 +155,98 @@
 #pc-site .pc-how-grid p{max-width:32ch}
 #pc-site .pc-notices{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:720px){#pc-site .get-main{grid-template-columns:minmax(0,1fr)}#pc-site .get-actions{justify-items:stretch}#pc-site .get-apps{grid-template-columns:repeat(2,minmax(0,1fr))}#pc-site .pc-get{gap:14px;font-size:15px}#pc-site .get-apps button{font-size:14px}#pc-site .get-actions .pc-button{justify-content:center}}
+/* Skill detail pages. Keep commands visible and selectable without JavaScript. */
+#pc-site .skill-links {display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:16px 0}
+#pc-site .skill-links a,#pc-site .skill-extras a,#pc-site .skill-section a {
+  color:var(--ink);text-decoration:underline 2px var(--orange);text-underline-offset:4px
+}
+#pc-site .skill-links a {font:600 15px/1.6 var(--brand-mono);padding-block:5px}
+#pc-site :is(.skill-links,.skill-section,.skill-extras) a:hover {color:var(--orange-text)}
+#pc-site .skill-section,#pc-site .skill-extras {
+  font:400 15px/1.65 var(--brand-mono);min-width:0;overflow-wrap:anywhere;
+  padding:clamp(26px,4vw,48px) 0;scroll-margin-top:20px;border-top:1px solid var(--rule)
+}
+#pc-site .skill-section .pc-eyebrow {margin:0 0 8px}
+#pc-site .skill-section .pc-eyebrow .wf-symbol {margin-right:6px}
+#pc-site .skill-section p {margin:0 0 16px;max-width:78ch}
+#pc-site .skill-section h3 {font-size:18px;margin:0 0 8px}
+#pc-site .skill-section p+h3 {margin-top:24px}
+#pc-site .skill-section code {font:inherit;overflow-wrap:anywhere;color:var(--ink)}
+#pc-site .skill-section p code {font-weight:600}
+#pc-site .skill-rows {padding:0;margin:26px 0 0;list-style:none}
+#pc-site .skill-rows>li {
+  display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);
+  gap:clamp(18px,3vw,40px);align-items:center;border-top:1px solid var(--rule);padding:16px 0
+}
+#pc-site .skill-rows h3 {margin:0;font-size:16px}
+#pc-site .skill-rows p {margin:6px 0 0;font-size:14px;color:#514c46}
+#pc-site .skill-copy {
+  display:flex;gap:12px;justify-content:space-between;align-items:center;background:#fffaf2;
+  border:1px solid #bdad9b;border-radius:6px;padding:7px 8px 7px 14px;font-size:14px;min-width:0
+}
+#pc-site .skill-copy code {min-width:0;user-select:all;white-space:pre-wrap}
+#pc-site .skill-section button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:78px;
+  padding:7px 11px;cursor:pointer;border-radius:4px;border:1px solid var(--ink);background:none;
+  font:600 13px/1.35 var(--brand-mono);color:var(--ink);flex:none
+}
+#pc-site .skill-section button:hover {background:var(--ink);color:var(--paper)}
+#pc-site :is(.skill-section,.skill-links) :focus-visible {outline:3px solid var(--orange-text);outline-offset:3px}
+#pc-site .skill-more {border-block:1px solid var(--rule);padding:8px 0}
+#pc-site .skill-more summary {font-size:15px}
+#pc-site .skill-more[open] summary {margin-bottom:15px}
+#pc-site .skill-more .skill-copy {max-width:82ch;margin-bottom:18px}
+#pc-site .skill-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vw,68px);margin:28px 0}
+#pc-site .skill-manual ul,#pc-site .skill-companion ul {padding:0 0 0 19px;margin:0 0 18px;line-height:1.65}
+#pc-site :is(.skill-manual,.skill-companion) li {margin:8px 0}
+#pc-site :is(.skill-manual,.skill-companion) li::marker {color:var(--orange-text)}
+#pc-site .skill-manual p {border-left:3px solid var(--orange);padding-left:15px}
+#pc-site .skill-files {font-size:14px;padding-left:18px}
+#pc-site .skill-evals {margin:34px 0 0;scroll-margin-top:25px}
+#pc-site .skill-evals .skill-columns {gap:22px;margin-bottom:0}
+#pc-site .skill-evals article {display:flex;flex-direction:column;align-items:start;background:#fffaf2;border:1px solid var(--rule);border-radius:8px;padding:clamp(18px,2.5vw,28px)}
+#pc-site .skill-evals h4 {margin:0 0 15px;font-size:14px;color:var(--orange-text);text-transform:uppercase;letter-spacing:.03em}
+#pc-site .skill-evals .skill-expected {padding-top:16px;margin:20px 0 0;border-top:1px solid var(--rule);width:100%}
+#pc-site .skill-evals strong {display:block;margin:0 0 6px}
+#pc-site .skill-extras {margin-top:48px;padding-bottom:0}
+#pc-site .skill-extras div {display:flex;gap:8px 20px;flex-wrap:wrap;align-items:baseline;margin:16px 0}
+#pc-site .skill-extras a {font-weight:600;min-width:14ch}
+@media(max-width:760px) {
+  #pc-site .skill-rows>li,#pc-site .skill-columns {grid-template-columns:minmax(0,1fr);gap:14px}
+  #pc-site .skill-rows>li {padding-block:20px}
+  #pc-site .skill-links {gap:6px 15px}
+  #pc-site .skill-links a {font-size:14px}
+  #pc-site .skill-copy {padding-left:10px;font-size:13px}
+  #pc-site .skill-section button {min-height:44px}
+  #pc-site .skill-section .skill-copy {flex-wrap:wrap}
+  #pc-site .skill-copy code {flex:1 1 22ch}
+}
+#pc-site .skill-extras[hidden],#pc-site .skill-extras [hidden] {display:none}
+#pc-site .skill-evals [data-eval-input] {flex:1}
+#pc-site .skill-offline {color:#514c46;font-size:14px}
+
+/* Live evidence is distinct from the two unscored manual examples. */
+#pc-site .skill-live {
+  --result-ink:#83410b;--result-tint:#ffe4b5;
+  padding:clamp(18px,3vw,30px);margin:24px 0 36px;border:1px solid var(--rule);border-radius:8px;
+  background:#fffaf2;scroll-margin-top:24px
+}
+#pc-site .skill-live[data-outcome="passed"] {--result-ink:#175737;--result-tint:#dbeede}
+#pc-site .skill-live[data-outcome="failed"] {--result-ink:#872918;--result-tint:#ffe0d7}
+#pc-site .skill-live-header,#pc-site .skill-live-meta {display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+#pc-site .skill-live-header {margin-bottom:18px}
+#pc-site .skill-live-header h3 {margin:0;font-size:20px}
+#pc-site .skill-live-header strong {
+  color:var(--result-ink);background:var(--result-tint);font-size:14px;
+  font-weight:700;border-radius:4px;padding:3px 10px
+}
+#pc-site .skill-live-header time {margin-left:auto;color:#514c46;font-size:14px}
+#pc-site .skill-live p {margin:6px 0;max-width:88ch}
+#pc-site .skill-live p.skill-live-detail {color:var(--result-ink)}
+#pc-site .skill-live-run {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px;font-size:14px}
+#pc-site .skill-live-run span {color:#514c46}
+#pc-site .skill-live-meta {border-top:1px solid #b3a694;padding-top:14px;margin-top:18px;gap:6px 28px;font-size:14px}
+@media(max-width:580px){
+  #pc-site .skill-live-header time {width:100%;margin-left:0}
+  #pc-site .skill-live-meta {display:grid}
+}

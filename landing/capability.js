@@ -41,6 +41,34 @@
  }
  const testMode=new URLSearchParams(location.search).get('analytics');
  if(['test','exclude','off'].includes(testMode))for(const link of document.querySelectorAll('a[data-analytics-cta="download"]')){const target=new URL(link.href);target.searchParams.set('analytics',testMode);link.href=target.href;}
+ // Keep the answer key out of a copied evaluation input.
+ for(const section of ['#commands','#evals','#use-it']){
+   document.querySelector(section)?.querySelectorAll('[data-skill-copy], [data-case-copy]').forEach(button=>{
+     const value=button.parentElement.querySelector('code, [data-eval-input]');
+     const initial=button.textContent;
+     const name=button.getAttribute('aria-label');
+     let reset;
+     button.addEventListener('click',async()=>{
+       try {
+         await navigator.clipboard.writeText(value.textContent);
+         button.textContent='Copied';
+         button.setAttribute('aria-label',name+' (copied)');
+       } catch {
+         const range=document.createRange(),selection=window.getSelection();
+         range.selectNodeContents(value);
+         selection.removeAllRanges();
+         selection.addRange(range);
+         button.textContent='Selected';
+         button.setAttribute('aria-label','Selected. Copy the highlighted text manually.');
+       }
+       clearTimeout(reset);
+       reset=setTimeout(()=>{
+         button.textContent=initial;
+         button.setAttribute('aria-label',name);
+       },2400);
+     });
+   });
+ }
  const method=document.querySelector('#workflow');
  if(method){
    const revealMethod=()=>{if(location.hash==='#workflow')method.open=true;};

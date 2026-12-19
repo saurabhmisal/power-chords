@@ -8,6 +8,8 @@
      card.querySelector('h3').textContent,card.dataset.family,card.dataset.keywords,
      card.querySelector('h3 + p').textContent
    ].join(' ')));
+   const extras = root.querySelector('#skill-extras');
+   const additional = [...root.querySelectorAll('[data-extra]')];
    const results = root.querySelector('#pc-library-results');
    const empty = root.querySelector('#pc-library-empty');
    function filter() {
@@ -19,6 +21,14 @@
        card.hidden = !match;
        if (match) count++;
      });
+     let extraCount = 0;
+     for (const item of additional) {
+       const keywords = normalize(item.textContent+' '+item.dataset.extra);
+       item.hidden = !['all','Additional workflows'].includes(family.value) || !terms.every(word=>keywords.includes(word));
+       if(!item.hidden)extraCount++;
+     }
+     if(extras)extras.hidden = extraCount===0;
+     count+=extraCount;
      results.textContent = count + (count === 1 ? ' workflow found.' : ' workflows found.');
      empty.hidden = count !== 0;
    }

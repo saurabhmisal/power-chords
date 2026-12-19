@@ -26,4 +26,6 @@ jobs:
       - run: npm test
       - run: npm run build:site
       - name: Confirm reproducible static output
-        run: git diff --exit-code -- site/index.html
+        run: |
+          git diff --exit-code -- site
+          test -z "$(git ls-files --others --exclude-standard -- site)"

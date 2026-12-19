@@ -58,8 +58,10 @@ const revenue=[{partner:'North',label:'Jan',revenue:1200,cost:700},{partner:'Sou
 const geo=[{name:'Site A',lat:18.5204,lon:73.8567,issues:5},{name:'Site B',lat:18.5362,lon:73.8939,issues:2},{name:'Site C',lat:18.5018,lon:73.8636,issues:8}];
 export async function exampleFor(id,{origin='http://127.0.0.1:4333',includeFiles=true}={}){
  const c=guides.capabilities.find(c=>c.id===id||c.slug===id);if(!c)throw Error('Example not found.');id=c.id;
- const body={capabilityId:id,task:c.example,context:'PRIVATE PREVIEW: the supplied examples below are synthetic verification fixtures, not customer data.\n'+(contexts[id]||''),inputs:{},files:[],research:false};
- if(['16','19','22','24','27','28','30','31','33','35','39','40','41','42'].includes(id))body.task=contexts[id];
+ const body={capabilityId:id,task:contexts[id]||c.example,context:'PRIVATE PREVIEW: the supplied examples below are synthetic verification fixtures, not customer data.\n'+(contexts[id]||''),inputs:{},files:[],research:false};
+ if(id==='02')body.task+=' Use the integration-eligible companies as the base for all three first-year scenarios. Show the arithmetic and annual values.';
+ if(id==='13')body.task+=' Use impact × confidence / effort and show the score for each option.';
+ if(id==='38')body.task+=' Show planned hours, available hours and remaining hours separately for engineering and design.';
  if(id==='07')body.task='Extract the invoice number, customer, subtotal and total from this uploaded invoice image and report confidence.';
  if(id==='09'){body.inputs={query:'How does the system avoid processing the same partner notification twice?',documents:['Webhook idempotency uses the partner identifier plus the event identifier as a deduplication key.','Invoices are generated from billable events after a finance review.','The dashboard shows incident ownership and a status filter.']};body.task='Retrieve the passage that explains avoiding duplicate event processing and provide a cited answer.';}
  if(id==='19')body.inputs={code:'function discount(amount, percent){ return amount + amount * percent / 100; }',assertions:['discount(100,10)===90','discount(200,0)===200','discount(80,25)===60']};

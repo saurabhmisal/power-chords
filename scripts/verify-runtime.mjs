@@ -4,6 +4,7 @@ import {writeFile,mkdir,rename} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
+import {liveChecks,suiteVersion} from './live-checks.mjs';
 import guides from '../data/capability-guides.json' with {type:'json'};
 const root=resolve(import.meta.dirname,'..'),origin=process.env.POWER_CHORDS_RUNTIME_ORIGIN||'http://127.0.0.1:4333';
 const opening=await fetch(origin+'/workspace.html');if(!opening.ok)throw Error('The working preview is not running.');
@@ -17,65 +18,67 @@ if(requested.length && requested.length!==pending.length)throw Error('Unknown ca
 // Never reuse old successes. Subsets keep their own reports and cannot certify a full sweep.
 const runId=randomUUID();
 const destination=join(directory,'verification-'+runId+'.json');
-const report={run_id:runId,created_at:new Date().toISOString(),fixture_scope:'Fresh synthetic private checks. No external integration certification.',
+const report={run_id:runId,suite:await suiteVersion(),created_at:new Date().toISOString(),fixture_scope:'Fresh synthetic private checks. No external integration certification.',
  total:guides.capabilities.length,requested:pending.map(c=>c.id),cases:[]};
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function artifact(job,name){const f=job.files.find(f=>f.name===name);assert(f,'Missing artifact '+name);const response=await fetch(origin+f.url,{headers:{Cookie:cookie}});assert.equal(response.status,200);return Buffer.from(await response.arrayBuffer());}
-async function inspect(c,job){
- assert.equal(job.status,'completed',job.error);assert(job.files.length>=2);assert(job.receipts.some(r=>r.provider==='Codex'&&r.completed));
- const result=(await artifact(job,'result.md')).toString();for(const label of c.outputs)assert(result.includes('## '+label));
+async function inspect(c,job,example,record){
+ record.stage='runtime';
+ assert.equal(job.status,'completed');
+ assert.equal(job.capabilityId,c.id);
+ assert.equal(job.external_writes,false);
+ record.stage='receipt';
+ assert(job.receipts.some(r=>r.provider==='Codex'&&r.completed));
+ record.model_steps=job.receipts.filter(r=>r.provider==='Codex'&&r.completed).length;
+ record.native_steps=job.receipts.filter(r=>r.engine&&r.completed).length;
+ record.stage='artifacts';
+ assert(job.files.length>=2);
+ const files=new Map();
  for(const file of job.files){
+  assert(!files.has(file.name));
   const bytes=await artifact(job,file.name);
-  assert(file.size>0,file.name);assert.equal(file.size,bytes.length);assert.equal(sha256(bytes),file.sha256);
+  assert(file.size>0);assert.equal(file.size,bytes.length);assert.equal(sha256(bytes),file.sha256);
+  files.set(file.name,bytes);
  }
- if(c.id==='07')assert.match(job.computed.ocr.text,/PC.?204/i);
- if(c.id==='09')assert.equal(job.computed.semantic.matches[0].document,1);
- if(c.id==='19')assert.equal(job.computed.javascript.passed,true);
- if(c.id==='24')assert.equal(job.computed.cad.dimensions_mm.width,40);
- if(c.id==='25')assert.equal(job.receipts.filter(r=>r.provider==='Codex').length,2);
- if(c.id==='28'){assert.equal(job.computed.chain.length,2);assert(job.computed.chain.every(c=>c.status==='completed'&&c.sha256));
-  const [sql,dashboard]=await Promise.all(job.child_runs.map(id=>api('jobs/'+id)));
-  assert.deepEqual(dashboard.computed.dashboard.source_rows,sql.computed.sql.rows);
-  assert.equal(sql.computed.sql.rows.reduce((sum,r)=>sum+r.revenue,0),6050);}
- if(c.id==='29')assert(job.computed.policy.some(a=>a.decision==='blocked_until_release_approval'));
- if(c.id==='30')assert.equal(job.computed.sql.rows.reduce((total,row)=>total+row.revenue,0),6050);
- if(c.id==='32')assert.equal(job.computed.funnel.funnel[1].conversion_from_previous,.25);
- if(c.id==='33'){
-  assert.equal(job.computed.evaluation.pass_rate,1);
-  assert.equal(job.computed.evaluation.cases.length,2);
-  assert(job.computed.evaluation.cases.every(c=>c.source==='Codex'));
- }
- if(c.id==='34')assert.equal(job.computed.forecast.forecast.next_period,2000);
- if(c.id==='35'){assert.equal(job.computed.invoice.total,1375);assert.equal(job.computed.invoice.state,'paid');}
- if(c.id==='36')assert.equal(job.computed.finance.unit_economics.contribution,2700);
- if(c.id==='39')assert.match(job.computed.transcribe.text,/prototype.*Friday/i);
- if(c.id==='40'){assert(job.computed.speech.duration_seconds>2);assert.equal((await artifact(job,'narration.wav')).toString('ascii',0,4),'RIFF');}
- if(c.id==='41'){assert.equal(job.computed.separate.stems.length,4);for(const stem of ['vocals','drums','bass','other'])assert((await artifact(job,stem+'.wav')).length>10000);}
- if(c.id==='42')assert((await artifact(job,'explainer.mp4')).toString('ascii',0,24).includes('ftyp'));
- if(c.id==='50'){assert.equal(job.computed.geo.network_nodes,4);assert.equal(job.computed.geo.network_edges,3);}
- return {output_files:job.files.map(f=>({name:f.name,size:f.size,sha256:f.sha256})),model_steps:job.receipts.filter(r=>r.provider==='Codex').length,native_steps:job.receipts.filter(r=>r.engine).length};
+ const result=files.get('result.md').toString();
+ for(const label of c.outputs)assert(result.includes('## '+label));
+ record.output_files=job.files.map(f=>({name:f.name,size:f.size,sha256:f.sha256}));
+ record.stage='specific';
+ const text=Object.values(job.deliverables).join('\n');
+ const outcome=await liveChecks.get(c.id).run({job,text,files,example,api});
+ assert.equal(outcome,true);
+ record.stage='complete';
 }
 let cursor=0;
 async function worker(){
  while(cursor<pending.length){
   const c=pending[cursor++];
-  const record={id:c.id,name:c.name,started_at:new Date().toISOString()};
+  const record={id:c.id,name:c.name,stage:'example',started_at:new Date().toISOString()};
   try{
    const example=await api('examples/'+c.id);
    record.example_sha256=sha256(JSON.stringify(example));
+   record.stage='start';
    const started=await api('jobs',example);record.run_id=started.id;
+   record.stage='poll';
    let job;
    do{
     await new Promise(r=>setTimeout(r,1000));
     job=await api('jobs/'+started.id);
    }while(['queued','running'].includes(job.status));
-   Object.assign(record,await inspect(c,job),{passed:true});
-  }catch(error){record.passed=false;record.error=error.message;}
+   await inspect(c,job,example,record);
+   record.passed=true;
+  }catch{
+   // Never place CLI messages, prompts or generated answers in the summary.
+   record.passed=false;
+   record.error={example:'Fixture unavailable',start:'Run did not start',poll:'Run interrupted',runtime:'Runtime did not complete',
+    receipt:'No completed Codex receipt',artifacts:'Output or file integrity check failed',specific:'Skill-specific expectation unmet'}[record.stage];
+  }
   console.log(record.passed?'PASS':'FAIL',c.id,record.error||c.name);
   record.completed_at=new Date().toISOString();report.cases.push(record);
+  await writeFile(join(directory,'progress-'+runId+'-'+c.id+'.json'),JSON.stringify(record),{flag:'wx'});
  }
 }
-await Promise.all([worker(),worker()]);
+await Promise.all(Array.from({length:Math.min(4,pending.length)},worker));
 report.cases.sort((a,b)=>a.id.localeCompare(b.id));
 report.updated_at=new Date().toISOString();
 report.passed=report.cases.filter(v=>v.passed).length;

@@ -2,8 +2,13 @@
     <div class="pc-section-heading"><div><p class="pc-eyebrow"><svg class="spot" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>WHAT YOU CAN DO</p><h1 id="pc-library-title">All workflows</h1></div><p>Search by task, input or output.</p></div>
     <span id="pc-sources" aria-hidden="true"></span>
 
-    <div class="pc-library-filters"><label class="pc-field"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>Search workflows<input id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results" placeholder="Try sales research, PRD, OCR, or video…"></label><label class="pc-field">Category<select id="pc-library-family" aria-label="Category"><option value="all">All categories</option>{{FAMILY_OPTIONS}}</select></label><button id="pc-library-reset" class="pc-button" type="button">Reset filters</button></div>
+    <div class="pc-library-filters"><label class="pc-field"><svg class="spot mini" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg>Search workflows<input id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results skill-extras" placeholder="Try sales research, PRD, OCR, or video…"></label><label class="pc-field">Category<select id="pc-library-family" aria-label="Category"><option value="all">All categories</option>{{FAMILY_OPTIONS}}<option value="Additional workflows">Additional workflows</option></select></label><button id="pc-library-reset" class="pc-button" type="button">Reset filters</button></div>
     <p id="pc-library-results" class="pc-library-status" role="status">Choose a workflow.</p>
     <div class="pc-grid" id="workflow-results">{{CAPABILITY_CARDS}}</div>
     <p id="pc-library-empty" hidden>No workflows match. Try another search or reset the filters.</p>
+    <aside class="skill-extras" id="skill-extras" aria-label="Additional workflows">
+      <h2>Additional workflows</h2><p>These use separate installers and are outside the 52-skill ZIP.</p>
+      <div data-extra="writing prose editing editorial audit"><a href="workflows/no-ai-slop/index.html">No AI Slop</a> <span>Review or edit a passage</span></div>
+      <div data-extra="video reel to knowledge captions transcript"><a href="workflows/reel-to-knowledge/index.html">ReverseReel</a> <span>Turn video into searchable notes</span></div>
+    </aside>
   </section>

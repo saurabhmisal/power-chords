@@ -13,6 +13,7 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test test/*.test.mjs workflows/reel-to-knowledge/test.mjs workflows/reel-to-knowledge/*.test.mjs",
+    "test:skill-tools": "node --test test/skill-tools.mjs",
     "test:judgement": "node --test test/judgement.test.mjs",
     "export:judgement": "node scripts/export-judgement.mjs",
     "smoke": "node src/smoke.mjs",
@@ -30,6 +31,8 @@
     "validate:capabilities": "node scripts/validate-capabilities.mjs",
     "setup:runtime": "node scripts/setup-runtime.mjs",
     "preview:runtime": "node src/runtime/server.mjs",
+    "record:live": "node scripts/live-results.mjs && npm run render:live",
+    "render:live": "node scripts/render-runtime-verification.mjs && npm run build:site",
     "verify:runtime": "node scripts/verify-runtime.mjs",
     "knowledge:ingest": "node workflows/reel-to-knowledge/cli.mjs ingest",
     "knowledge:search": "node workflows/reel-to-knowledge/cli.mjs search",
