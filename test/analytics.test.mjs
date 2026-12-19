@@ -29,3 +29,14 @@ test('privacy signals, owner/test exclusions and earlier declines stay excluded'
  const page=browser('https://powerchords.lazo.tools/',options);page.run();assert.equal(page.requests.length,0);assert.equal(page.document.body.children.length,0);}
  const page=browser('https://powerchords.lazo.tools/?analytics=test');page.run();assert.equal(page.requests.length,0);assert.match(page.document.cookie,/lazo_analytics_excluded=true/);
 });
+for(const path of ['/updates/','/updates/2026-12-19/'])for(const suffix of ['','index.html']){
+ test('Updates page '+path+suffix,()=>{
+  const location='https://powerchords.lazo.tools'+path;
+  const p=browser(location+suffix+'?q=synthetic#test');p.run();
+  assert.equal(p.requests[0].body.page,location);
+  p.button('Accept').handlers.click();
+  const views=(p.window.dataLayer||[]).filter(x=>x[0]==='event'&&x[1]==='page_view');
+  assert.equal(views.length,1);
+  assert.equal(views[0][2].page_location,location);
+ });
+}
