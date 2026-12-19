@@ -1,10 +1,11 @@
+import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
 import {commandList,reviewSection,companionIntro,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
-import {writeFile,mkdir,copyFile,readFile} from 'node:fs/promises';
+import {readdir,rm,writeFile,mkdir,copyFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {illustration,subjectIcon,actionIcon,workflowStory} from './skill-art.mjs';
@@ -52,6 +53,16 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
  const script=(await Promise.all(['capability.js','app-demo.js'].map(file=>readFile(join(root,'landing',file),'utf8')))).join('\n');
  const scriptName=`capability-${createHash('sha256').update(script).digest('hex').slice(0,12)}.js`;
  await writeFile(join(directory,scriptName),script);
+ const templateAssets={};
+ for(const ext of ['css','js']){
+  const content=await readFile(join(root,'landing','workflow-template.'+ext));
+  const hash=createHash('sha256').update(content).digest('hex').slice(0,12);
+  templateAssets[ext]='workflow-template-'+hash+'.'+ext;
+  await writeFile(join(directory,templateAssets[ext]),content);
+ }
+ for(const name of await readdir(directory)){
+  if(/^workflow-template-[a-f0-9]{12}[.](js|css)$/.test(name)&&!Object.values(templateAssets).includes(name))await rm(join(directory,name));
+ }
  for(const c of capabilities){
   const review=bySlug.get(c.slug);
   const app=apps[c.id];
@@ -82,7 +93,10 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a></li>`).join('');
   const step=(number,scene,title,id)=>`<div class="guide-heading">${setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
   const items=(labels,fallback)=>`<ul class="guide-items">${labels.map(text=>`<li>${symbol(subjectIcon(text,fallback))}${escape(text.charAt(0).toUpperCase()+text.slice(1))}</li>`).join('')}</ul>`;
-  const html=head(c.name,c.outcome+'.',prefix,`capabilities/${c.slug}/`,styles)+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
+  const template=templateFor(c.slug);
+  const pageHead=head(c.name,c.outcome+'.',prefix,`capabilities/${c.slug}/`,styles);
+  const assets=template?`<link rel="stylesheet" href="${prefix}${templateAssets.css}"><script type="module" src="${prefix}${templateAssets.js}"></script>`:'';
+  const html=pageHead.replace('</head>',assets+'</head>')+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
    <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${symbol(meta.icon)} ${escape(c.family)}</span></nav>
    <section class="wf-hero" aria-labelledby="workflow-title">
      <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
@@ -92,7 +106,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
        <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get skill</a>
        <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
-     <div class="skill-links"><a href="#commands">${symbol('square-terminal')} Slash commands</a><a href="#checks">${symbol('shield-check')} Checks &amp; evals</a></div>
+     <div class="skill-links">${template?`<a href="#template">${symbol('file-text')} Free template</a>`:''}<a href="#commands">${symbol('square-terminal')} Slash commands</a><a href="#checks">${symbol('shield-check')} Checks &amp; evals</a></div>
    </section>
    <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
@@ -134,7 +148,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
      </div>
    </section>
    ${appDemo(c,app,meta.icon)}
-   <details class="wf-review-history"><summary>${symbol('calendar-clock')} Latest workflow review ${symbol('chevron-down')}</summary>${capabilityUpdates(c,updates)}</details>
+   ${template?renderTemplate(template,c.name)+'\n   ':''}<details class="wf-review-history"><summary>${symbol('calendar-clock')} Latest workflow review ${symbol('chevron-down')}</summary>${capabilityUpdates(c,updates)}</details>
    <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(item.outcome)}.</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;
   await writeFile(join(path,'index.html'),html);

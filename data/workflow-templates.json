@@ -1,0 +1,77 @@
+{
+  "customer-problem-discovery": {
+    "title": "Find the problem",
+    "question": "Where do new users get stuck when creating their first project?",
+    "purpose": "Define the problem before choosing a solution.",
+    "steps": [
+      {
+        "title": "Name the user and the moment",
+        "text": "Name the user, their goal and where they get stuck."
+      },
+      {
+        "title": "Collect supporting evidence",
+        "text": "Collect observations, behaviour and source excerpts. Label assumptions."
+      },
+      {
+        "title": "Find the pattern",
+        "text": "Group recurring problems. Check counterexamples and differences between users."
+      },
+      {
+        "title": "Write the next question",
+        "text": "Choose one uncertainty to investigate next."
+      }
+    ],
+    "outcome": "Write a one-page brief covering the user, their goal, the evidence, your assumptions and what to investigate next.",
+    "guardrail": "Do not treat a small set of interviews as a quantified estimate of the whole market."
+  },
+  "rapid-application-prototyping": {
+    "title": "Make the first version",
+    "question": "How could a relevant example make the first session easier?",
+    "purpose": "Choose one idea to try with users.",
+    "steps": [
+      {
+        "title": "Choose the narrowest useful flow",
+        "text": "Define the start, the user outcome and what is out of scope."
+      },
+      {
+        "title": "Write the acceptance criteria",
+        "text": "Define what users must be able to do, including error and recovery states."
+      },
+      {
+        "title": "Investigate before rebuilding",
+        "text": "Check existing components and constraints. Reuse what works."
+      },
+      {
+        "title": "Make it testable",
+        "text": "Test one realistic task with a user. Label prototype limits."
+      }
+    ],
+    "outcome": "Outline the flow, acceptance criteria, constraints and one task for a usability test.",
+    "guardrail": "Check production reliability, security and accessibility before launch."
+  },
+  "hypothesis-and-experiment-design": {
+    "title": "Test the next bet",
+    "question": "Does a sample project help new users create their own?",
+    "purpose": "Decide what you need to learn.",
+    "steps": [
+      {
+        "title": "State a falsifiable hypothesis",
+        "text": "State the behaviour you expect to change, and why."
+      },
+      {
+        "title": "Choose signals and guardrails",
+        "text": "Define the outcome, time window and risks. Record the baseline and data limits."
+      },
+      {
+        "title": "Plan the smallest credible test",
+        "text": "Choose participants, measurement and review criteria. Check feasibility."
+      },
+      {
+        "title": "Define the decision in advance",
+        "text": "Set criteria to continue, revise or stop. Separate observations from conclusions."
+      }
+    ],
+    "outcome": "Describe the hypothesis, participants, measures, risks and criteria for deciding what to do next.",
+    "guardrail": "Review the test design and uncertainty before drawing causal conclusions."
+  }
+}

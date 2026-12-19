@@ -74,6 +74,11 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(page.includes('name="color-scheme" content="light"'));
       assert(page.includes(item.name.replaceAll('&','&amp;')));
       assert(page.includes('id="workflow"'));
+      const hasTemplate = ['customer-problem-discovery','interactive-prototype-construction',
+        'rapid-application-prototyping','hypothesis-and-experiment-design'].includes(item.slug);
+      for (const marker of ['href="#template"', 'id="template"', 'data-copy-template', 'data-download-template', 'workflow-template-']) {
+        assert.equal(page.includes(marker), hasTemplate, item.slug + ' ' + marker);
+      }
       assert(page.includes('href="#demo"')&&page.includes('data-app="'+item.id+'"'));
       const order=['class="wf-hero"','id="use-it"','id="example"','id="commands"','id="checks"','id="demo"'];
       assert(order.every((part,i)=>page.includes(part)&&(!i||page.indexOf(part)>page.indexOf(order[i-1]))));
