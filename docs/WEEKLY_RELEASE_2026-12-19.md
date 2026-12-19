@@ -12,4 +12,4 @@ Rollback: retain the previous deployment commit and complete local installation 
 
 Validation after reconciliation: catalog/capability validators and build passed. The current owner test suite passed 122 checks with 11 optional checks skipped before private-runtime reuse. Three native path/processing checks then passed with no skips. The site audit passed for 58 pages and 2,515 internal targets. All 54 source-pack hashes match the reviewed proposal. Optional native/live execution coverage is bounded and not claimed as full external-integration verification.
 
-A concurrent owner footer/Discord styling commit `43d7c3b156f1` was preserved by rebasing the approved refresh. The final release parent is recorded in the local publication receipt. Approved pack hashes remain unchanged. The site was rebuilt using the owner’s current renderer.
+A concurrent owner footer/Discord styling commit `43d7c3b6f267eb64f23fb553ee69ea047f6d0ec5` was preserved by rebasing the approved refresh. The final release parent is recorded in the local publication receipt. Approved pack hashes remain unchanged. The site was rebuilt using the owner’s current renderer.
