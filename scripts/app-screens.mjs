@@ -211,7 +211,9 @@ function drawings(id, v) {
               const h =
                 (4 + Math.abs(Math.sin(i * 0.51 + j * 3.1) * Math.cos(i * 0.23 + j)) * 17) *
                 (v ? (j ? 1.8 : 0.45) : 1);
-              return line(`M${85 + i * 4.85} ${y - h}v${h * 2}`, j ? orange : black, 2.6);
+              // Math.sin and Math.cos can differ in the last bit across platforms.
+              // Keep subpixel precision while producing identical static SVG paths.
+              return line(`M${(85 + i * 4.85).toFixed(3)} ${(y - h).toFixed(3)}v${(h * 2).toFixed(3)}`, j ? orange : black, 2.6);
             })}</g>`
           );
         }) +
