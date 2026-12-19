@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "k2-fsa/OmniVoice",
-      "revision": "4d5ed0f0621507e8aebd4560bde316549e85c553",
+      "revision": "e3c7218c3b4ed7271d712a47f88085bda802bada",
       "fork_repository": "saurabhmisal/OmniVoice",
       "fork_revision": "08be0b4ccbac3e13e374e86fbfead4b4cac343e2",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/k2-fsa/OmniVoice/blob/4d5ed0f0621507e8aebd4560bde316549e85c553/README.md",
-      "readme_sha256": "13bf6dbac41b732873de6f8aad68b0ffbc8836773d86f9aec0e31977992af4c6",
+      "reference_url": "https://github.com/k2-fsa/OmniVoice/blob/e3c7218c3b4ed7271d712a47f88085bda802bada/README.md",
+      "readme_sha256": "e48d6a560b9bdbc5dc71629be1ae09d522a59a08688ba295a8ebe98cfd81c8d0",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -57,12 +57,12 @@
     },
     {
       "repository": "debpalash/VoiceStudio",
-      "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
+      "revision": "646edb39c73abb4498e54049a0ef33689c6153c1",
       "fork_repository": "saurabhmisal/VoiceStudio",
       "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
-      "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
+      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/646edb39c73abb4498e54049a0ef33689c6153c1/README.md",
+      "readme_sha256": "a29753a894bf05f1e7adae46bf7c060463ed20b257cd24dcdd217017016a7180",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -83,6 +83,6 @@
     "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
     "moonshine: Low-latency voice toolkit reference; model and code licenses may differ and require separate review.",
     "VoxCPM: Check voice-model language, licensing and device requirements before selecting an external generation path. Obtain permission for source voices and do not imply that model weights are bundled with Power Chords.",
-    "VoiceStudio: Check current device, operating-system and model requirements for an external voice workflow. Report the actual processing engine and output validation performed. Current source compatibility claims do not upgrade the local speech or transcription engine. Review the selected model weights separately from the application license. The source now explicitly notes that its default OmniVoice weights are non-commercial and are not covered by the app’s commercial license. Do not download weights or assume client-use permission from an app subscription."
+    "VoiceStudio: Check current device, operating-system and model requirements for an external voice workflow. Report the actual processing engine and output validation performed. Current source compatibility claims do not upgrade the local speech or transcription engine. Review the application and selected model weights separately. For the exact model revision and conversion, distinguish model-use rights, output-use rights, redistribution and voice/recording consent. Keep unknown assessments unresolved and preserve required attribution. The reviewed default OmniVoice weights are non-commercial and are not covered by the application’s commercial license. A local notice acknowledgement does not accept provider agreements, grant rights or verify consent. Do not download weights or infer client-use permission from an app subscription."
   ]
 }

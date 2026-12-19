@@ -40,38 +40,38 @@
       "title": "Launch Readiness Plan"
     }
   ],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "garrytan/gstack",
-      "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
+      "revision": "5f8995cc2232539f9e991e1f7c05064f63d2663a",
       "fork_repository": "saurabhmisal/gstack",
       "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
       "license": "MIT",
-      "reference_url": "https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md",
-      "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
+      "reference_url": "https://github.com/garrytan/gstack/blob/5f8995cc2232539f9e991e1f7c05064f63d2663a/README.md",
+      "readme_sha256": "77a001113cfd6df8ab0306b9d7fc34451a613d942bc177908cb2cb9bdd4af176",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "oblien/openship",
-      "revision": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
+      "revision": "64522beb27c3905d0b9107d9b1c19bce555afad8",
       "fork_repository": "saurabhmisal/openship",
       "fork_revision": "4e67e3c9a1d7e33e52fb2a611d8df1f361c4b76d",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/oblien/openship/blob/1963f6c42be54cfad70480e0b613443f7f8f9fc1/README.md",
-      "readme_sha256": "f1fce080670450044e6354c0811d463b52fe912d8412e4bfcc8f54d949ed1f70",
+      "reference_url": "https://github.com/oblien/openship/blob/64522beb27c3905d0b9107d9b1c19bce555afad8/README.md",
+      "readme_sha256": "ad29726837279775c64fae376285bd69e2a4e3cc1ad376b2301a012785449791",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "superplanehq/superplane",
-      "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+      "revision": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
       "fork_repository": "saurabhmisal/superplane",
       "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
-      "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
+      "reference_url": "https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md",
+      "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d",
       "scope": "reference_only",
       "runtime_verified": false
     }

@@ -31,7 +31,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "openai/evals",
@@ -46,12 +46,12 @@
     },
     {
       "repository": "affaan-m/ECC",
-      "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "revision": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
       "fork_repository": "saurabhmisal/ECC",
       "fork_revision": "ef648e01899ba3e8dc6371642deaaf64b4477775",
       "license": "MIT",
-      "reference_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md",
-      "readme_sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6",
+      "reference_url": "https://github.com/affaan-m/ECC/blob/5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9/README.md",
+      "readme_sha256": "fad28130c61adee3f56a5b059b2b6d408f607b29b9c38208c6fa2ad811d19016",
       "scope": "reference_only",
       "runtime_verified": false
     }

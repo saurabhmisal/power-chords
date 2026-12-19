@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "earthtojake/text-to-cad",
-      "revision": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
+      "revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a",
       "fork_repository": "saurabhmisal/text-to-cad",
       "fork_revision": "24573128ceaab564f497d7c12f995c41784c9539",
       "license": "MIT",
-      "reference_url": "https://github.com/earthtojake/text-to-cad/blob/351110a27ac65f5ce833bd8d8a120ae0077626eb/README.md",
-      "readme_sha256": "01a87cd2c815e37606574eb4d1060c0326c7f9c1d4f4bcfde8237f905c65fda2",
+      "reference_url": "https://github.com/earthtojake/text-to-cad/blob/5ee29e3b846ac38c213a012f77926c92edc8de8a/README.md",
+      "readme_sha256": "69802b06d936a8672183e08911d34c96a4da2f3f5ea0f12c3af033ab97f794ad",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -68,12 +68,12 @@
     },
     {
       "repository": "alchaincyf/huashu-art-motion",
-      "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+      "revision": "ca7faa69ef7fd4e811a097ed4363d04810767157",
       "fork_repository": "saurabhmisal/huashu-art-motion",
       "fork_revision": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
       "license": "MIT",
-      "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md",
-      "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
+      "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/ca7faa69ef7fd4e811a097ed4363d04810767157/README.md",
+      "readme_sha256": "076f7f3573e39a4ac19030659a90458bdfa0cbfad4685f0bd8f493ff0596c79e",
       "scope": "reference_only",
       "runtime_verified": false
     }

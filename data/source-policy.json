@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-11-28",
+  "reviewed_at": "2026-12-19",
   "publication_status": "approved_for_publication",
   "criteria": [
     "A documented input, executable or complete host-agent procedure, and a concrete output.",
@@ -12,14 +12,14 @@
     {
       "repository": "saurabhmisal/agent-skills",
       "original_repository": "addyosmani/agent-skills",
-      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
-        "file_count": 280,
+        "readme_sha256": "0219902c8ff4e7fc562234ec2b4ed1b47bb56f12893f0beb5d3a036be195921d",
+        "file_count": 290,
         "implementation_paths": [
           "scripts/floor-guard-reference-test.js",
           "scripts/lib/execution-status.js",
@@ -41,22 +41,22 @@
           "skills/context-engineering/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "MIT",
-      "previous_revision": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee"
+      "previous_revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74"
     },
     {
       "repository": "saurabhmisal/gstack",
       "original_repository": "garrytan/gstack",
-      "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
+      "revision": "5f8995cc2232539f9e991e1f7c05064f63d2663a",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
-        "file_count": 5235,
+        "readme_sha256": "77a001113cfd6df8ab0306b9d7fc34451a613d942bc177908cb2cb9bdd4af176",
+        "file_count": 5978,
         "implementation_paths": [
           "autoplan/bin/guard-journal.ts",
           "autoplan/bin/guard-log.ts",
@@ -78,22 +78,22 @@
           "canary/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "41729a023ecf4c8c41d95ad69c666f2fd619c8fb",
+      "previous_revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/ECC",
       "original_repository": "affaan-m/ECC",
-      "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "revision": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6",
-        "file_count": 4951,
+        "readme_sha256": "fad28130c61adee3f56a5b059b2b6d408f607b29b9c38208c6fa2ad811d19016",
+        "file_count": 5255,
         "implementation_paths": [
           ".agents/skills/docs-governance/scripts/audit-docs.py",
           ".agents/skills/docs-governance/scripts/markdown_links.py",
@@ -115,22 +115,22 @@
           ".agents/skills/brand-voice/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "d2ef2680594f9a17526a6e1a2e18b3d242c5d17b",
+      "previous_revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/marketingskills",
       "original_repository": "coreyhaines31/marketingskills",
-      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "revision": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
-        "file_count": 902,
+        "readme_sha256": "4f52d8a39070b9daeef841d12e98b88395b02dace8be68c384262dc54464b900",
+        "file_count": 957,
         "implementation_paths": [
           "scripts/check-versions.mjs",
           "scripts/package_skills.py",
@@ -152,22 +152,22 @@
           "skills/churn-prevention/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "previous_revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/knowledge-work-plugins",
       "original_repository": "anthropics/knowledge-work-plugins",
-      "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "revision": "cda82fc853026cda5cfac488ea6d931cf5c89859",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
-        "file_count": 1283,
+        "readme_sha256": "06f58c9873291cd30d5b81e2b6ead331b681c8218a080cfe7cb15e6fc0ff3fc4",
+        "file_count": 1288,
         "implementation_paths": [
           "bio-research/skills/instrument-data-to-allotrope/scripts/convert_to_asm.py",
           "bio-research/skills/instrument-data-to-allotrope/scripts/export_parser.py",
@@ -189,9 +189,9 @@
           "cowork-plugin-management/skills/create-cowork-plugin/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "0e0fcacddcc892eb92a1b7873ff9d68159c47571",
+      "previous_revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -232,14 +232,14 @@
     {
       "repository": "saurabhmisal/archify",
       "original_repository": "tt-a1i/archify",
-      "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
+      "revision": "7c60afd49a38c8b3475acd426df907494669e956",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
-        "file_count": 2018,
+        "readme_sha256": "b1259bb0529e37c8c696595da9ab2db1e9588107cd20a407554608bcbc8d6756",
+        "file_count": 2482,
         "implementation_paths": [
           ".agents/skills/archify-tuning/scripts/collect.mjs",
           ".agents/skills/archify-tuning/scripts/lib.mjs",
@@ -259,9 +259,9 @@
           "archify/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "8509a3d63e763b4d454ea9aafa1f939545fcb1ea",
+      "previous_revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -296,14 +296,14 @@
     {
       "repository": "saurabhmisal/Papermorph",
       "original_repository": "DozenTwelve/Papermorph",
-      "revision": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
+      "revision": "7ccacb929cc2f17868aa71e9d4f8dba087cf6bf4",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
         "readme_sha256": "1fad31b1f0a1adebb0d6779ef1c1795c82d57ca24ecc77a4ad0c15dd9673cc16",
-        "file_count": 8051,
+        "file_count": 8053,
         "implementation_paths": [
           ".claude/skills/papermorph/assets/scorm/scorm-bridge.js",
           ".claude/skills/papermorph/assets/scorm/scorm-host.js",
@@ -320,20 +320,20 @@
         "runtime_executed": false,
         "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "839a62cad3c74446944a167faff07c994f33e5b7",
+      "previous_revision": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/ponytail",
       "original_repository": "DietrichGebert/ponytail",
-      "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "12557e69530425f97d22ffe2929560a37d8c390e66d9f4d20a392890f60527bb",
-        "file_count": 219,
+        "readme_sha256": "42e23d6ac35e8811f9a633f9fb95afd407c293943b63554d86b3bad9419f5a47",
+        "file_count": 234,
         "implementation_paths": [
           ".opencode/plugins/index.js",
           ".opencode/plugins/ponytail-frontmatter.cjs",
@@ -350,15 +350,15 @@
           ".openclaw/skills/ponytail-gain/SKILL.md",
           ".openclaw/skills/ponytail-help/SKILL.md",
           ".openclaw/skills/ponytail-review/SKILL.md",
+          ".openclaw/skills/ponytail-task-to-pr/SKILL.md",
           ".openclaw/skills/ponytail/SKILL.md",
-          "benchmarks/arms/caveman-SKILL.md",
-          "skills/ponytail-audit/SKILL.md"
+          "benchmarks/arms/caveman-SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "MIT",
-      "previous_revision": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846"
+      "previous_revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
     },
     {
       "repository": "saurabhmisal/vibe-coding-sops",
@@ -453,14 +453,14 @@
     {
       "repository": "saurabhmisal/book-to-skill",
       "original_repository": "virgiliojr94/book-to-skill",
-      "revision": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "revision": "47ebe3b06f741a4c751766adc3bb3ebf34a546ff",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "0ae36e22102ef2017ca82ecd8a6a550e7dfd8329c7dcd4b0ac44a0fd402c2752",
-        "file_count": 181,
+        "readme_sha256": "ee8750d6243c1f6f34d33df85b2507ba255639f65c6f8bcb05e998e3f06e6d8b",
+        "file_count": 227,
         "implementation_paths": [
           "book_to_skill/__init__.py",
           "book_to_skill/__main__.py",
@@ -472,49 +472,50 @@
           "book_to_skill/parsers/calibre.py"
         ],
         "host_workflow_paths": [
-          "SKILL.md"
+          "SKILL.md",
+          "docs/articles/fixtures/fidelity-gate/skill/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "MIT",
-      "previous_revision": "57f3db51ff338edfd940a255b885c60ac90e40fa"
+      "previous_revision": "79b3fa66d249635453f8e9bc517fe033ac9d5a91"
     },
     {
       "repository": "saurabhmisal/text-to-cad",
       "original_repository": "earthtojake/text-to-cad",
-      "revision": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
+      "revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "01a87cd2c815e37606574eb4d1060c0326c7f9c1d4f4bcfde8237f905c65fda2",
-        "file_count": 2899,
+        "readme_sha256": "69802b06d936a8672183e08911d34c96a4da2f3f5ea0f12c3af033ab97f794ad",
+        "file_count": 2998,
         "implementation_paths": [
-          "apps/api/api/v1.js",
           "apps/api/src/events.mjs",
           "apps/api/src/handler.mjs",
           "apps/api/src/handler.test.mjs",
           "apps/api/src/limit.mjs",
           "apps/api/src/limit.test.mjs",
           "apps/api/src/noise.mjs",
-          "apps/api/src/noise.test.mjs"
+          "apps/api/src/noise.test.mjs",
+          "apps/api/scripts/check-deployed.mjs"
         ],
         "host_workflow_paths": [
           "skills/cad/SKILL.md",
           "skills/engineering-drawing/SKILL.md",
           "skills/fea/SKILL.md",
+          "skills/implicits/SKILL.md",
           "skills/pcb/SKILL.md",
           "skills/print3d/SKILL.md",
           "skills/render/SKILL.md",
-          "skills/robot-simulation/SKILL.md",
-          "skills/sendcutsend/SKILL.md"
+          "skills/robot-simulation/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "587757e7e061ce6c6a0505e8f93a3b1c85ec57b2",
+      "previous_revision": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
       "catalog_license": "MIT"
     },
     {
@@ -548,14 +549,14 @@
     {
       "repository": "saurabhmisal/hermes-life-os",
       "original_repository": "Lethe044/hermes-life-os",
-      "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
+      "revision": "1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
-        "file_count": 317,
+        "readme_sha256": "09172045253119f9be5b179ec2732b3d5bd3f549e7d66eda3a702efa78c8e523",
+        "file_count": 379,
         "implementation_paths": [
           "demo/__init__.py",
           "demo/achievements.py",
@@ -570,22 +571,22 @@
           "skills/life-os/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "d344941e1af033dbef34da63e92ceab0fc47b7f0",
+      "previous_revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/ai-job-search",
       "original_repository": "ai-job-search-dev/ai-job-search",
-      "revision": "f8934a4134a35fb5c80a268f15c271d0174c282d",
+      "revision": "0e0d06556d93e8499ba744c3ce6f08f9329973a4",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "f774e2eedb96a076e1247b2d5c6c9d137d70aafe7e98ac0b5801d2ee1d22e977",
-        "file_count": 180,
+        "readme_sha256": "68ff0b03452e51923eab44219133e85cee6051447da5dbe59cd5d85041dd08ef",
+        "file_count": 181,
         "implementation_paths": [
           "salary_lookup.py",
           "tools/check_framework_version.py",
@@ -602,22 +603,22 @@
           ".claude/skills/upskill/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "d2afe00bfc9b7be8ffc2ee41acc22570970b76d4",
+      "previous_revision": "f8934a4134a35fb5c80a268f15c271d0174c282d",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/career-ops",
       "original_repository": "career-ops-hq/career-ops",
-      "revision": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
+      "revision": "71dd2c3c14fa5954cffdb81ac5e13615daee012c",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "5bb7556c8e2df0c9d9eef7bdf85a0db76f1eba3cd596c7bdfaa39ff47de3422b",
-        "file_count": 4856,
+        "readme_sha256": "a43a9e6127d67974be442b97043a8fab2deb95aaabf736fa3799379439efcfe9",
+        "file_count": 6001,
         "implementation_paths": [
           "add-entry.mjs",
           "agent-inbox.mjs",
@@ -639,22 +640,22 @@
           "antigravity-directory/skills/career-ops/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "b6e65a4801e545358a0e05686e72e51ea4e7e934",
+      "previous_revision": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/graphify",
       "original_repository": "Graphify-Labs/graphify",
-      "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
+      "revision": "05849b4d4fca94a4cba8b70501346720246106ed",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
-        "file_count": 1338,
+        "readme_sha256": "52f012aa326cdcf68393e6fdbd99900f18214bd24245cc6138513dff1de49212",
+        "file_count": 1448,
         "implementation_paths": [
           "graphify/__init__.py",
           "graphify/__main__.py",
@@ -665,24 +666,26 @@
           "graphify/build.py",
           "graphify/cache.py"
         ],
-        "host_workflow_paths": [],
+        "host_workflow_paths": [
+          "skills/graphify/SKILL.md"
+        ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "b582ad401aaef4378935ec6620e3b165ae8e03c1",
+      "previous_revision": "a7295bcaafb6ba003629dc7103178263d571f306",
       "catalog_license": "Apache-2.0"
     },
     {
       "repository": "saurabhmisal/api-anything",
       "original_repository": "goodnight000/api-anything",
-      "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
+      "revision": "703f1302dc5653f5eb0597b5a39ff072a7265ae0",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
-        "file_count": 791,
+        "readme_sha256": "f6a802bbde1cb5fb6d6ce874768ef41b015f2189e9eb1ed80ab4faa6f832ebb2",
+        "file_count": 891,
         "implementation_paths": [
           "bench/charts.mjs",
           "bench/engine.mjs",
@@ -697,22 +700,22 @@
           "skills/api-anything/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "cd8d773d6617df07dc473598b67dec4d612276bc",
+      "previous_revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/youtube-automation-agent",
       "original_repository": "darkzOGx/youtube-automation-agent",
-      "revision": "b9da1af5c5e3cb88a36ac21cb05c792f6878f482",
+      "revision": "33900b02ee17389d39e830b4906d90ca61c54fd8",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "35d9a2549dfbaf3b6a221cacc36c8e17e6745f4e40c91dd82c41409ee7c22433",
-        "file_count": 76,
+        "readme_sha256": "ff267a516189da334231c55dfc495ec1580bba9cc87419ef9c78e9b8eae84c8a",
+        "file_count": 115,
         "implementation_paths": [
           "agents/analytics-optimization-agent.js",
           "agents/content-strategy-agent.js",
@@ -723,12 +726,14 @@
           "agents/thumbnail-designer-agent.js",
           "dashboard/app.js"
         ],
-        "host_workflow_paths": [],
+        "host_workflow_paths": [
+          "skills/youtube-automation-agent/SKILL.md"
+        ],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "MIT",
-      "previous_revision": "e973d515aef90c467da2289144df737a3bd03859"
+      "previous_revision": "b9da1af5c5e3cb88a36ac21cb05c792f6878f482"
     },
     {
       "repository": "saurabhmisal/youtube-agentic-ai-studio",
@@ -760,7 +765,7 @@
     {
       "repository": "saurabhmisal/stemkit",
       "original_repository": "danielravina/stemkit",
-      "revision": "f3761e34726f0ddce0cfdc1ac818a2b170f97378",
+      "revision": "8ba74209755a6c9756ca156e7d52f3b9b97577d3",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
@@ -780,22 +785,22 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "24c2dde8e2e9f4a129d03c83ddf752e20acab34d",
+      "previous_revision": "f3761e34726f0ddce0cfdc1ac818a2b170f97378",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/OmniRoute",
       "original_repository": "cheaper-inference/OmniRoute",
-      "revision": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
+      "revision": "41ed20f229a7149e5456c67f0c8296ce6bc4acbb",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "9d5177b9b2b5f327eebc355c4ced5fa86368746a9846f5ebb398570ef8f49cfe",
-        "file_count": 30883,
+        "readme_sha256": "a403b80e4e0bbab73915f9f529b83a2a97f40e51d88896c36d447b5a9c72a74a",
+        "file_count": 33852,
         "implementation_paths": [
           "@omniroute/opencode-plugin-v2/server.js",
           "@omniroute/opencode-plugin-v2/src/cache.ts",
@@ -807,32 +812,32 @@
           "@omniroute/opencode-plugin-v2/src/credentials.ts"
         ],
         "host_workflow_paths": [
-          "config/quality/skill-templates/green-prs/SKILL.md",
-          "config/quality/skill-templates/merge-batch/SKILL.md",
-          "config/quality/skill-templates/merge-prs/SKILL.md",
-          "config/quality/skill-templates/quality-scan/SKILL.md",
-          "config/quality/skill-templates/sweep-reds/SKILL.md",
-          "config/quality/skill-templates/validate-release-green/SKILL.md",
           "skills/cli-a2a/SKILL.md",
-          "skills/cli-backup-sync/SKILL.md"
+          "skills/cli-backup-sync/SKILL.md",
+          "skills/cli-batches/SKILL.md",
+          "skills/cli-chat/SKILL.md",
+          "skills/cli-compression/SKILL.md",
+          "skills/cli-contexts/SKILL.md",
+          "skills/cli-cost-usage/SKILL.md",
+          "skills/cli-eval/SKILL.md"
         ],
         "runtime_executed": false,
         "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "b748429cf5b3aeb142a708fd3e8751b6918b9dc8",
+      "previous_revision": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/langflow",
       "original_repository": "langflow-ai/langflow",
-      "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+      "revision": "28adacade959d86f06041b86154a5cdefc86b3f1",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
-        "file_count": 11946,
+        "readme_sha256": "2d68354fda9b9e042fc726051c7957c70c6c153741f2da3863d05cf113fb5fdf",
+        "file_count": 13386,
         "implementation_paths": [
           ".agents/skills/frontend-testing/assets/component-test.template.tsx",
           ".agents/skills/frontend-testing/assets/hook-test.template.ts",
@@ -854,15 +859,15 @@
           ".agents/skills/ibm-a11y-level1-audit/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "21381e5b2964fb4c714dc91fcd5187d4cfc2a67f",
+      "previous_revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/airllm",
       "original_repository": "lyogavin/airllm",
-      "revision": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
+      "revision": "e573057636099fa7ed48e552ad9163e298112a02",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
@@ -882,9 +887,9 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "fd5c2780e497688ac66c83a95d99980c62390489",
+      "previous_revision": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -919,13 +924,13 @@
     {
       "repository": "saurabhmisal/OmniVoice",
       "original_repository": "k2-fsa/OmniVoice",
-      "revision": "4d5ed0f0621507e8aebd4560bde316549e85c553",
+      "revision": "e3c7218c3b4ed7271d712a47f88085bda802bada",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "13bf6dbac41b732873de6f8aad68b0ffbc8836773d86f9aec0e31977992af4c6",
+        "readme_sha256": "e48d6a560b9bdbc5dc71629be1ae09d522a59a08688ba295a8ebe98cfd81c8d0",
         "file_count": 89,
         "implementation_paths": [
           "omnivoice/__init__.py",
@@ -939,10 +944,10 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "Apache-2.0",
-      "previous_revision": "08be0b4ccbac3e13e374e86fbfead4b4cac343e2"
+      "previous_revision": "4d5ed0f0621507e8aebd4560bde316549e85c553"
     },
     {
       "repository": "saurabhmisal/VoxCPM",
@@ -975,14 +980,14 @@
     {
       "repository": "saurabhmisal/VoiceStudio",
       "original_repository": "debpalash/VoiceStudio",
-      "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
+      "revision": "646edb39c73abb4498e54049a0ef33689c6153c1",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
-        "file_count": 4646,
+        "readme_sha256": "a29753a894bf05f1e7adae46bf7c060463ed20b257cd24dcdd217017016a7180",
+        "file_count": 5299,
         "implementation_paths": [
           ".dagger/src/voicestudio/__init__.py",
           ".dagger/src/voicestudio/main.py",
@@ -1000,9 +1005,9 @@
           "skills/voicestudio/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "d535c6b26a9822c79adf71e2094e44664a92b5d5",
+      "previous_revision": "4a515946806a210c5f9ef7e265549dad520973b6",
       "catalog_license": "AGPL-3.0"
     },
     {
@@ -1057,23 +1062,23 @@
     {
       "repository": "saurabhmisal/Unlimited-OCR",
       "original_repository": "baidu/Unlimited-OCR",
-      "revision": "37cf646758611a3b81f53863d1e91128a98d58b1",
+      "revision": "8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "5505c13a6c9b4a4619475321ed53279c103fcccfdb8a3b8c68f60211af2dd844",
-        "file_count": 15,
+        "readme_sha256": "5e7b7e5522450cc48bc1cdc370042a3404b42e81f009ca4f07ae80d75850389c",
+        "file_count": 16,
         "implementation_paths": [
           "infer.py",
           "utils/process_unlimitedOCR2.py"
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "64e6f066023b305ab03860603a9cf358a8b70148",
+      "previous_revision": "37cf646758611a3b81f53863d1e91128a98d58b1",
       "catalog_license": "MIT"
     },
     {
@@ -1106,14 +1111,14 @@
     {
       "repository": "saurabhmisal/munder-difflin",
       "original_repository": "HarnessMD/munder-difflin",
-      "revision": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
+      "revision": "aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "8be26bdfd701d8cfd3b2435b42ab1f8f95ffab60b0893afba40dcacc7ff38a81",
-        "file_count": 6067,
+        "readme_sha256": "f5b74b6e112421802270dc0127c6403210710cfafcd35ce2931b93441f59db74",
+        "file_count": 7556,
         "implementation_paths": [
           "blog/eleventy.config.js",
           "blog/media-src/scene-lib.js",
@@ -1137,48 +1142,57 @@
         "runtime_executed": false,
         "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "87c21f4f13902de1b767b7306dec5288da58ca47",
+      "previous_revision": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/FounderOS-DEMO",
       "original_repository": "Bennettxai/FounderOS",
-      "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
+      "revision": "48d648abfb31d67746a623eed198b1d394318f46",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
-        "file_count": 1706,
+        "readme_sha256": "1375d3584728868a6f96a16f61206e7f6f18aafe6312422feccc89cd5825ebe7",
+        "file_count": 12105,
         "implementation_paths": [
-          "app/adpilot/page.tsx",
-          "app/agents/AgentRoster.tsx",
-          "app/agents/loading.tsx",
-          "app/agents/page.tsx",
-          "app/agents/panel-data.ts",
-          "app/agents/setup/[id]/page.tsx",
-          "app/analytics/page.tsx",
-          "app/api/adscout/ask/route.ts"
+          "contracts/conformance/fos-conformance.js",
+          "contracts/conformance/src/catalog.ts",
+          "contracts/conformance/src/cli.ts",
+          "contracts/conformance/src/fixtures.ts",
+          "contracts/conformance/src/k1.ts",
+          "contracts/conformance/src/k2.ts",
+          "contracts/conformance/src/k6.ts",
+          "contracts/conformance/src/k8.ts"
         ],
-        "host_workflow_paths": [],
+        "host_workflow_paths": [
+          "desktop/backend-go/skills/analytics-insights/SKILL.md",
+          "desktop/backend-go/skills/dashboard-management/SKILL.md",
+          "desktop/backend-go/skills/notification-management/SKILL.md",
+          "desktop/backend-go/skills/project-management/SKILL.md",
+          "desktop/backend-go/skills/task-management/SKILL.md",
+          "optimal-engine/skills/optimal-engine/SKILL.md",
+          "services/canopy/library/skills/agent/create-agent/SKILL.md",
+          "services/canopy/library/skills/agent/create-operation/SKILL.md"
+        ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "b44a3c5b418bb462e677a5f583f7e8e75da26590",
-      "catalog_license": "MIT"
+      "previous_revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
+      "catalog_license": "Apache-2.0"
     },
     {
       "repository": "saurabhmisal/Understand-Anything",
-      "original_repository": "Egonex-AI/Understand-Anything",
-      "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+      "original_repository": "KnowifyLab/Understand-Anything",
+      "revision": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
-        "file_count": 538,
+        "readme_sha256": "50f82cdc7e82c4e8af5aada4e5f836433aa76887c507bfcc837a705c2fb5f879",
+        "file_count": 631,
         "implementation_paths": [
           "eslint.config.mjs",
           "homepage/astro.config.mjs",
@@ -1200,22 +1214,22 @@
           "understand-anything-plugin/skills/understand-onboard/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "bb70fdb0489f8839ce55bf99dae0125ea067f712",
+      "previous_revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/open-seo",
       "original_repository": "every-app/open-seo",
-      "revision": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
+      "revision": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "7edb25176050544ea51c143acac2eec0887eb12cee9e7aa428c6c3b56858b6a5",
-        "file_count": 2504,
+        "readme_sha256": "e1d0f52943bdbc18aa2df1e1b87754c1d7b1d16722ad0a8701ea4fcbfedb7df7",
+        "file_count": 2826,
         "implementation_paths": [
           ".agents/skills/evaluate-skill/scripts/report-text.mjs",
           ".agents/skills/evaluate-skill/scripts/run.mjs",
@@ -1232,27 +1246,27 @@
           ".agents/skills/competitive-landscape/SKILL.md",
           ".agents/skills/competitor-analysis/SKILL.md",
           ".agents/skills/create-repo-skill/SKILL.md",
+          ".agents/skills/design-pass/SKILL.md",
           ".agents/skills/deslop/SKILL.md",
-          ".agents/skills/evaluate-skill/SKILL.md",
-          ".agents/skills/keyword-clustering/SKILL.md"
+          ".agents/skills/evaluate-skill/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "af3f995fe3ebbe21298df152465a5436842354ee",
+      "previous_revision": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/Recordly",
       "original_repository": "webadderallorg/Recordly",
-      "revision": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
+      "revision": "8082cdc0d370784a33a24cd31e4bbe16a2e81635",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "454d3d2d618fa440de65bc9955d012af048a987d2fcd19085b38b6f24f3ac185",
-        "file_count": 2601,
+        "readme_sha256": "a98b175c83ceda919763c4918c7e981d342350ca437f3b46bd2e67d2543c9960",
+        "file_count": 3014,
         "implementation_paths": [
           "electron/appActivation.test.ts",
           "electron/appActivation.ts",
@@ -1265,22 +1279,22 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "4173d98312e088d5c650ed2f7e1b67fc5110dd6e",
+      "previous_revision": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
       "catalog_license": "AGPL-3.0"
     },
     {
       "repository": "saurabhmisal/spacedrive",
       "original_repository": "spacedriveapp/spacedrive",
-      "revision": "d1eba92e514318862713b03d3e421e9a0ac916f5",
+      "revision": "538dc3b19de06f5bab890bc521591a7e71e9ddcc",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
         "readme_sha256": "9efa76721c026a98b545fdf486f9136236b89257aae29f187c1fa0c2c8bf7a79",
-        "file_count": 3407,
+        "file_count": 4358,
         "implementation_paths": [
           "adapters/apple-notes/sync.py",
           "adapters/chrome-bookmarks/sync.py",
@@ -1296,22 +1310,22 @@
           "core/src/service/agent_mcp/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "a7655f2977807b8de06175bcbb4002e693e2bff9",
+      "previous_revision": "d1eba92e514318862713b03d3e421e9a0ac916f5",
       "catalog_license": "Apache-2.0"
     },
     {
       "repository": "saurabhmisal/openship",
       "original_repository": "oblien/openship",
-      "revision": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
+      "revision": "64522beb27c3905d0b9107d9b1c19bce555afad8",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "f1fce080670450044e6354c0811d463b52fe912d8412e4bfcc8f54d949ed1f70",
-        "file_count": 8830,
+        "readme_sha256": "ad29726837279775c64fae376285bd69e2a4e3cc1ad376b2301a012785449791",
+        "file_count": 10132,
         "implementation_paths": [
           "apps/api/scripts/build-release.ts",
           "apps/api/scripts/cloud-readiness.ts",
@@ -1330,7 +1344,7 @@
         "runtime_executed": false,
         "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "83f818bb8c3fd8957f4536ebcb6a7a5a6c07d034",
+      "previous_revision": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -1383,7 +1397,7 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "prior_verified_snapshot"
       },
       "catalog_license": "MIT",
       "previous_revision": "4677b4e146190697c8d96d6ab901c7ac90fc633a"
@@ -1391,14 +1405,14 @@
     {
       "repository": "saurabhmisal/gods-eye-view",
       "original_repository": "bilawalsidhu/gods-eye-view",
-      "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
+      "revision": "9b80995a5f92cbf603f13715dac19f9c3a34eb25",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
-        "file_count": 5358,
+        "readme_sha256": "c826aa940c9150ab07df4801b4dd35bfb18ff1229cb82c0166bdbe0f00b6af85",
+        "file_count": 6149,
         "implementation_paths": [
           "build/allowedHosts.js",
           "build/embed-framing.js",
@@ -1415,20 +1429,20 @@
         "runtime_executed": false,
         "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "84324ea678cbb0ec947e7b2f6009e597fc2d22b5",
+      "previous_revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
       "catalog_license": "NOASSERTION"
     },
     {
       "repository": "saurabhmisal/rea",
       "original_repository": "morluto/rea",
-      "revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
+      "revision": "473e6227950e6001594b05bc77bcd3ad1b61b210",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
-        "file_count": 9885,
+        "readme_sha256": "d55c16ac15f80966c5e4d1d04529d772e38e62ec4755bd68f66e4734aab77937",
+        "file_count": 10956,
         "implementation_paths": [
           "bridge/agentenv/capture.py",
           "bridge/agentenv/computer.py",
@@ -1441,6 +1455,8 @@
         ],
         "host_workflow_paths": [
           ".agents/skills/rea-analysis-optimization/SKILL.md",
+          ".agents/skills/rea-artifact-format/SKILL.md",
+          ".agents/skills/rea-bug-fix/SKILL.md",
           ".agents/skills/rea-changelog-update/SKILL.md",
           ".agents/skills/rea-ci-tests-audit/SKILL.md",
           ".agents/skills/rea-tool-design/SKILL.md",
@@ -1448,9 +1464,9 @@
           ".cursor-plugin/skills/reverse-engineer-anything/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "553ea84eb67303fc210041af5047fc94540c8bd9",
+      "previous_revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
       "catalog_license": "MIT"
     },
     {
@@ -1523,27 +1539,33 @@
     {
       "repository": "saurabhmisal/security-audit-skill",
       "original_repository": "cloudflare/security-audit-skill",
-      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "55e793bbea3563f8246735997c07aaee360e043eeb626f0b56ea6161c8618ae7",
-        "file_count": 22,
+        "readme_sha256": "39b8614ff34eccd44126e25bc6ca502d6667da33ea3a2dccd02a0913201e23b9",
+        "file_count": 637,
         "implementation_paths": [
           "skills/security-audit/validate-coverage-ledger.cjs",
           "skills/security-audit/validate-coverage-ledger.test.cjs",
           "skills/security-audit/validate-findings.cjs",
-          "skills/security-audit/validate-findings.test.cjs"
+          "skills/security-audit/validate-findings.test.cjs",
+          "bench/arms.py",
+          "bench/assemble.py",
+          "bench/audit-variants/cov.build.py",
+          "bench/audit-variants/gain.build.py"
         ],
         "host_workflow_paths": [
+          "bench/audit-variants/lean/SKILL.md",
           "skills/security-audit/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "catalog_license": "MIT"
+      "catalog_license": "MIT",
+      "previous_revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
     },
     {
       "repository": "saurabhmisal/lemo-opuscar",
@@ -1571,7 +1593,7 @@
           "tools/directory/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "prior_verified_snapshot"
       },
       "previous_revision": "f9e204293930952b61ba921cd8944d05f121beee",
       "catalog_license": "NOASSERTION",
@@ -1580,14 +1602,14 @@
     {
       "repository": "saurabhmisal/LYNX-SHARE",
       "original_repository": "Ka1-S/LYNX-SHARE",
-      "revision": "211e6e78bc950fcc08509d18983d411e08ff91b0",
+      "revision": "cc1cc5187b5db03494d1b2b63d1635169497d6ab",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1",
-        "file_count": 10594,
+        "readme_sha256": "b73cbc8f3372816bf4a8e69aa93e8ebdd9e15aa751cd568a0fa17bbbb790f741",
+        "file_count": 11558,
         "implementation_paths": [
           "asio/LynxAsio.cpp",
           "scripts/bridge32_patch_juce.py",
@@ -1600,22 +1622,22 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
       },
-      "previous_revision": "88ec555ea2bce9714c92707cc06a5abfd317c900",
+      "previous_revision": "211e6e78bc950fcc08509d18983d411e08ff91b0",
       "catalog_license": "AGPL-3.0"
     },
     {
       "repository": "saurabhmisal/claude-seo",
       "original_repository": "AgriciDaniel/claude-seo",
-      "revision": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
+      "revision": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c",
-        "file_count": 608,
+        "readme_sha256": "deaf684f1c06d8323c28df0b761af0ed64e01eb8d6a850058b4340f82b3d65e1",
+        "file_count": 646,
         "implementation_paths": [
           "extensions/banana/scripts/batch.py",
           "extensions/banana/scripts/cost_tracker.py",
@@ -1627,32 +1649,32 @@
           "hooks/run-python-hook.js"
         ],
         "host_workflow_paths": [
-          "extensions/ahrefs/skills/seo-ahrefs/SKILL.md",
           "extensions/banana/skills/seo-image-gen/SKILL.md",
           "extensions/bing-webmaster/skills/seo-bing/SKILL.md",
           "extensions/dataforseo/skills/seo-dataforseo/SKILL.md",
           "extensions/firecrawl/skills/seo-firecrawl/SKILL.md",
           "extensions/matomo/skills/seo-matomo/SKILL.md",
           "extensions/posthog/skills/seo-posthog/SKILL.md",
-          "extensions/profound/skills/seo-profound/SKILL.md"
+          "extensions/shopify/skills/seo-shopify/SKILL.md",
+          "extensions/unlighthouse/skills/seo-unlighthouse/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "468ed5b0d9e3249394783710e54abb02837e326b",
+      "previous_revision": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/reelkit",
       "original_repository": "KonstantinKai/reelkit",
-      "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+      "revision": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
-        "file_count": 1664,
+        "readme_sha256": "a69d09b6edf54f19fc68cf3c30af76be64441c0cc6e674b4d440f1f5e95d0052",
+        "file_count": 1722,
         "implementation_paths": [
           "apps/cdn-guard/src/index.ts",
           "apps/docs/eslint.config.mjs",
@@ -1665,9 +1687,9 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "f273e1228e2de985af38939a25b957684503c5e3",
+      "previous_revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
       "catalog_license": "MIT"
     },
     {
@@ -1703,14 +1725,14 @@
     {
       "repository": "saurabhmisal/OpenMontage",
       "original_repository": "OpenMontageInc/OpenMontage",
-      "revision": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "revision": "4daa0566053be270ee6109dee0b0c940bcce7301",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "ab48b4d8899a3fd99f8ffb210171cc360c24399f7a201bba1481546aec423882",
-        "file_count": 2285,
+        "readme_sha256": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
+        "file_count": 2312,
         "implementation_paths": [
           ".agents/skills/beautiful-mermaid/scripts/create-html.ts",
           ".agents/skills/beautiful-mermaid/scripts/render.ts",
@@ -1732,22 +1754,22 @@
           ".agents/skills/azure-text-to-speech/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "fecb9a1e3cc23ef84de30b272059457a427f16f8",
+      "previous_revision": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
       "catalog_license": "AGPL-3.0"
     },
     {
       "repository": "saurabhmisal/umami",
       "original_repository": "umami-software/umami",
-      "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+      "revision": "71b7be542490e6b7b342e4cf6873af592fbc1833",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
         "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
-        "file_count": 2163,
+        "file_count": 2204,
         "implementation_paths": [
           ".eloqnt/config.ts",
           "docker/proxy.ts",
@@ -1760,22 +1782,22 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "aad2c4cedd5c0b3bc4d361843830a0bb47cf79c4",
+      "previous_revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
       "catalog_license": "MIT"
     },
     {
       "repository": "saurabhmisal/huashu-art-motion",
       "original_repository": "alchaincyf/huashu-art-motion",
-      "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+      "revision": "ca7faa69ef7fd4e811a097ed4363d04810767157",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
-        "file_count": 520,
+        "readme_sha256": "076f7f3573e39a4ac19030659a90458bdfa0cbfad4685f0bd8f493ff0596c79e",
+        "file_count": 521,
         "implementation_paths": [
           "scripts/analyze/breakdown.py",
           "scripts/analyze/fetch_reference.py",
@@ -1790,9 +1812,9 @@
           "SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "a97c45018d46e950d56d61981138e08f4e092909",
+      "previous_revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
       "catalog_license": "MIT"
     },
     {
@@ -1816,14 +1838,14 @@
     {
       "repository": "saurabhmisal/onetake",
       "original_repository": "feitangyuan/onetake",
-      "revision": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+      "revision": "10ca725efa17697e31fd48394df0921b18509d97",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "b1c4da4534269f169d11315a528ffde7b64029564a03239d5b5fb981972f23a5",
-        "file_count": 114,
+        "readme_sha256": "a9467eac93ffff2545526395569558a647942234192af740b46028d15adb6f6f",
+        "file_count": 123,
         "implementation_paths": [
           "lib/motion.js",
           "lib/ui_kit.js",
@@ -1838,22 +1860,22 @@
           "SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "NOASSERTION",
-      "previous_revision": "abb6d17279cdc749e27e99aa534a062d8fd01ced"
+      "previous_revision": "4e024be4c6c696b260f39a35aee6bd56d303b679"
     },
     {
       "repository": "saurabhmisal/hyperframes",
       "original_repository": "heygen-com/hyperframes",
-      "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
+      "revision": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
-        "file_count": 11042,
+        "readme_sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba",
+        "file_count": 11963,
         "implementation_paths": [
           ".agents/skills/changelog-video/scripts/align-captions.mjs",
           ".agents/skills/motion-doctrine/scripts/seam-gate.mjs",
@@ -1875,9 +1897,9 @@
           ".claude/skills/changelog-video/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "183bc10807b930158cc02ca4d928252ca8211d3e",
+      "previous_revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -1918,14 +1940,14 @@
     {
       "repository": "saurabhmisal/hypit",
       "original_repository": "hypit-ai/hypit",
-      "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
+      "revision": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
         "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
-        "file_count": 1730,
+        "file_count": 1738,
         "implementation_paths": [
           "bin/hypit.mjs",
           "packages/admission/src/index.ts",
@@ -1940,22 +1962,22 @@
           "skills/hypit/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "9a6f688c39829857d50dc596fa1218565585a9da",
+      "previous_revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
       "catalog_license": "NOASSERTION"
     },
     {
       "repository": "saurabhmisal/pentagi",
       "original_repository": "vxcontrol/pentagi",
-      "revision": "cffed9485aa1cca70762cd08a57ac62a80406258",
+      "revision": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "b184808b1e84df1dc806e3a4216f84f70dc0330a122d757bae342cde71268147",
-        "file_count": 1728,
+        "readme_sha256": "bad0d34b8ad32f3a28c2e2531ccf7ab19dcdb0f42c0c01a11f98d9e9275cf970",
+        "file_count": 1785,
         "implementation_paths": [
           "backend/cmd/ctester/main.go",
           "backend/cmd/ctester/main_test.go",
@@ -1968,9 +1990,10 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "prior_verified_snapshot"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "catalog_license": "MIT"
+      "catalog_license": "MIT",
+      "previous_revision": "cffed9485aa1cca70762cd08a57ac62a80406258"
     },
     {
       "repository": "saurabhmisal/Wan2.2",
@@ -2002,13 +2025,13 @@
     {
       "repository": "saurabhmisal/harvey",
       "original_repository": "ethanplusai/sellbird",
-      "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "revision": "b9787e43dd06f75fb000b42aab8cd611fd93abb4",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
+        "readme_sha256": "23a60a1f41b0392505d41ee16948d85ae1c687623ee6e8ea5739291a4e52c23f",
         "file_count": 325,
         "implementation_paths": [
           "harvey/__init__.py",
@@ -2022,9 +2045,9 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "b212385259da92246a56311d790d936e75dd70dd",
+      "previous_revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
       "catalog_license": "AGPL-3.0",
       "former_original_repository": "ethanplusai/harvey",
       "reuse_review": "Current original declares AGPL-3.0. Earlier MIT catalog entry is historical, not a grant for the current version."
@@ -2032,14 +2055,14 @@
     {
       "repository": "saurabhmisal/compound-engineering-plugin",
       "original_repository": "EveryInc/compound-engineering-plugin",
-      "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+      "revision": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
-        "file_count": 2235,
+        "readme_sha256": "9ab2618eb23b1846ae5c33f713ff26fdd5b6533d1f2f95a02c923c59ef328668",
+        "file_count": 2338,
         "implementation_paths": [
           ".opencode/plugins/compound-engineering.js",
           ".pi/extensions/compound-engineering.ts",
@@ -2052,18 +2075,18 @@
         ],
         "host_workflow_paths": [
           ".agents/skills/ce-skill-work/SKILL.md",
+          "skills/afg/SKILL.md",
           "skills/ce-babysit-pr/SKILL.md",
           "skills/ce-bakeoff/SKILL.md",
           "skills/ce-brainstorm/SKILL.md",
           "skills/ce-code-review/SKILL.md",
           "skills/ce-commit-push-pr/SKILL.md",
-          "skills/ce-commit/SKILL.md",
-          "skills/ce-compound-refresh/SKILL.md"
+          "skills/ce-commit/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "58d1a83d9207c96c9fb4934589b8b5967849dfdb",
+      "previous_revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
       "catalog_license": "MIT"
     },
     {
@@ -2170,14 +2193,14 @@
     {
       "repository": "saurabhmisal/superplane",
       "original_repository": "superplanehq/superplane",
-      "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+      "revision": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
-        "file_count": 10609,
+        "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d",
+        "file_count": 11307,
         "implementation_paths": [
           "cmd/cli/main.go",
           "cmd/fleetmanager/main.go",
@@ -2199,22 +2222,22 @@
           ".agents/skills/simplified-technical-english/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "e6deca313523335c4fdc7089a591a918b91c1414",
+      "previous_revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
       "catalog_license": "NOASSERTION"
     },
     {
       "repository": "saurabhmisal/indra",
       "original_repository": "datalab-to/indra",
-      "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
+      "revision": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
-        "file_count": 109,
+        "readme_sha256": "40f46488f72351ce9e957599ae4f642099c6aa3cb0b9f67f0149d266ee9d8bad",
+        "file_count": 125,
         "implementation_paths": [
           "bench/opb_indra.py",
           "indra_ocr/__init__.py",
@@ -2225,24 +2248,26 @@
           "indra_ocr/layout_post.py",
           "indra_ocr/line_mask.py"
         ],
-        "host_workflow_paths": [],
+        "host_workflow_paths": [
+          ".agents/skills/release/SKILL.md"
+        ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
       "catalog_license": "Apache-2.0",
-      "previous_revision": "ca81e18f7403435a3545c8c8ae9c4a1cecdd32a4"
+      "previous_revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250"
     },
     {
       "repository": "saurabhmisal/sill",
       "original_repository": "Saffsanity/sill",
-      "revision": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
+      "revision": "43765e50327f68912a616ec71b6e3f77deef77fc",
       "decision": "included",
       "reason": "Reviewed source tree and README document an input-to-output application, library/CLI or complete host-agent workflow. Retained as an attributed design reference; a Power Chords execution adapter is not verified.",
       "runtime_verified": false,
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c",
-        "file_count": 856,
+        "readme_sha256": "3b0c531f7aee88ef61c876644b4a9ebef2ebc235da79322b14da123255d4a6d4",
+        "file_count": 1196,
         "implementation_paths": [
           "Scripts/audio/run.py",
           "Scripts/audio/summarize.py",
@@ -2255,9 +2280,9 @@
         ],
         "host_workflow_paths": [],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB"
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB"
       },
-      "previous_revision": "c33d1057bd8886fe088741b557dfcaa4a1d194b6",
+      "previous_revision": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
       "catalog_license": "Apache-2.0"
     },
     {
@@ -2282,7 +2307,7 @@
     {
       "repository": "saurabhmisal/astryx",
       "original_repository": "meta/astryx",
-      "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+      "revision": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
       "decision": "included",
       "reason": "React component library and scoped CLI with documented brief-to-component/template output, real component entrypoints and tests. Retained as an MIT design reference, not installed or certified.",
       "runtime_verified": false,
@@ -2290,7 +2315,7 @@
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
         "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
-        "file_count": 13267,
+        "file_count": 18055,
         "host_workflow_paths": [
           "plugins/astryx/skills/astryx/SKILL.md"
         ],
@@ -2314,20 +2339,20 @@
           ".github/scripts/a11y-pr-scope.test.mjs"
         ]
       },
-      "previous_revision": "51d94100f703b70b46578b6ad6a5778831cc8f96"
+      "previous_revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a"
     },
     {
       "repository": "saurabhmisal/impeccable",
       "original_repository": "pbakaus/impeccable",
-      "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "revision": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
       "decision": "included",
       "reason": "Design review/edit CLI with Rust detector, host-agent playbooks and test sources. Retained as an Apache-2.0 reference. Live-copy fallback can bypass approvals and is excluded from any automatic integration.",
       "runtime_verified": false,
       "catalog_license": "Apache-2.0",
       "evidence": {
         "review_type": "static_readme_manifests_source_tree_and_selected_changes",
-        "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
-        "file_count": 5034,
+        "readme_sha256": "87b1e4ff94fd43d0d33dd3dd50265dd49f641a6ce0d367f9ef3acab5d7153e82",
+        "file_count": 5300,
         "host_workflow_paths": [
           ".agent/skills/impeccable/SKILL.md",
           ".agents/skills/impeccable/SKILL.md",
@@ -2339,7 +2364,7 @@
           ".github/skills/impeccable/SKILL.md"
         ],
         "runtime_executed": false,
-        "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
+        "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
         "implementation_paths": [
           "cli/bin/cli.js",
           "crates/context/src/detect_csp.rs",
@@ -2362,7 +2387,7 @@
         "Reference only. No installer, hooks, engine download or live Apply was run.",
         "Do not invoke the CLI fallback that disables agent approvals. Any future integration must preserve approval and isolation boundaries."
       ],
-      "previous_revision": "b49177d32788f2dc585c42831d845dacf1ebed2c"
+      "previous_revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
     }
   ]
 }

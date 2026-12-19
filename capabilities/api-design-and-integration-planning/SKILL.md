@@ -41,10 +41,10 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [goodnight000/api-anything at bcaf2e4cbf2b](https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [tt-a1i/archify at b42e7d7fd769](https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [goodnight000/api-anything at 703f1302dc56](https://github.com/goodnight000/api-anything/blob/703f1302dc5653f5eb0597b5a39ff072a7265ae0/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [tt-a1i/archify at 7c60afd49a38](https://github.com/tt-a1i/archify/blob/7c60afd49a38c8b3475acd426df907494669e956/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

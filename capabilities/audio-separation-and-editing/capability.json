@@ -30,7 +30,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "adefossez/demucs",
@@ -45,34 +45,34 @@
     },
     {
       "repository": "danielravina/stemkit",
-      "revision": "f3761e34726f0ddce0cfdc1ac818a2b170f97378",
+      "revision": "8ba74209755a6c9756ca156e7d52f3b9b97577d3",
       "fork_repository": "saurabhmisal/stemkit",
       "fork_revision": "7163fbc3aadaa3741e357f226f42d4b206a23877",
       "license": "MIT",
-      "reference_url": "https://github.com/danielravina/stemkit/blob/f3761e34726f0ddce0cfdc1ac818a2b170f97378/README.md",
+      "reference_url": "https://github.com/danielravina/stemkit/blob/8ba74209755a6c9756ca156e7d52f3b9b97577d3/README.md",
       "readme_sha256": "486bdd3a8f8fcc05cdc5bc0a5f85866c4d50a0f944a8ea53afee139586a1a4fe",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "debpalash/VoiceStudio",
-      "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
+      "revision": "646edb39c73abb4498e54049a0ef33689c6153c1",
       "fork_repository": "saurabhmisal/VoiceStudio",
       "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/4a515946806a210c5f9ef7e265549dad520973b6/README.md",
-      "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
+      "reference_url": "https://github.com/debpalash/VoiceStudio/blob/646edb39c73abb4498e54049a0ef33689c6153c1/README.md",
+      "readme_sha256": "a29753a894bf05f1e7adae46bf7c060463ed20b257cd24dcdd217017016a7180",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "Ka1-S/LYNX-SHARE",
-      "revision": "211e6e78bc950fcc08509d18983d411e08ff91b0",
+      "revision": "cc1cc5187b5db03494d1b2b63d1635169497d6ab",
       "fork_repository": "saurabhmisal/LYNX-SHARE",
       "fork_revision": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/Ka1-S/LYNX-SHARE/blob/211e6e78bc950fcc08509d18983d411e08ff91b0/README.md",
-      "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1",
+      "reference_url": "https://github.com/Ka1-S/LYNX-SHARE/blob/cc1cc5187b5db03494d1b2b63d1635169497d6ab/README.md",
+      "readme_sha256": "b73cbc8f3372816bf4a8e69aa93e8ebdd9e15aa751cd568a0fa17bbbb790f741",
       "scope": "reference_only",
       "runtime_verified": false
     }
@@ -82,6 +82,6 @@
     "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
     "LYNX-SHARE: Desktop DAW adapter candidate; AGPL obligations and native build dependencies require review.",
     "stemkit: Keep separation/editing inputs and exported session or stem formats explicit. Validate duration, channel layout and output files with the selected installed tool. A desktop editor reference is not an installed editing integration.",
-    "VoiceStudio: Check current device, operating-system and model requirements for an external voice workflow. Report the actual processing engine and output validation performed. Current source compatibility claims do not upgrade the local speech or transcription engine. Review the selected model weights separately from the application license. The source now explicitly notes that its default OmniVoice weights are non-commercial and are not covered by the app’s commercial license. Do not download weights or assume client-use permission from an app subscription."
+    "VoiceStudio: Check current device, operating-system and model requirements for an external voice workflow. Report the actual processing engine and output validation performed. Current source compatibility claims do not upgrade the local speech or transcription engine. Review the application and selected model weights separately. For the exact model revision and conversion, distinguish model-use rights, output-use rights, redistribution and voice/recording consent. Keep unknown assessments unresolved and preserve required attribution. The reviewed default OmniVoice weights are non-commercial and are not covered by the application’s commercial license. A local notice acknowledgement does not accept provider agreements, grant rights or verify consent. Do not download weights or infer client-use permission from an app subscription."
   ]
 }

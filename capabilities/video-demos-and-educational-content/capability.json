@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "webadderallorg/Recordly",
-      "revision": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
+      "revision": "8082cdc0d370784a33a24cd31e4bbe16a2e81635",
       "fork_repository": "saurabhmisal/Recordly",
       "fork_revision": "535d1cfafa87cc318db6f2b57b70b6c1c1079862",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/webadderallorg/Recordly/blob/e17a6f7021eee9f9144737ce12b1cd2a1e6da58b/README.md",
-      "readme_sha256": "454d3d2d618fa440de65bc9955d012af048a987d2fcd19085b38b6f24f3ac185",
+      "reference_url": "https://github.com/webadderallorg/Recordly/blob/8082cdc0d370784a33a24cd31e4bbe16a2e81635/README.md",
+      "readme_sha256": "a98b175c83ceda919763c4918c7e981d342350ca437f3b46bd2e67d2543c9960",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -57,12 +57,12 @@
     },
     {
       "repository": "darkzOGx/youtube-automation-agent",
-      "revision": "b9da1af5c5e3cb88a36ac21cb05c792f6878f482",
+      "revision": "33900b02ee17389d39e830b4906d90ca61c54fd8",
       "fork_repository": "saurabhmisal/youtube-automation-agent",
       "fork_revision": "e26792ae00dc1ec2434faf32632896609396dfad",
       "license": "MIT",
-      "reference_url": "https://github.com/darkzOGx/youtube-automation-agent/blob/b9da1af5c5e3cb88a36ac21cb05c792f6878f482/README.md",
-      "readme_sha256": "35d9a2549dfbaf3b6a221cacc36c8e17e6745f4e40c91dd82c41409ee7c22433",
+      "reference_url": "https://github.com/darkzOGx/youtube-automation-agent/blob/33900b02ee17389d39e830b4906d90ca61c54fd8/README.md",
+      "readme_sha256": "ff267a516189da334231c55dfc495ec1580bba9cc87419ef9c78e9b8eae84c8a",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -79,55 +79,55 @@
     },
     {
       "repository": "OpenMontageInc/OpenMontage",
-      "revision": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "revision": "4daa0566053be270ee6109dee0b0c940bcce7301",
       "fork_repository": "saurabhmisal/OpenMontage",
       "fork_revision": "c8066452325cb57c8fc1ba8c2a71b6e8842e6b65",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/OpenMontageInc/OpenMontage/blob/2e003e65fa99a0f329478a2c1cdcf26bc481933a/README.md",
-      "readme_sha256": "ab48b4d8899a3fd99f8ffb210171cc360c24399f7a201bba1481546aec423882",
+      "reference_url": "https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/README.md",
+      "readme_sha256": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "alchaincyf/huashu-art-motion",
-      "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+      "revision": "ca7faa69ef7fd4e811a097ed4363d04810767157",
       "fork_repository": "saurabhmisal/huashu-art-motion",
       "fork_revision": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
       "license": "MIT",
-      "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md",
-      "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
+      "reference_url": "https://github.com/alchaincyf/huashu-art-motion/blob/ca7faa69ef7fd4e811a097ed4363d04810767157/README.md",
+      "readme_sha256": "076f7f3573e39a4ac19030659a90458bdfa0cbfad4685f0bd8f493ff0596c79e",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "feitangyuan/onetake",
-      "revision": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+      "revision": "10ca725efa17697e31fd48394df0921b18509d97",
       "fork_repository": "saurabhmisal/onetake",
       "fork_revision": "013a61ac8d98883c73733f59c06e49e9ba444f14",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/feitangyuan/onetake/blob/4e024be4c6c696b260f39a35aee6bd56d303b679/README.md",
-      "readme_sha256": "b1c4da4534269f169d11315a528ffde7b64029564a03239d5b5fb981972f23a5",
+      "reference_url": "https://github.com/feitangyuan/onetake/blob/10ca725efa17697e31fd48394df0921b18509d97/README.md",
+      "readme_sha256": "a9467eac93ffff2545526395569558a647942234192af740b46028d15adb6f6f",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "heygen-com/hyperframes",
-      "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
+      "revision": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "fork_repository": "saurabhmisal/hyperframes",
       "fork_revision": "4371981b740d92f70e520cfbec34db68a1c93434",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md",
-      "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
+      "reference_url": "https://github.com/heygen-com/hyperframes/blob/90499d0a567700609bb4e7ed2d7a0530bf369e5e/README.md",
+      "readme_sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "hypit-ai/hypit",
-      "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
+      "revision": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
       "fork_repository": "saurabhmisal/hypit",
       "fork_revision": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md",
+      "reference_url": "https://github.com/hypit-ai/hypit/blob/11ddf34c5a5f20cc17e82e9277fc879d2c371fd3/README.md",
       "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
       "scope": "reference_only",
       "runtime_verified": false
@@ -150,10 +150,10 @@
     "lemo-opuscar: Check component-specific notices in LICENSE and LICENSES before reusing code, film styles or media. The catalog reports NOASSERTION, so the earlier MIT label is not a blanket grant. Install and validate a selected rendering toolchain separately, and distinguish style references from a verified rendered film. Review documentation, code and film permissions separately. Third-party narration, characters and marks remain outside the source’s grant even when included in a complete film.",
     "OpenMontage: The canonical production reference moved to OpenMontageInc/OpenMontage. Preserve earlier attribution and AGPL review. Review the external media toolchain and media-service and asset permissions before any production workflow.",
     "huashu-art-motion: Code-based animation references; runtime output and asset rights require verification.",
-    "onetake: Continuous-camera launch film reference; review license and verify continuity/rendering claims.",
+    "onetake: Treat the public continuous-camera launch-film reference as PolyForm Noncommercial 1.0.0 material. Check separately granted commercial rights before using it for a client or business, and retain its required notices. Demo music and film assets do not establish reuse rights. Verify continuity and rendering claims with the selected tool rather than promising an installed Power Chords renderer.",
     "hyperframes: HTML-to-video rendering reference. Rendering and external tools remain separate dependencies. Use the documented core skill set or an explicitly selected optional renderer integration, and check late assets, browser requirements and export results. Never install all optional skills or change telemetry merely because a source setup recipe suggests it.",
     "hypit: Video variation reference; verify license, consent, likeness rights and source-asset permissions before reuse.",
     "Wan2.2: Model-runtime candidate; model weights, hardware, dependency setup and asset rights are not bundled.",
-    "Recordly: The current original declares AGPL-3.0. Review license and platform/capture permissions before any recording integration. A recording or demo reference is not proof that the native Power Chords runtime captured a session."
+    "Recordly: Distinguish the official desktop distribution’s commercial-use terms from the AGPL-3.0 source and self-built versions. Check the selected build’s license, bundled component notices and platform/capture permissions before recommending it. A recording or demo reference is not proof that the native Power Chords runtime captured a session."
   ]
 }

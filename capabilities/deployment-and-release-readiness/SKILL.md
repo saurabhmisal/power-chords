@@ -41,11 +41,11 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [garrytan/gstack at dfbdccf4c117](https://github.com/garrytan/gstack/blob/dfbdccf4c117d9621a7cfab3b503c8d40c5840d1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [oblien/openship at 1963f6c42be5](https://github.com/oblien/openship/blob/1963f6c42be54cfad70480e0b613443f7f8f9fc1/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [superplanehq/superplane at 48bb7fb603f2](https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [garrytan/gstack at 5f8995cc2232](https://github.com/garrytan/gstack/blob/5f8995cc2232539f9e991e1f7c05064f63d2663a/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [oblien/openship at 64522beb27c3](https://github.com/oblien/openship/blob/64522beb27c3905d0b9107d9b1c19bce555afad8/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [superplanehq/superplane at 291dee58f058](https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

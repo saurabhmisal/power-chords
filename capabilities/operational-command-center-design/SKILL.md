@@ -41,11 +41,11 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [Bennettxai/FounderOS at e26392ca2558](https://github.com/Bennettxai/FounderOS/blob/e26392ca2558eca8287b09a48bd04060b4003fb5/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [Bennettxai/FounderOS at 48d648abfb31](https://github.com/Bennettxai/FounderOS/blob/48d648abfb31d67746a623eed198b1d394318f46/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 - [adewaskar/jarvis at 9ae5ec846b6b](https://github.com/adewaskar/jarvis/blob/9ae5ec846b6b20a17b2d264e699d6234c4284b23/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [spacedriveapp/spacedrive at d1eba92e5143](https://github.com/spacedriveapp/spacedrive/blob/d1eba92e514318862713b03d3e421e9a0ac916f5/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [spacedriveapp/spacedrive at 538dc3b19de0](https://github.com/spacedriveapp/spacedrive/blob/538dc3b19de06f5bab890bc521591a7e71e9ddcc/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

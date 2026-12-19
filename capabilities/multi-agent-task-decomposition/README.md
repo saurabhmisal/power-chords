@@ -112,13 +112,13 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [affaan-m/ECC at 4adeee6732a1](https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [HarnessMD/munder-difflin at 384b92e9d5cc](https://github.com/HarnessMD/munder-difflin/blob/384b92e9d5ccc98891b37d173b5acba285ce1b80/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [langflow-ai/langflow at 2b6faa1cc296](https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [EveryInc/compound-engineering-plugin at ee3695a24ae1](https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [superplanehq/superplane at 48bb7fb603f2](https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [affaan-m/ECC at 5c9d7b2f71b9](https://github.com/affaan-m/ECC/blob/5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [HarnessMD/munder-difflin at aa9f87adfbe8](https://github.com/HarnessMD/munder-difflin/blob/aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [langflow-ai/langflow at 28adacade959](https://github.com/langflow-ai/langflow/blob/28adacade959d86f06041b86154a5cdefc86b3f1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [EveryInc/compound-engineering-plugin at 2797c4f322fd](https://github.com/EveryInc/compound-engineering-plugin/blob/2797c4f322fdd0a11a7f3b1087599fa84442f084/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [superplanehq/superplane at 291dee58f058](https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

@@ -41,12 +41,12 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [earthtojake/text-to-cad at 351110a27ac6](https://github.com/earthtojake/text-to-cad/blob/351110a27ac65f5ce833bd8d8a120ae0077626eb/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [earthtojake/text-to-cad at 5ee29e3b846a](https://github.com/earthtojake/text-to-cad/blob/5ee29e3b846ac38c213a012f77926c92edc8de8a/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [wheresryan22/anatomy at 1482e8469b0a](https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [lemomo-ai/lemo-opuscar at 439b98af08b0](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
-- [alchaincyf/huashu-art-motion at 9febcecee7e1](https://github.com/alchaincyf/huashu-art-motion/blob/9febcecee7e146cc2785beead188a5ae0e21eb65/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [alchaincyf/huashu-art-motion at ca7faa69ef7f](https://github.com/alchaincyf/huashu-art-motion/blob/ca7faa69ef7fd4e811a097ed4363d04810767157/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

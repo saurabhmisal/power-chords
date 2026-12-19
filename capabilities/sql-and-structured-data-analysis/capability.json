@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "anthropics/knowledge-work-plugins",
-      "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "revision": "cda82fc853026cda5cfac488ea6d931cf5c89859",
       "fork_repository": "saurabhmisal/knowledge-work-plugins",
       "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/README.md",
-      "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
+      "reference_url": "https://github.com/anthropics/knowledge-work-plugins/blob/cda82fc853026cda5cfac488ea6d931cf5c89859/README.md",
+      "readme_sha256": "06f58c9873291cd30d5b81e2b6ead331b681c8218a080cfe7cb15e6fc0ff3fc4",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -57,11 +57,11 @@
     },
     {
       "repository": "umami-software/umami",
-      "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+      "revision": "71b7be542490e6b7b342e4cf6873af592fbc1833",
       "fork_repository": "saurabhmisal/umami",
       "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
       "license": "MIT",
-      "reference_url": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/README.md",
+      "reference_url": "https://github.com/umami-software/umami/blob/71b7be542490e6b7b342e4cf6873af592fbc1833/README.md",
       "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
       "scope": "reference_only",
       "runtime_verified": false

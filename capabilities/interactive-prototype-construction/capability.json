@@ -31,7 +31,7 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "Jakeschincariol/replica-skill",
@@ -57,45 +57,45 @@
     },
     {
       "repository": "KonstantinKai/reelkit",
-      "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+      "revision": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
       "fork_repository": "saurabhmisal/reelkit",
       "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
       "license": "MIT",
-      "reference_url": "https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md",
-      "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
+      "reference_url": "https://github.com/KonstantinKai/reelkit/blob/02f69d0e28a3db02f8c0b91e49dccfe6f37957dd/README.md",
+      "readme_sha256": "a69d09b6edf54f19fc68cf3c30af76be64441c0cc6e674b4d440f1f5e95d0052",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "heygen-com/hyperframes",
-      "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
+      "revision": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "fork_repository": "saurabhmisal/hyperframes",
       "fork_revision": "4371981b740d92f70e520cfbec34db68a1c93434",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md",
-      "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
+      "reference_url": "https://github.com/heygen-com/hyperframes/blob/90499d0a567700609bb4e7ed2d7a0530bf369e5e/README.md",
+      "readme_sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "meta/astryx",
-      "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+      "revision": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
       "fork_repository": "saurabhmisal/astryx",
       "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
       "license": "MIT",
-      "reference_url": "https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md",
+      "reference_url": "https://github.com/meta/astryx/blob/c753a1b4cc8fb148c75d2b0c530cdf74f165629b/README.md",
       "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "pbakaus/impeccable",
-      "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "revision": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
       "fork_repository": "saurabhmisal/impeccable",
       "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
-      "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
+      "reference_url": "https://github.com/pbakaus/impeccable/blob/28f5b646621cecfd9b632d0064ca1f1bd9cb5076/README.md",
+      "readme_sha256": "87b1e4ff94fd43d0d33dd3dd50265dd49f641a6ce0d367f9ef3acab5d7153e82",
       "scope": "reference_only",
       "runtime_verified": false
     }

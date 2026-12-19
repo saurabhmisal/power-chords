@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-11-29T15:18:51.391371+00:00",
-  "snapshot_mode": "Authenticated metadata and immutable Git trees. Changed original heads use filtered Git snapshots omitting blobs >=1 MiB where transport succeeded. Twelve transport failures were recovered through authenticated REST commit/tree records and selected hash-verified README, manifest, license and changed source blobs. Unchanged previously verified snapshots are reused. These are bounded source snapshots, not complete codebase downloads. Inspect each source snapshot_kind. No LFS, submodules, dependencies or third-party source code was executed.",
+  "checked_at": "2026-12-19T04:29:57.964659+00:00",
+  "snapshot_mode": "Authenticated metadata and immutable Git trees. Changed original heads use filtered Git snapshots omitting blobs >=128 KiB where transport succeeded. Recovery records use complete GitHub API trees and selected hash-verified README, manifest, license and changed source blobs. Unchanged previously verified snapshots are reused with their original bounded coverage. These are bounded source snapshots, not complete codebase downloads. Inspect each source snapshot_kind. No LFS, submodules, dependencies or third-party source code was executed.",
   "sources": [
     {
       "repository": "saurabhmisal/agent-skills",
       "upstream_repository": "addyosmani/agent-skills",
-      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "fork_revision": "1401c8b8030e023baeebb31781a6653fe8e93026",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 280,
+      "file_count": 290,
       "skill_paths": [
         "skills/accessibility-engineering/SKILL.md",
         "skills/api-and-interface-design/SKILL.md",
@@ -43,19 +43,21 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
+      "readme_sha256": "0219902c8ff4e7fc562234ec2b4ed1b47bb56f12893f0beb5d3a036be195921d",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/ai-job-search",
       "upstream_repository": "ai-job-search-dev/ai-job-search",
-      "revision": "f8934a4134a35fb5c80a268f15c271d0174c282d",
+      "revision": "0e0d06556d93e8499ba744c3ce6f08f9329973a4",
       "fork_revision": "895c02191d28c8d88b8381ea68797ff6db599728",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 180,
+      "file_count": 181,
       "skill_paths": [
         ".claude/skills/job-application-assistant/SKILL.md",
         ".claude/skills/job-scraper/SKILL.md",
@@ -65,15 +67,17 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "f774e2eedb96a076e1247b2d5c6c9d137d70aafe7e98ac0b5801d2ee1d22e977",
+      "readme_sha256": "68ff0b03452e51923eab44219133e85cee6051447da5dbe59cd5d85041dd08ef",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/airllm",
       "upstream_repository": "lyogavin/airllm",
-      "revision": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
+      "revision": "e573057636099fa7ed48e552ad9163e298112a02",
       "fork_revision": "8df7eebe974a2c7cd120b334cd211cd25624cfdc",
       "fork_differs": true,
       "license": "Apache-2.0",
@@ -86,8 +90,10 @@
       "readme_path": "README.md",
       "readme_sha256": "6c72afae806df4daa788162fafab0040fcc12e1481cb88f5bca5544b3d38ace6",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 3,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/anatomy",
@@ -106,16 +112,17 @@
       "readme_path": "README.md",
       "readme_sha256": "a1bc269d3d1b75a230a2ae54cb43c63c19a0a3a067f6a7bb0baf5a7785e3de16",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/api-anything",
       "upstream_repository": "goodnight000/api-anything",
-      "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
+      "revision": "703f1302dc5653f5eb0597b5a39ff072a7265ae0",
       "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 791,
+      "file_count": 891,
       "skill_paths": [
         "skills/api-anything/SKILL.md"
       ],
@@ -124,19 +131,21 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
+      "readme_sha256": "f6a802bbde1cb5fb6d6ce874768ef41b015f2189e9eb1ed80ab4faa6f832ebb2",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/archify",
       "upstream_repository": "tt-a1i/archify",
-      "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
+      "revision": "7c60afd49a38c8b3475acd426df907494669e956",
       "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 2018,
+      "file_count": 2482,
       "skill_paths": [
         ".agents/skills/archify-review/SKILL.md",
         ".agents/skills/archify-tuning/SKILL.md",
@@ -151,20 +160,21 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
+      "readme_sha256": "b1259bb0529e37c8c696595da9ab2db1e9588107cd20a407554608bcbc8d6756",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/astryx",
       "upstream_repository": "meta/astryx",
-      "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+      "revision": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
       "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 13267,
+      "file_count": 18055,
       "skill_paths": [
         "plugins/astryx/skills/astryx/SKILL.md"
       ],
@@ -176,38 +186,42 @@
       "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/book-to-skill",
       "upstream_repository": "virgiliojr94/book-to-skill",
-      "revision": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+      "revision": "47ebe3b06f741a4c751766adc3bb3ebf34a546ff",
       "fork_revision": "a24e62f4d8caf2ee433f6e48d9073800f56f906e",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 181,
+      "file_count": 227,
       "skill_paths": [
-        "SKILL.md"
+        "SKILL.md",
+        "docs/articles/fixtures/fidelity-gate/skill/SKILL.md"
       ],
       "manifest_paths": [
         "LICENSE.md",
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "0ae36e22102ef2017ca82ecd8a6a550e7dfd8329c7dcd4b0ac44a0fd402c2752",
+      "readme_sha256": "ee8750d6243c1f6f34d33df85b2507ba255639f65c6f8bcb05e998e3f06e6d8b",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/career-ops",
       "upstream_repository": "career-ops-hq/career-ops",
-      "revision": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
+      "revision": "71dd2c3c14fa5954cffdb81ac5e13615daee012c",
       "fork_revision": "4164109d85218b27719081c5cc8b7254886b90af",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 4856,
+      "file_count": 6001,
       "skill_paths": [
         ".agents/skills/career-ops/SKILL.md",
         ".antigravitycli/skills/career-ops/SKILL.md",
@@ -226,11 +240,12 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "5bb7556c8e2df0c9d9eef7bdf85a0db76f1eba3cd596c7bdfaa39ff47de3422b",
+      "readme_sha256": "a43a9e6127d67974be442b97043a8fab2deb95aaabf736fa3799379439efcfe9",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/city-roads",
@@ -248,27 +263,25 @@
       "readme_path": "README.md",
       "readme_sha256": "9433d5f5d73845767d17f7e5c9cd8bb19c24eeb6b2e3566201926536131bb416",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "prior_verified_snapshot",
+      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed.",
+      "reused_coverage": "filtered_git_snapshot_blobs_under_1MiB"
     },
     {
       "repository": "saurabhmisal/claude-seo",
       "upstream_repository": "AgriciDaniel/claude-seo",
-      "revision": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
+      "revision": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
       "fork_revision": "6be93f45064ffbadced572b5d5c95f55fd263af0",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 608,
+      "file_count": 646,
       "skill_paths": [
-        "extensions/ahrefs/skills/seo-ahrefs/SKILL.md",
         "extensions/banana/skills/seo-image-gen/SKILL.md",
         "extensions/bing-webmaster/skills/seo-bing/SKILL.md",
         "extensions/dataforseo/skills/seo-dataforseo/SKILL.md",
         "extensions/firecrawl/skills/seo-firecrawl/SKILL.md",
         "extensions/matomo/skills/seo-matomo/SKILL.md",
         "extensions/posthog/skills/seo-posthog/SKILL.md",
-        "extensions/profound/skills/seo-profound/SKILL.md",
-        "extensions/seranking/skills/seo-seranking/SKILL.md",
         "extensions/shopify/skills/seo-shopify/SKILL.md",
         "extensions/unlighthouse/skills/seo-unlighthouse/SKILL.md",
         "skills/seo-agentic/SKILL.md",
@@ -294,6 +307,7 @@
         "skills/seo-plan/SKILL.md",
         "skills/seo-posthog/SKILL.md",
         "skills/seo-programmatic/SKILL.md",
+        "skills/seo-publish/SKILL.md",
         "skills/seo-schema/SKILL.md",
         "skills/seo-shopify/SKILL.md",
         "skills/seo-sitemap/SKILL.md",
@@ -307,21 +321,24 @@
         "requirements.txt"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c",
+      "readme_sha256": "deaf684f1c06d8323c28df0b761af0ed64e01eb8d6a850058b4340f82b3d65e1",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/compound-engineering-plugin",
       "upstream_repository": "EveryInc/compound-engineering-plugin",
-      "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+      "revision": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
       "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 2235,
+      "file_count": 2338,
       "skill_paths": [
         ".agents/skills/ce-skill-work/SKILL.md",
+        "skills/afg/SKILL.md",
         "skills/ce-babysit-pr/SKILL.md",
         "skills/ce-bakeoff/SKILL.md",
         "skills/ce-brainstorm/SKILL.md",
@@ -373,10 +390,12 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
+      "readme_sha256": "9ab2618eb23b1846ae5c33f713ff26fdd5b6533d1f2f95a02c923c59ef328668",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/demucs",
@@ -394,16 +413,17 @@
       "readme_path": "README.md",
       "readme_sha256": "2abed9c9af52efd786e5f1f04f50e60b7f0dd754eb773df24ef7ebd045706324",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/ECC",
       "upstream_repository": "affaan-m/ECC",
-      "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "revision": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
       "fork_revision": "ef648e01899ba3e8dc6371642deaaf64b4477775",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 4951,
+      "file_count": 5255,
       "skill_paths": [
         ".agents/skills/agent-introspection-debugging/SKILL.md",
         ".agents/skills/agent-sort/SKILL.md",
@@ -712,10 +732,12 @@
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6",
+      "readme_sha256": "fad28130c61adee3f56a5b059b2b6d408f607b29b9c38208c6fa2ad811d19016",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/evals",
@@ -733,26 +755,220 @@
       "readme_path": "README.md",
       "readme_sha256": "f0b50bd53e2fbc81be774a6bfb0cf20997aa7509bd22925ae779a87d57c7c914",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/FounderOS-DEMO",
       "upstream_repository": "Bennettxai/FounderOS",
-      "revision": "e26392ca2558eca8287b09a48bd04060b4003fb5",
+      "revision": "48d648abfb31d67746a623eed198b1d394318f46",
       "fork_revision": "ef75fe898702bb803455937fcd145404ef0c8a4d",
       "fork_differs": true,
-      "license": "MIT",
-      "file_count": 1706,
-      "skill_paths": [],
+      "license": "Apache-2.0",
+      "file_count": 12105,
+      "skill_paths": [
+        "desktop/backend-go/skills/analytics-insights/SKILL.md",
+        "desktop/backend-go/skills/dashboard-management/SKILL.md",
+        "desktop/backend-go/skills/notification-management/SKILL.md",
+        "desktop/backend-go/skills/project-management/SKILL.md",
+        "desktop/backend-go/skills/task-management/SKILL.md",
+        "optimal-engine/skills/optimal-engine/SKILL.md",
+        "services/canopy/library/skills/agent/create-agent/SKILL.md",
+        "services/canopy/library/skills/agent/create-operation/SKILL.md",
+        "services/canopy/library/skills/agent/list-operations/SKILL.md",
+        "services/canopy/library/skills/agent/validate/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/eval-rag/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/judge-prompt/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/lats/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/learning-engine/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/meta-prompting/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/prompt-cache-optimizer/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/react-pattern/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/reflection/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/self-consistency/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/skeleton-of-thought/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/synthetic-data/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/tree-of-thoughts/SKILL.md",
+        "services/canopy/library/skills/ai-patterns/validate-evaluator/SKILL.md",
+        "services/canopy/library/skills/analysis/audit/SKILL.md",
+        "services/canopy/library/skills/analysis/error-analysis/SKILL.md",
+        "services/canopy/library/skills/analysis/eval-audit/SKILL.md",
+        "services/canopy/library/skills/analysis/graph/SKILL.md",
+        "services/canopy/library/skills/analysis/health/SKILL.md",
+        "services/canopy/library/skills/analysis/stats/SKILL.md",
+        "services/canopy/library/skills/content/edit/SKILL.md",
+        "services/canopy/library/skills/content/slides/SKILL.md",
+        "services/canopy/library/skills/content/summarize/SKILL.md",
+        "services/canopy/library/skills/content/translate/SKILL.md",
+        "services/canopy/library/skills/content/write/SKILL.md",
+        "services/canopy/library/skills/coordination/board/SKILL.md",
+        "services/canopy/library/skills/coordination/checkout/SKILL.md",
+        "services/canopy/library/skills/coordination/delegate/SKILL.md",
+        "services/canopy/library/skills/coordination/heartbeat/SKILL.md",
+        "services/canopy/library/skills/coordination/inbox/SKILL.md",
+        "services/canopy/library/skills/coordination/pay/SKILL.md",
+        "services/canopy/library/skills/coordination/spawn/SKILL.md",
+        "services/canopy/library/skills/development/autoresearch/SKILL.md",
+        "services/canopy/library/skills/development/cli-anything/SKILL.md",
+        "services/canopy/library/skills/development/code-review/SKILL.md",
+        "services/canopy/library/skills/development/commit/SKILL.md",
+        "services/canopy/library/skills/development/create-pr/SKILL.md",
+        "services/canopy/library/skills/development/create-spec/SKILL.md",
+        "services/canopy/library/skills/development/debug/SKILL.md",
+        "services/canopy/library/skills/development/deploy/SKILL.md",
+        "services/canopy/library/skills/development/lint/SKILL.md",
+        "services/canopy/library/skills/development/refactor/SKILL.md",
+        "services/canopy/library/skills/development/review/SKILL.md",
+        "services/canopy/library/skills/development/tdd/SKILL.md",
+        "services/canopy/library/skills/development/test/SKILL.md",
+        "services/canopy/library/skills/governance/approve/SKILL.md",
+        "services/canopy/library/skills/governance/budget/SKILL.md",
+        "services/canopy/library/skills/governance/hire/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/ad-creative/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/affiliate-program/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/application-form/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/build-funnel/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/build-icp/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/build-positioning/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/build-sop/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/build-vsl/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/call-prep/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/case-study/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/competitor-intel/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/content-calendar/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/design-offer/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/diagnose-conversion-gap/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/email-sequence/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/extract-voice/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/hiring-brief/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/ig-stories-drop/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/jv-webinar-proposal/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/landing-page/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/launch-report/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/lead-magnet/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/objection-library/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/plan-launch/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/post-booking-nurture/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/proposal/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/referral-program/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/research/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/retention-check/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/revenue-report/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/sales-script/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/show-rate-surgery/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/story-sequence/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/tripwire-design/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/webinar-script/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/write-linkedin-post/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/write-reel/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/write-x-thread/SKILL.md",
+        "services/canopy/library/skills/growth-operator-agency/write-youtube/SKILL.md",
+        "services/canopy/library/skills/knowledge/graph/SKILL.md",
+        "services/canopy/library/skills/knowledge/index/SKILL.md",
+        "services/canopy/library/skills/knowledge/ingest/SKILL.md",
+        "services/canopy/library/skills/knowledge/reflect/SKILL.md",
+        "services/canopy/library/skills/knowledge/remember/SKILL.md",
+        "services/canopy/library/skills/knowledge/rethink/SKILL.md",
+        "services/canopy/library/skills/knowledge/reweave/SKILL.md",
+        "services/canopy/library/skills/knowledge/verify/SKILL.md",
+        "services/canopy/library/skills/learning/learn/SKILL.md",
+        "services/canopy/library/skills/learning/learning-engine/SKILL.md",
+        "services/canopy/library/skills/learning/meta-prompting/SKILL.md",
+        "services/canopy/library/skills/learning/pattern-capture/SKILL.md",
+        "services/canopy/library/skills/learning/remember/SKILL.md",
+        "services/canopy/library/skills/learning/rethink/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/caveman/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/design-an-interface/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/diagnose/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/edit-article/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/git-guardrails-claude-code/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/grill-me/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/grill-with-docs/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/improve-codebase-architecture/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/migrate-to-shoehorn/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/obsidian-vault/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/qa/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/request-refactor-plan/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/scaffold-exercises/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/setup-matt-pocock-skills/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/setup-pre-commit/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/tdd/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/to-issues/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/to-prd/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/triage/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/ubiquitous-language/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/write-a-skill/SKILL.md",
+        "services/canopy/library/skills/matt-pocock/zoom-out/SKILL.md",
+        "services/canopy/library/skills/operations/boot/SKILL.md",
+        "services/canopy/library/skills/operations/doctor/SKILL.md",
+        "services/canopy/library/skills/operations/health/SKILL.md",
+        "services/canopy/library/skills/operations/shutdown/SKILL.md",
+        "services/canopy/library/skills/operations/status/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-apple/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-audit/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-budget/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-competitor/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-create/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-creative/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-dna/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-generate/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-google/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-landing/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-linkedin/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-meta/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-microsoft/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-photoshoot/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-plan/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-tiktok/SKILL.md",
+        "services/canopy/library/skills/paid-media/ads-youtube/SKILL.md",
+        "services/canopy/library/skills/processing/pipeline/SKILL.md",
+        "services/canopy/library/skills/processing/reduce/SKILL.md",
+        "services/canopy/library/skills/processing/reflect/SKILL.md",
+        "services/canopy/library/skills/processing/reweave/SKILL.md",
+        "services/canopy/library/skills/processing/seed/SKILL.md",
+        "services/canopy/library/skills/processing/verify/SKILL.md",
+        "services/canopy/library/skills/search/assemble/SKILL.md",
+        "services/canopy/library/skills/search/browse/SKILL.md",
+        "services/canopy/library/skills/search/search/SKILL.md",
+        "services/canopy/library/skills/security/auditor/SKILL.md",
+        "services/canopy/library/skills/security/harden/SKILL.md",
+        "services/canopy/library/skills/security/secret-scan/SKILL.md",
+        "services/canopy/library/skills/security/security-scan/SKILL.md",
+        "services/canopy/library/skills/strategy/brainstorm/SKILL.md",
+        "services/canopy/library/skills/strategy/impact/SKILL.md",
+        "services/canopy/library/skills/strategy/plan/SKILL.md",
+        "services/canopy/library/skills/strategy/simulate/SKILL.md",
+        "services/canopy/library/skills/workflow/batch/SKILL.md",
+        "services/canopy/library/skills/workflow/handoff/SKILL.md",
+        "services/canopy/library/skills/workflow/loop/SKILL.md",
+        "services/canopy/library/skills/workflow/pipeline/SKILL.md",
+        "services/canopy/library/skills/workspace/compose/SKILL.md",
+        "services/canopy/library/skills/workspace/export/SKILL.md",
+        "services/canopy/library/skills/workspace/import/SKILL.md",
+        "services/canopy/library/skills/workspace/launch/SKILL.md",
+        "services/canopy/library/skills/workspace/review-interface/SKILL.md",
+        "web/tests/fixtures/skills/import/brand-voice/SKILL.md",
+        "web/tests/fixtures/skills/import/broken/SKILL.md",
+        "web/tests/fixtures/skills/import/call-notes/SKILL.md",
+        "web/tests/fixtures/skills/import/loop-a/SKILL.md",
+        "web/tests/fixtures/skills/import/loop-b/SKILL.md",
+        "web/tests/fixtures/skills/import/playbook/SKILL.md",
+        "web/tests/fixtures/skills/import/playbook/objections/SKILL.md",
+        "web/tests/fixtures/skills/import/tone-guide/SKILL.md",
+        "web/tests/fixtures/skills/import/weekly-update/SKILL.md",
+        "workers/studio/fixtures/skills/fos-fixture-cut/SKILL.md",
+        "workers/studio/fixtures/skills/fos-fixture-feel/SKILL.md"
+      ],
       "manifest_paths": [
-        "LICENSE",
-        "package.json"
+        "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "ce37356d9df094ce3e4a57129e1372463632333f9cbbf5db8494714e02ca9b23",
+      "readme_sha256": "1375d3584728868a6f96a16f61206e7f6f18aafe6312422feccc89cd5825ebe7",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/geo-seo-claude",
@@ -787,16 +1003,17 @@
       "readme_path": "README.md",
       "readme_sha256": "6ee85c5466a3c4d5b5573f5055de275e5a0a5ca6298332b393942cd60930f687",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/gods-eye-view",
       "upstream_repository": "bilawalsidhu/gods-eye-view",
-      "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
+      "revision": "9b80995a5f92cbf603f13715dac19f9c3a34eb25",
       "fork_revision": "591f299d11f38a612629a274463196d57ae3862e",
       "fork_differs": true,
       "license": "NOASSERTION",
-      "file_count": 5358,
+      "file_count": 6149,
       "skill_paths": [
         ".agents/skills/community-pr/SKILL.md"
       ],
@@ -805,40 +1022,45 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
+      "readme_sha256": "c826aa940c9150ab07df4801b4dd35bfb18ff1229cb82c0166bdbe0f00b6af85",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 8
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/graphify",
       "upstream_repository": "Graphify-Labs/graphify",
-      "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
+      "revision": "05849b4d4fca94a4cba8b70501346720246106ed",
       "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 1338,
-      "skill_paths": [],
+      "file_count": 1448,
+      "skill_paths": [
+        "skills/graphify/SKILL.md"
+      ],
       "manifest_paths": [
         "LICENSE",
         "LICENSE-MIT",
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
+      "readme_sha256": "52f012aa326cdcf68393e6fdbd99900f18214bd24245cc6138513dff1de49212",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/gstack",
       "upstream_repository": "garrytan/gstack",
-      "revision": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
+      "revision": "5f8995cc2232539f9e991e1f7c05064f63d2663a",
       "fork_revision": "c7edf46bcf6e8d1ccd2f58ffb0800a4e8119e805",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 5235,
+      "file_count": 5978,
       "skill_paths": [
         "SKILL.md",
         "autoplan/SKILL.md",
@@ -851,7 +1073,9 @@
         "captain/SKILL.md",
         "capy/skill/gstack/SKILL.md",
         "careful/SKILL.md",
+        "ci-audit/SKILL.md",
         "codex/SKILL.md",
+        "complexity-killer/SKILL.md",
         "context-restore/SKILL.md",
         "context-save/SKILL.md",
         "design-consultation/SKILL.md",
@@ -859,9 +1083,11 @@
         "design-motion/SKILL.md",
         "design-review/SKILL.md",
         "design-shotgun/SKILL.md",
+        "design-taste/SKILL.md",
         "deslop-shared-libs/SKILL.md",
         "devex-review/SKILL.md",
         "diagram/SKILL.md",
+        "digital-twin/SKILL.md",
         "document-generate/SKILL.md",
         "document-release/SKILL.md",
         "eval-plan/SKILL.md",
@@ -878,6 +1104,7 @@
         "landing-report/SKILL.md",
         "learn/SKILL.md",
         "make-pdf/SKILL.md",
+        "merge-queue/SKILL.md",
         "modernize/SKILL.md",
         "office-hours/SKILL.md",
         "open-gstack-browser/SKILL.md",
@@ -890,9 +1117,11 @@
         "plan-devex-review/SKILL.md",
         "plan-eng-review/SKILL.md",
         "plan-tune/SKILL.md",
+        "port/SKILL.md",
         "qa-only/SKILL.md",
         "qa/SKILL.md",
         "qm/sandbox/skills/gstack-plan/SKILL.md",
+        "qm/sandbox/skills/gstack-review/SKILL.md",
         "retro/SKILL.md",
         "review/SKILL.md",
         "runaway-stopper/SKILL.md",
@@ -921,16 +1150,17 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "b7323cc367d51166d5278090f14990ed6432a85bdd092b9566d7bc785476d97b",
+      "readme_sha256": "77a001113cfd6df8ab0306b9d7fc34451a613d942bc177908cb2cb9bdd4af176",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/harvey",
       "upstream_repository": "ethanplusai/sellbird",
-      "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "revision": "b9787e43dd06f75fb000b42aab8cd611fd93abb4",
       "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
       "fork_differs": true,
       "license": "AGPL-3.0",
@@ -942,19 +1172,21 @@
         "requirements.txt"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
+      "readme_sha256": "23a60a1f41b0392505d41ee16948d85ae1c687623ee6e8ea5739291a4e52c23f",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/hermes-life-os",
       "upstream_repository": "Lethe044/hermes-life-os",
-      "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
+      "revision": "1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42",
       "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 317,
+      "file_count": 379,
       "skill_paths": [
         "skills/life-os/SKILL.md"
       ],
@@ -964,19 +1196,21 @@
         "requirements.txt"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
+      "readme_sha256": "09172045253119f9be5b179ec2732b3d5bd3f549e7d66eda3a702efa78c8e523",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/huashu-art-motion",
       "upstream_repository": "alchaincyf/huashu-art-motion",
-      "revision": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+      "revision": "ca7faa69ef7fd4e811a097ed4363d04810767157",
       "fork_revision": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 520,
+      "file_count": 521,
       "skill_paths": [
         "SKILL.md"
       ],
@@ -984,19 +1218,21 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b",
+      "readme_sha256": "076f7f3573e39a4ac19030659a90458bdfa0cbfad4685f0bd8f493ff0596c79e",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/hyperframes",
       "upstream_repository": "heygen-com/hyperframes",
-      "revision": "4ea027eb2887d032589ad89a00cef06b0597167a",
+      "revision": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
       "fork_revision": "4371981b740d92f70e520cfbec34db68a1c93434",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 11042,
+      "file_count": 11963,
       "skill_paths": [
         ".agents/skills/captions-overlay/SKILL.md",
         ".agents/skills/changelog-video/SKILL.md",
@@ -1018,6 +1254,7 @@
         "registry/blocks/orbit-card/SKILL.md",
         "registry/blocks/wireframe-portal-title/SKILL.md",
         "scripts/fixtures/registry-pinned-command/SKILL.md",
+        "skills/community/agent-wrapped/SKILL.md",
         "skills/figma/SKILL.md",
         "skills/hyperframes-cli/SKILL.md",
         "skills/hyperframes-registry/SKILL.md",
@@ -1033,20 +1270,21 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2",
+      "readme_sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 8
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/hypit",
       "upstream_repository": "hypit-ai/hypit",
-      "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
+      "revision": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
       "fork_revision": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
       "fork_differs": true,
       "license": "NOASSERTION",
-      "file_count": 1730,
+      "file_count": 1738,
       "skill_paths": [
         "skills/hypit/SKILL.md"
       ],
@@ -1057,17 +1295,19 @@
       "readme_path": "README.md",
       "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/impeccable",
       "upstream_repository": "pbakaus/impeccable",
-      "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "revision": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
       "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 5034,
+      "file_count": 5300,
       "skill_paths": [
         ".agent/skills/impeccable/SKILL.md",
         ".agents/skills/impeccable/SKILL.md",
@@ -1077,7 +1317,6 @@
         ".dsh/skills/impeccable/SKILL.md",
         ".gemini/skills/impeccable/SKILL.md",
         ".github/skills/impeccable/SKILL.md",
-        ".grok/skills/impeccable/SKILL.md",
         ".hermes/skills/impeccable/SKILL.md",
         ".kiro/skills/impeccable/SKILL.md",
         ".omp/skills/impeccable/SKILL.md",
@@ -1103,29 +1342,36 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
+      "readme_sha256": "87b1e4ff94fd43d0d33dd3dd50265dd49f641a6ce0d367f9ef3acab5d7153e82",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/indra",
       "upstream_repository": "datalab-to/indra",
-      "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
+      "revision": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc",
       "fork_revision": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 109,
-      "skill_paths": [],
+      "file_count": 125,
+      "skill_paths": [
+        ".agents/skills/release/SKILL.md"
+      ],
       "manifest_paths": [
         "LICENSE",
+        "MODEL_LICENSE",
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
+      "readme_sha256": "40f46488f72351ce9e957599ae4f642099c6aa3cb0b9f67f0149d266ee9d8bad",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/jarvis",
@@ -1144,16 +1390,17 @@
       "readme_sha256": "10b0988493114525db8ae7b727b1acd6f054723dcf33dbf1ae01f9ab0a23c988",
       "status": "pulled",
       "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed.",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/knowledge-work-plugins",
       "upstream_repository": "anthropics/knowledge-work-plugins",
-      "revision": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+      "revision": "cda82fc853026cda5cfac488ea6d931cf5c89859",
       "fork_revision": "95bdacc803aa5cfdb10f35e5b9fb2d4b11100133",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 1283,
+      "file_count": 1288,
       "skill_paths": [
         "bio-research/skills/instrument-data-to-allotrope/SKILL.md",
         "bio-research/skills/nextflow-development/SKILL.md",
@@ -1252,8 +1499,12 @@
         "partner-built/common-room/skills/account-research/SKILL.md",
         "partner-built/common-room/skills/call-prep/SKILL.md",
         "partner-built/common-room/skills/compose-outreach/SKILL.md",
+        "partner-built/common-room/skills/contact-actions/SKILL.md",
         "partner-built/common-room/skills/contact-research/SKILL.md",
+        "partner-built/common-room/skills/manager-report/SKILL.md",
         "partner-built/common-room/skills/prospect/SKILL.md",
+        "partner-built/common-room/skills/roi-attribution/SKILL.md",
+        "partner-built/common-room/skills/watchlist/SKILL.md",
         "partner-built/common-room/skills/weekly-prep-brief/SKILL.md",
         "partner-built/slack/skills/slack-messaging/SKILL.md",
         "partner-built/slack/skills/slack-search/SKILL.md",
@@ -1412,19 +1663,21 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "6db45ae725346e38fa0b6b921aba4fe8489c4d9735986876d366ba5768010b14",
+      "readme_sha256": "06f58c9873291cd30d5b81e2b6ead331b681c8218a080cfe7cb15e6fc0ff3fc4",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/langflow",
       "upstream_repository": "langflow-ai/langflow",
-      "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+      "revision": "28adacade959d86f06041b86154a5cdefc86b3f1",
       "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 11946,
+      "file_count": 13386,
       "skill_paths": [
         ".agents/skills/backend-code-review/SKILL.md",
         ".agents/skills/component-refactoring/SKILL.md",
@@ -1444,11 +1697,12 @@
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
+      "readme_sha256": "2d68354fda9b9e042fc726051c7957c70c6c153741f2da3863d05cf113fb5fdf",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 10
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/lemo-opuscar",
@@ -1470,36 +1724,39 @@
       "readme_path": "README.md",
       "readme_sha256": "66d5470cc2f02ff70e56fc9add8ab53572970c5165ad7f8efbdd3a779c966b7c",
       "status": "pulled",
-      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
+      "snapshot_kind": "prior_verified_snapshot",
       "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "selected_blob_count": 9,
+      "reused_coverage": "github_api_complete_tree_and_selected_verified_blobs"
     },
     {
       "repository": "saurabhmisal/LYNX-SHARE",
       "upstream_repository": "Ka1-S/LYNX-SHARE",
-      "revision": "211e6e78bc950fcc08509d18983d411e08ff91b0",
+      "revision": "cc1cc5187b5db03494d1b2b63d1635169497d6ab",
       "fork_revision": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
       "fork_differs": true,
       "license": "AGPL-3.0",
-      "file_count": 10594,
+      "file_count": 11558,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1",
+      "readme_sha256": "b73cbc8f3372816bf4a8e69aa93e8ebdd9e15aa751cd568a0fa17bbbb790f741",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/marketingskills",
       "upstream_repository": "coreyhaines31/marketingskills",
-      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "revision": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 902,
+      "file_count": 957,
       "skill_paths": [
         "skills/ab-testing/SKILL.md",
         "skills/ad-creative/SKILL.md",
@@ -1559,10 +1816,12 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
+      "readme_sha256": "4f52d8a39070b9daeef841d12e98b88395b02dace8be68c384262dc54464b900",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/midday",
@@ -1580,7 +1839,8 @@
       "readme_path": "README.md",
       "readme_sha256": "9569c294fad00c6a907dc31f054f3809f5b6062f7741a8330694b6ec032352e3",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/MiroFish",
@@ -1598,7 +1858,8 @@
       "readme_path": "README.md",
       "readme_sha256": "5109feef87d494dd77c0eb225486d4278fe3eb61b303574600bcf8c3c339d034",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/moonshine",
@@ -1617,16 +1878,17 @@
       "readme_path": "README.md",
       "readme_sha256": "d926d3014c16cef47ec002f40c61eac3a0b47e07e1dd72b2ceaeb5d75fa81b2d",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/munder-difflin",
       "upstream_repository": "HarnessMD/munder-difflin",
-      "revision": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
+      "revision": "aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728",
       "fork_revision": "70202a217f4843884b0c229ed3c6daae897316da",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 6067,
+      "file_count": 7556,
       "skill_paths": [
         ".claude/skills/ian-xiaohei-illustrations/SKILL.md",
         "resources/skills/capabilities/SKILL.md",
@@ -1652,27 +1914,22 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "8be26bdfd701d8cfd3b2435b42ab1f8f95ffab60b0893afba40dcacc7ff38a81",
+      "readme_sha256": "f5b74b6e112421802270dc0127c6403210710cfafcd35ce2931b93441f59db74",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/OmniRoute",
       "upstream_repository": "cheaper-inference/OmniRoute",
-      "revision": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
+      "revision": "41ed20f229a7149e5456c67f0c8296ce6bc4acbb",
       "fork_revision": "ae2ba35852d4e5a55486a1c0e6a779105564fd6d",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 30883,
+      "file_count": 33852,
       "skill_paths": [
-        "config/quality/skill-templates/green-prs/SKILL.md",
-        "config/quality/skill-templates/merge-batch/SKILL.md",
-        "config/quality/skill-templates/merge-prs/SKILL.md",
-        "config/quality/skill-templates/quality-scan/SKILL.md",
-        "config/quality/skill-templates/sweep-reds/SKILL.md",
-        "config/quality/skill-templates/validate-release-green/SKILL.md",
         "skills/cli-a2a/SKILL.md",
         "skills/cli-backup-sync/SKILL.md",
         "skills/cli-batches/SKILL.md",
@@ -1726,16 +1983,17 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "9d5177b9b2b5f327eebc355c4ced5fa86368746a9846f5ebb398570ef8f49cfe",
+      "readme_sha256": "a403b80e4e0bbab73915f9f529b83a2a97f40e51d88896c36d447b5a9c72a74a",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/OmniVoice",
       "upstream_repository": "k2-fsa/OmniVoice",
-      "revision": "4d5ed0f0621507e8aebd4560bde316549e85c553",
+      "revision": "e3c7218c3b4ed7271d712a47f88085bda802bada",
       "fork_revision": "08be0b4ccbac3e13e374e86fbfead4b4cac343e2",
       "fork_differs": true,
       "license": "Apache-2.0",
@@ -1746,19 +2004,21 @@
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "13bf6dbac41b732873de6f8aad68b0ffbc8836773d86f9aec0e31977992af4c6",
+      "readme_sha256": "e48d6a560b9bdbc5dc71629be1ae09d522a59a08688ba295a8ebe98cfd81c8d0",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 3,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/onetake",
       "upstream_repository": "feitangyuan/onetake",
-      "revision": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+      "revision": "10ca725efa17697e31fd48394df0921b18509d97",
       "fork_revision": "013a61ac8d98883c73733f59c06e49e9ba444f14",
       "fork_differs": true,
       "license": "NOASSERTION",
-      "file_count": 114,
+      "file_count": 123,
       "skill_paths": [
         "SKILL.md"
       ],
@@ -1766,25 +2026,28 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "b1c4da4534269f169d11315a528ffde7b64029564a03239d5b5fb981972f23a5",
+      "readme_sha256": "a9467eac93ffff2545526395569558a647942234192af740b46028d15adb6f6f",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/open-seo",
       "upstream_repository": "every-app/open-seo",
-      "revision": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
+      "revision": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
       "fork_revision": "89e5a00717cdf049b7c2b4e29646edb3a7d4995b",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 2504,
+      "file_count": 2826,
       "skill_paths": [
         ".agents/skills/ai-prompt-research/SKILL.md",
         ".agents/skills/ai-visibility-audit/SKILL.md",
         ".agents/skills/competitive-landscape/SKILL.md",
         ".agents/skills/competitor-analysis/SKILL.md",
         ".agents/skills/create-repo-skill/SKILL.md",
+        ".agents/skills/design-pass/SKILL.md",
         ".agents/skills/deslop/SKILL.md",
         ".agents/skills/evaluate-skill/SKILL.md",
         ".agents/skills/keyword-clustering/SKILL.md",
@@ -1826,19 +2089,21 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "7edb25176050544ea51c143acac2eec0887eb12cee9e7aa428c6c3b56858b6a5",
+      "readme_sha256": "e1d0f52943bdbc18aa2df1e1b87754c1d7b1d16722ad0a8701ea4fcbfedb7df7",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/OpenMontage",
       "upstream_repository": "OpenMontageInc/OpenMontage",
-      "revision": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "revision": "4daa0566053be270ee6109dee0b0c940bcce7301",
       "fork_revision": "c8066452325cb57c8fc1ba8c2a71b6e8842e6b65",
       "fork_differs": true,
       "license": "AGPL-3.0",
-      "file_count": 2285,
+      "file_count": 2312,
       "skill_paths": [
         ".agents/skills/3d-asset-generation/SKILL.md",
         ".agents/skills/acestep/SKILL.md",
@@ -1987,19 +2252,21 @@
         "requirements.txt"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "ab48b4d8899a3fd99f8ffb210171cc360c24399f7a201bba1481546aec423882",
+      "readme_sha256": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/openship",
       "upstream_repository": "oblien/openship",
-      "revision": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
+      "revision": "64522beb27c3905d0b9107d9b1c19bce555afad8",
       "fork_revision": "4e67e3c9a1d7e33e52fb2a611d8df1f361c4b76d",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 8830,
+      "file_count": 10132,
       "skill_paths": [
         ".claude/skills/openship-config/SKILL.md",
         "plugins/openship/skills/openship-setup/SKILL.md",
@@ -2010,20 +2277,21 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "f1fce080670450044e6354c0811d463b52fe912d8412e4bfcc8f54d949ed1f70",
+      "readme_sha256": "ad29726837279775c64fae376285bd69e2a4e3cc1ad376b2301a012785449791",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 9
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/Papermorph",
       "upstream_repository": "DozenTwelve/Papermorph",
-      "revision": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
+      "revision": "7ccacb929cc2f17868aa71e9d4f8dba087cf6bf4",
       "fork_revision": "c8d058f1871d7cc8ab0d6f29940b506538f10af5",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 8051,
+      "file_count": 8053,
       "skill_paths": [
         ".claude/skills/papermorph/SKILL.md"
       ],
@@ -2034,40 +2302,45 @@
       "readme_sha256": "1fad31b1f0a1adebb0d6779ef1c1795c82d57ca24ecc77a4ad0c15dd9673cc16",
       "status": "pulled",
       "snapshot_kind": "github_api_complete_tree_and_selected_verified_blobs",
-      "excluded_payloads": "Git transport repeatedly failed. Authenticated REST verified exact commit/tree and selected README, manifests, licenses and changed source blobs only. Other blobs, LFS, submodules and dependencies were not downloaded. No source was executed.",
-      "selected_blob_count": 8
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": "TimeoutExpired"
     },
     {
       "repository": "saurabhmisal/pentagi",
       "upstream_repository": "vxcontrol/pentagi",
-      "revision": "cffed9485aa1cca70762cd08a57ac62a80406258",
+      "revision": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
       "fork_revision": "843dfeb4bfc809c09d1bc5022e567c602d8fc9dd",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 1728,
+      "file_count": 1785,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "b184808b1e84df1dc806e3a4216f84f70dc0330a122d757bae342cde71268147",
+      "readme_sha256": "bad0d34b8ad32f3a28c2e2531ccf7ab19dcdb0f42c0c01a11f98d9e9275cf970",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/ponytail",
       "upstream_repository": "DietrichGebert/ponytail",
-      "revision": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "fork_revision": "b088b2df6e08d4306c6a3c3d575fe38c2d2d2989",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 219,
+      "file_count": 234,
       "skill_paths": [
         ".openclaw/skills/ponytail-audit/SKILL.md",
         ".openclaw/skills/ponytail-debt/SKILL.md",
         ".openclaw/skills/ponytail-gain/SKILL.md",
         ".openclaw/skills/ponytail-help/SKILL.md",
         ".openclaw/skills/ponytail-review/SKILL.md",
+        ".openclaw/skills/ponytail-task-to-pr/SKILL.md",
         ".openclaw/skills/ponytail/SKILL.md",
         "benchmarks/arms/caveman-SKILL.md",
         "skills/ponytail-audit/SKILL.md",
@@ -2075,6 +2348,7 @@
         "skills/ponytail-gain/SKILL.md",
         "skills/ponytail-help/SKILL.md",
         "skills/ponytail-review/SKILL.md",
+        "skills/ponytail-task-to-pr/SKILL.md",
         "skills/ponytail/SKILL.md"
       ],
       "manifest_paths": [
@@ -2082,21 +2356,25 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "12557e69530425f97d22ffe2929560a37d8c390e66d9f4d20a392890f60527bb",
+      "readme_sha256": "42e23d6ac35e8811f9a633f9fb95afd407c293943b63554d86b3bad9419f5a47",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/rea",
       "upstream_repository": "morluto/rea",
-      "revision": "26741b03bebb6e7d4624ea2265835bca02e7c780",
+      "revision": "473e6227950e6001594b05bc77bcd3ad1b61b210",
       "fork_revision": "5a67c7fc540c494371de76dcdf353923656993d3",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 9885,
+      "file_count": 10956,
       "skill_paths": [
         ".agents/skills/rea-analysis-optimization/SKILL.md",
+        ".agents/skills/rea-artifact-format/SKILL.md",
+        ".agents/skills/rea-bug-fix/SKILL.md",
         ".agents/skills/rea-changelog-update/SKILL.md",
         ".agents/skills/rea-ci-tests-audit/SKILL.md",
         ".agents/skills/rea-tool-design/SKILL.md",
@@ -2108,48 +2386,54 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "9c179937fc873c989674e7d1c1c90e111a8f634b143a25111f5c2ae16e8ea922",
+      "readme_sha256": "d55c16ac15f80966c5e4d1d04529d772e38e62ec4755bd68f66e4734aab77937",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/Recordly",
       "upstream_repository": "webadderallorg/Recordly",
-      "revision": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
+      "revision": "8082cdc0d370784a33a24cd31e4bbe16a2e81635",
       "fork_revision": "535d1cfafa87cc318db6f2b57b70b6c1c1079862",
       "fork_differs": true,
       "license": "AGPL-3.0",
-      "file_count": 2601,
+      "file_count": 3014,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE.md",
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "454d3d2d618fa440de65bc9955d012af048a987d2fcd19085b38b6f24f3ac185",
+      "readme_sha256": "a98b175c83ceda919763c4918c7e981d342350ca437f3b46bd2e67d2543c9960",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/reelkit",
       "upstream_repository": "KonstantinKai/reelkit",
-      "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+      "revision": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
       "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 1664,
+      "file_count": 1722,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE",
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
+      "readme_sha256": "a69d09b6edf54f19fc68cf3c30af76be64441c0cc6e674b4d440f1f5e95d0052",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/replica-skill",
@@ -2178,7 +2462,8 @@
       "readme_path": "README.md",
       "readme_sha256": "69c129d1eae2d6171d6061325e5760e78e63879f4f50077b3d24ba87cee01405",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/roast-room",
@@ -2199,53 +2484,60 @@
       "readme_path": "README.md",
       "readme_sha256": "de3e127326de79494f1341fe734e3659ca52e8f5b158e94dcc97c014a9db9cc0",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/security-audit-skill",
       "upstream_repository": "cloudflare/security-audit-skill",
-      "revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "revision": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
       "fork_revision": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-      "fork_differs": false,
+      "fork_differs": true,
       "license": "MIT",
-      "file_count": 22,
+      "file_count": 637,
       "skill_paths": [
+        "bench/audit-variants/lean/SKILL.md",
         "skills/security-audit/SKILL.md"
       ],
       "manifest_paths": [
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "55e793bbea3563f8246735997c07aaee360e043eeb626f0b56ea6161c8618ae7",
+      "readme_sha256": "39b8614ff34eccd44126e25bc6ca502d6667da33ea3a2dccd02a0913201e23b9",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/sill",
       "upstream_repository": "Saffsanity/sill",
-      "revision": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
+      "revision": "43765e50327f68912a616ec71b6e3f77deef77fc",
       "fork_revision": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 856,
+      "file_count": 1196,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c",
+      "readme_sha256": "3b0c531f7aee88ef61c876644b4a9ebef2ebc235da79322b14da123255d4a6d4",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/spacedrive",
       "upstream_repository": "spacedriveapp/spacedrive",
-      "revision": "d1eba92e514318862713b03d3e421e9a0ac916f5",
+      "revision": "538dc3b19de06f5bab890bc521591a7e71e9ddcc",
       "fork_revision": "4d41a379f612e23ac43a66ffd67df52ca77f57d4",
       "fork_differs": true,
       "license": "Apache-2.0",
-      "file_count": 3407,
+      "file_count": 4358,
       "skill_paths": [
         ".agents/skills/spacedrive-cli/SKILL.md",
         "core/src/service/agent_mcp/SKILL.md"
@@ -2258,13 +2550,15 @@
       "readme_path": "README.md",
       "readme_sha256": "9efa76721c026a98b545fdf486f9136236b89257aae29f187c1fa0c2c8bf7a79",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/stemkit",
       "upstream_repository": "danielravina/stemkit",
-      "revision": "f3761e34726f0ddce0cfdc1ac818a2b170f97378",
+      "revision": "8ba74209755a6c9756ca156e7d52f3b9b97577d3",
       "fork_revision": "7163fbc3aadaa3741e357f226f42d4b206a23877",
       "fork_differs": true,
       "license": "MIT",
@@ -2277,17 +2571,19 @@
       "readme_path": "README.md",
       "readme_sha256": "486bdd3a8f8fcc05cdc5bc0a5f85866c4d50a0f944a8ea53afee139586a1a4fe",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/superplane",
       "upstream_repository": "superplanehq/superplane",
-      "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+      "revision": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
       "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
       "fork_differs": true,
       "license": "NOASSERTION",
-      "file_count": 10609,
+      "file_count": 11307,
       "skill_paths": [
         ".agents/skills/clean-code/SKILL.md",
         ".agents/skills/commit-and-pr-messages/SKILL.md",
@@ -2309,23 +2605,26 @@
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
+      "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 5,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/text-to-cad",
       "upstream_repository": "earthtojake/text-to-cad",
-      "revision": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
+      "revision": "5ee29e3b846ac38c213a012f77926c92edc8de8a",
       "fork_revision": "24573128ceaab564f497d7c12f995c41784c9539",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 2899,
+      "file_count": 2998,
       "skill_paths": [
         "skills/cad/SKILL.md",
         "skills/engineering-drawing/SKILL.md",
         "skills/fea/SKILL.md",
+        "skills/implicits/SKILL.md",
         "skills/pcb/SKILL.md",
         "skills/print3d/SKILL.md",
         "skills/render/SKILL.md",
@@ -2338,10 +2637,12 @@
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "01a87cd2c815e37606574eb4d1060c0326c7f9c1d4f4bcfde8237f905c65fda2",
+      "readme_sha256": "69802b06d936a8672183e08911d34c96a4da2f3f5ea0f12c3af033ab97f794ad",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/turbovec",
@@ -2361,16 +2662,17 @@
       "readme_path": "README.md",
       "readme_sha256": "40d5882026ebf71dd845ad41221f9265d7720ecb0a9fc5ffb0bcf80d4c3ed661",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/umami",
       "upstream_repository": "umami-software/umami",
-      "revision": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+      "revision": "71b7be542490e6b7b342e4cf6873af592fbc1833",
       "fork_revision": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 2163,
+      "file_count": 2204,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE",
@@ -2379,17 +2681,19 @@
       "readme_path": "README.md",
       "readme_sha256": "03eeb75d1ea982a5dbe0840868077d0367069b7e1a1e18a78f446d5e0c795ae4",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 7,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/Understand-Anything",
-      "upstream_repository": "Egonex-AI/Understand-Anything",
-      "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+      "upstream_repository": "KnowifyLab/Understand-Anything",
+      "revision": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
       "fork_revision": "f2d0164f72fe678805c34245a6df36acededfebd",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 538,
+      "file_count": 631,
       "skill_paths": [
         "understand-anything-plugin/skills/understand-chat/SKILL.md",
         "understand-anything-plugin/skills/understand-dashboard/SKILL.md",
@@ -2399,6 +2703,7 @@
         "understand-anything-plugin/skills/understand-figma/SKILL.md",
         "understand-anything-plugin/skills/understand-knowledge/SKILL.md",
         "understand-anything-plugin/skills/understand-onboard/SKILL.md",
+        "understand-anything-plugin/skills/understand-publish/SKILL.md",
         "understand-anything-plugin/skills/understand/SKILL.md"
       ],
       "manifest_paths": [
@@ -2406,37 +2711,41 @@
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
+      "readme_sha256": "50f82cdc7e82c4e8af5aada4e5f836433aa76887c507bfcc837a705c2fb5f879",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/Unlimited-OCR",
       "upstream_repository": "baidu/Unlimited-OCR",
-      "revision": "37cf646758611a3b81f53863d1e91128a98d58b1",
+      "revision": "8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925",
       "fork_revision": "92ad94b53a51950fea0416aced42331dfb4dd59e",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 15,
+      "file_count": 16,
       "skill_paths": [],
       "manifest_paths": [
         "LICENSE"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "5505c13a6c9b4a4619475321ed53279c103fcccfdb8a3b8c68f60211af2dd844",
+      "readme_sha256": "5e7b7e5522450cc48bc1cdc370042a3404b42e81f009ca4f07ae80d75850389c",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 2,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/VoiceStudio",
       "upstream_repository": "debpalash/VoiceStudio",
-      "revision": "4a515946806a210c5f9ef7e265549dad520973b6",
+      "revision": "646edb39c73abb4498e54049a0ef33689c6153c1",
       "fork_revision": "2def2f9560d393ac90946c5b7ce428e99088836d",
       "fork_differs": true,
       "license": "AGPL-3.0",
-      "file_count": 4646,
+      "file_count": 5299,
       "skill_paths": [
         ".agents/skills/fastapi-python/SKILL.md",
         ".agents/skills/vite/SKILL.md",
@@ -2449,10 +2758,12 @@
         "pyproject.toml"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "9d60e4714cfea1bbe09d2d890c2e271fa262a6f0d38cd076518b93204e2254cf",
+      "readme_sha256": "a29753a894bf05f1e7adae46bf7c060463ed20b257cd24dcdd217017016a7180",
       "status": "pulled",
-      "snapshot_kind": "filtered_git_snapshot_blobs_under_1MiB",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 8,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     },
     {
       "repository": "saurabhmisal/VoxCPM",
@@ -2471,7 +2782,8 @@
       "readme_sha256": "823003ba8b67b44610ec5029bf5231b18c5cd299f0210d7936a34fc2791a76ac",
       "status": "pulled",
       "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed.",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/Wan2.2",
@@ -2490,7 +2802,8 @@
       "readme_path": "README.md",
       "readme_sha256": "40222cb3a66cc89aa1cd84589d1fa696806c93c09cf1c4383b3994139202dfa1",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/youtube-agentic-ai-studio",
@@ -2508,26 +2821,31 @@
       "readme_path": "README.md",
       "readme_sha256": "d4625463d7f7e9ebfc31ac9a5f7b1469ffff9812c53cc3d2853354fa618c4f01",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot"
+      "snapshot_kind": "prior_verified_snapshot",
+      "reused_coverage": "prior_verified_snapshot"
     },
     {
       "repository": "saurabhmisal/youtube-automation-agent",
       "upstream_repository": "darkzOGx/youtube-automation-agent",
-      "revision": "b9da1af5c5e3cb88a36ac21cb05c792f6878f482",
+      "revision": "33900b02ee17389d39e830b4906d90ca61c54fd8",
       "fork_revision": "e26792ae00dc1ec2434faf32632896609396dfad",
       "fork_differs": true,
       "license": "MIT",
-      "file_count": 76,
-      "skill_paths": [],
+      "file_count": 115,
+      "skill_paths": [
+        "skills/youtube-automation-agent/SKILL.md"
+      ],
       "manifest_paths": [
         "LICENSE",
         "package.json"
       ],
       "readme_path": "README.md",
-      "readme_sha256": "35d9a2549dfbaf3b6a221cacc36c8e17e6745f4e40c91dd82c41409ee7c22433",
+      "readme_sha256": "ff267a516189da334231c55dfc495ec1580bba9cc87419ef9c78e9b8eae84c8a",
       "status": "pulled",
-      "snapshot_kind": "prior_verified_snapshot",
-      "excluded_payloads": "Blobs >=1 MiB, LFS payloads, submodules, dependencies. Source code was not executed."
+      "snapshot_kind": "filtered_git_snapshot_blobs_under_128KiB",
+      "selected_blob_count": 6,
+      "excluded_payloads": "Bounded static review. No full-codebase download, LFS, submodules, dependencies or source execution. Inspect snapshot_kind and private selected-file receipts.",
+      "transport_recovery": null
     }
   ]
 }

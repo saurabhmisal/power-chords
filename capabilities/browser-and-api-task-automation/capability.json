@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "goodnight000/api-anything",
-      "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
+      "revision": "703f1302dc5653f5eb0597b5a39ff072a7265ae0",
       "fork_repository": "saurabhmisal/api-anything",
       "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
       "license": "MIT",
-      "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
-      "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
+      "reference_url": "https://github.com/goodnight000/api-anything/blob/703f1302dc5653f5eb0597b5a39ff072a7265ae0/README.md",
+      "readme_sha256": "f6a802bbde1cb5fb6d6ce874768ef41b015f2189e9eb1ed80ab4faa6f832ebb2",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -57,12 +57,12 @@
     },
     {
       "repository": "Saffsanity/sill",
-      "revision": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
+      "revision": "43765e50327f68912a616ec71b6e3f77deef77fc",
       "fork_repository": "saurabhmisal/sill",
       "fork_revision": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/Saffsanity/sill/blob/22ab5a3e36ca59cf08dcdc1587010a735ac87a28/README.md",
-      "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c",
+      "reference_url": "https://github.com/Saffsanity/sill/blob/43765e50327f68912a616ec71b6e3f77deef77fc/README.md",
+      "readme_sha256": "3b0c531f7aee88ef61c876644b4a9ebef2ebc235da79322b14da123255d4a6d4",
       "scope": "reference_only",
       "runtime_verified": false
     }

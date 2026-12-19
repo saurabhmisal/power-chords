@@ -36,27 +36,27 @@
       "title": "Integration Readiness"
     }
   ],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "goodnight000/api-anything",
-      "revision": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
+      "revision": "703f1302dc5653f5eb0597b5a39ff072a7265ae0",
       "fork_repository": "saurabhmisal/api-anything",
       "fork_revision": "0b556c36932b111ee8840c412008261abe717725",
       "license": "MIT",
-      "reference_url": "https://github.com/goodnight000/api-anything/blob/bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e/README.md",
-      "readme_sha256": "6b801fb9b8ec3747527388bc8c9951a9acd2e130828734f501c37f37beaa4453",
+      "reference_url": "https://github.com/goodnight000/api-anything/blob/703f1302dc5653f5eb0597b5a39ff072a7265ae0/README.md",
+      "readme_sha256": "f6a802bbde1cb5fb6d6ce874768ef41b015f2189e9eb1ed80ab4faa6f832ebb2",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "tt-a1i/archify",
-      "revision": "b42e7d7fd769f47159b5894609b25201b4ce6064",
+      "revision": "7c60afd49a38c8b3475acd426df907494669e956",
       "fork_repository": "saurabhmisal/archify",
       "fork_revision": "9e35d2b0b39b155553ba9fcfe0b4f2a5198dd993",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/tt-a1i/archify/blob/b42e7d7fd769f47159b5894609b25201b4ce6064/README.md",
-      "readme_sha256": "0b0cd0909f8a1f985ecece274432a00dc436cfb539110b5eb6d16df12d514efa",
+      "reference_url": "https://github.com/tt-a1i/archify/blob/7c60afd49a38c8b3475acd426df907494669e956/README.md",
+      "readme_sha256": "b1259bb0529e37c8c696595da9ab2db1e9588107cd20a407554608bcbc8d6756",
       "scope": "reference_only",
       "runtime_verified": false
     }

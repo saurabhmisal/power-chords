@@ -30,27 +30,27 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "baidu/Unlimited-OCR",
-      "revision": "37cf646758611a3b81f53863d1e91128a98d58b1",
+      "revision": "8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925",
       "fork_repository": "saurabhmisal/Unlimited-OCR",
       "fork_revision": "92ad94b53a51950fea0416aced42331dfb4dd59e",
       "license": "MIT",
-      "reference_url": "https://github.com/baidu/Unlimited-OCR/blob/37cf646758611a3b81f53863d1e91128a98d58b1/README.md",
-      "readme_sha256": "5505c13a6c9b4a4619475321ed53279c103fcccfdb8a3b8c68f60211af2dd844",
+      "reference_url": "https://github.com/baidu/Unlimited-OCR/blob/8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925/README.md",
+      "readme_sha256": "5e7b7e5522450cc48bc1cdc370042a3404b42e81f009ca4f07ae80d75850389c",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "datalab-to/indra",
-      "revision": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
+      "revision": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc",
       "fork_repository": "saurabhmisal/indra",
       "fork_revision": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/datalab-to/indra/blob/0bd59f72b31e2e4dbeded4b59fac80cc7eca3250/README.md",
-      "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a",
+      "reference_url": "https://github.com/datalab-to/indra/blob/94bc666fdfd418a26e4008afc7897bf2cd6e37dc/README.md",
+      "readme_sha256": "40f46488f72351ce9e957599ae4f642099c6aa3cb0b9f67f0149d266ee9d8bad",
       "scope": "reference_only",
       "runtime_verified": false
     }

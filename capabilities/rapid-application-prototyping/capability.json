@@ -31,60 +31,60 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "addyosmani/agent-skills",
-      "revision": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "revision": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "fork_repository": "saurabhmisal/agent-skills",
       "fork_revision": "1401c8b8030e023baeebb31781a6653fe8e93026",
       "license": "MIT",
-      "reference_url": "https://github.com/addyosmani/agent-skills/blob/e997ac5b9a74eab332d5e9793bb38a38c8cfdd74/README.md",
-      "readme_sha256": "fc83ae2792770a3236918ee9ce42acf578411b61597b6918f726c901d3147ad0",
+      "reference_url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md",
+      "readme_sha256": "0219902c8ff4e7fc562234ec2b4ed1b47bb56f12893f0beb5d3a036be195921d",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "KonstantinKai/reelkit",
-      "revision": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+      "revision": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
       "fork_repository": "saurabhmisal/reelkit",
       "fork_revision": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
       "license": "MIT",
-      "reference_url": "https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md",
-      "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3",
+      "reference_url": "https://github.com/KonstantinKai/reelkit/blob/02f69d0e28a3db02f8c0b91e49dccfe6f37957dd/README.md",
+      "readme_sha256": "a69d09b6edf54f19fc68cf3c30af76be64441c0cc6e674b4d440f1f5e95d0052",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "EveryInc/compound-engineering-plugin",
-      "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+      "revision": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
       "fork_repository": "saurabhmisal/compound-engineering-plugin",
       "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
       "license": "MIT",
-      "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
-      "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
+      "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/2797c4f322fdd0a11a7f3b1087599fa84442f084/README.md",
+      "readme_sha256": "9ab2618eb23b1846ae5c33f713ff26fdd5b6533d1f2f95a02c923c59ef328668",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "meta/astryx",
-      "revision": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+      "revision": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
       "fork_repository": "saurabhmisal/astryx",
       "fork_revision": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
       "license": "MIT",
-      "reference_url": "https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md",
+      "reference_url": "https://github.com/meta/astryx/blob/c753a1b4cc8fb148c75d2b0c530cdf74f165629b/README.md",
       "readme_sha256": "bd6551d85d0578f0e999c5cee66476da8d8b9991a10e8c14e26dbdd44a010426",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "pbakaus/impeccable",
-      "revision": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+      "revision": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
       "fork_repository": "saurabhmisal/impeccable",
       "fork_revision": "b4bff1626c344067788c2679f048a20057c7cc5a",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md",
-      "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e",
+      "reference_url": "https://github.com/pbakaus/impeccable/blob/28f5b646621cecfd9b632d0064ca1f1bd9cb5076/README.md",
+      "readme_sha256": "87b1e4ff94fd43d0d33dd3dd50265dd49f641a6ce0d367f9ef3acab5d7153e82",
       "scope": "reference_only",
       "runtime_verified": false
     }
@@ -96,6 +96,6 @@
     "compound-engineering-plugin: Select planning, implementation, review and knowledge-capture steps that match the task. Retain evidence and decisions for later work. Add reviewer roles for material risks and report only reviews actually performed. Host plugins require separate installation review. For an authorized commit, stage and commit only the reviewed file paths. Pass the message literally through stdin or a uniquely scoped message file so concurrent sessions cannot reuse another task’s message. Preserve existing staged work, attribution and excluded paths. Source commit recipes do not authorize a push, PR or deployment.",
     "astryx: For a requested React interface, check React 19 compatibility, the scoped @astryxdesign/cli package and component documentation before using components or templates. Verify theming, keyboard interaction, rendered states and template output. The isolated HTML preview does not install React or Astryx.",
     "impeccable: Scope critique, accessibility and deterministic interface checks to a named surface. Verify proposed fixes in the rendered result. Installing hooks or downloading its engine requires separate review. Do not invoke the live-copy fallback that disables approvals. Preserve Codex approval and isolation.",
-    "agent-skills: Use the project’s own verification tools for interface work. Pair automated accessibility findings with keyboard, focus, reduced-motion and screen-reader checks, and do not report conformance from an automated scan alone."
+    "agent-skills: Use the project’s own verification tools for interface work. Pair automated accessibility findings with keyboard, focus, reduced-motion and screen-reader checks, and do not report conformance from an automated scan alone. Before recommending a CLI, check the supported version, non-interactive output format and documented exit semantics. Distinguish a successful empty result from an execution failure and preserve stderr. Prefer existing project tools, and keep optional tools optional until their host support is verified."
   ]
 }

@@ -2,6 +2,846 @@
   "schema_version": 1,
   "changes": [
     {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/agent-skills",
+      "upstream_repository": "addyosmani/agent-skills",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+          "to": "57d90c8b288b6d87787e6451f24af6e095ef4488"
+        },
+        {
+          "field": "upstream_release",
+          "from": "0.6.18",
+          "to": "0.6.19"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/gstack",
+      "upstream_repository": "garrytan/gstack",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "dfbdccf4c117d9621a7cfab3b503c8d40c5840d1",
+          "to": "5f8995cc2232539f9e991e1f7c05064f63d2663a"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.104.2.0",
+          "to": "v1.113.1.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/ECC",
+      "upstream_repository": "affaan-m/ECC",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+          "to": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/marketingskills",
+      "upstream_repository": "coreyhaines31/marketingskills",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+          "to": "90606af73c0848bc7d86e011a2e305c83961e0b3"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.14.29",
+          "to": "v2.14.64"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/knowledge-work-plugins",
+      "upstream_repository": "anthropics/knowledge-work-plugins",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "5e504ae11498f2b8daa30d86b7dab97b2ecd8092",
+          "to": "cda82fc853026cda5cfac488ea6d931cf5c89859"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/archify",
+      "upstream_repository": "tt-a1i/archify",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "b42e7d7fd769f47159b5894609b25201b4ce6064",
+          "to": "7c60afd49a38c8b3475acd426df907494669e956"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v3.3.2",
+          "to": "v3.4.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/Papermorph",
+      "upstream_repository": "DozenTwelve/Papermorph",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "3673495d5ada33ad224daa7a4fd9c0b121412c81",
+          "to": "7ccacb929cc2f17868aa71e9d4f8dba087cf6bf4"
+        },
+        {
+          "field": "upstream_release",
+          "from": "engine-v2.13",
+          "to": "engine-v2.17"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/ponytail",
+      "upstream_repository": "DietrichGebert/ponytail",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+          "to": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v5.3.3",
+          "to": "v5.4.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/book-to-skill",
+      "upstream_repository": "virgiliojr94/book-to-skill",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "79b3fa66d249635453f8e9bc517fe033ac9d5a91",
+          "to": "47ebe3b06f741a4c751766adc3bb3ebf34a546ff"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.0.1",
+          "to": "v2.1.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/text-to-cad",
+      "upstream_repository": "earthtojake/text-to-cad",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "351110a27ac65f5ce833bd8d8a120ae0077626eb",
+          "to": "5ee29e3b846ac38c213a012f77926c92edc8de8a"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.11.19",
+          "to": "v0.11.30"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/hermes-life-os",
+      "upstream_repository": "Lethe044/hermes-life-os",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
+          "to": "1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.56.0",
+          "to": "v1.64.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/ai-job-search",
+      "upstream_repository": "ai-job-search-dev/ai-job-search",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "f8934a4134a35fb5c80a268f15c271d0174c282d",
+          "to": "0e0d06556d93e8499ba744c3ce6f08f9329973a4"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.1.0",
+          "to": "v2.3.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/career-ops",
+      "upstream_repository": "career-ops-hq/career-ops",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "e1987a979163147a68bdaaa6a6d0bdecc3825480",
+          "to": "71dd2c3c14fa5954cffdb81ac5e13615daee012c"
+        },
+        {
+          "field": "upstream_release",
+          "from": "career-ops-v1.40.0",
+          "to": "career-ops-v2.0.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/graphify",
+      "upstream_repository": "Graphify-Labs/graphify",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "a7295bcaafb6ba003629dc7103178263d571f306",
+          "to": "05849b4d4fca94a4cba8b70501346720246106ed"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.9.122",
+          "to": "v0.9.131"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/api-anything",
+      "upstream_repository": "goodnight000/api-anything",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "bcaf2e4cbf2bfb5c8b340d059f66f2644f92fe1e",
+          "to": "703f1302dc5653f5eb0597b5a39ff072a7265ae0"
+        },
+        {
+          "field": "upstream_release",
+          "from": null,
+          "to": "v0.8.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/youtube-automation-agent",
+      "upstream_repository": "darkzOGx/youtube-automation-agent",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "b9da1af5c5e3cb88a36ac21cb05c792f6878f482",
+          "to": "33900b02ee17389d39e830b4906d90ca61c54fd8"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/stemkit",
+      "upstream_repository": "danielravina/stemkit",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "f3761e34726f0ddce0cfdc1ac818a2b170f97378",
+          "to": "8ba74209755a6c9756ca156e7d52f3b9b97577d3"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/OmniRoute",
+      "upstream_repository": "cheaper-inference/OmniRoute",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "92832ebb30c2ff0d6fc7d548b815684153df8fe4",
+          "to": "41ed20f229a7149e5456c67f0c8296ce6bc4acbb"
+        },
+        {
+          "field": "upstream_branch",
+          "from": "release/v3.8.55",
+          "to": "release/v3.8.56"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v3.8.54",
+          "to": "v3.8.55"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/langflow",
+      "upstream_repository": "langflow-ai/langflow",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+          "to": "28adacade959d86f06041b86154a5cdefc86b3f1"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.13.4",
+          "to": "v1.14.1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/airllm",
+      "upstream_repository": "lyogavin/airllm",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "88226b668376b088e2d4d0a0b7ece5b33fbe7633",
+          "to": "e573057636099fa7ed48e552ad9163e298112a02"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/OmniVoice",
+      "upstream_repository": "k2-fsa/OmniVoice",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "4d5ed0f0621507e8aebd4560bde316549e85c553",
+          "to": "e3c7218c3b4ed7271d712a47f88085bda802bada"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/VoiceStudio",
+      "upstream_repository": "debpalash/VoiceStudio",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "4a515946806a210c5f9ef7e265549dad520973b6",
+          "to": "646edb39c73abb4498e54049a0ef33689c6153c1"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.5.8",
+          "to": "v0.6.1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/Unlimited-OCR",
+      "upstream_repository": "baidu/Unlimited-OCR",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "37cf646758611a3b81f53863d1e91128a98d58b1",
+          "to": "8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/munder-difflin",
+      "upstream_repository": "HarnessMD/munder-difflin",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
+          "to": "aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/FounderOS-DEMO",
+      "upstream_repository": "Bennettxai/FounderOS",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "e26392ca2558eca8287b09a48bd04060b4003fb5",
+          "to": "48d648abfb31d67746a623eed198b1d394318f46"
+        },
+        {
+          "field": "license",
+          "from": "MIT",
+          "to": "Apache-2.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/Understand-Anything",
+      "upstream_repository": "KnowifyLab/Understand-Anything",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_repo",
+          "from": "Egonex-AI/Understand-Anything",
+          "to": "KnowifyLab/Understand-Anything"
+        },
+        {
+          "field": "upstream_sha",
+          "from": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+          "to": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.9.8",
+          "to": "v2.10.6"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/open-seo",
+      "upstream_repository": "every-app/open-seo",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "6f68494e92a695db17f4b22da25e84b9bf1e582c",
+          "to": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.1.32",
+          "to": "v0.1.36"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/Recordly",
+      "upstream_repository": "webadderallorg/Recordly",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "e17a6f7021eee9f9144737ce12b1cd2a1e6da58b",
+          "to": "8082cdc0d370784a33a24cd31e4bbe16a2e81635"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.4.0",
+          "to": "v2.0.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/spacedrive",
+      "upstream_repository": "spacedriveapp/spacedrive",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "d1eba92e514318862713b03d3e421e9a0ac916f5",
+          "to": "538dc3b19de06f5bab890bc521591a7e71e9ddcc"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/openship",
+      "upstream_repository": "oblien/openship",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "1963f6c42be54cfad70480e0b613443f7f8f9fc1",
+          "to": "64522beb27c3905d0b9107d9b1c19bce555afad8"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.0.2",
+          "to": "v2.1.2"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/gods-eye-view",
+      "upstream_repository": "bilawalsidhu/gods-eye-view",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
+          "to": "9b80995a5f92cbf603f13715dac19f9c3a34eb25"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.3.0",
+          "to": "v0.4.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/rea",
+      "upstream_repository": "morluto/rea",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "26741b03bebb6e7d4624ea2265835bca02e7c780",
+          "to": "473e6227950e6001594b05bc77bcd3ad1b61b210"
+        },
+        {
+          "field": "upstream_release",
+          "from": "rea-agents-6.10.1",
+          "to": "rea-agents-7.2.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/security-audit-skill",
+      "upstream_repository": "cloudflare/security-audit-skill",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+          "to": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/LYNX-SHARE",
+      "upstream_repository": "Ka1-S/LYNX-SHARE",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "211e6e78bc950fcc08509d18983d411e08ff91b0",
+          "to": "cc1cc5187b5db03494d1b2b63d1635169497d6ab"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/claude-seo",
+      "upstream_repository": "AgriciDaniel/claude-seo",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
+          "to": "f599db7b1f4dbc3208ae0991792fc4b52181290a"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.6.3",
+          "to": "v3.0.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/reelkit",
+      "upstream_repository": "KonstantinKai/reelkit",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+          "to": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd"
+        },
+        {
+          "field": "upstream_release",
+          "from": "@reelkit/react-reel-player@0.6.7",
+          "to": "@reelkit/react-reel-player@0.7.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/OpenMontage",
+      "upstream_repository": "OpenMontageInc/OpenMontage",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+          "to": "4daa0566053be270ee6109dee0b0c940bcce7301"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/umami",
+      "upstream_repository": "umami-software/umami",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+          "to": "71b7be542490e6b7b342e4cf6873af592fbc1833"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v3.5.0",
+          "to": "v3.5.1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/huashu-art-motion",
+      "upstream_repository": "alchaincyf/huashu-art-motion",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+          "to": "ca7faa69ef7fd4e811a097ed4363d04810767157"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.3.1",
+          "to": "v1.3.2"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/onetake",
+      "upstream_repository": "feitangyuan/onetake",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+          "to": "10ca725efa17697e31fd48394df0921b18509d97"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/hyperframes",
+      "upstream_repository": "heygen-com/hyperframes",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "4ea027eb2887d032589ad89a00cef06b0597167a",
+          "to": "90499d0a567700609bb4e7ed2d7a0530bf369e5e"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.9.104",
+          "to": "v0.10.49"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/hypit",
+      "upstream_repository": "hypit-ai/hypit",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "e4abc8b246e72600fc186d881fa831074e1060f5",
+          "to": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.3.5",
+          "to": "v0.3.8"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/pentagi",
+      "upstream_repository": "vxcontrol/pentagi",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "cffed9485aa1cca70762cd08a57ac62a80406258",
+          "to": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v2.2.0",
+          "to": "v2.3.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/harvey",
+      "upstream_repository": "ethanplusai/sellbird",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+          "to": "b9787e43dd06f75fb000b42aab8cd611fd93abb4"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/compound-engineering-plugin",
+      "upstream_repository": "EveryInc/compound-engineering-plugin",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+          "to": "2797c4f322fdd0a11a7f3b1087599fa84442f084"
+        },
+        {
+          "field": "upstream_release",
+          "from": "compound-engineering-v3.38.3",
+          "to": "compound-engineering-v3.41.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/superplane",
+      "upstream_repository": "superplanehq/superplane",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+          "to": "291dee58f058427e2b1e07b0aaafd7ab392525a4"
+        },
+        {
+          "field": "upstream_release",
+          "from": "fleet-manager/v0.1.7",
+          "to": "runner/v0.7.1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/indra",
+      "upstream_repository": "datalab-to/indra",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
+          "to": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v1.2.0",
+          "to": "v1.3.1"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/sill",
+      "upstream_repository": "Saffsanity/sill",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
+          "to": "43765e50327f68912a616ec71b6e3f77deef77fc"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.6.2",
+          "to": "v0.7.0"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/astryx",
+      "upstream_repository": "meta/astryx",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+          "to": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b"
+        },
+        {
+          "field": "upstream_release",
+          "from": "v0.7.17",
+          "to": "v0.7.29"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-19T04:29:57.964659+00:00",
+      "repository": "saurabhmisal/impeccable",
+      "upstream_repository": "pbakaus/impeccable",
+      "kind": "source_update",
+      "changes": [
+        {
+          "field": "upstream_sha",
+          "from": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+          "to": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076"
+        },
+        {
+          "field": "upstream_release",
+          "from": "engine-v0.1.32",
+          "to": "ext-v1.5.6"
+        }
+      ]
+    },
+    {
       "at": "2026-11-29T15:18:51.391371+00:00",
       "repository": "saurabhmisal/agent-skills",
       "upstream_repository": "addyosmani/agent-skills",

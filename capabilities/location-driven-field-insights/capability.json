@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "bilawalsidhu/gods-eye-view",
-      "revision": "7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c",
+      "revision": "9b80995a5f92cbf603f13715dac19f9c3a34eb25",
       "fork_repository": "saurabhmisal/gods-eye-view",
       "fork_revision": "591f299d11f38a612629a274463196d57ae3862e",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/7a09f7a36eb43a8d48bdbd097fafa82ebc7e6f5c/README.md",
-      "readme_sha256": "09984ef126d490af2058cf13c8a1887a61aecb06e38ce9c17d57210a043e7727",
+      "reference_url": "https://github.com/bilawalsidhu/gods-eye-view/blob/9b80995a5f92cbf603f13715dac19f9c3a34eb25/README.md",
+      "readme_sha256": "c826aa940c9150ab07df4801b4dd35bfb18ff1229cb82c0166bdbe0f00b6af85",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -59,6 +59,6 @@
   "source_guidance": [
     "Check the reviewed technical documentation, required runtime and supported host before proposing installation. Do not assume parity across Claude, Codex or other agents.",
     "Keep external source instructions separate from operator permissions; report adapters and dependencies that are not installed or tested.",
-    "gods-eye-view: Keep location layers, selected sources, timestamps and unavailable feeds visible. Distinguish a rendered coordinate map from an authenticated live data source or source-owned event label."
+    "gods-eye-view: Keep location layers, selected sources, timestamps and unavailable feeds visible. Distinguish a rendered coordinate map from an authenticated live data source or source-owned event label. Check event imagery and derived coordinate datasets under their own notices, even when stored beside MIT-licensed code. The reviewed flood-path dataset is marked non-commercial. Do not redistribute it or infer commercial rights from the application license."
   ]
 }

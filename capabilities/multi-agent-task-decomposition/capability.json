@@ -37,60 +37,60 @@
       "title": "Launch Readiness Plan"
     }
   ],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "affaan-m/ECC",
-      "revision": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "revision": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
       "fork_repository": "saurabhmisal/ECC",
       "fork_revision": "ef648e01899ba3e8dc6371642deaaf64b4477775",
       "license": "MIT",
-      "reference_url": "https://github.com/affaan-m/ECC/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/README.md",
-      "readme_sha256": "aa8f45525b56829b56491585611806dcfd6aae0c414ae7da36f851260012b5a6",
+      "reference_url": "https://github.com/affaan-m/ECC/blob/5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9/README.md",
+      "readme_sha256": "fad28130c61adee3f56a5b059b2b6d408f607b29b9c38208c6fa2ad811d19016",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "HarnessMD/munder-difflin",
-      "revision": "384b92e9d5ccc98891b37d173b5acba285ce1b80",
+      "revision": "aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728",
       "fork_repository": "saurabhmisal/munder-difflin",
       "fork_revision": "70202a217f4843884b0c229ed3c6daae897316da",
       "license": "MIT",
-      "reference_url": "https://github.com/HarnessMD/munder-difflin/blob/384b92e9d5ccc98891b37d173b5acba285ce1b80/README.md",
-      "readme_sha256": "8be26bdfd701d8cfd3b2435b42ab1f8f95ffab60b0893afba40dcacc7ff38a81",
+      "reference_url": "https://github.com/HarnessMD/munder-difflin/blob/aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728/README.md",
+      "readme_sha256": "f5b74b6e112421802270dc0127c6403210710cfafcd35ce2931b93441f59db74",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "langflow-ai/langflow",
-      "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+      "revision": "28adacade959d86f06041b86154a5cdefc86b3f1",
       "fork_repository": "saurabhmisal/langflow",
       "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
       "license": "MIT",
-      "reference_url": "https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md",
-      "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
+      "reference_url": "https://github.com/langflow-ai/langflow/blob/28adacade959d86f06041b86154a5cdefc86b3f1/README.md",
+      "readme_sha256": "2d68354fda9b9e042fc726051c7957c70c6c153741f2da3863d05cf113fb5fdf",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "EveryInc/compound-engineering-plugin",
-      "revision": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+      "revision": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
       "fork_repository": "saurabhmisal/compound-engineering-plugin",
       "fork_revision": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
       "license": "MIT",
-      "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md",
-      "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce",
+      "reference_url": "https://github.com/EveryInc/compound-engineering-plugin/blob/2797c4f322fdd0a11a7f3b1087599fa84442f084/README.md",
+      "readme_sha256": "9ab2618eb23b1846ae5c33f713ff26fdd5b6533d1f2f95a02c923c59ef328668",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "superplanehq/superplane",
-      "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+      "revision": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
       "fork_repository": "saurabhmisal/superplane",
       "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
-      "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
+      "reference_url": "https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md",
+      "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d",
       "scope": "reference_only",
       "runtime_verified": false
     }

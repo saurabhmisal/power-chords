@@ -113,13 +113,13 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [langflow-ai/langflow at 2b6faa1cc296](https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [cheaper-inference/OmniRoute at 92832ebb30c2](https://github.com/cheaper-inference/OmniRoute/blob/92832ebb30c2ff0d6fc7d548b815684153df8fe4/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [lyogavin/airllm at 88226b668376](https://github.com/lyogavin/airllm/blob/88226b668376b088e2d4d0a0b7ece5b33fbe7633/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [EveryInc/compound-engineering-plugin at ee3695a24ae1](https://github.com/EveryInc/compound-engineering-plugin/blob/ee3695a24ae1ccb205e4334b79799cb25c060247/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [superplanehq/superplane at 48bb7fb603f2](https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
+- [langflow-ai/langflow at 28adacade959](https://github.com/langflow-ai/langflow/blob/28adacade959d86f06041b86154a5cdefc86b3f1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [cheaper-inference/OmniRoute at 41ed20f229a7](https://github.com/cheaper-inference/OmniRoute/blob/41ed20f229a7149e5456c67f0c8296ce6bc4acbb/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [lyogavin/airllm at e57305763609](https://github.com/lyogavin/airllm/blob/e573057636099fa7ed48e552ad9163e298112a02/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [EveryInc/compound-engineering-plugin at 2797c4f322fd](https://github.com/EveryInc/compound-engineering-plugin/blob/2797c4f322fdd0a11a7f3b1087599fa84442f084/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [superplanehq/superplane at 291dee58f058](https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md) — catalog license: NOASSERTION; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

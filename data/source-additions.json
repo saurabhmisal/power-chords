@@ -10,14 +10,15 @@
     "fork_sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
     "fork_branch": "main",
     "upstream_repo": "cloudflare/security-audit-skill",
-    "upstream_sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+    "upstream_sha": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
     "upstream_branch": "main",
     "upstream_release": null,
     "size_kb": 143,
-    "file_count": 22,
+    "file_count": 637,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
+      "bench/audit-variants/lean/SKILL.md",
       "skills/security-audit/SKILL.md"
     ],
     "decision": "included",
@@ -29,7 +30,7 @@
     "review_notes": "Independent finding verification and target-scoped security review; security testing requires explicit authorization.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "55e793bbea3563f8246735997c07aaee360e043eeb626f0b56ea6161c8618ae7"
+    "readme_sha256": "39b8614ff34eccd44126e25bc6ca502d6667da33ea3a2dccd02a0913201e23b9"
   },
   {
     "repository": "saurabhmisal/lemo-opuscar",
@@ -76,11 +77,11 @@
     "fork_sha": "efb8344d2ec6a190346e7b9ec9e97438748689fe",
     "fork_branch": "main",
     "upstream_repo": "Ka1-S/LYNX-SHARE",
-    "upstream_sha": "211e6e78bc950fcc08509d18983d411e08ff91b0",
+    "upstream_sha": "cc1cc5187b5db03494d1b2b63d1635169497d6ab",
     "upstream_branch": "main",
     "upstream_release": null,
     "size_kb": 271483,
-    "file_count": 10594,
+    "file_count": 11558,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -92,7 +93,7 @@
     "review_notes": "Desktop DAW adapter candidate; AGPL obligations and native build dependencies require review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "3491fd4ecc681d06a1cae3183eb29524fe0b904784b28291786c228fa2cb00a1"
+    "readme_sha256": "b73cbc8f3372816bf4a8e69aa93e8ebdd9e15aa751cd568a0fa17bbbb790f741"
   },
   {
     "repository": "saurabhmisal/claude-seo",
@@ -105,23 +106,20 @@
     "fork_sha": "6be93f45064ffbadced572b5d5c95f55fd263af0",
     "fork_branch": "main",
     "upstream_repo": "AgriciDaniel/claude-seo",
-    "upstream_sha": "5d7d85ef32ade08dd4265cb678af8357ca6e6098",
+    "upstream_sha": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
     "upstream_branch": "main",
-    "upstream_release": "v2.6.3",
+    "upstream_release": "v3.0.0",
     "size_kb": 6934,
-    "file_count": 608,
+    "file_count": 646,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
-      "extensions/ahrefs/skills/seo-ahrefs/SKILL.md",
       "extensions/banana/skills/seo-image-gen/SKILL.md",
       "extensions/bing-webmaster/skills/seo-bing/SKILL.md",
       "extensions/dataforseo/skills/seo-dataforseo/SKILL.md",
       "extensions/firecrawl/skills/seo-firecrawl/SKILL.md",
       "extensions/matomo/skills/seo-matomo/SKILL.md",
       "extensions/posthog/skills/seo-posthog/SKILL.md",
-      "extensions/profound/skills/seo-profound/SKILL.md",
-      "extensions/seranking/skills/seo-seranking/SKILL.md",
       "extensions/shopify/skills/seo-shopify/SKILL.md",
       "extensions/unlighthouse/skills/seo-unlighthouse/SKILL.md",
       "skills/seo-agentic/SKILL.md",
@@ -147,6 +145,7 @@
       "skills/seo-plan/SKILL.md",
       "skills/seo-posthog/SKILL.md",
       "skills/seo-programmatic/SKILL.md",
+      "skills/seo-publish/SKILL.md",
       "skills/seo-schema/SKILL.md",
       "skills/seo-shopify/SKILL.md",
       "skills/seo-sitemap/SKILL.md",
@@ -163,7 +162,7 @@
     "review_notes": "SEO audit instruction references; live connectors and specialist agents are not automatically enabled.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "7cff8d7781b60c4a08d714bca97756572c8beeee9cc105f3493df97e1369ab0c"
+    "readme_sha256": "deaf684f1c06d8323c28df0b761af0ed64e01eb8d6a850058b4340f82b3d65e1"
   },
   {
     "repository": "saurabhmisal/reelkit",
@@ -176,11 +175,11 @@
     "fork_sha": "0a9829aa4ad2eccaa006573085587b2c33f8afe3",
     "fork_branch": "main",
     "upstream_repo": "KonstantinKai/reelkit",
-    "upstream_sha": "5ba5213cefd5e6744d51d253263d5477b8f9923a",
+    "upstream_sha": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
     "upstream_branch": "main",
-    "upstream_release": "@reelkit/react-reel-player@0.6.7",
+    "upstream_release": "@reelkit/react-reel-player@0.7.0",
     "size_kb": 18506,
-    "file_count": 1664,
+    "file_count": 1722,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -194,7 +193,7 @@
     "review_notes": "Touch-first slider library reference; accessibility and input behavior need integration tests.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "9aee33e462ce4b05170f1888a8b927a5a543368f0d0bebe5ebbae8b2a1cb37f3"
+    "readme_sha256": "a69d09b6edf54f19fc68cf3c30af76be64441c0cc6e674b4d440f1f5e95d0052"
   },
   {
     "repository": "saurabhmisal/roast-room",
@@ -241,11 +240,11 @@
     "fork_sha": "c8066452325cb57c8fc1ba8c2a71b6e8842e6b65",
     "fork_branch": "main",
     "upstream_repo": "OpenMontageInc/OpenMontage",
-    "upstream_sha": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+    "upstream_sha": "4daa0566053be270ee6109dee0b0c940bcce7301",
     "upstream_branch": "main",
     "upstream_release": null,
     "size_kb": 77481,
-    "file_count": 2285,
+    "file_count": 2312,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -400,7 +399,7 @@
     "review_notes": "Agentic production reference; AGPL license and external media toolchain require review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "ab48b4d8899a3fd99f8ffb210171cc360c24399f7a201bba1481546aec423882"
+    "readme_sha256": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee"
   },
   {
     "repository": "saurabhmisal/umami",
@@ -413,11 +412,11 @@
     "fork_sha": "e92fdab99508a8ed05249f6c5f07e140deab79e1",
     "fork_branch": "master",
     "upstream_repo": "umami-software/umami",
-    "upstream_sha": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+    "upstream_sha": "71b7be542490e6b7b342e4cf6873af592fbc1833",
     "upstream_branch": "master",
-    "upstream_release": "v3.5.0",
+    "upstream_release": "v3.5.1",
     "size_kb": 33430,
-    "file_count": 2163,
+    "file_count": 2204,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -445,11 +444,11 @@
     "fork_sha": "8a0d7d72ca65fcce6f8ba82c4a6c8dfe35b8422c",
     "fork_branch": "main",
     "upstream_repo": "alchaincyf/huashu-art-motion",
-    "upstream_sha": "9febcecee7e146cc2785beead188a5ae0e21eb65",
+    "upstream_sha": "ca7faa69ef7fd4e811a097ed4363d04810767157",
     "upstream_branch": "main",
-    "upstream_release": "v1.3.1",
+    "upstream_release": "v1.3.2",
     "size_kb": 78640,
-    "file_count": 520,
+    "file_count": 521,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -464,7 +463,7 @@
     "review_notes": "Code-based animation references; runtime output and asset rights require verification.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "f2a312799625016016ae3916992a0cd336cec0eb9d5c5d37e2372ea4516bbd1b"
+    "readme_sha256": "076f7f3573e39a4ac19030659a90458bdfa0cbfad4685f0bd8f493ff0596c79e"
   },
   {
     "repository": "saurabhmisal/onetake",
@@ -477,11 +476,11 @@
     "fork_sha": "013a61ac8d98883c73733f59c06e49e9ba444f14",
     "fork_branch": "main",
     "upstream_repo": "feitangyuan/onetake",
-    "upstream_sha": "4e024be4c6c696b260f39a35aee6bd56d303b679",
+    "upstream_sha": "10ca725efa17697e31fd48394df0921b18509d97",
     "upstream_branch": "main",
     "upstream_release": "v1.1.0-lite",
     "size_kb": 128608,
-    "file_count": 114,
+    "file_count": 123,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -496,7 +495,7 @@
     "review_notes": "Continuous-camera launch film reference; review license and verify continuity/rendering claims.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "b1c4da4534269f169d11315a528ffde7b64029564a03239d5b5fb981972f23a5"
+    "readme_sha256": "a9467eac93ffff2545526395569558a647942234192af740b46028d15adb6f6f"
   },
   {
     "repository": "saurabhmisal/hyperframes",
@@ -509,11 +508,11 @@
     "fork_sha": "4371981b740d92f70e520cfbec34db68a1c93434",
     "fork_branch": "main",
     "upstream_repo": "heygen-com/hyperframes",
-    "upstream_sha": "4ea027eb2887d032589ad89a00cef06b0597167a",
+    "upstream_sha": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
     "upstream_branch": "main",
-    "upstream_release": "v0.9.104",
+    "upstream_release": "v0.10.49",
     "size_kb": 532807,
-    "file_count": 11042,
+    "file_count": 11963,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -537,6 +536,7 @@
       "registry/blocks/orbit-card/SKILL.md",
       "registry/blocks/wireframe-portal-title/SKILL.md",
       "scripts/fixtures/registry-pinned-command/SKILL.md",
+      "skills/community/agent-wrapped/SKILL.md",
       "skills/figma/SKILL.md",
       "skills/hyperframes-cli/SKILL.md",
       "skills/hyperframes-registry/SKILL.md",
@@ -556,7 +556,7 @@
     "review_notes": "HTML-to-video rendering adapter candidate; rendering and external tools remain separate dependencies.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "0a9784cd964f7c81f70e854f2d339a9fedee3c0f38c1973ae70a5ea50152d8f2"
+    "readme_sha256": "c09cb08baad3af7cdfa4a3757beb9d66f6163a6ee16e73b9602f1afb84438dba"
   },
   {
     "repository": "saurabhmisal/geo-seo-claude",
@@ -616,11 +616,11 @@
     "fork_sha": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
     "fork_branch": "main",
     "upstream_repo": "hypit-ai/hypit",
-    "upstream_sha": "e4abc8b246e72600fc186d881fa831074e1060f5",
+    "upstream_sha": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
     "upstream_branch": "main",
-    "upstream_release": "v0.3.5",
+    "upstream_release": "v0.3.8",
     "size_kb": 28695,
-    "file_count": 1730,
+    "file_count": 1738,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -648,11 +648,11 @@
     "fork_sha": "843dfeb4bfc809c09d1bc5022e567c602d8fc9dd",
     "fork_branch": "main",
     "upstream_repo": "vxcontrol/pentagi",
-    "upstream_sha": "cffed9485aa1cca70762cd08a57ac62a80406258",
+    "upstream_sha": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
     "upstream_branch": "main",
-    "upstream_release": "v2.2.0",
+    "upstream_release": "v2.3.0",
     "size_kb": 60557,
-    "file_count": 1728,
+    "file_count": 1785,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -665,7 +665,7 @@
     "review_notes": "Security orchestration reference only; no scanning or exploitation without explicit authorized scope.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "b184808b1e84df1dc806e3a4216f84f70dc0330a122d757bae342cde71268147"
+    "readme_sha256": "bad0d34b8ad32f3a28c2e2531ccf7ab19dcdb0f42c0c01a11f98d9e9275cf970"
   },
   {
     "repository": "saurabhmisal/Wan2.2",
@@ -707,7 +707,7 @@
     "fork_sha": "55866a1830ea73b7d96127b10dc7ad38b838a663",
     "fork_branch": "main",
     "upstream_repo": "ethanplusai/sellbird",
-    "upstream_sha": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+    "upstream_sha": "b9787e43dd06f75fb000b42aab8cd611fd93abb4",
     "upstream_branch": "main",
     "upstream_release": "v0.5.0",
     "size_kb": 13299,
@@ -725,7 +725,7 @@
     "review_notes": "Sales research and drafting reference; sending outreach or accessing mail requires explicit authorization.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4"
+    "readme_sha256": "23a60a1f41b0392505d41ee16948d85ae1c687623ee6e8ea5739291a4e52c23f"
   },
   {
     "repository": "saurabhmisal/compound-engineering-plugin",
@@ -738,15 +738,16 @@
     "fork_sha": "738067a599c68f1f0f4a32273fa9d7d2476f0715",
     "fork_branch": "main",
     "upstream_repo": "EveryInc/compound-engineering-plugin",
-    "upstream_sha": "ee3695a24ae1ccb205e4334b79799cb25c060247",
+    "upstream_sha": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
     "upstream_branch": "main",
-    "upstream_release": "compound-engineering-v3.38.3",
+    "upstream_release": "compound-engineering-v3.41.0",
     "size_kb": 42058,
-    "file_count": 2235,
+    "file_count": 2338,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
       ".agents/skills/ce-skill-work/SKILL.md",
+      "skills/afg/SKILL.md",
       "skills/ce-babysit-pr/SKILL.md",
       "skills/ce-bakeoff/SKILL.md",
       "skills/ce-brainstorm/SKILL.md",
@@ -805,7 +806,7 @@
     "review_notes": "Planning, implementation, review and knowledge-capture guidance; host plugins require separate installation review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "89f8805794b64b6d1ab50bbd32b0821e38096beedf8deb446396e0dc774b85ce"
+    "readme_sha256": "9ab2618eb23b1846ae5c33f713ff26fdd5b6533d1f2f95a02c923c59ef328668"
   },
   {
     "repository": "saurabhmisal/moonshine",
@@ -850,11 +851,11 @@
     "fork_sha": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
     "fork_branch": "main",
     "upstream_repo": "superplanehq/superplane",
-    "upstream_sha": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+    "upstream_sha": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
     "upstream_branch": "main",
-    "upstream_release": "fleet-manager/v0.1.7",
+    "upstream_release": "runner/v0.7.1",
     "size_kb": 561890,
-    "file_count": 10609,
+    "file_count": 11307,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -885,7 +886,7 @@
     "review_notes": "Engineering orchestration candidate; service credentials, production writes and license need review.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba"
+    "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d"
   },
   {
     "repository": "saurabhmisal/indra",
@@ -898,14 +899,16 @@
     "fork_sha": "3d773aeedc5d79d1d0a2a04007a9075cd71a59f4",
     "fork_branch": "main",
     "upstream_repo": "datalab-to/indra",
-    "upstream_sha": "0bd59f72b31e2e4dbeded4b59fac80cc7eca3250",
+    "upstream_sha": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc",
     "upstream_branch": "main",
-    "upstream_release": "v1.2.0",
+    "upstream_release": "v1.3.1",
     "size_kb": 6712,
-    "file_count": 109,
+    "file_count": 125,
     "tree_truncated": false,
     "readme_path": "README.md",
-    "skill_paths": [],
+    "skill_paths": [
+      ".agents/skills/release/SKILL.md"
+    ],
     "decision": "included",
     "reason": "Document intelligence adapter candidate; code license does not establish rights to all model weights.",
     "capability_ids": [
@@ -915,7 +918,7 @@
     "review_notes": "Document intelligence adapter candidate; code license does not establish rights to all model weights.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "7fd4e373d2585e7eb61f883ea6f833eb6eecc4c942e0de8545f03be8d3dc183a"
+    "readme_sha256": "40f46488f72351ce9e957599ae4f642099c6aa3cb0b9f67f0149d266ee9d8bad"
   },
   {
     "repository": "saurabhmisal/sill",
@@ -928,11 +931,11 @@
     "fork_sha": "5c323e6965b5011809548e5067f9e8e6fa6adf54",
     "fork_branch": "main",
     "upstream_repo": "Saffsanity/sill",
-    "upstream_sha": "22ab5a3e36ca59cf08dcdc1587010a735ac87a28",
+    "upstream_sha": "43765e50327f68912a616ec71b6e3f77deef77fc",
     "upstream_branch": "main",
-    "upstream_release": "v0.6.2",
+    "upstream_release": "v0.7.0",
     "size_kb": 10801,
-    "file_count": 856,
+    "file_count": 1196,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [],
@@ -944,7 +947,7 @@
     "review_notes": "Remote desktop reference; screen capture/input permissions and device access require explicit approval.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "acdf4abd03237d1c2a2d7426e86e2d767c7f79a6933bd1c41a195b5114bc183c"
+    "readme_sha256": "3b0c531f7aee88ef61c876644b4a9ebef2ebc235da79322b14da123255d4a6d4"
   },
   {
     "repository": "saurabhmisal/astryx",
@@ -957,10 +960,10 @@
     "fork_sha": "a0f2a2da8838cbff64eefb7abdace2f9d84544a9",
     "fork_branch": "main",
     "upstream_repo": "meta/astryx",
-    "upstream_sha": "d955e4448fdf23c6cfb999b8034ac7a3ae52772a",
+    "upstream_sha": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
     "upstream_branch": "main",
-    "upstream_release": "v0.7.17",
-    "file_count": 13267,
+    "upstream_release": "v0.7.29",
+    "file_count": 18055,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -989,10 +992,10 @@
     "fork_sha": "b4bff1626c344067788c2679f048a20057c7cc5a",
     "fork_branch": "main",
     "upstream_repo": "pbakaus/impeccable",
-    "upstream_sha": "2fc5e1459efbbf06d92c7306517c286bf12490cf",
+    "upstream_sha": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
     "upstream_branch": "main",
-    "upstream_release": "engine-v0.1.32",
-    "file_count": 5034,
+    "upstream_release": "ext-v1.5.6",
+    "file_count": 5300,
     "tree_truncated": false,
     "readme_path": "README.md",
     "skill_paths": [
@@ -1004,7 +1007,6 @@
       ".dsh/skills/impeccable/SKILL.md",
       ".gemini/skills/impeccable/SKILL.md",
       ".github/skills/impeccable/SKILL.md",
-      ".grok/skills/impeccable/SKILL.md",
       ".hermes/skills/impeccable/SKILL.md",
       ".kiro/skills/impeccable/SKILL.md",
       ".omp/skills/impeccable/SKILL.md",
@@ -1035,6 +1037,6 @@
     "review_notes": "Use scoped critique, accessibility and design-check guidance without treating its output as a verified fix. Do not install hooks, download its engine or invoke live-copy fallback without separate review. Preserve Codex approvals and isolation.",
     "integration_status": "reference_only",
     "runtime_verified": false,
-    "readme_sha256": "8660d4dd9c2c4335fd52759411a68a07db13265df20c654083d868d86543e38e"
+    "readme_sha256": "87b1e4ff94fd43d0d33dd3dd50265dd49f641a6ce0d367f9ef3acab5d7153e82"
   }
 ]

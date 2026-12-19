@@ -31,27 +31,27 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "Graphify-Labs/graphify",
-      "revision": "a7295bcaafb6ba003629dc7103178263d571f306",
+      "revision": "05849b4d4fca94a4cba8b70501346720246106ed",
       "fork_repository": "saurabhmisal/graphify",
       "fork_revision": "6478eb71237c86ee5fb6a35c702835e987ca445d",
       "license": "Apache-2.0",
-      "reference_url": "https://github.com/Graphify-Labs/graphify/blob/a7295bcaafb6ba003629dc7103178263d571f306/README.md",
-      "readme_sha256": "181715b1d3c28381d06304af3ebfd705d0558b41fa47da3dc0b02b701c81b97a",
+      "reference_url": "https://github.com/Graphify-Labs/graphify/blob/05849b4d4fca94a4cba8b70501346720246106ed/README.md",
+      "readme_sha256": "52f012aa326cdcf68393e6fdbd99900f18214bd24245cc6138513dff1de49212",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
-      "repository": "Egonex-AI/Understand-Anything",
-      "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+      "repository": "KnowifyLab/Understand-Anything",
+      "revision": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
       "fork_repository": "saurabhmisal/Understand-Anything",
       "fork_revision": "f2d0164f72fe678805c34245a6df36acededfebd",
       "license": "MIT",
-      "reference_url": "https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/README.md",
-      "readme_sha256": "0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952",
+      "reference_url": "https://github.com/KnowifyLab/Understand-Anything/blob/de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f/README.md",
+      "readme_sha256": "50f82cdc7e82c4e8af5aada4e5f836433aa76887c507bfcc837a705c2fb5f879",
       "scope": "reference_only",
       "runtime_verified": false
     }

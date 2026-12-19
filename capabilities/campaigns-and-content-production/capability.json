@@ -31,16 +31,16 @@
     "external_writes": "approval_required"
   },
   "workflows": [],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "coreyhaines31/marketingskills",
-      "revision": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "revision": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "fork_repository": "saurabhmisal/marketingskills",
       "fork_revision": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff",
       "license": "MIT",
-      "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/2bf95edb4ebd37198ab7fd18b99ba95c2145ec64/README.md",
-      "readme_sha256": "fa035df272c0c66f8c9fab4382cb75c97e0933e6b1a1545e0c54a2a26c07faa9",
+      "reference_url": "https://github.com/coreyhaines31/marketingskills/blob/90606af73c0848bc7d86e011a2e305c83961e0b3/README.md",
+      "readme_sha256": "4f52d8a39070b9daeef841d12e98b88395b02dace8be68c384262dc54464b900",
       "scope": "reference_only",
       "runtime_verified": false
     },
@@ -68,34 +68,34 @@
     },
     {
       "repository": "OpenMontageInc/OpenMontage",
-      "revision": "2e003e65fa99a0f329478a2c1cdcf26bc481933a",
+      "revision": "4daa0566053be270ee6109dee0b0c940bcce7301",
       "fork_repository": "saurabhmisal/OpenMontage",
       "fork_revision": "c8066452325cb57c8fc1ba8c2a71b6e8842e6b65",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/OpenMontageInc/OpenMontage/blob/2e003e65fa99a0f329478a2c1cdcf26bc481933a/README.md",
-      "readme_sha256": "ab48b4d8899a3fd99f8ffb210171cc360c24399f7a201bba1481546aec423882",
+      "reference_url": "https://github.com/OpenMontageInc/OpenMontage/blob/4daa0566053be270ee6109dee0b0c940bcce7301/README.md",
+      "readme_sha256": "d43c81529e823e8ec8e355754a92052333cb950698d558b7bc3f6f78d63bc6ee",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "hypit-ai/hypit",
-      "revision": "e4abc8b246e72600fc186d881fa831074e1060f5",
+      "revision": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
       "fork_repository": "saurabhmisal/hypit",
       "fork_revision": "0d36de9a9d17562fca0e478969b80eb1c16a7693",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/hypit-ai/hypit/blob/e4abc8b246e72600fc186d881fa831074e1060f5/README.md",
+      "reference_url": "https://github.com/hypit-ai/hypit/blob/11ddf34c5a5f20cc17e82e9277fc879d2c371fd3/README.md",
       "readme_sha256": "5b59df4b0a67486b773235732c9dff0769d794a34ea1fdf8a9d955a25142ccd1",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "ethanplusai/sellbird",
-      "revision": "8c743f1c475f61f7b2c04e50501cf6938a126ed6",
+      "revision": "b9787e43dd06f75fb000b42aab8cd611fd93abb4",
       "fork_repository": "saurabhmisal/harvey",
       "fork_revision": "55866a1830ea73b7d96127b10dc7ad38b838a663",
       "license": "AGPL-3.0",
-      "reference_url": "https://github.com/ethanplusai/sellbird/blob/8c743f1c475f61f7b2c04e50501cf6938a126ed6/README.md",
-      "readme_sha256": "111c64355d1f0c550a432452a3c905ece5f3cdbf47104e187d383588a29fa0d4",
+      "reference_url": "https://github.com/ethanplusai/sellbird/blob/b9787e43dd06f75fb000b42aab8cd611fd93abb4/README.md",
+      "readme_sha256": "23a60a1f41b0392505d41ee16948d85ae1c687623ee6e8ea5739291a4e52c23f",
       "scope": "reference_only",
       "runtime_verified": false
     }
@@ -108,6 +108,6 @@
     "OpenMontage: The canonical source moved to OpenMontageInc/OpenMontage. Preserve earlier attribution and review AGPL requirements, the external media toolchain, service access and asset permissions before production use.",
     "hypit: Video variation reference; verify license, consent, likeness rights and source-asset permissions before reuse.",
     "harvey: The current original is Sellbird, formerly Harvey, and declares AGPL-3.0. Review configuration and data-home migration and license requirements before reuse. Account research and drafting do not authorize outreach or mailbox access. Sending messages or accessing mail requires explicit authorization.",
-    "marketingskills: Keep public marketing observations, experiment evidence and judgment calls distinct. Review connector access and planned recurring actions before activation. An available integration guide does not establish a working connection or permission to contact audiences. Check vendor-guide claims against the provider’s primary documentation when they affect a decision. Disclose relevant commercial relationships, distinguish tool fit from a recommendation, and verify actual connector access rather than relying on a registry label."
+    "marketingskills: Keep public marketing observations, experiment evidence and judgment calls distinct. Verify access to the intended account and the tools actually exposed. An integration guide or registry label does not establish a working connection or permission to contact audiences. Review planned recurring actions before activation. Check decision-relevant vendor claims against the provider’s primary documentation, disclose relevant commercial relationships, and distinguish tool fit from a recommendation. For marketing tools with send-on-create behavior, review the actual operation before creating a campaign. Keep pre-approval content in a non-sending template, and do not schedule or activate delivery without approval."
   ]
 }

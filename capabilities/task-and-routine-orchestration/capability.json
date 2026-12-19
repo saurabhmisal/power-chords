@@ -40,7 +40,7 @@
       "title": "Launch Readiness Plan"
     }
   ],
-  "source_reviewed_at": "2026-11-29T15:18:51.391371+00:00",
+  "source_reviewed_at": "2026-12-19T04:29:57.964659+00:00",
   "upstream_sources": [
     {
       "repository": "adewaskar/jarvis",
@@ -55,34 +55,34 @@
     },
     {
       "repository": "Lethe044/hermes-life-os",
-      "revision": "48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8",
+      "revision": "1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42",
       "fork_repository": "saurabhmisal/hermes-life-os",
       "fork_revision": "1ca98479c787086cb8f6a9d62606ee988b7b8e37",
       "license": "MIT",
-      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/48fd5fdb80eca9fe56de9d1b5ae10f5e379b60d8/README.md",
-      "readme_sha256": "05927dbca5bef2042d8a91eb0a24154277897a091d065c6d3e4c6ea520d443bc",
+      "reference_url": "https://github.com/Lethe044/hermes-life-os/blob/1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42/README.md",
+      "readme_sha256": "09172045253119f9be5b179ec2732b3d5bd3f549e7d66eda3a702efa78c8e523",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "langflow-ai/langflow",
-      "revision": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+      "revision": "28adacade959d86f06041b86154a5cdefc86b3f1",
       "fork_repository": "saurabhmisal/langflow",
       "fork_revision": "504c02fc47e76087b82b0e7cbe4186e9cdd916d4",
       "license": "MIT",
-      "reference_url": "https://github.com/langflow-ai/langflow/blob/2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b/README.md",
-      "readme_sha256": "0c91b63e58aeac3846fad7d1e6ec7729fc23975fdb0d59def51e97627fdb5e36",
+      "reference_url": "https://github.com/langflow-ai/langflow/blob/28adacade959d86f06041b86154a5cdefc86b3f1/README.md",
+      "readme_sha256": "2d68354fda9b9e042fc726051c7957c70c6c153741f2da3863d05cf113fb5fdf",
       "scope": "reference_only",
       "runtime_verified": false
     },
     {
       "repository": "superplanehq/superplane",
-      "revision": "48bb7fb603f2e89023fab336b9dba1b37c8804d4",
+      "revision": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
       "fork_repository": "saurabhmisal/superplane",
       "fork_revision": "8b5e567bf31ca6d449a39e725d5955c09d09c20f",
       "license": "NOASSERTION",
-      "reference_url": "https://github.com/superplanehq/superplane/blob/48bb7fb603f2e89023fab336b9dba1b37c8804d4/README.md",
-      "readme_sha256": "939ff8964b14de9f695c59a8f188a096981e4543c66d2f74a6e46b119efabdba",
+      "reference_url": "https://github.com/superplanehq/superplane/blob/291dee58f058427e2b1e07b0aaafd7ab392525a4/README.md",
+      "readme_sha256": "d098d438ae41557134eb8f3574ac8cc320c5d2946ae2e2ac976b3aa8b9d45f2d",
       "scope": "reference_only",
       "runtime_verified": false
     }

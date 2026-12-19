@@ -111,14 +111,14 @@ flowchart TD
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
 - [Jakeschincariol/replica-skill at 77c9436fb3d1](https://github.com/Jakeschincariol/replica-skill/blob/77c9436fb3d18c3d58169efb8caf4fe906b0dc51/README.md) — catalog license: MIT; reference only, adapter execution not verified.
 - [wheresryan22/anatomy at 1482e8469b0a](https://github.com/wheresryan22/anatomy/blob/1482e8469b0a9e0d8cc18ea2740a01423d29ae80/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [KonstantinKai/reelkit at 5ba5213cefd5](https://github.com/KonstantinKai/reelkit/blob/5ba5213cefd5e6744d51d253263d5477b8f9923a/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [heygen-com/hyperframes at 4ea027eb2887](https://github.com/heygen-com/hyperframes/blob/4ea027eb2887d032589ad89a00cef06b0597167a/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
-- [meta/astryx at d955e4448fdf](https://github.com/meta/astryx/blob/d955e4448fdf23c6cfb999b8034ac7a3ae52772a/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [pbakaus/impeccable at 2fc5e1459efb](https://github.com/pbakaus/impeccable/blob/2fc5e1459efbbf06d92c7306517c286bf12490cf/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [KonstantinKai/reelkit at 02f69d0e28a3](https://github.com/KonstantinKai/reelkit/blob/02f69d0e28a3db02f8c0b91e49dccfe6f37957dd/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [heygen-com/hyperframes at 90499d0a5677](https://github.com/heygen-com/hyperframes/blob/90499d0a567700609bb4e7ed2d7a0530bf369e5e/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [meta/astryx at c753a1b4cc8f](https://github.com/meta/astryx/blob/c753a1b4cc8fb148c75d2b0c530cdf74f165629b/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [pbakaus/impeccable at 28f5b646621c](https://github.com/pbakaus/impeccable/blob/28f5b646621cecfd9b632d0064ca1f1bd9cb5076/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 

@@ -41,10 +41,10 @@ Read [README.md](README.md) for complete instructions, compatibility and a revie
 
 ## Reviewed upstream references
 
-Reviewed: 2026-11-29T15:18:51.391371+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
+Reviewed: 2026-12-19T04:29:57.964659+00:00. Original source code was pulled at the immutable revisions below. These are attributed references, not bundled or enabled integrations.
 
-- [baidu/Unlimited-OCR at 37cf64675861](https://github.com/baidu/Unlimited-OCR/blob/37cf646758611a3b81f53863d1e91128a98d58b1/README.md) — catalog license: MIT; reference only, adapter execution not verified.
-- [datalab-to/indra at 0bd59f72b31e](https://github.com/datalab-to/indra/blob/0bd59f72b31e2e4dbeded4b59fac80cc7eca3250/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
+- [baidu/Unlimited-OCR at 8dd699a59e36](https://github.com/baidu/Unlimited-OCR/blob/8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925/README.md) — catalog license: MIT; reference only, adapter execution not verified.
+- [datalab-to/indra at 94bc666fdfd4](https://github.com/datalab-to/indra/blob/94bc666fdfd418a26e4008afc7897bf2cd6e37dc/README.md) — catalog license: Apache-2.0; reference only, adapter execution not verified.
 
 ### Source-aware operating guidance
 
