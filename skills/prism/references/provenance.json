@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "skill": "prism",
+  "source": "https://github.com/saurabhmisal/power-chords",
+  "pack_version": "2026.10.26.2",
+  "reviewed_at": "2026-10-24",
+  "rights": "Original attributed research summaries and original Lazo synthesis. Linked third-party works retain their own rights; no full books, source articles, transcripts or private inbox messages are bundled.",
+  "files": [
+    {
+      "file": "knowledge/index.cjs",
+      "sha256": "4207c618fe627c121abd14aa27b03321a45a719ae3e2beeecd00776e2df11a8f"
+    },
+    {
+      "file": "knowledge/core.cjs",
+      "sha256": "846af00da28d22b2abba72f8679bbaf36d006ce2b4ab4fbbfb3fed62cf92b9f9"
+    },
+    {
+      "file": "knowledge/graph.cjs",
+      "sha256": "6454fd73d415ed87d57ae64c9159e51eb04e217263679ea2f44bf9d4ee048b47"
+    },
+    {
+      "file": "knowledge/decision-routes.json",
+      "sha256": "2df2e0fe9b23a29199b69bbe277bbc862ba227989b2737d983e98aabb9495116"
+    },
+    {
+      "file": "knowledge/pack.json",
+      "sha256": "ccf6c305a94afde95d1299eb3670f692b0c4088f73e4fbaa2779aa362c558e3c"
+    }
+  ]
+}

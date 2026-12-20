@@ -1,0 +1,12 @@
+{
+  "id": "product-sense",
+  "name": "Prism",
+  "role": "Product Sense agent",
+  "version": "0.1.0",
+  "commands": ["/prism", "/product-sense"],
+  "operations": ["decide", "critique", "practice", "sources", "gaps", "refresh"],
+  "knowledge_pack": "product_judgement",
+  "capability_ids": ["01", "05", "10", "12", "13", "32", "34", "36"],
+  "permissions": {"external_writes": false, "web_research": false, "persistent_memory": false},
+  "quality_status": "expert_review_required"
+}
