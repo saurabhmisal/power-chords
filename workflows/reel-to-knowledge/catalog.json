@@ -1,0 +1,54 @@
+{
+  "name": "ReverseReel",
+  "listedOn": "2026-12-20",
+  "family": "Voice & Media",
+  "icon": "clapperboard",
+  "keywords": "video reel to knowledge captions transcript",
+  "aliases": [
+    "reverse-reel",
+    "reel → knowledge"
+  ],
+  "tagline": "Turn short videos into searchable knowledge",
+  "type": "composite",
+  "outcome": "Turn a short video into a searchable note with timestamps.",
+  "inputs": [
+    "A permitted clip up to three minutes long",
+    "Captions or local speech recognition"
+  ],
+  "steps": [
+    "Check media access, file size and duration.",
+    "Read captions or transcribe the audio locally.",
+    "Extract timestamped passages and optional on-screen text.",
+    "Save a Markdown note and index the passages in SQLite.",
+    "Search for a phrase and compare the timestamp with the clip."
+  ],
+  "outputs": [
+    "A Markdown note with its source and timestamps",
+    "Searchable passages in a local index"
+  ],
+  "validation": "Treat claims in the video as claims from the source",
+  "checks": [
+    "Play the clip at each quoted timestamp and check the wording.",
+    "Search for a distinctive phrase and verify it opens the same note."
+  ],
+  "cases": [
+    {
+      "input": "Index a three-second test clip twice. Its caption at 00:01.300 says “Measure activation before launch.” Search for “activation”.",
+      "expected": "The phrase appears in one note at 00:01. The second import returns the same note as a duplicate."
+    },
+    {
+      "input": "Import a new silent test clip with no captions and local speech recognition disabled.",
+      "expected": "Stop with a missing captions error. Do not save a transcript or index a new note."
+    }
+  ],
+  "coverage": {
+    "route": "A local command or MCP tool reads the media, extracts passages and writes the note and search index on your computer.",
+    "automated": "Tests check caption timing and note references. With ffmpeg installed, a generated clip tests missing captions, import, search and duplicate detection.",
+    "limit": "A local caption test cannot establish the accuracy of speech recognition or access to a hosted clip.",
+    "files": [
+      "workflows/reel-to-knowledge/test.mjs",
+      "workflows/reel-to-knowledge/core.mjs"
+    ]
+  },
+  "setup": "Use a terminal-enabled agent with Node.js 24, ffmpeg and ffprobe. Supply captions or configure local speech recognition. Links also require yt-dlp."
+}

@@ -5,6 +5,7 @@ import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {plainLabel} from '../scripts/capability-pages.mjs';
+import {skillCatalog} from '../scripts/skill-catalog.mjs';
 import {buildLanding} from '../scripts/landing.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -17,23 +18,32 @@ function isLocalAsset(match){
   assert.equal(url,'mailto:'+process.env.LAZO_SUPPORT_EMAIL);
   return false;
 }
-const {capabilities}=JSON.parse(await readFile(join(root,'data/capability-guides.json'),'utf8'));
+const {capabilities,skills,workflows}=await skillCatalog(root);
 test('landing builds include complete standalone instructions and valid capability pages and assets',async()=>{
   const destination=await mkdtemp(join(tmpdir(),'power-chords-landing-'));
   try{
     await buildLanding(destination);
     const html=await readFile(join(destination,'index.html'),'utf8');
     assert(!html.includes('{{'));
+    assert.equal(html.match(/data-get-all/g)?.length,1);
+    assert(html.includes('Download all '+capabilities.length+' portable skills (ZIP)'));
+    for(const attr of ['format=all','data-get-one','data-plugin-file','data-get-copy','data-scope'])assert(html.includes(attr));
+    const bulkDownload=/data-get-all|data-plugin-file|data-scope|format=all|All bundled skills/i;
     assert(!html.includes('pc-source-card'));
     assert(!/Pause motion|Resume motion|Pause cover motion|pc-pause/.test(html));
     assert.doesNotMatch(html,/data-cover-motion|cover-motion-|power-chords-cover-clean/);
     assert.match(html,/power-chords-loop-pc-icon/);
+    const hero=html.match(/<img class="catalog-art" src="(assets\/power-chords-builder-[a-f0-9]{12}\.webp)"/);
+    assert(hero,'Homepage must use the themed README illustration');
+    assert.deepEqual(await readFile(join(destination,hero[1])),await readFile(join(root,'assets/power-chords-builder.webp')));
     for (const name of ['oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
     assert.equal((html.match(/class="capability-card"/g)||[]).length,6);
     const library=await readFile(join(destination,'library.html'),'utf8');
-    assert.equal((library.match(/class="capability-card"/g)||[]).length,capabilities.length);
+    assert.doesNotMatch(library,bulkDownload);
+    assert(!library.includes(hero[1]));
+    assert.equal((library.match(/class="capability-card"/g)||[]).length,skills.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
     assert.equal((html.match(/class="setup-gif"/g)||[]).length,3);
@@ -48,8 +58,29 @@ test('landing builds include complete standalone instructions and valid capabili
     }
     const covers=new Set(),journeys=new Set();
     assert.equal((html.match(/class="skill-art"/g)||[]).length,6);
-    assert.equal((library.match(/class="skill-art"/g)||[]).length,capabilities.length);
+    assert.equal((library.match(/class="skill-art"/g)||[]).length,skills.length);
     assert.match(library,/id="pc-library-search"/);
+    assert(!/Additional workflows|data-extra|skill-extras/.test(library));
+    assert(html.includes('Browse '+skills.length+' skills')&&html.includes('View all '+skills.length));
+    assert(library.includes('role="status">'+skills.length+' skills'));
+    const cards=library.match(/<article class="capability-card"[^>]*>[\s\S]*?<\/article>/g);
+    assert.equal(cards.length,skills.length);
+    for(const card of cards){
+      assert.doesNotMatch(card,/<details/);
+      assert.match(card,/index\.html#(?:demo|workflow)"/);
+      assert.match(card,/> Set up<\/a>/);
+    }
+    for(const item of workflows){
+      const link='workflows/'+item.slug+'/index.html';
+      const matching=cards.filter(card=>card.includes('href="'+link+'"'));
+      assert.equal(matching.length,1);
+      assert(matching[0].includes('href="'+link+'#use-it"'));
+      assert(matching[0].includes('data-family="'+item.family.replaceAll('&','&amp;')+'"'));
+      assert(html.includes('data-setup="'+link+'#use-it"'));
+      const guide=await readFile(join(destination,link),'utf8');
+      assert.doesNotMatch(guide,bulkDownload);
+      assert(guide.includes('id="use-it"')&&guide.includes('id="dots-'+item.slug+'"'));
+    }
     assert.match(html,/href="library.html"/);
     const nav=html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav,'Main navigation must exist');
@@ -64,7 +95,6 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.match(page,/href="catalog-[a-f0-9]{12}\.css"/);
       assert(!page.includes('{{'));
     }
-    assert.equal((library.match(/class="catalog-preview"/g)||[]).length,capabilities.length);
     assert(library.includes('data-more')&&library.includes('data-expand'));
     assert(!/<h[1-6][^>]*>ReverseReel<\/h[1-6]>/i.test(html),'Capability-specific names belong in catalog content, not page headings');
     assert(!/52 capabilities|52 repos/i.test(html));
@@ -93,7 +123,12 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.equal((page.match(/class="guide-step"/g)||[]).length,3);
       assert.equal((page.match(/<svg class="guide-art"/g)||[]).length,2);
       assert(page.indexOf('class="skill-live-run"')<page.indexOf('class="guide-evidence"'));
-      assert(page.includes('<details class="guide-prompt">')&&page.includes('<details class="get-options">'));
+      assert.doesNotMatch(page,/<(?:details|summary)\b/i);
+      assert.match(page,/<pre class="wf-starter" id="pc-example-prompt">[^<]+<\/pre>/);
+      assert.equal(page.match(/data-copy-prompt/g)?.length,1);
+      assert.equal(page.match(/<dd>/g)?.length,item.inputs.length);
+      assert.match(page,/<section class="wf-method" id="workflow"/);
+      assert(page.indexOf('id="pc-example-prompt"')<page.indexOf('id="workflow"'));
       assert(page.includes('data-command-filter')&&page.includes('id="live-eval"'));
       assert.match(page,/app-demo-[a-f0-9]{12}\.css/);
       assert.equal((page.match(/data-sample hidden/g)||[]).length,1);
@@ -131,7 +166,9 @@ test('landing builds include complete standalone instructions and valid capabili
       for(const scene of ['download','chat','notes'])assert(page.includes('data-scene="../../assets/setup/'+scene+'"'));
       assert.doesNotMatch(page,/github\.com|assets\/setup\/[^"]+\.gif/i);
       assert.equal((page.match(/data-app-name=/g)||[]).length,4);
-      for(const attr of ['data-get-one','data-get-all','data-plugin-file','data-get-copy'])assert(page.includes(attr));
+      assert(page.includes('data-get-one'));
+      assert.doesNotMatch(page,bulkDownload);
+      assert(page.includes('../../index.html?capability='+item.slug+'#pc-setup'));
       assert.doesNotMatch(journey,/<script|<foreignObject|undefined|NaN/);
       assert(page.includes('data-workflow-agent'));
       assert(page.includes('What to bring'));

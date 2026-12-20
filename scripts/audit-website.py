@@ -33,6 +33,9 @@ def check_link(path,link):
     global checked
     if link.startswith(('mailto:','tel:','data:','javascript:')):return
     url=urlsplit(urljoin(HOST+'/'+path.relative_to(SITE).as_posix(),link))
+    host=(url.hostname or '').rstrip('.')
+    if path.suffix=='.html' and (host=='github.com' or host.endswith('.github.com')):
+        errors.append(f'{path.relative_to(SITE)}: GitHub link on public page')
     if url.netloc!='powerchords.lazo.tools':external.add(link);return
     target=(SITE/unquote(url.path).lstrip('/')).resolve()
     if not target.is_relative_to(SITE.resolve()):errors.append(f'{path}: link escapes site: {link}');return

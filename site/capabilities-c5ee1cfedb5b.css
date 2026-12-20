@@ -61,7 +61,7 @@
 #pc-site .pc-update-comparison{font-size:12px;line-height:1.5;margin:10px 0 0;color:var(--pc-muted)}
 #pc-site .pc-weekly-unchanged{border-color:var(--pc-line);background:var(--pc-panel)}
 #pc-site .pc-update-history{margin-top:16px;font-size:13px;color:var(--pc-muted)}
-#pc-site .pc-update-history summary{cursor:pointer;color:var(--pc-text)}
+#pc-site .pc-update-history h3{color:var(--pc-text)}
 #pc-site .pc-update-history ol{list-style:none;padding:0;margin:14px 0 0}
 #pc-site .pc-update-history li{padding:12px 0;border-top:1px solid var(--pc-line)}
 #pc-site .pc-update-history p{margin:5px 0}

@@ -1,15 +1,16 @@
 # Power Chords capability guides
 
-Install any capability as an independent, function-named skill package into a supported agent. Each linked directory contains `README.md`, `SKILL.md`, `capability.json`, and an example request.
+Browse all 54 skills in the [skill library](https://powerchords.lazo.tools/library.html). Open a guide for the required inputs, setup and checks.
 
 ```bash
 node scripts/capabilities-cli.mjs list
+node scripts/capabilities-cli.mjs show no-ai-slop
 node scripts/capabilities-cli.mjs install 10 --agent codex --project .
 ```
 
-**Execution:** All capabilities have a private Codex workspace path. Specialist operations use installed local tools; planning and research produce evidence-grounded Codex deliverables. See [runtime guide](CODEX_RUNTIME.md) for supported inputs, actual verification and limits. Portable instruction installation alone does not install processing tools.
+Use a skill’s name or slug to install it individually. The portable bundle and `--all` include the 52 numbered instruction packs. Skills with local dependencies use their own installers. See the [runtime guide](CODEX_RUNTIME.md) for supported inputs and verification limits.
 
-| # | Capability | Family | Current status |
+| ID | Skill | Family | Current status |
 |---|---|---|---|
 | 01 | [Customer Discovery Compass](../capabilities/customer-problem-discovery/README.md) | Research & Discovery | Codex workspace |
 | 02 | [Market Research Atlas](../capabilities/market-landscape-analysis/README.md) | Research & Discovery | Codex workspace |
@@ -63,7 +64,9 @@ node scripts/capabilities-cli.mjs install 10 --agent codex --project .
 | 50 | [Road Networks Gridline](../capabilities/road-and-network-visualization/README.md) | Spatial & Field Intelligence | Codex workspace |
 | 51 | [Geospatial Visualization Terra](../capabilities/geospatial-data-visualization/README.md) | Spatial & Field Intelligence | Codex workspace |
 | 52 | [Field Insights Meridian](../capabilities/location-driven-field-insights/README.md) | Spatial & Field Intelligence | Codex workspace |
+| no-ai-slop | [No AI Slop](../workflows/no-ai-slop/README.md) | Document Intelligence | Local agent |
+| reel-to-knowledge | [ReverseReel](../workflows/reel-to-knowledge/README.md) | Voice & Media | Local agent |
 
 ## User controls
 
-The capability CLI copies files only; it does not run untrusted code. Use `--force` to explicitly overwrite an installed skill you own, and `--dest` to target another skills folder. Disabling Workroom capabilities still uses the existing local settings API.
+Review the destination and dependencies before installation. Use `--dest` to target another skills folder. Only use `--force` when the installer supports it and you intend to replace an existing skill. Workroom controls use the local settings API.

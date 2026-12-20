@@ -96,32 +96,55 @@
    select.addEventListener('change',showCommands);
    filter.hidden=false;
  }
- const examples=document.querySelector('details#evals');
- if(examples){
-   const revealCases=()=>{if(location.hash==='#evals')examples.open=true;};
-   window.addEventListener('hashchange',revealCases);
-   revealCases();
- }
- const method=document.querySelector('#workflow');
- if(method){
-   const revealMethod=()=>{if(location.hash==='#workflow')method.open=true;};
-   window.addEventListener('hashchange',revealMethod);
-   revealMethod();
-   document.querySelector('.wf-journey a[href="#workflow"]')?.addEventListener('click',event=>{
-     if(!event.metaKey && !event.ctrlKey && !event.shiftKey)method.open=true;
-   });
+ // Core instructions stay inline. Optional resources remain readable without JavaScript.
+ if(window.HTMLDialogElement?.prototype.showModal){
+   for(const resource of document.querySelectorAll('[data-reference]')){
+     const hash='#'+resource.id;
+     const link=document.querySelector(`a[href="${hash}"]`);
+     const close=resource.querySelector('[data-close-report]');
+     if(!link || !close)continue;
+     const dialog=document.createElement('dialog');
+     dialog.className='skill-report';
+     dialog.setAttribute('aria-labelledby',resource.getAttribute('aria-labelledby'));
+     resource.replaceWith(dialog);
+     dialog.append(resource);
+     close.hidden=false;
+     link.setAttribute('aria-haspopup','dialog');
+     const show=()=>{
+       dialog.showModal();
+       dialog.scrollTop=0;
+       close.focus({preventScroll:true});
+     };
+     link.addEventListener('click',event=>{
+       if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+       event.preventDefault();
+       show();
+     });
+     close.addEventListener('click',()=>dialog.close());
+     dialog.addEventListener('click',event=>{
+       if(event.target.closest('a[href^="#"]'))dialog.close();
+     });
+     const followHash=()=>{
+       if(location.hash===hash){
+         (link.closest('.guide-step')||link).scrollIntoView({block:'center'});
+         link.focus({preventScroll:true});
+         show();
+       }else if(dialog.open)dialog.close();
+     };
+     window.addEventListener('hashchange',followHash);
+     followHash();
+   }
  }
  for(const [selector,target,message] of [['[data-copy-prompt]','#pc-example-prompt','Starter prompt copied. Add your own inputs in your agent.'],['[data-copy-setup]','[data-workflow-command]','Install command copied.']]){
   document.querySelector(selector)?.addEventListener('click',async event=>{
    const button=event.currentTarget,label=button.querySelector('span:last-child')||button,status=document.querySelector('[data-copy-status]');
    try{await navigator.clipboard.writeText(document.querySelector(target).textContent);try{window.lazoAnalytics?.trackEvent?.('copy_success',{product:'power-chords',method:'chat',scope:'one'});}catch{}label.textContent='Copied';if(status)status.textContent=message;}
    catch {
-     const panel=document.querySelector(target).closest('details');
-     if(panel)panel.open=true;
      const range=document.createRange(),selection=window.getSelection();
      range.selectNodeContents(document.querySelector(target));
      selection.removeAllRanges();selection.addRange(range);
-     label.textContent='Selected · Copy manually';
+     label.textContent='Selected';
+     if(status)status.textContent='Copy the selected text manually.';
    }
   });
  }

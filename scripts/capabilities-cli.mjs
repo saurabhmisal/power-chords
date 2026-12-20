@@ -1,20 +1,24 @@
 #!/usr/bin/env node
-// Portable Power Chords skill installer. It copies first-party skill instructions;
-// it does not execute or vendor any optional third-party runtime.
-import {readFile, mkdir, cp, lstat} from 'node:fs/promises';
+// Each skill uses its own installation route. --all remains the portable bundle.
+import {skillCatalog} from './skill-catalog.mjs';
+import {mkdir, cp, lstat} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const root=resolve(fileURLToPath(new URL('..', import.meta.url)));
-const {capabilities} = JSON.parse(await readFile(join(root,'data','capability-guides.json'),'utf8'));
+const {skills,capabilities}=await skillCatalog(root);
 const dirs = {codex:'.agents/skills',claude:'.claude/skills',cursor:'.cursor/skills',gemini:'.gemini/skills'};
 const args=process.argv.slice(2);
 const command=args.shift()||'help';
 const value=(flag)=>{const idx=args.indexOf(flag);if(idx<0)return null;const v=args[idx+1];if(!v||v.startsWith('--'))throw new Error(`${flag} needs a value`);return v;};
 const has=(flag)=>args.includes(flag);
-const find=(term)=>capabilities.find(c=>c.id===String(term).padStart(2,'0')||c.slug===term||('power-chords-'+c.slug)===term||c.name.toLowerCase()===String(term).toLowerCase());
-const help=`Power Chords — portable capability instruction packs
+function find(term){
+  const key=String(term).toLowerCase();
+  return skills.find(c=>c.id===key.padStart(2,'0') ||
+    [c.slug,'power-chords-'+c.slug,c.name,...(c.aliases||[])].some(alias=>alias.toLowerCase()===key));
+}
+const help=`Power Chords — skills and agents
 Usage:
   node scripts/capabilities-cli.mjs list
   node scripts/capabilities-cli.mjs show 10
@@ -22,25 +26,28 @@ Usage:
   node scripts/capabilities-cli.mjs install --all --agent claude --project ./my-repo
   node scripts/capabilities-cli.mjs install 10 --dest ./my-agent/skills [--force]
 Supported agents: ${Object.keys(dirs).join(', ')}. The --dest option supports other skill directories.
-The installer copies only documentation and agent instructions; external executable tools may be required.
+Use --all for the portable bundle. Install workflows with local dependencies individually by name or slug.
 `;
 async function isPresent(path){try{return await lstat(path)}catch(e){if(e.code==='ENOENT')return null;throw e}}
 try {
   if(command==='help'||has('--help')){process.stdout.write(help);process.exit(0)}
   if(command==='list'){
-    for(const c of capabilities)console.log(`${c.id}  ${c.name.padEnd(40)}  ${c.slug}  ${c.implementation}`);
-    console.log('Composite: ReverseReel — Turn short videos into searchable knowledge (reel-to-knowledge; part of the existing 52 capabilities).');
+    for(const c of skills)console.log(`${c.id||'--'}  ${c.name.padEnd(40)}  ${c.slug}  ${c.implementation||c.family}`);
     process.exit(0);
   }
-  const reverseReel=['reversereel','reverse-reel','reel-to-knowledge','power-chords-reel-to-knowledge','reel → knowledge'].includes(String(args[0]).toLowerCase());
-  if(reverseReel&&command==='install'){const result=spawnSync(process.execPath,[join(root,'workflows/reel-to-knowledge/install.mjs'),...args.slice(1)],{stdio:'inherit'});process.exit(result.status??1);}
-  if(reverseReel&&command==='show'){console.log(JSON.stringify({name:'ReverseReel',tagline:'Turn short videos into searchable knowledge',slug:'reel-to-knowledge',type:'composite',guide:'workflows/reel-to-knowledge/README.md'},null,2));process.exit(0);}
+  const skill=find(args[0]);
   if(command==='show'){
-    const c=find(args[0]);if(!c)throw new Error('Unknown capability identifier');
-    console.log(JSON.stringify(c,null,2));process.exit(0);
+    if(!skill)throw new Error('Unknown capability identifier');
+    const details=skill.id?skill:{...skill,guide:'workflows/'+skill.slug+'/README.md'};
+    console.log(JSON.stringify(details,null,2));process.exit(0);
   }
   if(command!=='install')throw new Error('Unknown command');
-  const selected=has('--all')?capabilities:[find(args[0])].filter(Boolean);
+  if(skill&&!skill.id){
+    if(has('--all'))throw new Error('Select one workflow or the portable bundle.');
+    const result=spawnSync(process.execPath,[join(root,'workflows',skill.slug,'install.mjs'),...args.slice(1)],{stdio:'inherit'});
+    process.exit(result.status??1);
+  }
+  const selected=has('--all')?capabilities:[skill].filter(Boolean);
   if(!selected.length)throw new Error('Specify a known id/slug or --all.');
   const agent=value('--agent');const destination=value('--dest');
   if(!destination&&!(agent in dirs))throw new Error('Specify --agent codex|claude|cursor|gemini or --dest /path/to/skills');

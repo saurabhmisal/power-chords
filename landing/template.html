@@ -46,9 +46,10 @@
         <a class="pc-button pc-primary" href="library.html">{{SEARCH}} Browse {{COUNT}} skills</a>
         <a class="pc-button" href="capabilities/customer-problem-discovery/index.html#demo">{{PLAY}} Try a demo</a>
       </div>
+      <a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a>
       <p class="catalog-apps">{{PLUG}} ChatGPT, Claude, Codex &amp; Gemini</p>
     </div>
-    {{HOME_ART}}
+    <img class="catalog-art" src="{{HOME_ART}}" width="1536" height="1024" fetchpriority="high" alt="A builder in an orange sweater raises the rock hand sign at a desk with three monitors.">
   </section>
   <section id="pc-how" class="catalog-steps pc-wrap" aria-label="How it works">
     <ol>
@@ -65,8 +66,11 @@
     <summary>{{PLUG}} <strong>Set up a skill</strong><span class="pc-sign" aria-hidden="true">+</span></summary>
     <div class="pc-setup-body" data-account-origin="{{ACCOUNT_ORIGIN}}">
       <label class="pc-field">Choose a skill<select id="pc-capability" aria-label="Choose a skill">{{INSTALL_OPTIONS}}</select></label>
-      <h3>Choose your app</h3>
-      {{GET_SKILL}}
+      <div data-portable-setup>
+        <h3>Choose your app</h3>
+        {{GET_SKILL}}
+      </div>
+      <a class="pc-button pc-primary" data-workflow-setup hidden>Open setup</a>
     </div>
   </details>
 </main>

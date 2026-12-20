@@ -77,6 +77,8 @@ const poster=app(play);
 const book=path('M0-29Q-23-40-52-30V32Q-24 22 0 33Q24 22 52 32V-30Q23-40 0-29Z',white)+path('M0-28V32')+at(-26,0,text)+at(26,0,user,0,.92);
 const target=disk(0,0,34,white)+disk(0,0,24,orange)+disk(0,0,13)+disk(0,0,4,ink)+path('M0 0L44-44M29-29V-41L39-51V-39H51L41-29Z',orange);
 const scenes={
+ 'no-ai-slop':at(-32,0,pencilPage,-10,1.1)+at(42,4,magnify(tick),8,1.28),
+ 'reel-to-knowledge':at(-37,-5,poster,-8,.92)+at(45,3,notes,9)+at(67,24,clock,0,.84),
  '01':bubbles+at(47,16,magnify(tick),-18,.96),
  '02':at(-23,-4,globe,-17)+at(46,10,sheet(bars),8,.88),
  '03':comparison+at(-6,25,magnify(plus),-26,.8),
@@ -131,16 +133,17 @@ const scenes={
  '52':at(-26,2,map,-8,.91)+at(-50,-9,pin)+at(36,-2,pencilPage,7,.97)
 };
 
-export function illustration({id}) {
-  const scene=scenes[id];
+export function illustration({id,slug}) {
+  const key=id||slug;
+  const scene=id?scenes[id]:(Object.hasOwn(scenes,slug)?scenes[slug]:at(-28,0,notes,-8)+at(37,2,bot,8));
   if(!scene)throw Error('Missing skill illustration '+id);
   const side=Number(id)%2 ? 1 : -1;
   const paper=disk(-side*26,-2,55,peach,0)+disk(side*39,4,48,dots,0);
   const accents=at(96*side,-29,spark,0,.78)+at(-side*99,21,plus,0,.8)+at(-side*86,-24,rays,side*20,.72);
   return `<svg class="skill-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="320" height="136" viewBox="0 0 320 136">
-  <defs><pattern id="dots-${id}" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r="1.1" fill="#cc500e"/></pattern></defs>
+  <defs><pattern id="dots-${key}" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r="1.1" fill="#cc500e"/></pattern></defs>
   <g transform="translate(160 68)" stroke="${ink}" fill="none" stroke-linejoin="round" stroke-linecap="round">
-    ${paper.replace('url(#dots)',`url(#dots-${id})`)}
+    ${paper.replace('url(#dots)',`url(#dots-${key})`)}
     ${accents}
     ${scene}
   </g>
@@ -163,11 +166,11 @@ const subjects=[
  [/log|record|ledger|transcript|summary|summaries|notes|observation/i,'notebook-pen'],
  [/company|job|candidate|role description|application tracker/i,'briefcase-business'],
  [/actor|team|customer|user|owner|persona|profile|segment|cohort|population|stakeholder|audience/i,'users'],
- [/repository|code|stack|prototype|API|payload|runtime|SVG|JSON/i,'code'],
+ [/^tools$|repository|code|stack|prototype|API|payload|runtime|SVG|JSON/i,'code'],
  [/diagram|system|network|graph|relationship|flow|dependencies|map|integration/i,'network'],
  [/scans|image|illustrat|screen|design|wireframe|asset/i,'panels-top-left'],
  [/experiment|hypothes|assumption|benchmark/i,'flask-conical'],
- [/test|checklist|criteria|requirements|steps|rubric|list|matrix|validation|tracker/i,'clipboard-check'],
+ [/^features$|test|checklist|criteria|requirements|steps|rubric|list|matrix|validation|tracker/i,'clipboard-check'],
  [/brief|document|PDF|PRD|contract|file|copy|specification|memo|plan|guide/i,'file-text'],
  [/scope|target|objective|goal|outcome|problem|case/i,'compass']
 ];
@@ -262,8 +265,8 @@ const actionIcons=[
  [/declare intervention/i,'flask-conical'],
  [/audiences and channels/i,'megaphone'],
  [/^(?:draft UI|sketch|design|render|draw)|navigable screens/i,'panels-top-left'],
- [/scaffolding|source code|sql quer/i,'code'],
- [/error paths|bugs?|reproduce/i,'bug'],
+ [/scaffolding|coding tools|source code|sql quer/i,'code'],
+ [/error paths|common errors|bugs?|reproduce/i,'bug'],
  [/^(?:define|clarify|constrain|specify|narrow|establish|choose|pick|select|state)/i,'compass'],
  [/^(?:identify|find|locate|inspect|cross-check|review|retrieve)/i,'search'],
  [/^(?:separate|distinguish|deduplicate|segment|restrict|prioritize|normalize)/i,'filter'],
@@ -289,51 +292,12 @@ export function actionIcon(step,fallback) {
 export const shortcutArt=spot(at(-4,0,app(path('M-40-10L-26 1 -40 12M-16 13H6','none',5)),-6,.88)+at(34,20,pointer,0,1.15),'guide-art');
 export const evidenceArt=spot(at(-9,2,notes,-9,.95)+at(14,1,disk(0,0,23,peach)+lens+at(0,2,tick,0,.95),7,1.15),'guide-art');
 
-// Original illustrations for the homepage and library.
+// Illustration for the skill library.
 function catalogArt(name,width,height,art){
   return `<svg class="catalog-art" aria-hidden="true" focusable="false" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" fill="none" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
     <defs><pattern id="${name}-screen" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="${orange}" stroke="none"/></pattern></defs>
     ${art}
   </svg>`;
-}
-
-export function homeArt(){
-  const stroke=(d,w,color=ink)=>`<path d="${d}" stroke-width="${w}" stroke="${color}"/>`;
-  const band='M-91 3V-6C-91-102 91-102 91-6V3';
-  const helmet=stroke(band,13)+stroke(band,5,orange)+stroke('M0-66V-88',5)+disk(0,-92,8,orange,4)
-    +rect(-86,-58,172,120,white,44,4)+rect(-69,-39,138,83,ink,32,3)
-    +[-1,1].map(side=>at(92*side,7,rect(-11,-26,22,52,orange,9,4)+path('M0-12V11','none',3))).join('')
-    +[-30,30].map(x=>rect(x-7,-18,14,27,white,7,0)+rect(x-11,15,22,5,orange,3,0)).join('')
-    +stroke('M-11 9Q0 23 11 9',4,white)+stroke('M-30-48H8M18-48H23',3);
-  const guitar=path('M-55-46C-24-46-27-25 3-31Q21-43 35-37Q45-32 35-26Q13-18 34-7V11Q9 21 35 34Q43 42 30 44Q17 45 6 38C-19 23-28 54-61 50C-109 45-108-45-55-46Z',orange,4)
-    +path('M-64-22Q-32-31 4-14L22-9V10L6 22Q-22 35-64 24Z',white,3)
-    +rect(1,-11,189,22,peach,1,3)+repeat(11,i=>stroke(`M${13+15*i}-10V10`,1.8))
-    +path('M188-11L235-24Q249-23 246-9L220 10H188Z',orange,3)
-    +repeat(4,i=>disk(197+i*12,-15-i*3.3,4,white,2))
-    +rect(-69,-13,9,29,ink,2)+rect(-35,-12,10,25,orange,2)
-    +repeat(3,i=>stroke(`M-63 ${i*5-5}H194`,1.4))
-    +disk(-46,36,4)+disk(-30,32,4)
-    +at(120,9,rect(-19,-6,39,25,white,11,3.4)+repeat(3,i=>rect(-19+i*12,-17,14,22,white,7,3)));
-  const boot=rect(-13,-17,26,31,ink,6)+path('M-34 17V11Q-32-6-11-5H9Q18-4 18 17Z',white,3.8)+path('M-33 10H17M-16-3V3M-7-3V3');
-  const amp=rect(-49,-43,98,88,orange,7,3.5)+rect(-39,-17,78,50,ink,4)
-    +rect(-23,-52,46,9,ink,3)+repeat(4,i=>disk(-30+17*i,-30,4))
-    +repeat(5,i=>stroke(`M-29 ${i*8-8}H29`,1.4,peach));
-  const music=stroke('M-9 8V-15L16-20V4M-8-8L15-13',4)+disk(-15,9,7,ink)+disk(10,5,7,ink);
-  const arm=d=>stroke(d,35)+stroke(d,27,white);
-  return catalogArt('stage',540,368,
-    disk(258,181,152,'#ffdec1',0)+disk(377,167,102,'url(#stage-screen)',0)+disk(136,205,89,'url(#stage-screen)',0)
-    +stroke('M43 338H455M467 338H488M196 350H328',3)
-    +at(82,292,amp)+stroke('M110 263Q130 248 146 273C154 305 108 332 148 336Q180 339 175 301',4)
-    +at(277,319,boot,0,1.03)+at(195,319,boot,0,1.03)
-    +rect(172,163,122,140,white,38,4)+rect(200,168,63,23,orange,6,4)
-    +arm('M281 231Q322 258 342 218')
-    +at(231,116,helmet,-7)+at(231,263,guitar,-24)
-    +arm('M175 206Q128 226 185 256')
-    +at(197,258,rect(-19,-16,39,32,white,13,3.8)+path('M18-4H7M18 5H9'),20)
-    +at(83,123,chat(code),-12,.86)+at(400,69,board,13,.87)
-    +at(119,50,music,-14,.75)+at(422,279,music,12,1.1)
-    +at(337,50,spark,0,1.25)+at(48,206,spark,0,1.35)+at(475,227,spark)+at(479,75,plus)+at(365,306,plus)
-    +at(476,133,rays,41,.94));
 }
 
 export function libraryArt(){

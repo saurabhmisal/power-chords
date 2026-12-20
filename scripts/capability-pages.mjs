@@ -16,6 +16,11 @@ export const plainLabel=value=>value
     .replaceAll('Workflow DAG','Steps and handoffs').replaceAll('Capability bindings','Tools for each step')
     .replaceAll('Authorized knowledge corpus','Documents you can search').replaceAll('Retrieval trace','Where each answer came from')
     .replaceAll('Coverage assessment','What is missing').replaceAll('Input and output schemas','What each step needs and produces')
+    .replaceAll('Constrain the smallest useful slice','Choose one task to prototype')
+    .replaceAll('Draft UI and data entities','Sketch the screens and the data each needs')
+    .replaceAll('Generate runnable scaffolding when coding tools are available','Build a working version if coding tools are available')
+    .replaceAll('Implement representative happy and error paths','Handle successful actions and common errors')
+    .replaceAll('Explain setup, test and missing integrations','Explain how to run and test the app and which services still need connecting')
     .replaceAll('Define failure taxonomy','List the ways an answer can go wrong').replaceAll('Compare revisions on holdouts','Compare versions on new examples');
 export {escape};
 
@@ -26,13 +31,18 @@ export function guideView(c){
     view.outputs=['Campaign outline','Drafts for each channel','Ideas for images and other assets'];
     view.outcome='Turn one offer into an email and a WhatsApp message';
   }
+  if(c.slug==='rapid-application-prototyping'){
+    view.outcome='Build a prototype you can run locally';
+    view.inputs=['Problem statement','Users','Tools','Features'];
+  }
   return view;
 }
 
 function pipeline(c,fallback='workflow'){
- return `<details class="wf-method" id="workflow"${c.id?'':' open'}><summary>${symbol('workflow')} Pipeline, step by step ${symbol('chevron-down')}</summary>
+ return `<section class="wf-method" id="workflow" aria-labelledby="workflow-heading">
+  <h3 id="workflow-heading">How the skill works</h3>
   <ol>${c.steps.map((step,i)=>`<li><span>${i+1}</span>${symbol(actionIcon(step,fallback))}<div>${escape(step)}</div></li>`).join('')}</ol>
- </details>`;
+ </section>`;
 }
 
 export const statusLabel=()=> 'Agent workflow';
@@ -50,8 +60,9 @@ export const footer=prefix=>`<footer class="story-footer">
  </div>
 </footer>`;
 const head=(title,description,prefix,canonical,styles)=>`<!doctype html><html data-brand="power-chords" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fcf4e9"><meta property="og:title" content="${escape(title)} · Power Chords"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="https://powerchords.lazo.tools/${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="https://powerchords.lazo.tools/assets/power-chords-loop-pc-icon.png"><script src="${prefix}analytics.js" defer></script><title>${escape(title)} · Power Chords</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="https://powerchords.lazo.tools/${canonical}"><link rel="icon" href="${prefix}assets/power-chords-favicon-32.png"><link rel="apple-touch-icon" href="${prefix}assets/power-chords-apple-touch-icon.png"><link rel="stylesheet" href="${prefix}${styles["landing.css"]}"><link rel="stylesheet" href="${prefix}${styles["capabilities.css"]}"><link rel="stylesheet" href="${prefix}${styles["workflow.css"]}"><link rel="stylesheet" href="${prefix}${styles["workflow-icons.css"]}"><link rel="stylesheet" href="${prefix}brand-type.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}stories.css"><link rel="stylesheet" href="${prefix}${styles["app-demo.css"]}"><script src="${prefix}stories.js" defer></script></head><body id="pc-site">`;
-export async function buildCapabilityPages(root,directory,capabilities,styles,{accountOrigin}={}){
- const {bySlug,companions}=await skillReviews(root,capabilities);
+export async function buildCapabilityPages(root,directory,catalog,styles,{accountOrigin}={}){
+ const {capabilities,workflows}=catalog;
+ const {bySlug}=await skillReviews(root,catalog);
  const experience=await experiences(root,capabilities);
  const demos=JSON.parse(await readFile(join(root,'assets/capability-demos/manifest.json'),'utf8'));
  const updates=JSON.parse(await readFile(join(root,'data/capability-updates.json'),'utf8'));
@@ -83,9 +94,10 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const prefix='../../';const path=join(directory,'capabilities',c.slug);await mkdir(path,{recursive:true});
   const demo=`${prefix}assets/capability-demos/${c.slug}`;
   const [source,...values]=samples[c.id];
-  const exampleTask=c.id==='45'?'Turn today’s bouquet offer into two short messages.':app.task;
   const sample=values.length===6?[0,2,4].map(i=>values[i]+' · '+values[i+1]):values;
-  const prompt=c.id==='45'?'Use the writing skill to draft a WhatsApp message and an email for my flower shop. Customers can reply by 2 pm to get a bouquet delivered today. Keep both drafts for my review.':`Use Power Chords ${c.name}.\n\n${app.task}\n\nFictional sample · ${source}\n${sample.join('\n')}\n\nReturn ${c.outputs.join(', ')}. Show supporting evidence, assumptions, validation and next actions. Ask for my approval before any external write or publication.`;
+  const prompt=c.id==='45'?'Use the writing skill to draft a WhatsApp message and an email for my flower shop. Customers can reply by 2 pm to get a bouquet delivered today. Keep both drafts for my review.'
+    :c.slug==='rapid-application-prototyping'?`Use App Prototyping Foundry to build a mobile checkout for SupperDash in one local HTML file.\n\nStart with a ₹320 Margherita pizza and a ₹60 iced tea. Charge ₹40 for delivery and require a street address. Let me switch to free pickup without losing the items.\n\nSimulate the order. Give me the source code, run instructions and known limitations. Ask before publishing or sending anything.`
+    :`Use Power Chords ${c.name}. ${app.task}\n\nFictional sample · ${source}\n${sample.join('\n')}\n\nReturn ${view.outputs.join(', ')}. Show evidence, assumptions, checks and next steps. Ask before making external changes or publishing.`;
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
   const meta=experience[c.slug];
   const {action,art}=workflowStory(c.id);
@@ -99,7 +111,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
   const step=(number,scene,title,id)=>`<div class="guide-heading">${setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
   const items=(labels,fallback)=>`<ul class="guide-items">${labels.map(text=>`<li>${symbol(subjectIcon(text,fallback))}${escape(text.charAt(0).toUpperCase()+text.slice(1))}</li>`).join('')}</ul>`;
   const template=templateFor(c.slug);
-  const pageHead=head(c.name,c.outcome+'.',prefix,`capabilities/${c.slug}/`,styles);
+  const pageHead=head(c.name,view.outcome+'.',prefix,`capabilities/${c.slug}/`,styles);
   const assets=template?`<link rel="stylesheet" href="${prefix}${templateAssets.css}"><script type="module" src="${prefix}${templateAssets.js}"></script>`:'';
   const html=pageHead.replace('</head>',assets+'</head>')+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
    <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${symbol(meta.icon)} ${escape(c.family)}</span></nav>
@@ -111,7 +123,7 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
        <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get skill</a>
        <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
-     <div class="skill-links">${template?`<a href="#template">${symbol('file-text')} Free template</a>`:''}<a href="#commands">${symbol('square-terminal')} Slash commands</a><a href="#checks">${symbol('shield-check')} Checks &amp; evals</a></div>
+     <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and evaluations">${symbol('shield-check')} Checks</a></div>
    </section>
    <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
@@ -122,23 +134,24 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
      ${step(2,'chat','Start a chat','example-heading')}
      <div>
        <div class="guide-example">
-         <div>
+         <div class="guide-inputs">
            <h3 id="inputs-heading">What to bring</h3>
-           ${items(view.inputs,'files')}
-           <details class="guide-hints">
-             <summary>${symbol('circle-help')} Where to find these ${symbol('chevron-down')}</summary>
-             ${view.inputs.map((label,i)=>`<p><strong>${escape(label)}</strong> · ${escape(meta.sources[i])}.</p>`).join('')}
-           </details>
+           <dl>${view.inputs.map((label,i)=>`<div><dt>${symbol(subjectIcon(label,'files'))}${escape(label.charAt(0).toUpperCase()+label.slice(1))}</dt><dd>${escape(meta.sources[i])}</dd></div>`).join('')}</dl>
            <p class="guide-privacy">${symbol('lock-keyhole')} Share only material your app is allowed to use.</p>
-           <blockquote>${escape(exampleTask)}</blockquote>
-           <p>Replace the sample with your own details.</p>
-           <button class="pc-button" type="button" data-copy-prompt>${symbol('copy')}<span>Copy starter prompt</span></button>
-           <p data-copy-status role="status" class="wf-copy-status"></p>
-           <details class="guide-prompt"><summary>${symbol('file-text')} View full prompt ${symbol('chevron-down')}</summary>
-             <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
-           </details>
          </div>
-         <div class="wf-example"><figure class="pc-demo"><picture><source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure>${pipeline(view,meta.icon)}</div>
+         <section class="guide-prompt" aria-labelledby="prompt-heading">
+           <div class="prompt-bar">
+             <h3 id="prompt-heading">Starter prompt</h3>
+             <button class="pc-button pc-primary" type="button" data-copy-prompt aria-label="Copy starter prompt">${symbol('copy')}<span>Copy</span></button>
+           </div>
+           <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
+           <p class="prompt-hint">Paste into a new chat and add your own details.</p>
+           <p data-copy-status role="status" class="wf-copy-status"></p>
+         </section>
+       </div>
+       <div class="guide-example guide-walkthrough">
+         ${pipeline(view,meta.icon)}
+         <div class="wf-example"><figure class="pc-demo"><picture><source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure></div>
        </div>
        ${commandList(c,review)}
      </div>
@@ -153,13 +166,14 @@ export async function buildCapabilityPages(root,directory,capabilities,styles,{a
      </div>
    </section>
    ${appDemo(c,app,meta.icon)}
-   ${template?renderTemplate(template,c.name)+'\n   ':''}<details class="wf-review-history"><summary>${symbol('calendar-clock')} Latest workflow review ${symbol('chevron-down')}</summary>${capabilityUpdates(c,updates)}</details>
+   ${template?renderTemplate(template,c.name)+'\n   ':''}<div class="skill-links guide-updates"><a href="#weekly-update">${symbol('calendar-clock')} Workflow updates ${symbol('arrow-right')}</a></div>
+   ${capabilityUpdates(c,updates)}
    <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(item.outcome)}.</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;
   await writeFile(join(path,'index.html'),html);
  }
  await buildReleasePages(root,directory,{head,header,footer,styles});
- for(const c of companions){
+ for(const c of workflows){
    const review=bySlug.get(c.slug);
    const path=join(directory,'workflows',c.slug);
    await mkdir(path,{recursive:true});

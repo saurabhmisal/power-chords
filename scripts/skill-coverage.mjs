@@ -98,7 +98,7 @@ const coverage = {
     'Test payloads, retries and error responses against an authorized test service. Diagram validation makes no API calls.'),
   '16': preview(
     'Codex generates a self-contained application for an HTML preview.',
-    'Exercise form errors, state changes and reloads in a browser. The file check does not run the application.'),
+    'The test inspects the HTML. Run the app in a browser to check how it behaves.'),
   '17': graph(
     'Codex reads supplied source excerpts and proposes a call graph. The runtime renders it as an SVG.',
     'Verify each symbol and call site in the source. The runtime does not resolve imports or execute the code.'),

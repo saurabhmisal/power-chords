@@ -14,7 +14,7 @@
  listings.forEach(link=>link.addEventListener('click',()=>track('listing_open',{app:link.dataset.listing,method:'plugin'})));
  const select=document.querySelector('#pc-capability');
  const q=s=>root.querySelector(s);
- const cli=q('[data-cli]'),scope=q('[data-scope]'),one=q('[data-get-one]'),all=q('[data-get-all]'),copy=q('[data-get-copy]'),command=q('[data-workflow-command]'),plugin=q('[data-plugin]'),file=q('[data-plugin-file]');
+ const cli=q('[data-cli]'),scope=q('[data-scope]'),one=q('[data-get-one]'),all=document.querySelector('[data-get-all]'),copy=q('[data-get-copy]'),command=q('[data-workflow-command]'),plugin=q('[data-plugin]'),file=q('[data-plugin-file]');
  let app='chatgpt';
  function url(format,slug){
     const u=new URL('/signup',root.dataset.accountOrigin);
@@ -30,10 +30,12 @@
    const slug=select?.value||root.dataset.getSkill;
    if(!/^[a-z0-9-]+$/.test(slug))return;
    const [format,label,first,last]=guides[app];
-   one.href=url(format,slug);all.href=url('all');
+   one.href=url(format,slug);
    one.querySelector('span:last-child').textContent=label;
    q('[data-guide]').textContent=first;q('[data-save]').textContent=last;
    listings.forEach(link=>link.hidden=link.dataset.listing!==app);
+   if(!all)return;
+   all.href=url('all');
    plugin.hidden=app==='gemini';
    plugin.open=false;
    if(!plugin.hidden){
@@ -49,15 +51,15 @@
  root.querySelectorAll('[data-app-name]').forEach(button=>button.addEventListener('click',()=>{
    app=button.dataset.appName;
    root.querySelectorAll('[data-app-name]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-   cli.value=app==='chatgpt'?'codex':app;
+   if(cli)cli.value=app==='chatgpt'?'codex':app;
    track('tool_selected',{app});update();
  }));
  for(const field of [select,cli,scope])field?.addEventListener('change',update);
  select?.addEventListener('skillchange',update);
  for(const [link,method,size] of [[one,'skill','one'],[all,'zip','all'],[file,'plugin','all']]){
-    link.addEventListener('click',()=>track('install_handoff',{app,method,scope:size}));
+    link?.addEventListener('click',()=>track('install_handoff',{app,method,scope:size}));
  }
- copy.addEventListener('click',async()=>{
+ copy?.addEventListener('click',async()=>{
    const text=command.textContent;
    try{
      await navigator.clipboard.writeText(text);
@@ -73,7 +75,7 @@
  });
  const selectedApp=new URLSearchParams(location.search).get('app');
  if(Object.hasOwn(guides,selectedApp)){
-   app=selectedApp;cli.value=app==='chatgpt'?'codex':app;
+   app=selectedApp;if(cli)cli.value=app==='chatgpt'?'codex':app;
    root.querySelectorAll('[data-app-name]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.appName===app)));
  }
  update();

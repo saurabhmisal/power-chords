@@ -26,16 +26,14 @@ export function support(){
   }
   return links.join(' ')||'<a href="https://lazo.tools/discord/">Account and setup help</a>';
 }
-export function getSkill(origin,slug='prd-and-specification-writing',{guided=false}={}){
+export function getSkill(origin,slug='prd-and-specification-writing',{guided=false,home=false}={}){
   const host=accountOrigin(origin);
   const single=workflowDownload(slug,host).replaceAll('&','&amp;');
-  const bundle=host+'/signup?product=power-chords&amp;format=all';
   return `<div class="pc-get" data-get-skill="${slug}" data-account-origin="${host}">
 ${guided?'':'  <h3>Choose your app</h3>\n'}  <div class="get-apps" data-workflow-agent role="group" aria-label="Choose your app">${providers.map((name,i)=>`<button type="button" data-app-name="${name.toLowerCase()}" aria-pressed="${!i}">${guided?symbol(['messages-square','sparkles','square-terminal','globe'][i]):''}${name}</button>`).join('')}</div>
   <div class="get-main">
     <div class="get-actions">
       ${directoryLinks()}<a class="pc-button pc-primary" data-get-one data-analytics-cta="download" href="${single}">${symbol('download')} <span>Download this skill</span></a>
-      <a class="get-bundle" data-get-all data-analytics-cta="download" href="${bundle}">All 52 skills (ZIP)</a>
       <small>Free with your Lazo account. Verify your email on your first visit.</small>
     </div>
     <div class="get-notes" aria-live="polite">
@@ -43,18 +41,24 @@ ${guided?'':'  <h3>Choose your app</h3>\n'}  <div class="get-apps" data-workflow
       <p data-save>If your workspace supports Skills, use Skills → Add → Upload from your computer.</p>
     </div>
   </div>
-${guided?`  <details class="get-options"><summary>${symbol('puzzle')} Plugins, terminal and setup help ${symbol('chevron-down')}</summary>\n`:''}  <details class="get-extra" data-plugin hidden><summary>Get the plugin</summary><p data-plugin-help></p>
-    <a data-plugin-file data-analytics-cta="download" href="${bundle}">Download plugin ZIP</a></details>
+  ${home?`<details class="get-options"><summary>${symbol('puzzle')} Plugins, terminal and setup help ${symbol('chevron-down')}</summary>
+    ${homeTools(slug)}
+    <p>If your app blocks uploads, open the Markdown file and paste the instructions in your chat. Add only files you have permission to share.</p>${support()}
+  </details>`:`<div class="guide-help"><a href="../../index.html?capability=${slug}#pc-setup">More installation options</a><span>If uploads are blocked, paste the skill instructions into your chat.</span></div>`}
+  </div>`;
+}
+
+function homeTools(slug){
+  return `  <details class="get-extra" data-plugin hidden><summary>Get the plugin</summary><p data-plugin-help></p>
+    <a data-plugin-file data-analytics-cta="download">Download plugin ZIP</a></details>
   <details class="get-extra"><summary>${symbol('square-terminal')} Terminal guide</summary>
-    <p>Download all 52 skills above. Unzip the file and open a terminal inside Power-Chords. Use Node.js 24.</p>
+    <p>Get the <a href="#portable-download">portable skills ZIP</a> at the top of this page. Unzip the file and open a terminal inside Power-Chords. Use Node.js 24.</p>
     <div class="terminal-fields"><label>App<select data-cli><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="gemini">Gemini CLI</option><option value="antigravity">Antigravity</option><option value="cursor">Cursor</option></select></label>
-    <label>Install<select data-scope><option value="one">This skill</option><option value="all">All 52 skills</option></select></label></div>
+    <label>Install<select data-scope><option value="one">This skill</option><option value="all">All bundled skills</option></select></label></div>
     <p>Replace ../my-project with your project folder.</p>
     <p data-gemini-trust hidden>Gemini CLI skips skills in untrusted folders. Open a project you trust and run gemini skills list --all.</p>
     <pre class="pc-terminal" data-workflow-command>node install.mjs install ${slug} --agent codex --project ../my-project</pre>
     <button type="button" class="pc-button" data-get-copy aria-live="polite">Copy command</button>
     <p>Open a new session and check the skill list. To check the files, change the second “install” to “verify”. Use “remove” to uninstall.</p>
-  </details>
-  <details class="get-extra"><summary>Setup help</summary><p>If your app blocks uploads, open the Markdown file and paste the instructions in your chat. Add only files you have permission to share.</p>${support()}</details>
-${guided?'  </details>\n':''}  </div>`;
+  </details>`;
 }

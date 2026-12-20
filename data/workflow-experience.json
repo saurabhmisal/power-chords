@@ -139,10 +139,10 @@
     "rapid-application-prototyping": {
       "icon": "blocks",
       "sources": [
-        "The problem or idea you want to explore",
-        "A description of the people using it",
-        "Your preferred tools or existing project",
-        "The smallest set of features to build"
+        "Let customers switch to pickup without losing their order",
+        "Customers ordering from a phone",
+        "One HTML file that opens in a browser",
+        "Order total, address check and pickup option"
       ]
     },
     "codebase-navigation-and-explanation": {

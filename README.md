@@ -382,7 +382,9 @@ node scripts/capabilities-cli.mjs show 10
 node scripts/capabilities-cli.mjs show prd-and-specification-writing
 ```
 
-Identifiers are stable lookup keys, not a marketing count.
+The [skill library](https://powerchords.lazo.tools/library.html), [guide index](docs/CAPABILITY_GUIDES.md) and CLI share a catalog. Use a skill’s name or slug for individual setup. The portable bundle covers the numbered instruction packs.
+
+To register a local workflow, add its folder under `workflows/` with `SKILL.md`, `README.md`, `install.mjs` and `catalog.json`. Use [ReverseReel’s entry](workflows/reel-to-knowledge/catalog.json) as a model. The folder name is the stable slug. Run `node scripts/generate-capability-docs.mjs --index-only` and `npm run build:site` to refresh the guide index, cards, filters and counts.
 
 ### Install one capability
 

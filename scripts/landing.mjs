@@ -1,8 +1,9 @@
 import {searchMetadata} from './search-metadata.mjs';
+import {skillCatalog} from './skill-catalog.mjs';
 import {getSkill} from './get-skill.mjs';
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {illustration,subjectIcon,homeArt,libraryArt} from './skill-art.mjs';
+import {illustration,libraryArt} from './skill-art.mjs';
 import {setupArt,setupScenes,gifControl} from './setup-art.mjs';
 import {buildCapabilityPages,footer,guideView} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
@@ -15,7 +16,13 @@ const featured=['customer-problem-discovery','prd-and-specification-writing','ra
 
 export async function buildLanding(destination,{hosted=false,accountOrigin,canonicalLinks=hosted}={}){
   accountOrigin=checkedAccountOrigin(accountOrigin);
-  const {capabilities}=JSON.parse(await readFile(join(root,'data/capability-guides.json'),'utf8'));
+  const catalog=await skillCatalog(root);
+  const {capabilities,skills}=catalog;
+  const highlights=featured.map(slug=>skills.find(item=>item.slug===slug));
+  // Preserve the featured order and surface new entries in the first batch.
+  const ordered=[...highlights,...skills.filter(item=>!highlights.includes(item))
+    .sort((a,b)=>(b.listedOn||'').localeCompare(a.listedOn||''))];
+  const guidePath=item=>(item.id?'capabilities/':'workflows/')+item.slug+'/index.html';
   const directory=resolve(destination);
   await mkdir(join(directory,'assets'),{recursive:true});
   await mkdir(join(directory,'downloads'),{recursive:true});
@@ -34,38 +41,40 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     await copyFile(join(root,file),join(directory,file));
   }
   const workflows=await experiences(root,capabilities);
-  function card(item,showMaterials=false){
+  function card(item){
     const view=guideView(item);
     const name=escape(item.name);
-    const materials=labels=>labels.map(label=>`<dd>${escape(label)}</dd>`).join('');
-    const preview=showMaterials?`<details class="catalog-preview">
-      <summary>${symbol('files')} Inputs &amp; outputs ${symbol('chevron-down')}</summary>
-      <dl>
-        <div><dt>${symbol(subjectIcon(item.inputs[0]))} Bring</dt>${materials(view.inputs)}</div>
-        <div><dt>${symbol(subjectIcon(item.outputs[0],'file-check'))} Get</dt>${materials(view.outputs)}</div>
-      </dl>
-    </details>`:`<a href="capabilities/${item.slug}/index.html#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`;
-    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape(item.function_name+' '+item.inputs.join(' ')+' '+item.outputs.join(' ')+' '+view.inputs.join(' ')+' '+view.outputs.join(' '))}">
+    const path=guidePath(item);
+    const setup=item.id?'#pc-setup':path+'#use-it';
+    const keywords=[item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
+    const preview=item.id
+      ?`<a href="${path}#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`
+      :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
+    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
       ${illustration(item)}
       <div class="catalog-info">
-        <p class="catalog-family">${symbol(workflows[item.slug].icon)}${escape(item.family)}</p>
-        <h3><a href="capabilities/${item.slug}/index.html">${name} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(view.outcome)}.</p>
+        <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
+        <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
+        <p>${escape(view.outcome.replace(/[.]?$/,'.'))}</p>
       </div>
-      <div class="catalog-tools">${preview}<a href="#pc-setup" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
+      <div class="catalog-tools">${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;
   }
+  const hero=await readFile(join(root,'assets/power-chords-builder.webp'));
+  const heroFile=`power-chords-builder-${createHash('sha256').update(hero).digest('hex').slice(0,12)}.webp`;
+  await writeFile(join(directory,'assets',heroFile),hero);
   const replacements={
-    STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true}),
-    HOME_ART:homeArt(),LIBRARY_ART:libraryArt(),COUNT:capabilities.length,
+    STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true,home:true}),
+    DOWNLOAD:symbol('download'),PORTABLE_COUNT:capabilities.length,
+    HOME_ART:`assets/${heroFile}`,LIBRARY_ART:libraryArt(),COUNT:skills.length,
     SEARCH:symbol('search'),PLAY:symbol('play'),PLUG:symbol('plug'),NEXT:symbol('arrow-right'),
-    FILTER:symbol('filter'),DOWN:symbol('chevron-down'),WRITE:symbol('notebook-pen'),VIDEO:symbol('clapperboard'),
-    FEATURED_CARDS:featured.map(slug=>card(capabilities.find(item=>item.slug===slug))).join('\n'),
-    CAPABILITY_CARDS:[...featured.map(slug=>capabilities.find(item=>item.slug===slug)),...capabilities.filter(item=>!featured.includes(item.slug))].map(item=>card(item,true)).join('\n'),
-    FAMILY_OPTIONS:[...new Set(capabilities.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
+    FILTER:symbol('filter'),DOWN:symbol('chevron-down'),
+    FEATURED_CARDS:highlights.map(card).join('\n'),
+    CAPABILITY_CARDS:ordered.map(card).join('\n'),
+    FAMILY_OPTIONS:[...new Set(skills.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
     HOW_PICK:setupArt('pick'),HOW_CHAT:setupArt('chat'),HOW_REVIEW:setupArt('review'),GIF_CONTROL:gifControl,
     ACCOUNT_ORIGIN:accountOrigin,
-    INSTALL_OPTIONS:capabilities.map(item=>`<option value="${escape(item.slug)}"${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
+    INSTALL_OPTIONS:skills.map(item=>`<option value="${escape(item.slug)}"${item.id?'':` data-setup="${guidePath(item)}#use-it"`}${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
     WORKROOM_URL:hosted?'workroom.html':'downloads/power-chords-agent-guide.md',
     WORKROOM_LABEL:hosted?'Open the Workroom':'Read about the Workroom'
   };
@@ -78,7 +87,8 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     if (/^cover-motion-[a-f0-9]{12}\.js$/.test(name)) await rm(join(directory, name));
   }
   for (const asset of await readdir(join(directory,'assets'))) {
-    if (asset === 'power-chords-cover-clean.jpg' || /^power-chords-rockstar-(hero|poster)/.test(asset)) {
+    const oldHero=/^power-chords-builder-[a-f0-9]{12}\.webp$/.test(asset) && asset!==heroFile;
+    if (oldHero || asset === 'power-chords-cover-clean.jpg' || /^power-chords-rockstar-(hero|poster)/.test(asset)) {
       await rm(join(directory,'assets',asset),{force:true});
     }
   }
@@ -120,7 +130,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
-  await buildCapabilityPages(root,directory,capabilities,styles,{accountOrigin});
+  await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
   for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js']) {

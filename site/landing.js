@@ -8,8 +8,6 @@
      card.querySelector('h3').textContent,card.dataset.family,card.dataset.keywords,
      card.querySelector('h3 + p').textContent
    ].join(' ')));
-   const extras = root.querySelector('#skill-extras');
-   const additional = [...root.querySelectorAll('[data-extra]')];
    const results = root.querySelector('#pc-library-results');
    const empty = root.querySelector('#pc-library-empty');
    const batch = 12;
@@ -24,19 +22,11 @@
        && terms.every(word => data[i].includes(word)));
      const visible = new Set(matches.slice(0,limit));
      for (const card of cards) card.hidden = !visible.has(card);
-     let extraCount = 0;
-     for (const item of additional) {
-       const keywords = normalize(item.textContent+' '+item.dataset.extra);
-       item.hidden = !['all','Additional workflows'].includes(family.value) || !terms.every(word=>keywords.includes(word));
-       if(!item.hidden)extraCount++;
-     }
-     extras.hidden = !extraCount;
      const count = matches.length;
      const limited = count > limit;
      const skills = (limited ? limit+' of ' : '')+count+(count===1?' skill':' skills');
-     const separate = extraCount+(extraCount===1?' additional workflow':' additional workflows');
-     results.textContent = [count && skills,extraCount && separate].filter(Boolean).join(' · ') || 'No results';
-     empty.hidden = count + extraCount > 0;
+     results.textContent = count ? skills : 'No results';
+     empty.hidden = count > 0;
      pager.hidden = !count || count <= batch;
      more.hidden = !limited;
      expand.hidden = count <= batch;
@@ -83,7 +73,20 @@
    restoreFilters();
  }
  if(!setup)return;
- function update(){capability.dispatchEvent(new Event('skillchange'));}
+ const portable=root.querySelector('[data-portable-setup]');
+ const workflow=root.querySelector('[data-workflow-setup]');
+ function update(){
+   const option=capability.selectedOptions[0];
+   const path=option.dataset.setup;
+   portable.hidden=Boolean(path);
+   workflow.hidden=!path;
+   if(path){
+     workflow.href=path;
+     workflow.textContent='Set up '+option.textContent;
+   }else capability.dispatchEvent(new Event('skillchange'));
+ }
+ capability.addEventListener('change',update);
+ window.addEventListener('pageshow',update);
  root.addEventListener('click',event=>{const link=event.target.closest('[data-open-setup],[data-install]');if(!link)return;setup.open=true;if(link.dataset.install){capability.value=link.dataset.install;update();}});
 
  const selected=new URLSearchParams(location.search).get('capability');if(selected&&[...capability.options].some(option=>option.value===selected)){capability.value=selected;setup.open=true;}

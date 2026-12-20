@@ -1,6 +1,6 @@
 #pc-site .wf-template {
   display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);
-  gap:24px 5%; padding:42px 0; border-top:1px solid var(--brand-line); scroll-margin-top:24px;
+  gap:24px 5%; padding:0 0 28px;
 }
 #pc-site .wf-template p { margin:0; }
 #pc-site .wf-template label { display:flex; justify-content:space-between; gap:12px; margin:22px 0 8px; font-weight:600; }
@@ -29,6 +29,6 @@
 #pc-site .wf-template .template-next { grid-column:1/-1; }
 #pc-site .wf-template a { text-decoration:underline; color:var(--brand-accent); }
 @media(max-width:760px) {
-  #pc-site .wf-template { grid-template-columns:minmax(0,1fr); padding:28px 0; }
+  #pc-site .wf-template { grid-template-columns:minmax(0,1fr); }
   #pc-site .wf-template button { flex:1 1 auto; }
 }

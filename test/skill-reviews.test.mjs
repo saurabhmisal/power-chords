@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
-import guides from '../data/capability-guides.json' with {type:'json'};
+import {skillCatalog} from '../scripts/skill-catalog.mjs';
 import {skillReviews,validateReview} from '../scripts/skill-reviews.mjs';
 import {commandList,escape,reviewSection} from '../scripts/skill-sections.mjs';
 import {plainLabel} from '../scripts/capability-pages.mjs';
@@ -12,13 +12,14 @@ import {coverageFor} from '../scripts/skill-coverage.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const read=path=>readFile(join(root,path),'utf8');
-const {capabilities}=guides;
-const {bySlug,companions}=await skillReviews(root,capabilities);
+const catalog=await skillCatalog(root);
+const {capabilities,skills}=catalog;
+const {bySlug}=await skillReviews(root,catalog);
 
 test('every installed skill has an individual page, exact commands and two distinct review cases',async()=>{
   const library=await read('site/library.html');
   const inputs=new Set(), expected=new Set();
-  for (const c of [...capabilities,...companions]) {
+  for (const c of skills) {
     const path=`${c.id?'capabilities':'workflows'}/${c.slug}`;
     const page=await read('site/'+path+'/index.html');
     const review=bySlug.get(c.slug);
@@ -28,8 +29,10 @@ test('every installed skill has an individual page, exact commands and two disti
       assert.equal(page.split(` id="${section}"`).length,2,c.slug+' '+section);
     }
     for(const anchor of ['commands','checks'])assert(page.includes(`href="#${anchor}"`));
+    assert.doesNotMatch(page,/<(?:details|summary)\b/i,c.slug);
     assert(page.includes(commandList(c,review)),c.slug+' commands stale');
     assert(page.includes(reviewSection(c,review)),c.slug+' checks stale');
+    assert.doesNotMatch(page,/Test coverage and source files|class="skill-files"/i);
     for(const step of c.steps)assert(page.includes(escape(plainLabel(step))),c.slug+' step');
     const commands=page.match(/<section [^>]+id="commands"[\s\S]*?<\/section>/)[0];
     for(const host of ['Claude Code','Cursor','Antigravity','Codex CLI / IDE','Gemini CLI'])assert(commands.includes(host));
@@ -46,8 +49,8 @@ test('every installed skill has an individual page, exact commands and two disti
       assert(page.includes(escape(item.input)) && page.includes(escape(item.expected)));
     }
   }
-  assert.equal(bySlug.size,54);
-  assert.equal(inputs.size,108);
+  assert.equal(bySlug.size,skills.length);
+  assert.equal(inputs.size,skills.length*2);
 });
 
 test('every live panel identifies the same full run and excludes any older follow-up',async()=>{
@@ -77,15 +80,20 @@ test('each catalog page uses the same live criterion as its verifier and display
   assert.deepEqual([...liveChecks.keys()].sort(),capabilities.map(c=>c.id));
   assert.equal(new Set([...liveChecks.values()].map(check=>check.description)).size,52);
   assert.equal(capabilities.filter(c=>coverageFor(c.id).rejectionOnly).length,7);
-  for(const c of [...capabilities,...companions]){
+  for(const c of skills){
     const review=bySlug.get(c.slug);
     const html=reviewSection(c,review);
+    assert.doesNotMatch(html,/<(details|summary)\b/);
+    assert.equal((html.match(/href="#evals"/g)||[]).length,1);
     assert.equal(html.includes('id="live-eval"'),Boolean(c.id));
     if(!c.id)continue;
     const {live,coverage}=review;
     assert.equal(live.id,c.id);
     assert.equal(coverage.liveCheck,liveChecks.get(c.id).description);
-    assert(html.includes(escape(coverage.liveCheck)));
+    const visible=html.split('<section id="evals"')[0];
+    assert(visible.includes(escape(coverage.liveCheck)));
+    assert(visible.includes(escape(coverage.limit)));
+    assert(!visible.includes('files verified'));
     assert(html.includes(' · '+live.completed.slice(11,16)+' UTC'));
     assert(html.includes('datetime="'+live.completed+'"'));
     assert(html.includes('data-outcome="'+stages[live.stage][0].toLowerCase()+'"'));

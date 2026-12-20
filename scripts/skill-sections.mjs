@@ -1,5 +1,5 @@
 import {stages,outcomeDetail} from './live-results.mjs';
-import {shortcutArt,evidenceArt} from './skill-art.mjs';
+import {shortcutArt,evidenceArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
 
 export const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -35,12 +35,12 @@ export function commandList(c,{name}) {
       ${c.id?row(geminiWeb,'Name the saved skill in your prompt.',namedPrompt,'Gemini web prompt'):''}
       ${row(link('https://geminicli.com/docs/cli/skills/','Gemini CLI'),'Check <code>/skills list</code> for the skill, then name it in your prompt.',namedPrompt,'Gemini CLI prompt')}
     </ul>
-    <details class="skill-more"><summary>Set up a Gemini CLI slash command ${symbol('chevron-down')}</summary>
+    <div class="skill-more"><h3>Set up a Gemini CLI slash command</h3>
       <p>This optional shortcut needs a separate ${link('https://geminicli.com/docs/cli/custom-commands/','custom command')}. In a trusted project with this skill installed, save the following line in <code>.gemini/commands/${name}.toml</code>.</p>
       ${copy('prompt = "Activate the '+name+' skill and use it for this task. {{args}}"','Gemini CLI command definition')}
       <p>Run <code>/commands reload</code>. Then use this shortcut followed by your task.</p>
       ${copy(project,'custom Gemini CLI command')}
-    </details>
+    </div>
   </section>`.replace(/^[ \t]+$/gm,'');
 }
 
@@ -50,23 +50,31 @@ export function liveResult(live,criterion,fullRun) {
   const date=liveDate.format(new Date(live.completed))+' · '+live.completed.slice(11,16);
   const score=fullRun?`<div class="skill-live-run" data-run-start="${fullRun.started}" data-run-end="${fullRun.finished}">
       <strong>${fullRun.passed}/${fullRun.total} passed in the full run</strong>
-      <span>Started ${liveDate.format(new Date(fullRun.started))} at ${fullRun.started.slice(11,16)} UTC</span>
     </div>`:'';
   const prior=live.original;
-  const history=prior?`<details class="skill-more"><summary>Earlier full run · ${stages[prior.stage][0]} · ${prior.completed.slice(11,16)} UTC ${symbol('chevron-down')}</summary><p>${escape(outcomeDetail(prior))}</p></details>`:'';
-  const evidence=live.files?`<span>${live.files} files verified</span><span>${live.modelCalls} Codex ${live.modelCalls===1?'call':'calls'}${live.toolCalls?` · ${live.toolCalls} tool ${live.toolCalls===1?'step':'steps'}`:''}</span>`:'';
+  const note=outcomeDetail(live);
+  const explain=note!==stages.complete[1]?`<p class="skill-live-detail">${escape(note)}</p>`:'';
   return `<section id="live-eval" class="skill-live" data-outcome="${status.toLowerCase()}" aria-labelledby="live-title">
-    <div class="skill-live-header">${evidenceArt}<h3 id="live-title">${prior?'Live follow-up':'Live evaluation'}</h3><strong>${status}</strong><time datetime="${live.completed}">${date} UTC</time></div>
+    <div class="skill-live-header">${evidenceArt}<h3 id="live-title">${prior?'Live follow-up':'Live evaluation'}</h3><strong>${status}</strong></div>
     ${score}
-    <details class="guide-evidence"><summary>${symbol('scan-search')} What the test verified ${symbol('chevron-down')}</summary>
-    <p>The test ${escape(criterion)}.</p>
-    <p class="skill-live-detail">${escape(outcomeDetail(live))}</p>
-    ${history}<div class="skill-live-meta"><span>1 synthetic case</span>${evidence}</div></details>
+    <time datetime="${live.completed}">${date} UTC</time>
+    <p class="guide-evidence">The test ${escape(criterion)}.</p>
+    ${explain}
+    ${prior?`<p>Earlier full run · ${stages[prior.stage][0]} · ${prior.completed.slice(11,16)} UTC. ${escape(outcomeDetail(prior))}</p>`:''}
+    ${reportLink}
   </section>`;
 }
 
+const reportLink=`<a class="skill-report-link" href="#evals">Test details and examples ${symbol('arrow-right')}</a>`;
+
+export function runEvidence(live,fullRun) {
+  const start=fullRun?`<p>Full run started ${liveDate.format(new Date(fullRun.started))} at ${fullRun.started.slice(11,16)} UTC.</p>`:'';
+  const counts=live.files?` · ${live.files} files verified · ${live.modelCalls} Codex ${live.modelCalls===1?'call':'calls'}${live.toolCalls?` · ${live.toolCalls} tool ${live.toolCalls===1?'step':'steps'}`:''}`:'';
+  return `${start}<p>1 synthetic case${counts}</p>`;
+}
+
 export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
-  const {route,automated,limit,files}=coverage;
+  const {route,automated,limit}=coverage;
   const rule=c.validation.replace('; ','. ').replace(/\. ([a-z])/,(_,x)=>'. '+x.toUpperCase());
   const manual=`<div class="skill-manual">
     <h3>What to check yourself</h3>
@@ -79,22 +87,23 @@ export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
     ${c.id?`<p class="skill-offline">${escape(coverage.offline)}</p>`:''}
   </div>`;
   return `${c.id?`<div class="skill-section skill-review">
-    <div class="skill-columns">${manual}${liveResult(live,coverage.liveCheck,fullRun)}</div>
-    <details class="skill-more"><summary>${symbol('shield-check')} How the automated checks work ${symbol('chevron-down')}</summary>
-      <p>Other apps use their own tools when running this skill.</p>${runtime}
-    </details>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
+    <div class="skill-columns">${manual}${liveResult(live,coverage.liveCheck,fullRun)}</div>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
     <p class="pc-eyebrow">${symbol('clipboard-check')} Quality checks</p>
     <h2 id="checks-title">How this skill works</h2>
-    <div class="skill-columns">${runtime}${manual}</div>`}
-    <details class="skill-more">
-      <summary>${symbol('files')} Test coverage and source files ${symbol('chevron-down')}</summary>
-      ${c.id?`<p>Project tests check the skill name, inputs, step order, outputs and approval settings. They test routing by ID and slug and reject a blank task. The runtime checks that each deliverable has at least 20 characters after trimming and that the structured output parses as JSON.</p>
-      <p>The live evaluation uses a separate synthetic example in the Power Chords runtime. It checks the completed Codex receipt, output headings, file sizes and hashes before applying the skill-specific check. Counts cover the main job. A single result only describes this example.</p>`:''}
-      <ul class="skill-files">${[...new Set([...files,...(c.id?['test/runtime-breadth.test.mjs','test/skill-pipelines.test.mjs','test/skill-reviews.test.mjs','scripts/verify-runtime.mjs','data/skill-evals.json']:[])])].map(file=>`<li><code>${escape(file)}</code></li>`).join('')}</ul>
-    </details>
-    <details id="evals" class="skill-more skill-evals"${c.id?'':' open'}>
-      <summary>${symbol('flask-conical')} Manual evaluation cases ${symbol('chevron-down')}</summary>
-      <p>Supply the requested files and run each example separately. Compare your output with the expected result.</p>
+    <div class="skill-columns">${runtime}${manual}</div>
+    ${reportLink}`}
+    <section id="evals" data-reference class="skill-evals" aria-labelledby="evals-title">
+      <header class="report-heading">
+        <h3 id="evals-title">Test details and examples</h3>
+        <button type="button" data-close-report hidden>Close</button>
+      </header>
+      ${c.id?`${runtime}
+      <p>Other apps use their own tools to run this skill.</p>
+      <h3>Live evaluation</h3>
+      ${runEvidence(live,fullRun)}
+      <p>The evaluator checks the Codex completion receipt, output headings, file sizes and hashes. It then applies the skill-specific test to this example. Counts cover the main job.</p>`:''}
+      <h3>Try these examples</h3>
+      <p>Run each task separately with the requested files. Compare your output with the expected result.</p>
       <div class="skill-columns">
         ${cases.map(({input,expected},i)=>`<article data-eval="${i?'boundary':'standard'}">
           <h4>${i?'02 / Edge case':'01 / Typical task'}</h4>
@@ -103,14 +112,15 @@ export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
           <p class="skill-expected"><strong>Expected result</strong>${escape(expected)}</p>
         </article>`).join('')}
       </div>
-    </details>
+    </section>
   ${c.id?'</div>':'</section>'}`.replace(/^[ \t]+$/gm,'');
 }
 
 export function companionIntro(c) {
   const command=agent=>`node workflows/${c.slug}/install.mjs --agent ${agent} --project ../my-project`;
   return `<header class="skill-companion">
-    <p class="pc-eyebrow">Additional workflow</p>
+    <p class="pc-eyebrow">${symbol(c.icon)} ${escape(c.family)}</p>
+    ${illustration(c)}
     <h1 id="workflow-title">${escape(c.name)}</h1>
     <p class="wf-outcome">${escape(c.outcome)}</p>
     ${pageLinks(false)}
@@ -121,7 +131,7 @@ export function companionIntro(c) {
   </header>
   <section class="skill-section" id="use-it">
     <h2>Install this workflow</h2>
-    <p>This workflow is separate from the 52-skill ZIP. Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
+    <p>Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
     <p>${escape(c.setup)}</p>
     <ul class="skill-rows">${[['codex','Codex / Antigravity'],['claude','Claude Code'],['cursor','Cursor'],['gemini','Gemini CLI']].map(([key,label])=>`<li><h3>${label}</h3>${copy(command(key),label+' install command')}</li>`).join('')}</ul>
     <p>Codex and Antigravity share <code>.agents/skills</code>. Install once for both.</p>

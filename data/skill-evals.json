@@ -262,12 +262,12 @@
     ],
     "cases": [
       {
-        "input": "Build a local HTML task list. Start empty, add “Water herbs” and mark it complete. Keep data in memory only.",
-        "expected": "One completed task appears. Reloading clears it, and the setup notes explain that behavior."
+        "input": "Build a one-page HTML checkout for SupperDash. Add a ₹320 Margherita pizza and a ₹60 iced tea. Delivery costs ₹40 and needs an address. Pickup is free.",
+        "expected": "Switch from Delivery to Pickup. The total drops from ₹420 to ₹380. The address field disappears and both items stay in the basket."
       },
       {
-        "input": "A task must have a title. Submit three spaces to an empty list.",
-        "expected": "The prototype shows a validation message, creates zero tasks and leaves the input available for correction."
+        "input": "Build a SupperDash checkout in HTML with a ₹380 basket and a Confirm button. Delivery costs ₹40 and requires a street address. Pickup is free. Simulate the order without sending it.",
+        "expected": "For Delivery, enter only spaces and click Confirm. The form asks for a street address. Switching to Pickup clears the error and lets you confirm at ₹380."
       }
     ]
   },

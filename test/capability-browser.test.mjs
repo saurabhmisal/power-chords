@@ -77,25 +77,46 @@ test('changing app and scope updates instructions, account handoff and copied co
  assert.equal(events.filter(([e])=>e==='copy_success').length,8);
 });
 
-test('the steps link opens the workflow on navigation and repeated clicks',()=>{
- const method={open:false},location={hash:'#workflow',search:''},listeners={};
+test('individual app downloads work without any bundle or terminal controls',async()=>{
+ const source=await readFile(new URL('../landing/get-skill.js',import.meta.url),'utf8');
+ const download={querySelector:()=>({}),addEventListener(){}};
+ const app={dataset:{appName:'gemini'},setAttribute(){},addEventListener(type,fn){this[type]=fn;}};
+ const fields={'[data-get-one]':download,'[data-guide]':{},'[data-save]':{}};
+ const root={dataset:{accountOrigin:'https://accounts.lazo.tools',getSkill:'rapid-application-prototyping'},
+   querySelector:s=>fields[s]||null,querySelectorAll:s=>s==='[data-app-name]'?[app]:[]};
+ const document={querySelector:s=>s==='[data-get-skill]'?root:null,querySelectorAll:()=>[]};
+ runInContext(source,createContext({URL,URLSearchParams,location:{search:'?app=claude'},document,window:{}}));
+ assert.equal(new URL(download.href).searchParams.get('format'),'claude');
+ app.click();
+ const params=new URL(download.href).searchParams;
+ assert.equal(params.get('workflow'),root.dataset.getSkill);
+ assert.equal(params.get('format'),'zip');
+});
+
+test('optional guide resources support direct links, repeat visits and normal navigation',()=>{
+ const location={hash:'#template',search:''},listeners={};
  const on=(name,fn)=>listeners[name]=fn;
- const nodes={'#workflow':method,'.wf-journey a[href="#workflow"]':{addEventListener:on}};
- const context=createContext({URLSearchParams,location,window:{matchMedia:()=>({matches:false}),addEventListener:on},document:{querySelector:s=>nodes[s]||null}});
+ const dialog={open:false,setAttribute(){},append(){},addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}};
+ const link={addEventListener:on,setAttribute(){},focus(){},closest:()=>null,scrollIntoView(){}};
+ const close={hidden:true,focus(){},addEventListener:(_,fn)=>{close.click=fn;}};
+ const resource={id:'template',replaceWith(){},getAttribute:()=> 'template-title',querySelector:()=>close};
+ const context=createContext({URLSearchParams,location,
+   window:{matchMedia:()=>({matches:false}),addEventListener:on,HTMLDialogElement:{prototype:dialog}},
+   document:{createElement:()=>dialog,querySelectorAll:s=>s==='[data-reference]'?[resource]:[],
+     querySelector:s=>s==='a[href="#template"]'?link:null}});
  runInContext(script,context);
- assert(method.open);
- method.open=false;
+ assert(dialog.open && !close.hidden);
+ close.click();
  listeners.click({ctrlKey:true});
- assert(!method.open);
- listeners.click({});
- assert(method.open);
- method.open=false;
- location.hash='#inputs-heading';
- listeners.hashchange();
- assert(!method.open);
+ assert(!dialog.open);
+ listeners.click({preventDefault(){}});
+ assert(dialog.open);
  location.hash='#workflow';
  listeners.hashchange();
- assert(method.open);
+ assert(!dialog.open);
+ location.hash='#template';
+ listeners.hashchange();
+ assert(dialog.open);
 });
 
 test('unverified listings stay hidden and a listing must use its own vendor domain',async()=>{

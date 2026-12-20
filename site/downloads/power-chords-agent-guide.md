@@ -13,7 +13,7 @@ If file upload is unavailable, paste the Markdown instructions in your chat. Giv
 
 ## Use the terminal
 
-Download all 52 skills and unzip the collection. Inside Power-Chords, run the command for your project using Node.js 24. Replace ../my-project with the path to your project.
+Download and unzip the portable skill bundle. Inside Power-Chords, run the command for your project using Node.js 24. Replace ../my-project with the path to your project.
 
 ```sh
 node install.mjs install campaigns-and-content-production --agent codex --project ../my-project

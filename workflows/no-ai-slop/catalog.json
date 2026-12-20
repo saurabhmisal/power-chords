@@ -1,0 +1,49 @@
+{
+  "name": "No AI Slop",
+  "listedOn": "2026-12-20",
+  "family": "Document Intelligence",
+  "icon": "notebook-pen",
+  "keywords": "writing prose editing editorial audit rewrite",
+  "aliases": [
+    "noaislop"
+  ],
+  "outcome": "Edit or audit a passage while preserving its facts, voice and scope.",
+  "inputs": [
+    "A draft",
+    "An editing or audit request",
+    "Constraints on wording and scope"
+  ],
+  "steps": [
+    "Read the bundled editorial policy.",
+    "Identify the requested operation and passage.",
+    "Edit only supported issues or report findings for an audit.",
+    "Compare the result with the source and the editorial checklist."
+  ],
+  "outputs": [
+    "An edit or a list of findings, as requested"
+  ],
+  "validation": "Keep quotations, numbers and uncertainty intact",
+  "checks": [
+    "Compare names, numbers and qualifications with the original sentence.",
+    "For an audit, quote the issue and leave the draft intact."
+  ],
+  "cases": [
+    {
+      "caseId": "preserve-uncertainty"
+    },
+    {
+      "caseId": "audit-only"
+    }
+  ],
+  "coverage": {
+    "route": "The agent reads the policy and review checklist. The Power Chords runtime also adds the policy to its Codex prompts.",
+    "automated": "Tests check the policy fingerprint, installation and prompt assembly. The runtime rejects a missing or changed policy.",
+    "limit": "A reviewer still needs to judge whether the edit preserves the writer’s voice. The bundled cases describe expected behavior.",
+    "files": [
+      "test/no-ai-slop.test.mjs",
+      "src/runtime/editorial-policy.mjs",
+      "workflows/no-ai-slop/cases.json"
+    ]
+  },
+  "setup": "Keep the policy, checklist and case files together. Your agent needs access to the installed folder."
+}

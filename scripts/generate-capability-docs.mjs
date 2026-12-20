@@ -1,17 +1,17 @@
 #!/usr/bin/env node
+import {skillCatalog} from './skill-catalog.mjs';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 const root=resolve(import.meta.dirname, '..');
-const {capabilities} = JSON.parse(await readFile(join(root,'data/capability-guides.json'),'utf8'));
+const {capabilities,skills}=await skillCatalog(root);
 const q = text => String(text).replaceAll('|','\\|');
 const bullet = arr => arr.map((value,i)=>`${i+1}. ${value}`).join('\n');
 const list = arr => arr.map(value=>`- ${value}`).join('\n');
-const output = [];
 const evidenceRules = {
   '10':'Name the success metric and separate its measured baseline from the proposed target. If the baseline is unknown, say so and explain how to measure it. List excluded behavior as a non-goal.',
   '12':'State the planning horizon and headcount by role in the written roadmap. Explain how available capacity and named dependencies affect sequencing. Flag missing estimates and unapproved commitments.'
 };
-for (const c of capabilities) {
+if(!process.argv.includes('--index-only'))for (const c of capabilities) {
   const path=join(root,'capabilities',c.slug);
   await mkdir(join(path,'examples'),{recursive:true});
   const folderName = `power-chords-${c.slug}`;
@@ -27,8 +27,31 @@ for (const c of capabilities) {
   await writeFile(join(path,'SKILL.md'),(skill+refresh).replaceAll('../../docs/UPSTREAM_REFRESH.md','https://github.com/saurabhmisal/power-chords/blob/main/docs/UPSTREAM_REFRESH.md'),'utf8');
   await writeFile(join(path,'capability.json'),JSON.stringify({schema_version:1,id:c.id,name:c.name,function_name:c.function_name,core_name:c.core_name,brand_word:c.brand_word,publisher:'Power Chords',slug:c.slug,family:c.family,implementation:c.implementation,execution:{local_runtime:'codex-workspace',portable_instructions:true,runtime_guide:'../../docs/CODEX_RUNTIME.md'},inputs:c.inputs,outputs:c.outputs,permissions:c.permissions,workflows:c.workflows,source_reviewed_at:c.source_reviewed_at,upstream_sources:c.upstream_sources,source_guidance:c.source_guidance},null,2)+'\n','utf8');
   await writeFile(join(path,'examples','example-request.md'),`# ${c.name}: Example request\n\n> ${c.example}\n\nInputs to supply: ${c.inputs.join(', ')}.\n\nExpected outputs: ${c.outputs.join(', ')}.\n\nVerification: ${c.validation}\n`,'utf8');
-  output.push(`| ${c.id} | [${q(c.name)}](../capabilities/${c.slug}/README.md) | ${q(c.family)} | Codex workspace |`);
 }
-const index=`# The 52 Power Chords capability guides\n\nInstall any capability as an independent, function-named skill package into a supported agent. Each linked directory contains \`README.md\`, \`SKILL.md\`, \`capability.json\`, and an example request.\n\n\`\`\`bash\nnode scripts/capabilities-cli.mjs list\nnode scripts/capabilities-cli.mjs install 10 --agent codex --project .\n\`\`\`\n\n**Execution:** All capabilities have a private Codex workspace path. Specialist operations use installed local tools; planning and research produce evidence-grounded Codex deliverables. See [runtime guide](CODEX_RUNTIME.md) for supported inputs, actual verification and limits. Portable instruction installation alone does not install processing tools.\n\n| # | Capability | Family | Current status |\n|---|---|---|---|\n${output.join('\n')}\n\n## User controls\n\nThe capability CLI copies files only; it does not run untrusted code. Use \`--force\` to explicitly overwrite an installed skill you own, and \`--dest\` to target another skills folder. Disabling Workroom capabilities still uses the existing local settings API.\n`;
-await writeFile(join(root,'docs','CAPABILITY_GUIDES.md'),index.replace('# The 52 Power Chords capability guides','# Power Chords capability guides'),'utf8');
-console.log(`Generated ${capabilities.length} capability packs and documentation index.`);
+
+const rows=skills.map(c=>{
+  const folder=c.id?'capabilities':'workflows';
+  return `| ${c.id||c.slug} | [${q(c.name)}](../${folder}/${c.slug}/README.md) | ${q(c.family)} | ${c.id?'Codex workspace':'Local agent'} |`;
+});
+const index=`# Power Chords capability guides
+
+Browse all ${skills.length} skills in the [skill library](https://powerchords.lazo.tools/library.html). Open a guide for the required inputs, setup and checks.
+
+\`\`\`bash
+node scripts/capabilities-cli.mjs list
+node scripts/capabilities-cli.mjs show no-ai-slop
+node scripts/capabilities-cli.mjs install 10 --agent codex --project .
+\`\`\`
+
+Use a skill’s name or slug to install it individually. The portable bundle and \`--all\` include the ${capabilities.length} numbered instruction packs. Skills with local dependencies use their own installers. See the [runtime guide](CODEX_RUNTIME.md) for supported inputs and verification limits.
+
+| ID | Skill | Family | Current status |
+|---|---|---|---|
+${rows.join('\n')}
+
+## User controls
+
+Review the destination and dependencies before installation. Use \`--dest\` to target another skills folder. Only use \`--force\` when the installer supports it and you intend to replace an existing skill. Workroom controls use the local settings API.
+`;
+await writeFile(join(root,'docs','CAPABILITY_GUIDES.md'),index,'utf8');
+console.log(`Indexed ${skills.length} skills.`);

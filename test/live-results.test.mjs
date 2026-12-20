@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {publicFollowup,fullRunSummary,loadLatest,latestResults,publicSnapshot,validateSnapshot,stages,outcomeDetail,compareRuns,loadPrevious} from '../scripts/live-results.mjs';
-import {liveResult} from '../scripts/skill-sections.mjs';
+import {liveResult,runEvidence} from '../scripts/skill-sections.mjs';
 import guides from '../data/capability-guides.json' with {type:'json'};
 import notes from '../data/skill-live-notes.json' with {type:'json'};
 import saved from '../data/skill-live-results.json' with {type:'json'};
@@ -59,7 +59,7 @@ test('all stages render explicitly and do not credit unverified files',()=>{
     const live=publicSnapshot(r,version).results[0];
     const html=liveResult(live,'checks a synthetic example');
     assert(html.includes('<strong>'+label+'</strong>'));
-    assert.equal(html.includes('files verified'),Boolean(first.output_files));
+    assert.equal(runEvidence(live).includes('files verified'),Boolean(first.output_files));
   }
 });
 
