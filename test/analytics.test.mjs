@@ -40,7 +40,7 @@ for(const path of ['/updates/','/updates/2026-12-19/'])for(const suffix of ['','
   assert.equal(views[0][2].page_location,location);
  });
 }
-for(const path of ['/workflows/no-ai-slop/','/workflows/reel-to-knowledge/'])for(const suffix of ['','index.html']){
+for(const path of ['/workflows/no-ai-slop/','/workflows/reel-to-knowledge/','/workflows/prism/'])for(const suffix of ['','index.html']){
  test('Workflow page '+path+suffix,()=>{
   const location='https://powerchords.lazo.tools'+path;
   const p=browser(location+suffix+'?q=synthetic#test');p.run();
