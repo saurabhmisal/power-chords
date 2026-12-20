@@ -33,14 +33,14 @@ export function commandList(c,{name}) {
       ${c.id?row(link(openAI,'ChatGPT'),'Type <code>@</code> and select the installed skill.','@'+name,'ChatGPT mention'):''}
       ${c.id?row(claudeChat,'Type <code>/</code> to find the plugin skill or use its name.',namedPrompt,'Claude chat prompt'):''}
       ${c.id?row(geminiWeb,'Name the saved skill in your prompt.',namedPrompt,'Gemini web prompt'):''}
-      ${row(link('https://geminicli.com/docs/cli/skills/','Gemini CLI'),'Check <code>/skills list</code> for the skill, then name it in your prompt.',namedPrompt,'Gemini CLI prompt')}
+      ${c.slug==='prism'?row(link('https://geminicli.com/docs/cli/custom-commands/','Gemini CLI'),'Save <a href="prism.toml" download>prism.toml</a> as <code>.gemini/commands/prism.toml</code> and run <code>/commands reload</code>.',project,'Gemini CLI command')+'</ul>':`${row(link('https://geminicli.com/docs/cli/skills/','Gemini CLI'),'Check <code>/skills list</code> for the skill, then name it in your prompt.',namedPrompt,'Gemini CLI prompt')}
     </ul>
     <div class="skill-more"><h3>Set up a Gemini CLI slash command</h3>
       <p>This optional shortcut needs a separate ${link('https://geminicli.com/docs/cli/custom-commands/','custom command')}. In a trusted project with this skill installed, save the following line in <code>.gemini/commands/${name}.toml</code>.</p>
       ${copy('prompt = "Activate the '+name+' skill and use it for this task. {{args}}"','Gemini CLI command definition')}
       <p>Run <code>/commands reload</code>. Then use this shortcut followed by your task.</p>
       ${copy(project,'custom Gemini CLI command')}
-    </div>
+    </div>`}
   </section>`.replace(/^[ \t]+$/gm,'');
 }
 

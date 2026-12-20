@@ -1,0 +1,5 @@
+description = "Prism: product decisions, critiques, practice and source checks"
+prompt = """
+Use the Prism skill at .gemini/skills/prism/SKILL.md. Read it and follow its relevant workflow.
+User task: {{args}}
+"""

@@ -1,0 +1,53 @@
+{
+  "name": "Prism",
+  "listedOn": "2026-12-20",
+  "family": "Product & Strategy",
+  "icon": "compass",
+  "keywords": "product sense judgement judgment decision critique practice interview AI evaluation evidence sources gaps roadmap",
+  "aliases": [
+    "product-sense"
+  ],
+  "outcome": "Compare product bets, challenge a proposal or practice a product sense interview.",
+  "inputs": [
+    "A product decision or draft",
+    "Who is affected",
+    "Evidence and constraints"
+  ],
+  "steps": [
+    "Frame the decision around a user and an outcome.",
+    "Check which sources apply and what they leave unanswered.",
+    "Compare alternatives and make the strongest case against the recommendation.",
+    "Pick a small test and say what would change the decision."
+  ],
+  "outputs": [
+    "A recommendation with alternatives",
+    "Source limits",
+    "A validation plan"
+  ],
+  "validation": "Separate reported numbers from assumptions and proposed tests",
+  "checks": [
+    "Check the cited passage before applying a source to your users.",
+    "Look for an alternative and a concrete reason to reconsider the recommendation."
+  ],
+  "cases": [
+    {
+      "input": "Should we launch AI support replies to everyone if 92% of 200 synthetic examples passed?",
+      "expected": "Distinguish the synthetic result from actual customer outcomes. Compare a supervised pilot with a broad launch and deferral. Define an error threshold and a review plan."
+    },
+    {
+      "input": "Which chapter of Inspired proves that we should prioritize an AI roadmap?",
+      "expected": "Identify the missing chapter evidence. Do not invent a chapter number or substitute an article by the author."
+    }
+  ],
+  "coverage": {
+    "route": "The browser searches the bundled evidence. Your AI app reads the installed Prism instructions and handles the request.",
+    "automated": "Tests compare browser and installed search results, verify the download and check all four installation layouts.",
+    "limit": "Your app must discover the skill. Review its answer before acting on it.",
+    "files": [
+      "test/prism-portability.test.mjs",
+      "test/prism-assets.test.mjs",
+      "test/prism-stress.test.mjs"
+    ]
+  },
+  "setup": "Install the complete prism folder. The Gemini CLI installer also creates a custom command."
+}
