@@ -23,7 +23,7 @@ test('every installed skill has an individual page, exact commands and two disti
     const page=await read('site/'+path+'/index.html');
     const review=bySlug.get(c.slug);
     const skill=(await read(path+'/SKILL.md')).match(/^name: (.+)$/m)[1];
-    assert(library.includes('href="'+path+'/index.html"'),c.slug);
+    assert(library.includes('href="'+path+'/"'),c.slug);
     for(const section of ['workflow','commands','checks','evals']){
       assert.equal(page.split(` id="${section}"`).length,2,c.slug+' '+section);
     }

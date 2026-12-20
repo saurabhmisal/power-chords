@@ -1,3 +1,4 @@
+import {searchMetadata} from './search-metadata.mjs';
 import {getSkill} from './get-skill.mjs';
 import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
@@ -12,7 +13,7 @@ const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&l
 const featured=['customer-problem-discovery','prd-and-specification-writing','rapid-application-prototyping','sql-and-structured-data-analysis','campaigns-and-content-production','launch-and-channel-planning'];
 
 
-export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
+export async function buildLanding(destination,{hosted=false,accountOrigin,canonicalLinks=hosted}={}){
   accountOrigin=checkedAccountOrigin(accountOrigin);
   const {capabilities}=JSON.parse(await readFile(join(root,'data/capability-guides.json'),'utf8'));
   const directory=resolve(destination);
@@ -147,6 +148,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin}={}){
   await writeFile(join(directory,legacyName),legacyScript);
   await writeFile(join(directory,'404.html'),`<!doctype html><html data-brand="power-chords" data-page="missing" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Get your Power Chords workflows with your Lazo account."><title>Find your workflow · Power Chords</title><link rel="stylesheet" href="/${styles['landing.css']}"><link rel="stylesheet" href="/brand-type.css"><link rel="stylesheet" href="/brand-theme.css"><script src="/${legacyName}" defer></script><script src="/analytics.js" defer></script></head><body id="pc-site"><main class="pc-wrap pc-detail"><h1>Find your workflow.</h1><p>Use your Lazo account to download Power Chords workflows.</p><a class="pc-button pc-primary" href="${accountOrigin}/download?product=power-chords">Your Lazo downloads</a><p><a href="/library.html">Browse all workflows</a></p><p><a href="${accountOrigin}/privacy#analytics">Privacy and analytics choices</a></p></main></body></html>`);
   await updatePages(directory);
+  await searchMetadata(directory,capabilities,canonicalLinks);
   // Retain only the family theme version referenced by this build's pages.
   const usedTheme=familyAssets['brand-theme.css'];
   for(const name of await readdir(directory)){
