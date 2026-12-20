@@ -7,6 +7,7 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<
 const pages=new Map([
  ['/', ['AI agent skills and workflows | Power Chords by Lazo']],
  ['/library.html',['AI skill library by task | Power Chords']],
+ ['/workflows/prism/',['Prism product sense agent | Power Chords','Compare product decisions, critique proposals and practice interviews. Search evidence and prepare Prism commands for Claude Code, Codex, Cursor and Gemini CLI.']],
  ['/workflows/no-ai-slop/',['No AI Slop, an editing workflow | Power Chords','Edit AI drafts for clarity while keeping the facts and voice intact. Review a passage for vague claims, repetitive phrasing and unnecessary filler.']],
  ['/workflows/reel-to-knowledge/',['ReverseReel video to notes workflow | Power Chords','Turn a short video into a searchable note with timestamps. Trace each observation back to the moment it appears in the clip.']],
  ['/updates/',['AI skill updates and release notes | Power Chords','Browse dated Power Chords releases and review the changes to each AI skill before updating your installed workflows.']]

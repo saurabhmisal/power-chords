@@ -77,6 +77,7 @@ const poster=app(play);
 const book=path('M0-29Q-23-40-52-30V32Q-24 22 0 33Q24 22 52 32V-30Q23-40 0-29Z',white)+path('M0-28V32')+at(-26,0,text)+at(26,0,user,0,.92);
 const target=disk(0,0,34,white)+disk(0,0,24,orange)+disk(0,0,13)+disk(0,0,4,ink)+path('M0 0L44-44M29-29V-41L39-51V-39H51L41-29Z',orange);
 const scenes={
+ 'prism':path('M-83 6H-26','none',5)+path('M-51 41L-6-43 40 41Z',white)+path('M-6-43L12-48 58 33 40 41Z',peach)+path('M-31 6L13-7 23 11Z',orange)+path('M14-7L72-32M21 3L83 3M25 13L76 35','none',4)+at(72,-32,node(orange))+at(83,3,node(white))+at(76,35,node(peach)),
  'no-ai-slop':at(-32,0,pencilPage,-10,1.1)+at(42,4,magnify(tick),8,1.28),
  'reel-to-knowledge':at(-37,-5,poster,-8,.92)+at(45,3,notes,9)+at(67,24,clock,0,.84),
  '01':bubbles+at(47,16,magnify(tick),-18,.96),

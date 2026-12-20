@@ -1,3 +1,4 @@
+import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
@@ -177,11 +178,12 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    const review=bySlug.get(c.slug);
    const path=join(directory,'workflows',c.slug);
    await mkdir(path,{recursive:true});
-   const html=head(c.name,c.outcome,'../../',`workflows/${c.slug}/`,styles)
+   const prism=c.slug==='prism'?await prismPage(root,path,c):null;
+   const html=head(c.name,c.outcome,'../../',`workflows/${c.slug}/`,styles).replace('</head>',(prism?.assets||'')+'</head>')
      +header('../../').replace('../../index.html#pc-setup','#use-it')
      +`<main class="pc-wrap wf-page" data-workflow="${escape(c.slug)}">
        <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a></nav>
-       ${companionIntro(c)}
+       ${prism?.content??companionIntro(c)}
        ${commandList(c,review)}
        ${pipeline(c)}
        ${reviewSection(c,review)}

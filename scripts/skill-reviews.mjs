@@ -1,6 +1,7 @@
 import {fullRunSummary,loadLatest} from './live-results.mjs';
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {join} from 'node:path';
+import {instructionsPath} from './skill-catalog.mjs';
 import {coverageFor} from './skill-coverage.mjs';
 
 export function validateReview(skill, review) {
@@ -30,10 +31,10 @@ export async function skillReviews(root,{capabilities,skills}) {
   }
   const evidenceFiles=new Set();
   for(const c of skills) {
-    const dir=c.id?'capabilities':'workflows';
-    const source=await readFile(join(root,dir,c.slug,'SKILL.md'),'utf8');
+    const file=c.id?'capabilities/'+c.slug+'/SKILL.md':instructionsPath(c.slug);
+    const source=await readFile(join(root,file),'utf8');
     const name=source.match(/^---\nname: ([a-z0-9-]+)\n/)?.[1];
-    if(name!=='power-chords-'+c.slug || name.length>64 || bySlug.has(c.slug) ||
+    if(name!==(c.slug==='prism'?'prism':'power-chords-'+c.slug) || name.length>64 || bySlug.has(c.slug) ||
        /^(?:user-invocable: false|disable-slash-command: true)$/m.test(source.split('\n---\n')[0]))
       throw Error('Check the installed name and invocation settings for '+c.slug);
     if(c.id) {

@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const hosts={claude:'.claude/skills',codex:'.agents/skills',cursor:'.cursor/skills',gemini:'.gemini/skills'};
+export const geminiCommand='description = "Prism: product decisions, critiques, practice and source checks"\nprompt = """\nUse the Prism skill at .gemini/skills/prism/SKILL.md. Read it and follow its relevant workflow.\nUser task: {{args}}\n"""\n';
 const present=async path=>{try{return await lstat(path);}catch(error){if(error.code==='ENOENT')return null;throw error;}};
 async function safeTree(path){
  const info=await present(path);if(!info)return;
@@ -32,14 +33,14 @@ export async function installPrism({agent,project=process.cwd(),destination,forc
  if(command){const state=await present(command);if(state&&(state.isSymbolicLink()||!state.isFile()))throw Error('Unsafe Gemini command path.');if(state&&!force)throw Error('A /prism Gemini command already exists.');}
  // All destination paths are checked before creating or overwriting files.
  await mkdir(skills,{recursive:true});await cp(join(root,'skills/prism'),target,{recursive:true,force,errorOnExist:!force});
- if(command){await mkdir(dirname(command),{recursive:true});await writeFile(command,'description = "Prism: product decisions, critiques, practice and source checks"\nprompt = """\nUse the Prism skill at .gemini/skills/prism/SKILL.md. Read it and follow its relevant workflow.\nUser task: {{args}}\n"""\n',{flag:force?'w':'wx'});}
+ if(command){await mkdir(dirname(command),{recursive:true});await writeFile(command,geminiCommand,{flag:force?'w':'wx'});}
  return {status:'installed',agent:agent||'generic',directory:target,command_file:command,
   invocation:agent==='codex'?'$prism decide <question>':agent?'/prism decide <question>':'Ask the host to use the Prism SKILL.md',
   host_session_verified:false,external_dependencies_installed:false};
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+export async function runInstaller(args){
  try{
-  const options={},args=process.argv.slice(2);
+  const options={};
   for(let i=0;i<args.length;i++){
    const flag=args[i];if(flag==='--force'){options.force=true;continue;}
    const key={'--agent':'agent','--project':'project','--dest':'destination'}[flag];
@@ -50,3 +51,4 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   console.log(JSON.stringify(await installPrism(options),null,2));
  }catch(error){console.error('Prism install: '+error.message);process.exitCode=1;}
 }
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await runInstaller(process.argv.slice(2));

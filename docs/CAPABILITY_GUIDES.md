@@ -1,6 +1,6 @@
 # Power Chords capability guides
 
-Browse all 54 skills in the [skill library](https://powerchords.lazo.tools/library.html). Open a guide for the required inputs, setup and checks.
+Browse all 55 skills in the [skill library](https://powerchords.lazo.tools/library.html). Open a guide for the required inputs, setup and checks.
 
 ```bash
 node scripts/capabilities-cli.mjs list
@@ -65,6 +65,7 @@ Use a skill’s name or slug to install it individually. The portable bundle and
 | 51 | [Geospatial Visualization Terra](../capabilities/geospatial-data-visualization/README.md) | Spatial & Field Intelligence | Codex workspace |
 | 52 | [Field Insights Meridian](../capabilities/location-driven-field-insights/README.md) | Spatial & Field Intelligence | Codex workspace |
 | no-ai-slop | [No AI Slop](../workflows/no-ai-slop/README.md) | Document Intelligence | Local agent |
+| prism | [Prism](../workflows/prism/README.md) | Product & Strategy | Local agent |
 | reel-to-knowledge | [ReverseReel](../workflows/reel-to-knowledge/README.md) | Voice & Media | Local agent |
 
 ## User controls

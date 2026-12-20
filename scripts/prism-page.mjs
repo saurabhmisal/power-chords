@@ -1,0 +1,77 @@
+import {createHash} from 'node:crypto';
+import {readFile,writeFile,readdir,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {illustration} from './skill-art.mjs';
+import {buildPrismAssets} from './prism-assets.mjs';
+import {geminiCommand} from './install-prism.mjs';
+import {symbol} from './workflow-experience.mjs';
+import {escape} from './skill-sections.mjs';
+
+export async function prismPage(root,dir,c){
+  const {engine,archive}=await buildPrismAssets(root,dir);
+  await writeFile(join(dir,'prism.toml'),geminiCommand);
+  const assets={};
+  for(const ext of ['css','js']){
+    const content=await readFile(join(root,'landing','prism.'+ext));
+    const name='prism-'+createHash('sha256').update(content).digest('hex').slice(0,12)+'.'+ext;
+    await writeFile(join(dir,name),content);
+    assets[ext]=name;
+  }
+  for(const name of await readdir(dir)){
+    if(/^prism-[a-f0-9]{12}\.(css|js)$/.test(name)&&!Object.values(assets).includes(name))await rm(join(dir,name));
+  }
+  const modes=[
+    ['decide','Make a decision','Should we pilot an AI support assistant before expanding to all customers?'],
+    ['critique','Critique a proposal','Our AI support assistant passed 92% of synthetic tests, so we should launch it to everyone.'],
+    ['practice','Practice an interview','Design a way for marketplace sellers to handle returns.'],
+    ['sources','Check sources','How should we evaluate an AI support assistant?'],
+    ['gaps','Find evidence gaps','Which chapter of Inspired proves that we should prioritize an AI roadmap?'],
+    ['refresh','Plan research','']
+  ];
+  const apps=[['claude','Claude Code','.claude'],['codex','Codex','.agents'],['cursor','Cursor Agent','.cursor'],['gemini','Gemini CLI','.gemini']];
+  const pack=JSON.parse(await readFile(join(root,'skills/prism/references/knowledge/pack.json'),'utf8'));
+  return {
+    assets:`<link rel="stylesheet" href="${assets.css}"><script defer src="${engine}"></script><script defer src="${assets.js}"></script>`,
+    content:`<header class="prism-hero">
+      <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
+        <h1 id="workflow-title">Prism</h1>
+        <p class="wf-outcome">${escape(c.outcome)}</p>
+        <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
+      </div>
+      ${illustration(c)}
+    </header>
+    <section id="composer" aria-label="Prism command builder" class="prism-shell">
+      <div class="prism-form">
+        <h2>Try a question</h2>
+        <p>The source check runs in this browser. Copy your command into your AI app for the full answer.</p>
+        <div class="prism-selects">
+          <label>App<select id="prism-app">${apps.map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
+          <label>Task<select id="prism-mode">${modes.map(([id,label,example])=>`<option value="${id}" data-example="${escape(example)}"${id==='sources'?' selected':''}>${label}</option>`).join('')}</select></label>
+        </div>
+        <label id="prism-field">Question or draft<textarea id="prism-question" rows="3" maxlength="4000" autocomplete="off" spellcheck="false">${modes[3][2]}</textarea></label>
+        <div class="prism-buttons">
+          <button type="button" class="pc-button pc-primary" id="prism-search">Check sources ${symbol('arrow-right')}</button>
+          <button type="button" id="prism-example">Use example</button>
+        </div>
+        <div class="prism-code">
+          <code id="prism-command">/prism sources ${modes[3][2]}</code>
+          <button type="button" id="prism-copy">Copy command</button>
+        </div>
+        <span id="prism-notice" role="status"></span>
+        <noscript>Turn on JavaScript for the source check, or use the setup and commands below.</noscript>
+      </div>
+      <section class="prism-results" aria-labelledby="prism-result-heading">
+        <p class="pc-eyebrow">LOCAL EVIDENCE · ${pack.cards.length} SUMMARIES</p>
+        <h2 id="prism-result-heading" aria-live="polite">Source check</h2>
+        <div id="prism-results"></div>
+        <p class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
+      </section>
+    </section>
+    <section id="use-it" class="skill-section">
+      <h2>Install Prism</h2>
+      <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>
+      <ul class="skill-rows">${apps.map(([id,label,folder])=>`<li><h3>${label}</h3><div><code>${folder}/skills/prism/</code>${id==='gemini'?'<p>Also <a href="prism.toml" download>download prism.toml</a> to <code>.gemini/commands/prism.toml</code> and run <code>/commands reload</code>.</p>':''}</div></li>`).join('')}</ul>
+      <p>Open a fresh session in that project. The optional search helper uses Node.js 20 or later. Without it, your app can read the evidence files directly.</p>
+    </section>`
+  };
+}

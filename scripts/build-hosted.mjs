@@ -3,6 +3,7 @@ import {buildLanding} from './landing.mjs';
 await cp('public','dist',{recursive:true});
 const html=await readFile('public/index.html','utf8');
 const workroom = html.replace('<head>','<head><meta name="power-chords-hosted" content="true">')
+  .replace('href="/agents/prism"','href="workflows/prism/"')
   .replace('content="dark"', 'content="light"')
   .replace('<link rel="stylesheet" href="/styles.css">', [
     '<link rel="stylesheet" href="brand-type.css">',
