@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Each skill uses its own installation route. --all remains the portable bundle.
+import {publishedEditor} from './editor-links.mjs';
 import {skillCatalog} from './skill-catalog.mjs';
 import {mkdir, cp, lstat} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
@@ -32,14 +33,14 @@ async function isPresent(path){try{return await lstat(path)}catch(e){if(e.code==
 try {
   if(command==='help'||has('--help')){process.stdout.write(help);process.exit(0)}
   if(command==='list'){
-    for(const c of skills)console.log(`${c.id||'--'}  ${c.name.padEnd(40)}  ${c.slug}  ${c.implementation||c.family}`);
+    for(const c of skills)console.log(`${c.id||'--'}  ${c.name.padEnd(40)}  ${c.slug}  ${c.implementation||c.family}  ${publishedEditor(c.slug)}`);
     process.exit(0);
   }
   const skill=find(args[0]);
   if(command==='show'){
     if(!skill)throw new Error('Unknown capability identifier');
     const details=skill.id?skill:{...skill,guide:'workflows/'+skill.slug+'/README.md'};
-    console.log(JSON.stringify(details,null,2));process.exit(0);
+    console.log(JSON.stringify({...details,editor:publishedEditor(skill.slug)},null,2));process.exit(0);
   }
   if(command!=='install')throw new Error('Unknown command');
   if(skill&&!skill.id){

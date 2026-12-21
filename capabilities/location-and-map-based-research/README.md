@@ -1,5 +1,7 @@
 # Location Research Waypoint
 
+[Open editor](https://powerchords.lazo.tools/editor.html#location-and-map-based-research) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 49** · Spatial & Field Intelligence · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Research places and locations. This guide is a standalone, function-named skill with a repeatable operating procedure.

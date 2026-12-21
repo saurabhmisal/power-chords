@@ -1,5 +1,7 @@
 # Video Creation Storyboard
 
+[Open editor](https://powerchords.lazo.tools/editor.html#video-demos-and-educational-content) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 42** · Voice & Media · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Create explainers and product demos. This guide is a standalone, function-named skill with a repeatable operating procedure.

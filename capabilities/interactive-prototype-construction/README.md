@@ -1,5 +1,7 @@
 # Interactive Prototyping Playground
 
+[Open editor](https://powerchords.lazo.tools/editor.html#interactive-prototype-construction) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 22** · Design & Creation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Build a clickable proof of concept. This guide is a standalone, function-named skill with a repeatable operating procedure.

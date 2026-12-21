@@ -17,11 +17,18 @@ test('the CLI and guide index include the complete skill library exactly once',a
   assert(docs.includes('Browse all '+skills.length+' skills'));
   for(const item of skills){
     assert.equal(rows.filter(row=>row.split(/\s+/).includes(item.slug)).length,1,item.slug);
+    const url='https://powerchords.lazo.tools/editor.html#'+item.slug;
+    assert(rows.some(row=>row.split(/\s+/).includes(item.slug)&&row.endsWith(url)),item.slug);
+    assert(docs.includes('('+url+')'),item.slug);
+    const folder=item.id?'capabilities':'workflows';
+    assert((await readFile(join(root,folder,item.slug,'README.md'),'utf8')).includes('('+url+')'),item.slug);
     assert.equal(docs.split('/'+item.slug+'/README.md)').length,2,item.slug);
   }
   for(const item of workflows){
     for(const alias of [item.name,item.slug,'power-chords-'+item.slug,...(item.aliases||[])]){
-      assert.equal(JSON.parse(run('show',alias)).slug,item.slug);
+      const detail=JSON.parse(run('show',alias));
+      assert.equal(detail.slug,item.slug);
+      assert.equal(detail.editor,'https://powerchords.lazo.tools/editor.html#'+item.slug);
     }
   }
 });

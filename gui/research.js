@@ -431,7 +431,7 @@ const tools = {
  },
  '19': {
   title:'Issue replay',action:'Inspect failure',
-  help:'Compare recorded results with expectations. Select a mismatch to inspect its evidence. The private runtime can separately test supplied JavaScript assertions.',
+  help:'Compare recorded results with expectations. Select a mismatch to inspect its evidence.',
   fields:[memo('events','Step | expected | observed','Add 2 seats | 2 | 2\nRemove 1 seat | 1 | 3\nClear basket | 0 | 0'),number('index','Step to inspect',2,1,100),memo('code','JavaScript for isolated runtime testing','function removeSeats(count, n) { return count + n; }',3),memo('tests','Assertions · one per line','removeSeats(2,1) === 1\nremoveSeats(3,0) === 3',3)],
   validate(v){
     const issue=check(v.events,3);if(issue)return issue;

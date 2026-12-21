@@ -1,3 +1,5 @@
+function reviewView(tab){if(tab==='checks')checks();else if(tab==='updates')updates()}
+function openWorkbook(){if(local)window.open('Prism.html','_blank','noopener');else saveFile('Prism.html',prismHTML,'text/html')}
 const audioIds=['39','41'];
 async function api(path,body){
  if(!local)throw Error('Open the private runtime to continue.');

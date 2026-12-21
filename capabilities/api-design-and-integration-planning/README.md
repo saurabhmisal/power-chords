@@ -1,5 +1,7 @@
 # API Planning Bridge
 
+[Open editor](https://powerchords.lazo.tools/editor.html#api-design-and-integration-planning) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 15** · Engineering & Integration · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Plan a robust API integration. This guide is a standalone, function-named skill with a repeatable operating procedure.

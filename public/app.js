@@ -119,7 +119,8 @@ initWorkroom().catch(e=>toast('Workroom: '+e.message));
 function renderNativePowers(){
   if(!workroomState)return;
   const p=$('#native-power-list');if(!p)return;
-  p.innerHTML=workroomState.capabilities.filter(c=>c.status==='native_assistive').map(c=>`<div class="native-power-row"><span>${esc(c.id)} · ${esc(c.name)}</span><button type="button" class="toggle ${c.enabled?'on':''}" data-native-power="${esc(c.id)}" data-enabled="${c.enabled}" aria-label="${c.enabled?'Disable':'Enable'} ${esc(c.name)}"><i></i></button></div>`).join('');
+  const editor=hosted?'editor.html#':'https://powerchords.lazo.tools/editor.html#';
+  p.innerHTML=workroomState.capabilities.filter(c=>c.status==='native_assistive').map(c=>`<div class="native-power-row"><span>${esc(c.id)} · ${esc(c.name)} · <a href="${editor}${enc(c.slug)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(c.name)} editor">Open editor ↗</a></span><button type="button" class="toggle ${c.enabled?'on':''}" data-native-power="${esc(c.id)}" data-enabled="${c.enabled}" aria-label="${c.enabled?'Disable':'Enable'} ${esc(c.name)}"><i></i></button></div>`).join('');
 }
 document.addEventListener('click',async e=>{
   const btn=e.target.closest('[data-native-power]');if(!btn)return;

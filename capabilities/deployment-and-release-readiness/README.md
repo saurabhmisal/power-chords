@@ -1,5 +1,7 @@
 # Release Readiness Runway
 
+[Open editor](https://powerchords.lazo.tools/editor.html#deployment-and-release-readiness) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 20** · Engineering & Integration · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Prepare a safe release. This guide is a standalone, function-named skill with a repeatable operating procedure.

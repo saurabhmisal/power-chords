@@ -1,5 +1,7 @@
 # PRD Blueprint
 
+[Open editor](https://powerchords.lazo.tools/editor.html#prd-and-specification-writing) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 10** · Product & Strategy · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Draft a product requirements document. This guide is a standalone, function-named skill with a repeatable operating procedure.

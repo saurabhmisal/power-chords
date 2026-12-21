@@ -1,3 +1,4 @@
+import {editorHref} from './editor-links.mjs';
 import {shortcutArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
 
@@ -88,6 +89,10 @@ export function reviewSection(c,{checks,cases,coverage}) {
   ${c.id?'</div>':'</section>'}`.replace(/^[ \t]+$/gm,'');
 }
 
+export function editorButton(c){
+  return `<a class="pc-button pc-primary" href="${editorHref(c.slug,'../../')}" aria-label="Open ${escape(c.name)} editor">${symbol('panels-top-left')} Open editor</a>`;
+}
+
 export function useCases({uses}){
   return `<section class="skill-uses" aria-labelledby="use-cases">
     <h2 id="use-cases">${symbol('compass')} When to use it</h2>
@@ -103,7 +108,8 @@ export function companionIntro(c,intro) {
     <h1 id="workflow-title">${escape(c.name)}</h1>
     <p class="wf-outcome">${escape(intro.lead)}</p>
     <div class="guide-actions">
-      <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
+      ${editorButton(c)}
+      <a class="pc-button" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
       <a class="pc-button" href="#story-title">${symbol('play')} Try an example</a>
     </div>
     ${pageLinks(false)}

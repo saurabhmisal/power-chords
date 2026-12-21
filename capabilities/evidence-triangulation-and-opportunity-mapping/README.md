@@ -1,5 +1,7 @@
 # Evidence Mapping Mosaic
 
+[Open editor](https://powerchords.lazo.tools/editor.html#evidence-triangulation-and-opportunity-mapping) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 05** · Research & Discovery · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Connect evidence to opportunity. This guide is a standalone, function-named skill with a repeatable operating procedure.

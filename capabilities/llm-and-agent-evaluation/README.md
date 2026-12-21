@@ -1,5 +1,7 @@
 # Agent Evaluation Benchmark
 
+[Open editor](https://powerchords.lazo.tools/editor.html#llm-and-agent-evaluation) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 33** · Data & Evaluation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Evaluate an AI workflow. This guide is a standalone, function-named skill with a repeatable operating procedure.

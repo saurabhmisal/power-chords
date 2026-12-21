@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,cp,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {skillCatalog} from './skill-catalog.mjs';
@@ -8,7 +8,7 @@ import research from '../gui/research.js';
 import tools from '../gui/tools.js';
 import media from '../gui/media.js';
 import prism from '../gui/prism.js';
-import {evaluate} from '../gui/helpers.js';
+import {helpers,defaults,validate,resolveSkill,brief,evaluate} from '../gui/helpers.js';
 export const root=resolve(import.meta.dirname,'..');
 const read=path=>readFile(join(root,path),'utf8');
 const json=async path=>JSON.parse(await read(path));
@@ -40,7 +40,7 @@ for(const [slug,name] of [['oswald','Oswald'],['jetbrains-mono','JetBrains Mono'
 const style=fonts+licenses+await read('gui/style.css');
 const prismHTML=await read('skills/prism/Prism.html');
 const functions=(await read('gui/helpers.js')).replace(/^export function /gm,'function ');
-const app=await read('gui/app.js')+'\n'+await read('gui/runtime.js');
+const app=await read('gui/app.js')+'\n'+await read('gui/review.js')+'\n'+await read('gui/runtime.js');
 const parts={};
 for(const [name,items] of Object.entries(groups)){
  const js=await read('gui/'+name+'.js');
@@ -69,6 +69,36 @@ export async function buildGui(dir,{privateRuntime=false}={}){
  await writeFile(join(dir,'gui.css'),css);await writeFile(join(dir,'gui.js'),js);
  await writeFile(join(dir,'Prism.html'),prismHTML);
 }
+// Reuse the editor implementations, without the private runtime, review data or MCP bridge.
+export async function buildSiteEditors(dir,intros){
+ const records=catalog.map(({key,id,slug,name,title,aliases,invocation,family,outputs,checks,art})=>({
+  key,id,slug,name,title,aliases,invocation,family,outputs,checks,art,outcome:intros[key].lead
+ }));
+ const chunks=Object.values(parts);
+ const css=[await read('gui/style.css'),...chunks.map(p=>p.css),await read('gui/site.css')].join('\n');
+ const shared=[helpers,defaults,validate,resolveSkill,brief].map(fn=>fn.toString()).join('\n');
+ const js=`(()=>{'use strict';
+${shared}
+const initial='01',catalog=${jsValue(records)},revision=${jsValue(revision)},tools={${chunks.map(p=>p.js).join(',')}};
+${await read('gui/app.js')}
+${await read('gui/site.js')}
+})();`;
+ const asset=(content,ext)=>'editor-'+digest(content).slice(0,12)+'.'+ext;
+ const script=asset(js,'js'),styles=asset(css,'css');
+ const html=template.replace(/<!--REVIEW-->[\s\S]*?<!--\/REVIEW-->/g,'')
+  .replace('<!--STYLE-->',`<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'"><!--STYLE-->`)
+  .replace('href="#41" id="logo"','href="index.html" id="logo" aria-label="Power Chords home"')
+  .replace('Run with agent</button>','AI brief</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
+  .replace('Agent handoff','Use in your AI app')
+  .replace('Local review draft','Browser editor')
+  .replace('<!--STYLE-->',`<link rel="stylesheet" href="brand-type.css"><link rel="stylesheet" href="${styles}">`)
+  .replace('<!--SCRIPT-->',`<noscript>Turn on JavaScript to edit a skill or <a href="library.html">open the skill library</a>.</noscript><script defer src="${script}"></script>`);
+ for(const file of await readdir(dir)){
+  if(/^editor-[a-f0-9]{12}\.(js|css)$/.test(file)&&file!==script&&file!==styles)await rm(join(dir,file));
+ }
+ await Promise.all([writeFile(join(dir,'editor.html'),html),writeFile(join(dir,styles),css),writeFile(join(dir,script),js)]);
+}
+
 export async function packs(dir,{codexLauncher}={}){
  await mkdir(dir,{recursive:true});
  for(const c of catalog){

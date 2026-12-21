@@ -1,5 +1,7 @@
 # Voice Generation Chorus
 
+[Open editor](https://powerchords.lazo.tools/editor.html#text-to-speech-and-voice-interfaces) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 40** · Voice & Media · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Generate natural speech. This guide is a standalone, function-named skill with a repeatable operating procedure.

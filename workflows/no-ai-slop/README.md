@@ -1,5 +1,7 @@
 # No AI Slop
 
+[Open editor](https://powerchords.lazo.tools/editor.html#no-ai-slop) · Try the example and edit the inputs in your browser.
+
 A Power Chords writing workflow for minimal edits and inspectable audits. It preserves voice, terminology, factual detail and genuine uncertainty. It does not estimate AI authorship.
 
 ## Install the portable skill

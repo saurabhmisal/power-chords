@@ -1,5 +1,7 @@
 # Agent Coordination Ensemble
 
+[Open editor](https://powerchords.lazo.tools/editor.html#multi-agent-task-decomposition) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 25** · Agentic Automation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Break complex work into agent tasks. This guide is a standalone, function-named skill with a repeatable operating procedure.

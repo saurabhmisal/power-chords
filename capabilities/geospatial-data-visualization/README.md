@@ -1,5 +1,7 @@
 # Geospatial Visualization Terra
 
+[Open editor](https://powerchords.lazo.tools/editor.html#geospatial-data-visualization) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 51** · Spatial & Field Intelligence · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Visualize spatial patterns. This guide is a standalone, function-named skill with a repeatable operating procedure.

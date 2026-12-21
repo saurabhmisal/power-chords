@@ -1,5 +1,7 @@
 # Speech Transcription Scribe
 
+[Open editor](https://powerchords.lazo.tools/editor.html#speech-transcription-and-meeting-notes) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 39** · Voice & Media · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Produce accurate meeting transcripts. This guide is a standalone, function-named skill with a repeatable operating procedure.

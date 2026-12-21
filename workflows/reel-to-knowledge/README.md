@@ -1,5 +1,7 @@
 # 🤘 ReverseReel · Power Chords
 
+[Open editor](https://powerchords.lazo.tools/editor.html#reel-to-knowledge) · Try the example and edit the inputs in your browser.
+
 Turn a permitted Instagram Reel, YouTube Short, or local short video into **timestamped, searchable, source-attributed Markdown knowledge**. This is a composable workflow using Power Chords' existing transcription, OCR, document understanding and retrieval capabilities, not a 53rd headline capability.
 
 ## Compatibility

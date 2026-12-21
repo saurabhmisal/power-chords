@@ -1,5 +1,7 @@
 # Competitive Research Prism
 
+[Open editor](https://powerchords.lazo.tools/editor.html#competitive-product-teardown) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 03** · Research & Discovery · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Compare competing products. This guide is a standalone, function-named skill with a repeatable operating procedure.

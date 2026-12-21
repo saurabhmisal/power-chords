@@ -1,3 +1,5 @@
+import {buildSiteEditors} from './gui-build.mjs';
+import {editorHref} from './editor-links.mjs';
 import {searchMetadata} from './search-metadata.mjs';
 import {skillCatalog} from './skill-catalog.mjs';
 import {getSkill} from './get-skill.mjs';
@@ -63,7 +65,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
         <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
         <p>${escape(intro.lead)}</p>
       </div>
-      <div class="catalog-tools">${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
+      <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Open ${name} editor">${symbol('panels-top-left')} Open editor</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;
   }
   const hero=await readFile(join(root,'assets/power-chords-builder.webp'));
@@ -80,7 +82,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     FAMILY_OPTIONS:[...new Set(skills.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
     HOW_PICK:setupArt('pick'),HOW_CHAT:setupArt('chat'),HOW_REVIEW:setupArt('review'),GIF_CONTROL:gifControl,
     ACCOUNT_ORIGIN:accountOrigin,
-    INSTALL_OPTIONS:skills.map(item=>`<option value="${escape(item.slug)}"${item.id?'':` data-setup="${guidePath(item)}#use-it"`}${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
+    INSTALL_OPTIONS:skills.map(item=>`<option data-editor="${editorHref(item.slug)}" value="${escape(item.slug)}"${item.id?'':` data-setup="${guidePath(item)}#use-it"`}${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
     WORKROOM_URL:hosted?'workroom.html':'downloads/power-chords-agent-guide.md',
     WORKROOM_LABEL:hosted?'Open the Workroom':'Read about the Workroom'
   };
@@ -134,6 +136,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
+  await buildSiteEditors(directory,intros);
   await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
