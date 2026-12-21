@@ -36,7 +36,7 @@ export async function prismPage(root,dir,c){
       <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
         <h1 id="workflow-title">Prism</h1>
         <p class="wf-outcome">${escape(c.outcome)}</p>
-        <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
+        <div class="skill-links"><a href="#use-it">${symbol('download')} Get Prism</a><a href="#commands">${symbol('square-terminal')} Commands</a><a href="#checks">${symbol('shield-check')} Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
     </header>

@@ -160,6 +160,29 @@
   toggleAll.type = 'button';
   group.append(toggleAll);
   steps[0].before(group);
+  // The copy button reads textContent. Keep both paragraph breaks intact.
+  const prompt = document.getElementById('pc-example-prompt');
+  const parts = prompt?.textContent.split('\n\n');
+  if (parts?.length === 3) {
+    const sample = document.createElement('span');
+    sample.className = 'prompt-sample';
+    const split = parts[1].indexOf('\n');
+    if (split > 0) {
+      const title = document.createElement('strong');
+      title.textContent = parts[1].slice(0, split);
+      sample.append(title, parts[1].slice(split));
+    } else {
+      sample.textContent = parts[1];
+    }
+    prompt.replaceChildren(parts[0] + '\n\n', sample, '\n\n' + parts[2]);
+  }
+
+  const hints = {
+    'use-it': 'Download and setup',
+    example: 'Inputs, starter prompt and commands',
+    checks: 'Outputs, checklist and test results'
+  };
+  const initialTarget = document.getElementById(location.hash.slice(1));
   const controls = steps.map(step => {
     const heading = step.querySelector('.guide-heading h2');
     const content = step.querySelector('.guide-heading + *');
@@ -169,12 +192,16 @@
     toggle.className = 'guide-toggle';
     toggle.setAttribute('aria-controls', content.id);
     toggle.setAttribute('aria-expanded', 'true');
-    toggle.append(...heading.childNodes);
+    const hint = document.createElement('small');
+    hint.textContent = hints[step.id];
+    hint.setAttribute('aria-hidden', 'true');
+    toggle.append(...heading.childNodes, hint);
     heading.append(toggle);
     const setOpen = open => {
       content.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
     };
+    setOpen(step === steps[0] || step.contains(initialTarget));
     toggle.addEventListener('click', () => { setOpen(content.hidden); sync(); });
     return {step, content, setOpen};
   });

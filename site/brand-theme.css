@@ -619,3 +619,99 @@ body#pc-site .pc-get details>:not(summary) {margin-inline:16px;margin-bottom:16p
   body#pc-site .wf-page .guide-step .get-apps {grid-template-columns:1fr 1fr}
   body#pc-site .wf-page .guide-step .get-main {grid-template-columns:minmax(0,1fr)}
 }
+
+/* Separate the workflow stages from their instructions. */
+body#pc-site .guided .guide-step {margin-bottom:16px;background:var(--brand-panel)}
+body#pc-site .guided .guide-step .guide-heading:has([aria-expanded=true]) {
+  background:var(--brand-tint);border-radius:6px 6px 0 0;
+}
+body#pc-site .guided .guide-heading .guide-toggle {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:4px 0;
+}
+body#pc-site .guided .guide-toggle span {
+  grid-area:1/1;color:var(--orange-text);font:600 13px/18px var(--brand-font);
+  text-transform:uppercase;letter-spacing:.06em;
+}
+body#pc-site .guided .guide-toggle small {grid-area:3/1;color:var(--brand-muted);font:var(--secondary)}
+body#pc-site .guided .guide-toggle[aria-expanded=true] small {display:none}
+body#pc-site .guided .guide-toggle::after {grid-area:1/2/4/3;margin-right:6px}
+body#pc-site .guided .guide-toggle[aria-expanded=true]::after {grid-row:1/3}
+body#pc-site .guided .guide-heading img {width:74px}
+body#pc-site .pc-get .get-notes {padding:16px 18px;background:var(--brand-paper,#fcf4e9);border-radius:6px}
+body#pc-site .pc-get .get-notes p {padding-left:30px;position:relative}
+body#pc-site .pc-get .get-notes p:last-child {margin-bottom:0}
+body#pc-site .guided .guide-help {border-top:1px solid var(--brand-line);padding-top:14px}
+body#pc-site .guided .guide-help span {font:var(--secondary)}
+body#pc-site .guided .guide-inputs dl {gap:12px}
+body#pc-site .guided .guide-inputs dl>div+div {border-top:1px solid #e4d9ca;padding-top:12px}
+body#pc-site .guided .guide-privacy,body#pc-site .wf-page .skill-manual>p {
+  padding:14px 16px;background:var(--brand-tint);border-left:3px solid var(--orange);
+  border-radius:0 6px 6px 0;color:var(--ink);font:var(--secondary);gap:10px;
+}
+body#pc-site .guided .guide-privacy .wf-symbol {width:19px;height:19px;margin-top:3px;color:var(--orange-text)}
+body#pc-site .guided .guide-prompt {background:#fcf4e9}
+body#pc-site .guided .prompt-sample {
+  display:inline-block;vertical-align:top;box-sizing:border-box;width:100%;padding:12px 16px;
+  border-left:3px solid var(--orange);background:var(--brand-panel);font:var(--secondary);
+}
+body#pc-site .guided .prompt-sample strong {color:var(--orange-text);font-weight:600}
+body#pc-site .guided .guide-walkthrough {border-top:1px solid var(--brand-line);padding-top:28px}
+body#pc-site .wf-page .wf-method li {align-items:flex-start;gap:12px}
+body#pc-site .wf-page .wf-method li>span:first-child {
+  flex:none;display:grid;place-items:center;width:26px;height:26px;padding:0;
+  background:var(--brand-tint);color:var(--orange-text);border-radius:50%;font:600 14px/1 var(--brand-font);
+}
+body#pc-site .wf-page .wf-method li .wf-symbol {color:var(--orange-text);margin-top:3px}
+body#pc-site .guided .guide-items {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 28px;
+}
+body#pc-site .guided .guide-items li {
+  padding:16px;gap:12px;align-items:center;border-radius:6px;background:var(--brand-tint);
+  font-weight:500;overflow-wrap:anywhere;
+}
+body#pc-site .guided .guide-items .wf-symbol {width:23px;height:23px;margin:0}
+body#pc-site .wf-page .skill-manual ul {list-style:none;padding:0}
+body#pc-site .wf-page .skill-manual li {position:relative;padding-left:30px;margin-block:14px;font:var(--reading)}
+body#pc-site .wf-page .skill-live {background:#fcf4e9;border-color:var(--brand-line)}
+body#pc-site .wf-page .skill-rows>li {padding-inline:14px}
+body#pc-site .wf-page .skill-rows>li:nth-child(odd) {background:#ffead957}
+body#pc-site .wf-page .skill-rows>li p {font:var(--secondary)}
+
+/* Decorative marks use the same local Lucide assets as the workflow links. */
+body#pc-site .pc-get .get-notes p::before,
+body#pc-site .wf-page .skill-manual li::before,
+body#pc-site :is(#pc-library-title,#inputs-heading,#prompt-heading,#workflow-heading,#outputs-heading,.prism-shell h2,[data-workflow=prism] #use-it>h2)::before {
+  content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:10px;vertical-align:-4px;
+  background:var(--orange-text);mask:var(--mark) center/contain no-repeat;
+}
+body#pc-site .pc-get .get-notes p::before,body#pc-site .wf-page .skill-manual li::before {
+  position:absolute;top:3px;left:0;width:20px;height:20px;margin:0;
+}
+#pc-site .get-notes [data-guide],#pc-site .prism-form h2 {--mark:url(assets/workflow-icons/messages-square.svg)}
+#pc-site .get-notes [data-save] {--mark:url(assets/workflow-icons/folder-open.svg)}
+#pc-site .wf-page .skill-manual li {--mark:url(assets/workflow-icons/circle-check.svg)}
+#pc-site #pc-library-title {--mark:url(assets/workflow-icons/blocks.svg)}
+#pc-site #inputs-heading {--mark:url(assets/workflow-icons/files.svg)}
+#pc-site #prompt-heading {--mark:url(assets/workflow-icons/notebook-pen.svg)}
+#pc-site #workflow-heading {--mark:url(assets/workflow-icons/workflow.svg)}
+#pc-site #outputs-heading {--mark:url(assets/workflow-icons/package.svg)}
+#pc-site .prism-results h2 {--mark:url(assets/workflow-icons/scan-search.svg)}
+#pc-site [data-workflow=prism] #use-it>h2 {--mark:url(assets/workflow-icons/download.svg)}
+body#pc-site .prism-shell .prism-results article+article {margin-top:24px}
+body#pc-site .prism-shell .prism-results article p {max-width:54ch;line-height:1.65}
+body#pc-site .prism-shell .prism-results article p:last-child {padding:12px 16px;background:var(--brand-tint);border-radius:6px}
+body#pc-site .catalog-steps h2 span {padding:4px 8px;border-radius:5px;background:var(--brand-tint)}
+body#pc-site .catalog-grid .catalog-tools {
+  margin-inline:-20px;padding-inline:20px;background:#ffead947;border-radius:0 0 7px 7px;
+}
+body#pc-site .catalog-grid .capability-card {padding-bottom:0}
+@media(max-width:680px) {
+  body#pc-site .catalog-grid .catalog-tools {margin-inline:-14px;padding-inline:14px}
+}
+@media(max-width:800px) {
+  body#pc-site .guided .guide-step .guide-heading,body#pc-site .guided #example .guide-heading {gap:8px;padding:12px 10px}
+  body#pc-site .guided .guide-heading img {width:48px}
+  body#pc-site .guided .guide-heading .guide-toggle {gap:4px 10px}
+  body#pc-site .guided .guide-toggle small {font-size:14px;line-height:20px}
+  body#pc-site .wf-page .skill-rows>li {padding-inline:10px}
+}
