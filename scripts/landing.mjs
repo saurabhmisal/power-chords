@@ -18,6 +18,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   accountOrigin=checkedAccountOrigin(accountOrigin);
   const catalog=await skillCatalog(root);
   const {capabilities,skills}=catalog;
+  const intros=JSON.parse(await readFile(join(root,'data/skill-intros.json'),'utf8'));
+  for(const item of skills){
+    const intro=intros[item.id||item.slug];
+    if(!intro?.lead || intro.uses?.length!==2)throw Error('Missing introduction for '+item.slug);
+  }
   const highlights=featured.map(slug=>skills.find(item=>item.slug===slug));
   // Preserve the featured order and surface new entries in the first batch.
   const ordered=[...highlights,...skills.filter(item=>!highlights.includes(item))
@@ -43,10 +48,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const workflows=await experiences(root,capabilities);
   function card(item){
     const view=guideView(item);
+    const intro=intros[item.id||item.slug];
     const name=escape(item.name);
     const path=guidePath(item);
     const setup=item.id?'#pc-setup':path+'#use-it';
-    const keywords=[item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
+    const keywords=[...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
     const preview=item.id
       ?`<a href="${path}#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`
       :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
@@ -55,7 +61,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       <div class="catalog-info">
         <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
         <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(view.outcome.replace(/[.]?$/,'.'))}</p>
+        <p>${escape(intro.lead)}</p>
       </div>
       <div class="catalog-tools">${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;
@@ -128,7 +134,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
-  await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin});
+  await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
   for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js']) {

@@ -105,7 +105,13 @@ body :is(p,li) { text-wrap:pretty; }
 body :is(h1,h2,h3) { font-optical-sizing:auto; }
 body :is(button,.button,.pc-button,.header-cta) { font-weight:550; }
 
-/* Lazo reading scale. Keep the original monospace face for code. */
+/* Use Work Sans throughout the interface. Keep the monospace face for code. */
+/* Preserve the letterforms when component font shorthands reset font features. */
+html[data-brand="power-chords"] body :is(h1,h2,h3,h4,h1 em,p,li,button,.pc-button) {
+  font-feature-settings:"liga" off,"clig" off !important;
+}
+html[data-brand="power-chords"] body :is(p,li) {letter-spacing:normal}
+
 html:root:not([data-brand="zero"]) {
   --brand-font: "Work Sans", "Commissioner", sans-serif;
   --brand-display: var(--brand-font);

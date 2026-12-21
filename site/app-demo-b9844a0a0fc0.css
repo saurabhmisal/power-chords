@@ -170,9 +170,9 @@
   height: 24px;
 }
 #pc-site .wf-page .sd-toolbar h2 {
-  font: 750 20px/1.16 var(--brand-mono);
+  font: var(--subheading);
   text-transform: none;
-  letter-spacing: -0.035em;
+  letter-spacing: normal;
   color: var(--ink);
   margin: 0;
   overflow-wrap: anywhere;

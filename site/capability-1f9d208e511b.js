@@ -248,6 +248,19 @@ for (const list of document.querySelectorAll('.skill-manual')) {
   count.hidden = false;
 }
 
+// Companion examples switch between prepared outcomes without uploading material.
+for (const choices of document.querySelectorAll('.story-options')) {
+  const buttons = choices.querySelectorAll('button');
+  const results = choices.closest('.guide-story').querySelector('[aria-live]').children;
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach((option, j) => {
+      option.setAttribute('aria-pressed', String(i === j));
+      results[j].hidden = i !== j;
+    });
+  }));
+  choices.hidden = false;
+}
+
 // Each skill ships only its own prepared views. No model, network or account required.
 (() => {
   const root = document.querySelector('[data-app]');
@@ -334,6 +347,8 @@ for (const list of document.querySelectorAll('.skill-manual')) {
     render(0);
   });
   one('.sd-actions').hidden = false;
+  const invite = one('[data-invite]');
+  if (invite) invite.hidden = false;
   one('.sd-playback').hidden = false;
   reduced.addEventListener?.('change', (event) => {
     if (event.matches && phase !== 2) choose(0,false);

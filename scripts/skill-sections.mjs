@@ -88,22 +88,35 @@ export function reviewSection(c,{checks,cases,coverage}) {
   ${c.id?'</div>':'</section>'}`.replace(/^[ \t]+$/gm,'');
 }
 
-export function companionIntro(c) {
+export function useCases({uses}){
+  return `<section class="skill-uses" aria-labelledby="use-cases">
+    <h2 id="use-cases">${symbol('compass')} When to use it</h2>
+    <ul>${uses.map(use=>`<li>${symbol('circle-check')}${escape(use)}</li>`).join('')}</ul>
+  </section>`;
+}
+
+export function companionIntro(c,intro) {
   const command=agent=>`node workflows/${c.slug}/install.mjs --agent ${agent} --project ../my-project`;
   return `<header class="skill-companion">
     <p class="pc-eyebrow">${symbol(c.icon)} ${escape(c.family)}</p>
     ${illustration(c)}
     <h1 id="workflow-title">${escape(c.name)}</h1>
-    <p class="wf-outcome">${escape(c.outcome)}</p>
+    <p class="wf-outcome">${escape(intro.lead)}</p>
+    <div class="guide-actions">
+      <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
+      <a class="pc-button" href="#story-title">${symbol('play')} Try an example</a>
+    </div>
     ${pageLinks(false)}
+  </header>
+  ${useCases(intro)}
+  ${companionStory(c.slug)}
+  <section class="skill-section" id="use-it">
+    <h2>Use ${escape(c.name)} in your project</h2>
     <div class="skill-columns">
       <div><h2>What to bring</h2><ul>${list(c.inputs)}</ul></div>
       <div><h2>What you’ll get</h2><ul>${list(c.outputs)}</ul></div>
     </div>
-  </header>
-  ${companionStory(c.slug)}
-  <section class="skill-section" id="use-it">
-    <h2>Install this workflow</h2>
+    <h3>Install this workflow</h3>
     <p>Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
     <p>${escape(c.setup)}</p>
     <ul class="skill-rows">${[['codex','Codex / Antigravity'],['claude','Claude Code'],['cursor','Cursor'],['gemini','Gemini CLI']].map(([key,label])=>`<li><h3>${label}</h3>${copy(command(key),label+' install command')}</li>`).join('')}</ul>
@@ -118,18 +131,28 @@ export function pageLinks(demo=true) {
 const examples={
   'no-ai-slop':{
     title:'What can the team say about retention?',
+    choices:['Shorten the draft','Review only'],
+    alternate:[
+      ['What to flag','“The pilot improves retention” would turn a possibility into a claim. The team has no measurement yet.'],
+      ['Editorial note','Keep the original wording. It tells readers that the effect is still unknown.']
+    ],
     stages:[
       ['Original draft','“The pilot may improve retention. We have not measured the effect yet.”'],
-      ['Editorial review','“The pilot improves retention” sounds decisive, but it turns an untested possibility into a claim. In a review, flag that risk and leave the draft intact.'],
-      ['Requested edit','If the writer wants a shorter version, keep the uncertainty. “We haven’t measured whether the pilot improves retention.”']
+      ['What to keep','The team hasn’t measured whether customers stay longer. A shorter version still needs to say that.'],
+      ['Shorter draft','“We haven’t measured whether the pilot improves retention.”']
     ]
   },
   'reel-to-knowledge':{
     title:'Finding a launch reminder in a saved clip',
+    choices:['Use captions','No transcript available'],
+    alternate:[
+      ['Check the audio','The clip has no captions and there’s no approved speech tool available. There are no words to index yet.'],
+      ['Next step','Pause the import. Supply the captions or set up local transcription before creating the note.']
+    ],
     stages:[
-      ['Source clip','A three-second clip you can use has a caption at 00:01.300. “Measure activation before launch.”'],
-      ['Capture the line','Keep the caption, timestamp and clip reference together. Without captions or an authorized transcription, stop before creating an empty note.'],
-      ['Find it again','Import the same clip twice and search for “activation”. Check that one note leads back to the right moment.']
+      ['Source clip','You have permission to use a three-second clip. At 00:01.300 the speaker says, “Measure activation before launch.”'],
+      ['Capture the line','Save the caption with the timestamp and a link to the clip. Importing the same clip again should keep a single note.'],
+      ['Search for “activation”','One note matches. The timestamp at 00:01.300 takes you back to the launch reminder.']
     ]
   },
   prism:{
@@ -143,10 +166,12 @@ const examples={
 };
 
 export function companionStory(slug){
-  const {title,stages}=examples[slug];
+  const {title,stages,choices,alternate}=examples[slug];
   const icons=['file-text','scan-search','clipboard-check'];
+  const renderStages=items=>`<ol class="companion-stages">${items.map(([heading,body],i)=>`<li><h3>${symbol(icons[i])}${escape(heading)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>`;
   return `<section class="guide-story" aria-labelledby="story-title">
-    <div class="story-heading"><div><p>Worked example</p><h2 id="story-title">${escape(title)}</h2></div></div>
-    <ol class="companion-stages">${stages.map(([heading,body],i)=>`<li><h3>${symbol(icons[i])}${escape(heading)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>
+    <div class="story-heading"><div><p>Worked example</p><h2 id="story-title">${escape(title)}</h2></div>${choices?`<div class="story-options" hidden role="group" aria-label="Compare example results">${choices.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${escape(label)}</button>`).join('')}</div>`:''}
+    </div>
+    ${alternate?`<div aria-live="polite" aria-atomic="true"><div>${renderStages(stages)}</div><div hidden>${renderStages([stages[0],...alternate])}</div></div>`:renderStages(stages)}
   </section>`;
 }

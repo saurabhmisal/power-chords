@@ -507,7 +507,8 @@ html[data-brand=power-chords] body h1,body#pc-site .pc-wrap h1,
 body#pc-site .wf-page .wf-hero h1,body#pc-site .wf-page .prism-hero h1 {
   font:var(--page-title);max-width:none;text-wrap:balance;overflow-wrap:anywhere;
 }
-body#pc-site .catalog-hero h1 {font-size:clamp(40px,5vw,52px);line-height:1.12}
+body#pc-site .catalog-hero h1 {font-size:clamp(40px,5vw,60px);line-height:1.08;font-weight:500;letter-spacing:0}
+body#pc-site .catalog-hero>div>p:first-of-type,body#pc-site .catalog-head>p {font:var(--lead);letter-spacing:0}
 body#pc-site .pc-wrap h1 em {font:inherit;letter-spacing:normal}
 html[data-brand=power-chords] body h2,body#pc-site .pc-wrap h2,
 body#pc-site .guided .guide-heading h2,body#pc-site .wf-page .skill-section h2 {font:var(--section-title)}

@@ -84,6 +84,8 @@
     render(0);
   });
   one('.sd-actions').hidden = false;
+  const invite = one('[data-invite]');
+  if (invite) invite.hidden = false;
   one('.sd-playback').hidden = false;
   reduced.addEventListener?.('change', (event) => {
     if (event.matches && phase !== 2) choose(0,false);

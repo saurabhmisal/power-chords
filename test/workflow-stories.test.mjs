@@ -64,3 +64,39 @@ test('companion workflows each include a worked example with three stages',()=>{
     assert.equal(page.match(/id="story-title"/g).length,1);
   }
 });
+
+test('each library entry leads to a plain introduction, two searchable uses and an example before setup',()=>{
+  const intros=data('skill-intros');
+  const cards=read('site/library.html').match(/<article class="capability-card"[^>]*>[\s\S]*?<\/article>/g);
+  const entries=[...capabilities,...['prism','no-ai-slop','reel-to-knowledge'].map(slug=>({slug}))];
+  assert.deepEqual(Object.keys(intros).sort(),entries.map(c=>c.id||c.slug).sort());
+  const uniqueUses=new Set();
+  for(const {id,slug} of entries){
+    const {lead,uses}=intros[id||slug];
+    const path=(id?'capabilities/':'workflows/')+slug+'/index.html';
+    const page=read('site/'+path);
+    const card=cards.find(html=>html.includes('href="'+path.replace('index.html','')+'"'));
+    assert(card?.includes(escape(lead)),slug);
+    assert(page.includes('<p class="wf-outcome">'+escape(lead)+'</p>'),slug);
+    const section=page.split('id="use-cases"')[1].split('</section>')[0];
+    assert.equal(uses.length,2);
+    for(const use of uses){
+      assert(section.includes(escape(use)) && card.includes(escape(use)),slug);
+      assert(!uniqueUses.has(use),use);
+      uniqueUses.add(use);
+    }
+    const order=['id="workflow-title"','id="use-cases"','id="story-title"',...(id?['id="demo"','href="#prompt-heading"']:[]),'id="use-it"'];
+    let last=-1;
+    for(const part of order){
+      assert(page.indexOf(part)>last,slug+' '+part);
+      last=page.indexOf(part);
+    }
+    if(id){
+      assert(page.includes('data-invite hidden>Switch between “'+escape(apps[id].choices[0])+'” and “'+escape(apps[id].choices[1])+'”'));
+      assert(page.includes('Free with your Lazo account.'));
+    } else if(slug!=='prism'){
+      assert.equal(page.match(/class="companion-stages"/g).length,2);
+      assert(page.includes('aria-label="Compare example results"'));
+    }
+  }
+});

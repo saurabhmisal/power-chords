@@ -2,7 +2,7 @@ import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
-import {commandList,reviewSection,companionIntro,escape} from './skill-sections.mjs';
+import {commandList,reviewSection,companionIntro,useCases,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -13,7 +13,47 @@ import {illustration,subjectIcon,actionIcon,workflowStory,outputArt,reviewArt} f
 import {setupArt} from './setup-art.mjs';
 import {capabilityUpdates,validateCapabilityUpdates} from './capability-updates.mjs';
 import {symbol,experiences} from './workflow-experience.mjs';
-export const plainLabel=value=>value
+// Keep specialist terms searchable in the library, but explain them in the guide.
+const readerLabels=new Map([
+  ['Target customer segment','Customers you want to reach'],
+  ['TAM/SAM/SOM scenarios','Total market, reachable customers and likely buyers'],
+  ['assumption register','List of assumptions to verify'],
+  ['Define a precise addressable customer segment','Describe exactly who could buy the product'],
+  ['Compare top-down and bottom-up sizing','Compare the share of the wider market with a count of potential customers'],
+  ['Run low-base-high scenarios','Compare low, expected and high estimates'],
+  ['Competitor URLs or feature matrices','Competitor links or feature comparisons'],
+  ['open-items ledger','Unanswered questions and next steps'],
+  ['Opportunity solution tree','Diagram linking problems to possible solutions'],
+  ['Normalized document index','Document index in a consistent format'],
+  ['sample schema','Example showing the fields and their formats'],
+  ['Structured extraction JSON','Extracted fields in a JSON file'],
+  ['field-confidence report','Fields that need a second look'],
+  ['Entity-relationship graph','Map of people, things and their connections'],
+  ['provenance map','Sources for each connection'],
+  ['PRD','Product requirements document (PRD)'],
+  ['acceptance criteria','Conditions the feature must meet'],
+  ['swimlane','Diagram showing who handles each step'],
+  ['pain-point inventory','List of obstacles'],
+  ['North-star metric','Main measure of success'],
+  ['customer impact signals','Evidence of how customers are affected'],
+  ['implementation estimates','Estimated work to build each idea'],
+  ['event instrumentation plan','Plan for tracking actions'],
+  ['payloads','Examples of data the apps exchange'],
+  ['throughput expectations','How much work the system must handle'],
+  ['reproduction','Steps that trigger the bug'],
+  ['rollback plan','Plan to restore the previous version'],
+  ['reporting cadence','How often to update the report'],
+  ['Event schema','Events you track and the fields you record'],
+  ['cohorts','Groups of users to compare'],
+  ['rubrics','Scoring rules'],
+  ['sensitivity table','Table showing how each assumption changes the forecast'],
+  ['diarization needs','Whether to label each speaker'],
+  ['desired stems','Audio tracks to separate'],
+  ['Isolated stems','Separate audio tracks'],
+  ['guardrail metrics','Measures that must not get worse'],
+  ['Geocoded data','Data with map coordinates']
+]);
+export const plainLabel=value=>readerLabels.get(value)??value
     .replaceAll('Workflow DAG','Steps and handoffs').replaceAll('Capability bindings','Tools for each step')
     .replaceAll('Authorized knowledge corpus','Documents you can search').replaceAll('Retrieval trace','Where each answer came from')
     .replaceAll('Coverage assessment','What is missing').replaceAll('Input and output schemas','What each step needs and produces')
@@ -80,7 +120,7 @@ function methodNotes(capabilities,lessons){
  </section>`;
 }
 
-export async function buildCapabilityPages(root,directory,catalog,styles,{accountOrigin}={}){
+export async function buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros}={}){
  const {capabilities,workflows}=catalog;
  const {bySlug}=await skillReviews(root,catalog);
  const experience=await experiences(root,capabilities);
@@ -110,6 +150,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const review=bySlug.get(c.slug);
   const app=apps[c.id];
   const story=stories[c.id];
+  const intro=intros[c.id];
   const {action,art}=workflowStory(c.id);
   const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task,c.validation,action,art])).digest('hex');
   if(demos[c.slug]!==signature)throw Error(`Outdated or missing workflow GIF for ${c.name}; regenerate the original demo assets before building.`);
@@ -139,20 +180,21 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const step=(number,scene,title,id)=>`<div class="guide-heading">${scene==='review'?reviewArt:setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
   const items=labels=>`<ul class="guide-items">${labels.map((text,i)=>`<li>${outputArt(text,i)}<span>${escape(text.charAt(0).toUpperCase()+text.slice(1))}</span></li>`).join('')}</ul>`;
   const template=templateFor(c.slug);
-  const pageHead=head(c.name,view.outcome+'.',prefix,`capabilities/${c.slug}/`,styles);
+  const pageHead=head(c.name,intro.lead,prefix,`capabilities/${c.slug}/`,styles);
   const assets=template?`<link rel="stylesheet" href="${prefix}${templateAssets.css}"><script type="module" src="${prefix}${templateAssets.js}"></script>`:'';
   const html=pageHead.replace('</head>',assets+'</head>')+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
    <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${symbol(meta.icon)} ${escape(c.family)}</span></nav>
    <section class="wf-hero" aria-labelledby="workflow-title">
      <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
      ${illustration(c)}
-     <p class="wf-outcome">${escape(view.outcome)}.</p>
+     <p class="wf-outcome">${escape(intro.lead)}</p>
      <div class="guide-actions">
-       <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get skill</a>
+       <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get free skill</a>
        <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
      <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
    </section>
+   ${useCases(intro)}
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
        <div><p>Fictional example · ${escape(app.name)}</p><h2 id="story-title">${escape(story.title)}</h2></div>
@@ -160,8 +202,14 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      </div>
      <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
    </section>
+   ${appDemo(c,app,meta.icon)}
+   <div class="guide-start">
+     <h2>Try it in your AI app</h2>
+     <p>Download the instructions for ${escape(c.name)}. Start with the ${escape(app.name)} example or use your own material.</p>
+     <a href="#prompt-heading">${symbol('messages-square')} Preview starter prompt ${symbol('arrow-right')}</a>
+   </div>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
-     ${step(1,'download','Choose your app','use-heading')}
+     ${step(1,'download','Get the skill','use-heading')}
      ${getSkill(accountOrigin,c.slug,{guided:true})}
    </section>
    <section class="guide-step" id="example" aria-labelledby="example-heading">
@@ -207,10 +255,9 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        ${reviewSection(c,review)}
      </div>
    </section>
-   ${appDemo(c,app,meta.icon)}
    ${template?renderTemplate(template,c.name)+'\n   ':''}<div class="skill-links guide-updates"><a href="#weekly-update">${symbol('calendar-clock')} Workflow updates ${symbol('arrow-right')}</a></div>
    ${capabilityUpdates(c,updates)}
-   <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(item.outcome)}.</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
+   <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(intros[item.id].lead)}</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;
   await writeFile(join(path,'index.html'),html);
  }
@@ -219,12 +266,13 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    const review=bySlug.get(c.slug);
    const path=join(directory,'workflows',c.slug);
    await mkdir(path,{recursive:true});
-   const prism=c.slug==='prism'?await prismPage(root,path,c):null;
-   const html=head(c.name,c.outcome,'../../',`workflows/${c.slug}/`,styles).replace('</head>',(prism?.assets||'')+'</head>')
+   const intro=intros[c.slug];
+   const prism=c.slug==='prism'?await prismPage(root,path,c,intro):null;
+   const html=head(c.name,intro.lead,'../../',`workflows/${c.slug}/`,styles).replace('</head>',(prism?.assets||'')+'</head>')
      +header('../../').replace('../../index.html#pc-setup','#use-it')
      +`<main class="pc-wrap wf-page" data-workflow="${escape(c.slug)}">
        <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a></nav>
-       ${prism?.content??companionIntro(c)}
+       ${prism?.content??companionIntro(c,intro)}
        ${commandList(c,review)}
        ${pipeline(c)}
        ${reviewSection(c,review)}
