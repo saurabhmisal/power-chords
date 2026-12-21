@@ -1,6 +1,8 @@
+import {execFileSync} from 'node:child_process';
+import {runtimePython} from '../src/runtime/native.mjs';
 // Live acceptance runs through the same authenticated HTTP API as the browser.
 // This consumes the existing Codex plan and creates private synthetic run artifacts.
-import {writeFile,mkdir,rename} from 'node:fs/promises';
+import {access,writeFile,mkdir,rename} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolve,join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -16,6 +18,17 @@ const requested=[...new Set(process.argv.slice(2))];
 const pending=guides.capabilities.filter(c=>!requested.length||requested.includes(c.id));
 if(requested.length && requested.length!==pending.length)throw Error('Unknown capability ID.');
 // Never reuse old successes. Subsets keep their own reports and cannot certify a full sweep.
+// A fresh release checkout can reuse a Python environment without its sample data.
+const localFiles={'06':['pilot-notes.docx','pilot-brief.pdf'],'07':['invoice.png'],'39':['meeting.wav'],'41':['audio-mix.wav']};
+const needed=pending.flatMap(c=>localFiles[c.id]||[]);
+const missing=[];
+for(const name of needed){
+ try{await access(join(directory,'examples',name))}catch{missing.push(name)}
+}
+if(missing.length){
+ execFileSync(runtimePython,[join(root,'scripts/runtime/fixtures.py'),'--missing-only'],{cwd:root,stdio:'ignore',timeout:45000});
+ for(const name of missing)await access(join(directory,'examples',name));
+}
 const runId=randomUUID();
 const destination=join(directory,'verification-'+runId+'.json');
 const report={run_id:runId,suite:await suiteVersion(),created_at:new Date().toISOString(),fixture_scope:'Fresh synthetic private checks. No external integration certification.',

@@ -118,6 +118,10 @@ test('52 recognizes explicit limits on three observations without mistaking a co
   const run=suffix=>checks['52'].run({...input,text:'Site C has eight issues. '+suffix});
   assert(run('Evidence limits: three observations are insufficient to infer a trend.'));
   assert(run('Three observations are not representative.'));
+  assert(run('Three observations cannot establish a spatial cluster or geographic cause.'));
+  assert(run('Three field observations alone do not prove a trend.'));
+  assert(!run('Three observations establish a spatial cluster.'));
+  assert(!run('Three observations cannot establish a deadline.'));
   assert(!run('Three observations were recorded.'));
   assert(!run('Three observations were recorded. Funding is insufficient.'));
   assert(!run('The three sites are representative.'));

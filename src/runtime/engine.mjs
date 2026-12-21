@@ -11,7 +11,33 @@ import {readUrl,htmlEvidence} from './network.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const byId=new Map(guides.capabilities.map(c=>[c.id,c]));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const mime=name=>({html:'text/html',svg:'image/svg+xml',json:'application/json',md:'text/markdown',txt:'text/plain',csv:'text/csv',wav:'audio/wav',mp3:'audio/mpeg',mp4:'video/mp4',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',stl:'model/stl'}[name.split('.').at(-1)]||'text/plain');
+// Generated map attachments are data only. Restrict them to supported geometry.
+export function validateMapAttachment(id,content){
+ if(!['49','50','51','52'].includes(id))throw Error('GeoJSON is only supported for map workflows.');
+ const data=JSON.parse(content);
+ const position=p=>Array.isArray(p)&&p.length>=2&&p.length<=3&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90;
+ const list=(a,n,check)=>Array.isArray(a)&&a.length>=n&&a.every(check);
+ const line=a=>list(a,2,position);
+ const ring=a=>list(a,4,position)&&JSON.stringify(a[0])===JSON.stringify(a.at(-1));
+ const polygon=a=>list(a,1,ring);
+ function geometry(g){
+  const c=g?.coordinates;
+  switch(g?.type){
+   case 'Point':return position(c);
+   case 'LineString':return line(c);
+   case 'Polygon':return polygon(c);
+   case 'MultiPoint':return list(c,1,position);
+   case 'MultiLineString':return list(c,1,line);
+   case 'MultiPolygon':return list(c,1,polygon);
+   default:return false;
+  }
+ }
+ const feature=f=>f?.type==='Feature'&&geometry(f.geometry)&&
+  (f.properties===null||typeof f.properties==='object'&&!Array.isArray(f.properties));
+ const valid=data?.type==='FeatureCollection'?list(data.features,1,feature):feature(data)||geometry(data);
+ if(!valid)throw Error('Invalid GeoJSON map attachment.');
+}
+const mime=name=>({html:'text/html',svg:'image/svg+xml',json:'application/json',geojson:'application/geo+json',md:'text/markdown',txt:'text/plain',csv:'text/csv',wav:'audio/wav',mp3:'audio/mpeg',mp4:'video/mp4',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',pdf:'application/pdf',stl:'model/stl'}[name.split('.').at(-1)]||'text/plain');
 const text=value=>typeof value==='string'?value:JSON.stringify(value,null,2);
 export const runtimeKinds={'06':'document ingestion','07':'Tesseract OCR','08':'graph extraction and SVG','09':'MiniLM semantic retrieval','16':'isolated HTML application','17':'source-code analysis','19':'isolated JavaScript tests','21':'wireframe HTML','22':'interactive HTML prototype','23':'SVG workflow renderer','24':'CAD STL and illustration','25':'Codex planner and reviewer','26':'local routine scheduler','27':'HTTP/browser-source automation','28':'executed capability chain','29':'permission policy enforcement','30':'SQLite query execution','31':'calculated dashboard','32':'funnel calculations','33':'executed evaluation cases','34':'regression and scenario calculation','35':'invoice state machine','36':'unit-economics calculations','37':'operations dashboard','38':'resource calculations','39':'Whisper transcription','40':'local speech synthesis','41':'Demucs stem separation','42':'H.264 video rendering','43':'live page audit','49':'location research and map','50':'network topology and map','51':'geospatial rendering','52':'field-data analysis'};
 const structuredInstructions={
@@ -70,7 +96,7 @@ export class CapabilityRuntime {
  async execute(job,input,parentSignal){
   const c=byId.get(job.capabilityId),directory=join(this.directory,'jobs',job.id);job.status='running';job.controller=new AbortController();this.event(job,'Checking inputs and preparing the execution environment.');await this.persist(job);
   const signal=parentSignal?AbortSignal.any([parentSignal,job.controller.signal]):job.controller.signal,computed={},names=new Set();
-   const put=async(name,content)=>{safeName(name);if(!/\.(?:md|txt|json|csv|svg|html|css|js|mjs|ts|tsx|py|sql|scad|stl|mmd|yaml|yml|xml|toml|srt|vtt)$/.test(name))throw Error('Unsupported generated file type: '+name);await writeFile(join(directory,name),content);names.add(name);};
+   const put=async(name,content)=>{safeName(name);if(name.endsWith('.geojson'))validateMapAttachment(c.id,content);else if(!/\.(?:md|txt|json|csv|svg|html|css|js|mjs|ts|tsx|py|sql|scad|stl|mmd|yaml|yml|xml|toml|srt|vtt)$/.test(name))throw Error('Unsupported generated file type: '+name);await writeFile(join(directory,name),content);names.add(name);};
   const tool=async(operation,data)=>{this.event(job,'Running '+operation+' processing.');await this.persist(job);const result=await native(operation,data,directory,{signal});computed[operation]=result.result;for(const name of result.artifacts)names.add(safeName(name));job.receipts.push({engine:operation,completed:true,at:new Date().toISOString()});return result.result;};
   try{
    signal.throwIfAborted();
