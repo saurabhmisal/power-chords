@@ -299,6 +299,67 @@ body#pc-site .guided .wf-example .pc-demo figcaption button[aria-pressed=false]:
   }
   body#pc-site .guided .guide-heading .guide-art {width:48px}
 }
+
+/* Keep the example and the three illustrated shortcuts together. */
+body#pc-site .wf-page .guide-story {
+  margin-block:24px; padding:clamp(18px,2.3vw,32px);
+  background:var(--brand-panel);border-block:1px solid var(--brand-line)
+}
+body#pc-site .guide-story .story-heading {
+  display:flex;justify-content:space-between;align-items:center;gap:8px 24px;
+  flex-wrap:wrap;border-bottom:1px solid #e4d9ca;padding-bottom:16px
+}
+body#pc-site .guide-story .story-heading p {
+  font:500 15px/22px var(--brand-font);margin:0 0 4px;color:var(--brand-light)
+}
+body#pc-site .guide-story .story-heading h2 {font:var(--section-title);margin:0;text-wrap:balance;scroll-margin-top:100px}
+body#pc-site .guide-story .story-heading a,body#pc-site .method-notes a {
+  display:inline-flex;align-items:center;gap:8px;font:var(--control);color:var(--brand-light);min-height:40px
+}
+body#pc-site .wf-page.guided .guide-story .wf-journey,
+body#pc-site .guide-story .companion-stages {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 5%;list-style:none;
+  padding:20px 0 0;margin:0;border:0;background:transparent
+}
+body#pc-site .guide-story li {container-type:normal;display:grid;grid-row:span 2;grid-template-rows:subgrid}
+body#pc-site .guide-story li p {margin:0;font:var(--reading);color:var(--brand-muted);text-wrap:pretty}
+body#pc-site .wf-page.guided .guide-story .wf-journey a {
+  display:grid;grid-template-columns:clamp(58px,6vw,88px) minmax(0,1fr);gap:2px 12px;
+  text-align:left;justify-items:start;align-content:center;height:auto;min-height:68px
+}
+body#pc-site .guided .guide-story .wf-journey span {align-self:end}
+body#pc-site .guided .guide-story .wf-journey strong {align-self:start}
+body#pc-site .guided .guide-story .wf-journey li:not(:last-child)::after {left:102%;width:12%;top:34px}
+body#pc-site .guide-story .companion-stages h3 {display:flex;align-items:center;gap:10px;font:var(--subheading);margin:0}
+body#pc-site .guide-story .wf-symbol {color:var(--brand-light)}
+body#pc-site .method-notes {margin-block:36px;max-width:820px;font:var(--reading)}
+body#pc-site .method-notes details {border-top:1px solid var(--brand-line)}
+body#pc-site .method-notes summary {padding:16px 0;font:var(--subheading);cursor:pointer}
+body#pc-site .method-notes summary::marker {color:var(--brand-light)}
+body#pc-site .method-notes details div {scroll-margin-top:140px;padding:16px 24px;background:var(--brand-panel);overflow-wrap:anywhere}
+body#pc-site .method-notes details:has(:target) summary {color:var(--brand-light)}
+body#pc-site .method-notes ul {list-style:none;padding:0;margin:0}
+body#pc-site .method-notes li p {margin:4px 0 16px}
+body#pc-site .method-notes code {color:var(--brand-muted);font-size:14px}
+@media(max-width:850px){
+  body#pc-site .wf-page.guided .guide-story .wf-journey,
+  body#pc-site .guide-story .companion-stages {grid-template-columns:1fr;gap:8px;padding-top:12px}
+  body#pc-site .guide-story li+li {border-top:1px solid #e4d9ca;padding-top:12px;margin-top:8px}
+  body#pc-site .guided .guide-story .wf-journey li::after {display:none}
+  body#pc-site .wf-page.guided .guide-story .wf-journey a {min-height:52px}
+}
+body#pc-site .guided .example-check {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:4px 12px;
+  margin:18px 0 24px;padding:16px 18px;background:var(--brand-tint);border-left:3px solid #fd5904
+}
+body#pc-site .guided .example-check p {margin:0;font:var(--reading);text-wrap:pretty}
+body#pc-site .guided .example-check strong {display:block;font-weight:600}
+body#pc-site .guided .example-check>.wf-symbol {margin-top:3px;color:var(--brand-light)}
+body#pc-site .guided .example-check a {display:inline-flex;align-items:center;gap:6px;align-self:center;color:var(--brand-light);font:var(--control);min-height:40px}
+@media(max-width:680px) {
+  body#pc-site .guided .example-check {grid-template-columns:auto 1fr;padding:12px}
+  body#pc-site .guided .example-check a {grid-column:2}
+}
 /* Existing Lazo paper, ink and orange. Keep advanced options collapsed. */
 #pc-site .pc-get{--accent:#fd5904;max-width:880px;margin:0 auto;display:grid;gap:20px;min-width:0;font:400 16px/1.65 var(--brand-mono,monospace);color:#090908}
 #pc-site .pc-get h3{font:600 19px/1.4 var(--brand-mono,monospace);margin:0}

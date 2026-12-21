@@ -247,7 +247,7 @@ const scenes = {
     ),
   '02': (v) =>
     screen(
-      'Lunch orders per day',
+      'First lunch orders',
       bars(
         [
           ['Nearby', 2000],
@@ -317,7 +317,7 @@ const scenes = {
       'Family letters · 1976',
       v
         ? quote('Letter 1', 'My sister Asha arrived today.') +
-            quote('Letter 2', 'Leela joined Asha after lunch.') +
+            quote('Letter 2', 'Leela joined me after lunch.') +
             note('Parent not identified')
         : graph(
             'A confirmed link and a possible relationship',
@@ -615,7 +615,7 @@ const scenes = {
             ],
         v ? 60 : 100,
       ) +
-        row('filter', 'Start to review', v ? '70% missing' : '50% drop', true) +
+        row('filter', 'No review logged', v ? '70%' : '50%', true) +
         note(v ? 'Review events missing on one app version' : 'Combined sample · Check event coverage'),
     ),
   33: (v) =>
@@ -690,7 +690,7 @@ const scenes = {
         ['messages-square', 'Saturday works for us.', '00:05'],
         ['user-round', 'I’ll book the hall by Friday.', '00:14', v],
         ['check', 'Let’s meet at noon.', '00:21'],
-      ) + note(v ? 'Maya · Book the hall by Friday · 00:14' : 'Decision · Saturday at noon'),
+      ) + note(v ? 'Maya · Book the hall by Friday · 00:14' : 'Saturday agreed · Noon proposed'),
     ),
   40: (v) =>
     screen(
@@ -834,7 +834,7 @@ const scenes = {
             note('Test · Count unassisted arrivals with a new sign')
         : bars(
             [
-              ['No signs', 5],
+              ['Sign issues', 5],
               ['Broken tap', 3],
               ['Working', 4],
             ],

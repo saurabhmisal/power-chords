@@ -101,6 +101,7 @@ export function companionIntro(c) {
       <div><h2>What you’ll get</h2><ul>${list(c.outputs)}</ul></div>
     </div>
   </header>
+  ${companionStory(c.slug)}
   <section class="skill-section" id="use-it">
     <h2>Install this workflow</h2>
     <p>Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
@@ -112,4 +113,40 @@ export function companionIntro(c) {
 
 export function pageLinks(demo=true) {
   return `<div class="skill-links">${demo?`<a class="wf-example-link" href="#demo">Try the demo ${symbol('arrow-right')}</a>`:''}<a href="#commands">Slash commands</a><a href="#checks">Checks &amp; examples</a></div>`;
+}
+
+const examples={
+  'no-ai-slop':{
+    title:'What can the team say about retention?',
+    stages:[
+      ['Original draft','“The pilot may improve retention. We have not measured the effect yet.”'],
+      ['Editorial review','“The pilot improves retention” sounds decisive, but it turns an untested possibility into a claim. In a review, flag that risk and leave the draft intact.'],
+      ['Requested edit','If the writer wants a shorter version, keep the uncertainty. “We haven’t measured whether the pilot improves retention.”']
+    ]
+  },
+  'reel-to-knowledge':{
+    title:'Finding a launch reminder in a saved clip',
+    stages:[
+      ['Source clip','A three-second clip you can use has a caption at 00:01.300. “Measure activation before launch.”'],
+      ['Capture the line','Keep the caption, timestamp and clip reference together. Without captions or an authorized transcription, stop before creating an empty note.'],
+      ['Find it again','Import the same clip twice and search for “activation”. Check that one note leads back to the right moment.']
+    ]
+  },
+  prism:{
+    title:'Should an AI assistant reply to customers?',
+    stages:[
+      ['The decision','Support wants faster replies. A polished demo leaves one question open. Will the assistant recognize when a customer needs a person?'],
+      ['Compare options','Consider automatic replies, drafts reviewed by staff, or waiting. Use approved examples of routine requests and cases that require a handoff.'],
+      ['A first test','Start with reviewed drafts. Track missed handoffs and harmful omissions. Agree on a stop rule with support before expanding the pilot.']
+    ]
+  }
+};
+
+export function companionStory(slug){
+  const {title,stages}=examples[slug];
+  const icons=['file-text','scan-search','clipboard-check'];
+  return `<section class="guide-story" aria-labelledby="story-title">
+    <div class="story-heading"><div><p>Worked example</p><h2 id="story-title">${escape(title)}</h2></div></div>
+    <ol class="companion-stages">${stages.map(([heading,body],i)=>`<li><h3>${symbol(icons[i])}${escape(heading)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>
+  </section>`;
 }

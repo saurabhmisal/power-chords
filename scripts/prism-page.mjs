@@ -5,7 +5,7 @@ import {illustration} from './skill-art.mjs';
 import {buildPrismAssets} from './prism-assets.mjs';
 import {geminiCommand} from './install-prism.mjs';
 import {symbol} from './workflow-experience.mjs';
-import {escape} from './skill-sections.mjs';
+import {escape,companionStory} from './skill-sections.mjs';
 
 export async function prismPage(root,dir,c){
   const {engine,archive}=await buildPrismAssets(root,dir);
@@ -67,6 +67,7 @@ export async function prismPage(root,dir,c){
         <p class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
       </section>
     </section>
+    ${companionStory(c.slug)}
     <section id="use-it" class="skill-section">
       <h2>Install Prism</h2>
       <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>

@@ -61,6 +61,25 @@ export const footer=prefix=>`<footer class="story-footer">
  </div>
 </footer>`;
 const head=(title,description,prefix,canonical,styles)=>`<!doctype html><html data-brand="power-chords" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#fcf4e9"><meta property="og:title" content="${escape(title)} · Power Chords"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="https://powerchords.lazo.tools/${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="https://powerchords.lazo.tools/assets/power-chords-loop-pc-icon.png"><script src="${prefix}analytics.js" defer></script><title>${escape(title)} · Power Chords</title><meta name="description" content="${escape(description)}"><link rel="canonical" href="https://powerchords.lazo.tools/${canonical}"><link rel="icon" href="${prefix}assets/power-chords-favicon-32.png"><link rel="apple-touch-icon" href="${prefix}assets/power-chords-apple-touch-icon.png"><link rel="stylesheet" href="${prefix}${styles["landing.css"]}"><link rel="stylesheet" href="${prefix}${styles["capabilities.css"]}"><link rel="stylesheet" href="${prefix}${styles["workflow.css"]}"><link rel="stylesheet" href="${prefix}${styles["workflow-icons.css"]}"><link rel="stylesheet" href="${prefix}brand-type.css"><link rel="stylesheet" href="${prefix}brand-theme.css"><link rel="stylesheet" href="${prefix}stories.css"><link rel="stylesheet" href="${prefix}${styles["app-demo.css"]}"><script src="${prefix}stories.js" defer></script></head><body id="pc-site">`;
+function methodNotes(capabilities,lessons){
+ const groups=capabilities.map(c=>{
+  const rows=c.upstream_sources.map(source=>{
+   const key=source.fork_repository.split('/')[1];
+   if(source.scope!=='reference_only'||!lessons[key])throw Error('Check reference for '+key);
+   return `<li><strong>${escape(source.repository)}</strong> <code>${escape(source.revision.slice(0,8))}</code><p>${escape(lessons[key])}</p></li>`;
+  });
+  return `<details><summary>${escape(c.name)}</summary>
+   <div id="guide-${c.id}"><ul>${rows.join('')}</ul>
+   <a href="capabilities/${c.slug}/#story-title">Back to the example ${symbol('arrow-right')}</a></div>
+  </details>`;
+ });
+ return `<section class="method-notes" aria-labelledby="methods-title">
+  <h2 id="methods-title">Workflow method notes</h2>
+  <p>These are our practical takeaways from the listed project references. Each short code identifies the revision we reviewed. The examples don’t install or run those projects.</p>
+  ${groups.join('')}
+ </section>`;
+}
+
 export async function buildCapabilityPages(root,directory,catalog,styles,{accountOrigin}={}){
  const {capabilities,workflows}=catalog;
  const {bySlug}=await skillReviews(root,catalog);
@@ -70,6 +89,8 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
  validateCapabilityUpdates(updates,capabilities);
  await mkdir(join(directory,'capabilities'),{recursive:true});
  await mkdir(join(directory,'assets/capability-demos'),{recursive:true});
+ const stories=JSON.parse(await readFile(join(root,'data/workflow-stories.json'),'utf8'));
+ const lessons=JSON.parse(await readFile(join(root,'data/source-lessons.json'),'utf8'));
  const apps=JSON.parse(await readFile(join(root,'data/app-demos.json'),'utf8'));
  if(Object.keys(apps).length!==capabilities.length)throw Error('Every skill needs its own app demo.');
  const script=(await Promise.all(['capability.js','app-demo.js'].map(file=>readFile(join(root,'landing',file),'utf8')))).join('\n');
@@ -88,6 +109,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
  for(const c of capabilities){
   const review=bySlug.get(c.slug);
   const app=apps[c.id];
+  const story=stories[c.id];
   const {action,art}=workflowStory(c.id);
   const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task,c.validation,action,art])).digest('hex');
   if(demos[c.slug]!==signature)throw Error(`Outdated or missing workflow GIF for ${c.name}; regenerate the original demo assets before building.`);
@@ -100,9 +122,11 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const demo=`${prefix}assets/capability-demos/${c.slug}`;
   const [source,...values]=samples[c.id];
   const sample=values.length===6?[0,2,4].map(i=>values[i]+' · '+values[i+1]):values;
-  const prompt=c.id==='45'?'Use the writing skill to draft a WhatsApp message and an email for my flower shop. Customers can reply by 2 pm to get a bouquet delivered today. Keep both drafts for my review.'
-    :c.slug==='rapid-application-prototyping'?`Use App Prototyping Foundry to build a mobile checkout for SupperDash in one local HTML file.\n\nStart with a ₹320 Margherita pizza and a ₹60 iced tea. Charge ₹40 for delivery and require a street address. Let me switch to free pickup without losing the items.\n\nSimulate the order. Give me the source code, run instructions and known limitations. Ask before publishing or sending anything.`
-    :`Use Power Chords ${c.name}. ${app.task}\n\nFictional sample · ${source}\n${sample.join('\n')}\n\nReturn ${view.outputs.join(', ')}. Show evidence, assumptions, checks and next steps. Ask before making external changes or publishing.`;
+  if(story.context)sample.push(story.context);
+  const task=c.id==='45'?'Draft a WhatsApp message and an email for BloomPost. Customers can reply by 2 pm to get a bouquet delivered today.'
+    :c.id==='16'?'Build a mobile checkout for SupperDash in one local HTML file. Require a street address for delivery. Allow free pickup without losing the items.'
+    :app.task;
+  const prompt=`Use Power Chords ${c.name}. ${task}\n\nFictional sample · ${source}\n${sample.join('\n')}\nCompare ${app.choices.map(choice=>'“'+choice+'”').join(' and ')}.\n\nRequested outputs · ${view.outputs.join(' · ')}\n${story.brief} Flag anything you can’t verify. Keep the work in draft.`;
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
   const meta=experience[c.slug];
   const stages=[
@@ -111,7 +135,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
     ['outputs-heading',view.outputs.length,'output',view.outputs[0]]
   ];
   if(c.id==='45')stages[1][3]='Write both messages';
-  const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a></li>`).join('');
+  const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a><p>${escape([story.start,story.turn,story.result][i])}</p></li>`).join('');
   const step=(number,scene,title,id)=>`<div class="guide-heading">${scene==='review'?reviewArt:setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
   const items=labels=>`<ul class="guide-items">${labels.map((text,i)=>`<li>${outputArt(text,i)}<span>${escape(text.charAt(0).toUpperCase()+text.slice(1))}</span></li>`).join('')}</ul>`;
   const template=templateFor(c.slug);
@@ -129,7 +153,13 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      </div>
      <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
    </section>
-   <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
+   <section class="guide-story" aria-labelledby="story-title">
+     <div class="story-heading">
+       <div><p>Fictional example · ${escape(app.name)}</p><h2 id="story-title">${escape(story.title)}</h2></div>
+       <a href="../../third-party-notices.html#guide-${c.id}">${symbol('book-open')} Method notes</a>
+     </div>
+     <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
+   </section>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
      ${step(1,'download','Choose your app','use-heading')}
      ${getSkill(accountOrigin,c.slug,{guided:true})}
@@ -149,7 +179,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
              <button class="pc-button pc-primary" type="button" data-copy-prompt aria-label="Copy starter prompt">${symbol('copy')}<span>Copy</span></button>
            </div>
            <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
-           <p class="prompt-hint">Paste into a new chat and add your own details.</p>
+           <p class="prompt-hint">Try the ${escape(app.name)} example in a new chat, or replace the sample and comparison with your own details.</p>
            <p data-copy-status role="status" class="wf-copy-status"></p>
          </section>
        </div>
@@ -169,6 +199,11 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <div>
        <h3 id="outputs-heading">What you’ll get</h3>
        ${items(view.outputs)}
+       <aside class="example-check">
+         ${symbol('scan-search')}
+         <p><strong>Check the ${escape(app.name)} example</strong> ${escape(story.check)}</p>
+         <a href="#demo">View demo ${symbol('arrow-right')}</a>
+       </aside>
        ${reviewSection(c,review)}
      </div>
    </section>
@@ -200,5 +235,5 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
  const notices=(await readFile(join(root,'THIRD_PARTY_NOTICES.md'),'utf8'))
    .replace(/\[([^\]]+)\]\(https:\/\/github\.com\/([^/]+)\/([^)]+)\)/gi,'$2/$3')
    .replace(/https:\/\/github\.com\//gi,'').replace('Attribution / URL','Attribution');
- await writeFile(join(directory,'third-party-notices.html'),head('Licenses & attribution','Power Chords authorship and third-party license notices.','','third-party-notices.html',styles)+header('')+`<main class="pc-wrap pc-detail"><h1>Licenses & attribution</h1><p>Power Chords owns its original product experience, capability names, documentation, diagrams and illustrative animations. Independent open-source projects retain their original rights and licenses.</p><h2>MIT license</h2><pre class="pc-notices">${escape(license)}</pre><h2>Third-party credits</h2><pre class="pc-notices">${escape(notices)}</pre></main>`+footer('')+'</body></html>');
+ await writeFile(join(directory,'third-party-notices.html'),head('Licenses & attribution','Power Chords authorship and third-party license notices.','','third-party-notices.html',styles)+header('')+`<main class="pc-wrap pc-detail"><h1>Licenses & attribution</h1><p>Power Chords owns its original product experience, capability names, documentation, diagrams and illustrative animations. Independent open-source projects retain their original rights and licenses.</p><h2>MIT license</h2><pre class="pc-notices">${escape(license)}</pre>${methodNotes(capabilities,lessons)}<h2>Third-party credits</h2><pre class="pc-notices">${escape(notices)}</pre></main>`+footer('')+'</body></html>');
 }

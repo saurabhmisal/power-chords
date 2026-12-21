@@ -26,7 +26,7 @@
     ],
     "results": [
       "At 10% uptake, 800 reachable workers could place 80 trial orders.",
-      "Five extra percentage points would mean 40 more trial orders. Uptake is still an assumption."
+      "At 15% uptake, the estimate rises to 120 trial orders. Check preorders before planning for the extra 40."
     ]
   },
   "03": {
@@ -70,7 +70,7 @@
       "Hide survey"
     ],
     "results": [
-      "Both sources point to missing ingredients. Test substitutions before building them.",
+      "The survey suggests why the rice salad was skipped. The lentil bowl is still unexplained.",
       "The log shows skipped recipes, but it doesn’t explain why. The substitution idea needs more evidence."
     ]
   },
@@ -116,7 +116,7 @@
     ],
     "results": [
       "The letters confirm one sibling link. The dotted line is an open question.",
-      "Both letters mention Leela, but neither names her parent. I’ll keep that link uncertain."
+      "Only the second letter mentions Leela. It doesn’t name her parent. I’ll keep that link uncertain."
     ]
   },
   "09": {
@@ -372,7 +372,7 @@
       "30 guests"
     ],
     "results": [
-      "The room fits 12. Catering and invitations can proceed in parallel once approved.",
+      "The room has space for all 12 guests. Catering and invitations can proceed in parallel once approved.",
       "The room only fits 20. Recheck the venue before releasing the invitations."
     ]
   },
@@ -477,7 +477,7 @@
       "Mobile only"
     ],
     "results": [
-      "Half the starters miss the first review. The counts alone can’t tell us why.",
+      "Only 40 of 80 starters have a recorded review. Check for missing events before counting dropouts.",
       "Mobile review logs are incomplete. Check tracking before drawing a conclusion."
     ]
   },
@@ -597,7 +597,7 @@
       "Slower pace"
     ],
     "results": [
-      "The illustrated reading lasts about 8 seconds, including a pause after Mira.",
+      "The illustrated reading lasts about 8 seconds, including a pause after the comma.",
       "The slower reading adds 4 seconds. The word highlights follow the longer timing."
     ]
   },
