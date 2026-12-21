@@ -37,7 +37,10 @@ for(const [agent,folder,invocation] of [['claude','.claude/skills','/prism'],['c
  test(`a fresh ${agent} installation runs independently from a path containing spaces and Unicode`,async t=>{
   const dir=await scratch(t),project=join(dir,'project with spaces 日本');await mkdir(project);
   const result=await installPrism({agent,project});assert.equal(result.directory,join(await realpath(project),folder,'prism'));
-  assert(result.invocation.startsWith(invocation));assert.equal(result.host_session_verified,false);
+  assert.equal(result.workspace,join(result.directory,'Prism.html'));
+ assert.equal(result.workspace_invocation,invocation+' ui');
+ assert.deepEqual(await readFile(result.workspace),await readFile(join(source,'Prism.html')));
+ assert(result.invocation.startsWith(invocation));assert.equal(result.host_session_verified,false);
   const run=spawnSync(process.execPath,[join(result.directory,'scripts/evidence.cjs')],{cwd:dir,input:JSON.stringify({question:'How should we evaluate an AI product?'}),encoding:'utf8',timeout:10000});
   assert.equal(run.status,0,run.stderr);const evidence=JSON.parse(run.stdout);assert(evidence.trace.selected_card_ids.includes('C11'));
   assert.equal(evidence.trace.model_calls,0);assert.equal(evidence.trace.external_actions,false);
@@ -84,5 +87,34 @@ test('ZIP export is deterministic, has one top-level skill and carries only requ
  const listing=spawnSync('python3',['-c','import json,sys,zipfile;print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))',first],{encoding:'utf8'});
  assert.equal(listing.status,0);const paths=JSON.parse(listing.stdout);
  assert(paths.every(path=>path.startsWith('prism/')&&!path.includes('..')&&!path.includes('.git')));
- assert.equal(paths.filter(path=>path.endsWith('/SKILL.md')).length,1);assert.equal(paths.length,10);
+ assert.equal(paths.filter(path=>path.endsWith('/SKILL.md')).length,1);assert.equal(paths.length,13);
+});
+
+test('installed helpers expose study and build outside the repository on each host layout',async t=>{
+ const dir=await scratch(t);
+ for(const agent of ['claude','codex','cursor','gemini']){
+  const installed=await installPrism({agent,project:dir});
+  const helper=join(installed.directory,'scripts/evidence.cjs');
+  for(const [operation,question,pattern] of [['study','D08',/zero accepts/],['study','Uber Vibe',/30,000/],['build','results paid declined:cost',/2\/10 used/]]){
+   const result=spawnSync(process.execPath,[helper],{cwd:dir,input:JSON.stringify({operation,question}),encoding:'utf8',timeout:10000});
+   assert.equal(result.status,0,result.stderr);
+   assert.match(JSON.parse(result.stdout).content,pattern);
+  }
+ }
+});
+
+test('standalone document has the same verified bytes in the site and skill, with no network dependency',async()=>{
+ const html=await readFile(join(source,'Prism.html'),'utf8');
+ const receipt=JSON.parse(await readFile(join(source,'references/provenance.json'),'utf8'));
+ assert.equal(checksum(html),receipt.workspace.sha256);
+ assert.equal(html,await readFile(join(root,'site/workflows/prism/Prism.html'),'utf8'));
+ assert.equal((html.match(/<script>/g)||[]).length,1);
+ assert.doesNotMatch(html,/<script\b[^>]+src=|<link\b[^>]+stylesheet|\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|innerHTML)\b\s*[=(.]/i);
+ assert.match(html,/default-src 'none'/);
+ for(const tag of ['script','style']){
+  const body=html.split('<'+tag+'>')[1].split('</'+tag+'>')[0];
+  const hash=createHash('sha256').update(body).digest('base64');
+  assert.ok(html.includes(tag+"-src 'sha256-"+hash+"'"));
+ }
+ for(const page of ['learn','practice','decide','test'])assert(html.includes('data-page="'+page+'"'));
 });

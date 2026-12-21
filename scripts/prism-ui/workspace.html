@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-STYLE_HASH'; script-src 'sha256-SCRIPT_HASH'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Prism · Power Chords</title>
+<style>STYLE_BODY</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="37" height="35" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 1 39 34H1Z" fill="#172f42"/><path d="M20 1 22 24 1 34Z" fill="#31806b"/><path d="m1 34 21-10 17 10Z" fill="#99c8a3"/><path d="m20 1 2 23L1 34m21-10 17 10" fill="none" stroke="#fffdf6"/></svg><strong>Prism</strong><span>POWER<br>CHORDS</span></div>
+  <nav aria-label="Workspace">
+    <button data-page="learn"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>Learn</button>
+    <button data-page="practice"><svg viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4M12 21h9"/></svg>Practice</button>
+    <button data-page="decide"><svg viewBox="0 0 24 24"><path d="M12 21V11l7-7M5 4l7 7M5 10V4h6m2 0h6v6"/></svg>Decide</button>
+    <button data-page="test"><svg viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Test<span class="wide"> with users</span></button>
+  </nav>
+  <button id="book" class="secondary"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M3 8h4M3 15h4"/></svg>Workbook</button>
+</header>
+<main>
+<aside>
+ <div class="railhead"><h2 id="railTitle">Library</h2><span id="count" class="small"></span></div>
+ <div id="filters"><input id="search" type="search" aria-label="Search library" placeholder="Search by topic or author">
+ <div id="categories" class="choices"><button data-cat="All">All</button><button data-cat="Cases">Cases</button><button data-cat="Books">Books</button><button data-cat="AI">AI</button></div></div>
+ <div id="list" aria-label="Topics"></div>
+ <div class="railfoot"><span class="dot"></span> Local workspace <button id="about" aria-label="About Prism">?</button></div>
+</aside>
+<section id="reader" aria-label="Work area">
+ <div id="stage" tabindex="-1"></div>
+ <section class="handoff" aria-label="Continue with AI">
+   <div class="row"><h2>Continue in your AI app</h2><select id="host" aria-label="Choose AI app"><option>Claude Code</option><option>Codex</option><option>Cursor Agent</option><option>Gemini CLI</option><option>Other chat</option></select></div>
+   <div class="cmd"><textarea id="command" rows="1" aria-label="Generated command" readonly></textarea><button class="secondary" id="copy">Copy command</button></div>
+   <p id="notice" role="status" class="muted"></p>
+ </section>
+</section>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle">Workbook</h2><button class="secondary" id="close">Close</button></div><div id="modalBody"></div></dialog>
+<noscript>Open Prism.html in a browser with JavaScript enabled, or ask your AI app to use the Prism skill.</noscript>
+<template id="art">ART_BODY</template>\n<script>SCRIPT_BODY</script>
+</body>
+</html>

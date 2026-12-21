@@ -26,9 +26,18 @@ export async function prismPage(root,dir,c){
     ['practice','Practice an interview','Design a way for marketplace sellers to handle returns.'],
     ['sources','Check sources','How should we evaluate an AI support assistant?'],
     ['gaps','Find evidence gaps','Which chapter of Inspired proves that we should prioritize an AI roadmap?'],
-    ['refresh','Plan research','']
+    ['refresh','Plan research',''],
+    ['study','Study a case or drill','Duolingo'],
+    ['build','Test with ten users','A weekly meal planner for shift workers']
   ];
   const apps=[['claude','Claude Code','.claude'],['codex','Codex','.agents'],['cursor','Cursor Agent','.cursor'],['gemini','Gemini CLI','.gemini']];
+  const curriculum=JSON.parse(await readFile(join(root,'skills/prism/references/curriculum.json'),'utf8'));
+  const groups=[
+    ['Product cases',curriculum.lessons.slice(0,11)],
+    ['Books and frameworks',curriculum.lessons.slice(11,18)],
+    ['AI products and agents',curriculum.lessons.slice(18)],
+    ['Practice drills',curriculum.drills]
+  ];
   const pack=JSON.parse(await readFile(join(root,'skills/prism/references/knowledge/pack.json'),'utf8'));
   return {
     assets:`<link rel="stylesheet" href="${assets.css}"><script defer src="${engine}"></script><script defer src="${assets.js}"></script>`,
@@ -36,21 +45,21 @@ export async function prismPage(root,dir,c){
       <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
         <h1 id="workflow-title">Prism</h1>
         <p class="wf-outcome">${escape(c.outcome)}</p>
-        <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
+        <div class="skill-links"><a href="Prism.html">Open Prism ↗</a><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
     </header>
-    <section id="composer" aria-label="Prism command builder" class="prism-shell">
+    <section id="composer" data-analytics-private aria-label="Prism command builder" class="prism-shell">
       <div class="prism-form">
         <h2>Try a question</h2>
-        <p>The source check runs in this browser. Copy your command into your AI app for the full answer.</p>
+        <p>Study, test an idea or check sources here. Copy a command into your AI app for tailored feedback.</p>
         <div class="prism-selects">
           <label>App<select id="prism-app">${apps.map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
           <label>Task<select id="prism-mode">${modes.map(([id,label,example])=>`<option value="${id}" data-example="${escape(example)}"${id==='sources'?' selected':''}>${label}</option>`).join('')}</select></label>
         </div>
-        <label id="prism-field">Question or draft<textarea id="prism-question" rows="3" maxlength="4000" autocomplete="off" spellcheck="false">${modes[3][2]}</textarea></label>
+        <label id="prism-field"><span id="prism-label">Question or draft</span><textarea id="prism-question" rows="3" maxlength="4000" autocomplete="off" spellcheck="false">${modes[3][2]}</textarea></label>
         <div class="prism-buttons">
-          <button type="button" class="pc-button pc-primary" id="prism-search">Check sources ${symbol('arrow-right')}</button>
+          <button type="button" class="pc-button pc-primary" id="prism-search"><span id="prism-action">Check sources</span> ${symbol('arrow-right')}</button>
           <button type="button" id="prism-example">Use example</button>
         </div>
         <div class="prism-code">
@@ -61,14 +70,28 @@ export async function prismPage(root,dir,c){
         <noscript>Turn on JavaScript for the source check, or use the setup and commands below.</noscript>
       </div>
       <section class="prism-results" aria-labelledby="prism-result-heading">
-        <p class="pc-eyebrow">LOCAL EVIDENCE · ${pack.cards.length} SUMMARIES</p>
+        <p class="pc-eyebrow" id="prism-kind">LOCAL EVIDENCE · ${pack.cards.length} SUMMARIES</p>
         <h2 id="prism-result-heading" aria-live="polite">Source check</h2>
         <div id="prism-results"></div>
-        <p class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
+        <p id="prism-scope" class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
       </section>
+    </section>
+    <section class="skill-section prism-study" id="study">
+      <h2>Study and practise</h2>
+      <p>Choose a case, then spend as much time trying the exercise as you spent reading. Use the ten-user test to try your own idea.</p>
+      <label for="prism-topic">27 readings and 12 drills</label>
+      <div class="prism-chooser">
+        <select id="prism-topic">
+          ${groups.map(([name,items])=>`<optgroup label="${name}">${items.map(item=>`<option data-study="${item.id}" value="${item.id}">${item.id} · ${escape(item.title)}</option>`).join('')}</optgroup>`).join('')}
+        </select>
+        <button type="button" id="prism-open">Open selection</button>
+        <button type="button" id="prism-start">Start the ten-user test</button>
+      </div>
+      <p class="prism-fine">Reading list inspired by <a href="${escape(curriculum.inspiration)}">Moe Ali</a>. Each entry states what was reviewed. The exercises are original to Prism.</p>
     </section>
     <section id="use-it" class="skill-section">
       <h2>Install Prism</h2>
+      <p><a href="Prism.html" download>Save the offline workspace</a> or open <code>Prism.html</code> inside the extracted skill. Learn, write, check sources and log field tests locally. Paste a prepared command into your AI app for feedback.</p>
       <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>
       <ul class="skill-rows">${apps.map(([id,label,folder])=>`<li><h3>${label}</h3><div><code>${folder}/skills/prism/</code>${id==='gemini'?'<p>Also <a href="prism.toml" download>download prism.toml</a> to <code>.gemini/commands/prism.toml</code> and run <code>/commands reload</code>.</p>':''}</div></li>`).join('')}</ul>
       <p>Open a fresh session in that project. The optional search helper uses Node.js 20 or later. Without it, your app can read the evidence files directly.</p>

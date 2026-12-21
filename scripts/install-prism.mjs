@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const hosts={claude:'.claude/skills',codex:'.agents/skills',cursor:'.cursor/skills',gemini:'.gemini/skills'};
-export const geminiCommand='description = "Prism: product decisions, critiques, practice and source checks"\nprompt = """\nUse the Prism skill at .gemini/skills/prism/SKILL.md. Read it and follow its relevant workflow.\nUser task: {{args}}\n"""\n';
+export const geminiCommand='description = "Prism: product decisions, critiques, practice, sources, study and build"\nprompt = """\nUse the Prism skill at .gemini/skills/prism/SKILL.md. Read it and follow its relevant workflow.\nUser task: {{args}}\n"""\n';
 const present=async path=>{try{return await lstat(path);}catch(error){if(error.code==='ENOENT')return null;throw error;}};
 async function safeTree(path){
  const info=await present(path);if(!info)return;
@@ -35,6 +35,7 @@ export async function installPrism({agent,project=process.cwd(),destination,forc
  await mkdir(skills,{recursive:true});await cp(join(root,'skills/prism'),target,{recursive:true,force,errorOnExist:!force});
  if(command){await mkdir(dirname(command),{recursive:true});await writeFile(command,geminiCommand,{flag:force?'w':'wx'});}
  return {status:'installed',agent:agent||'generic',directory:target,command_file:command,
+  workspace:join(target,'Prism.html'),workspace_invocation:agent==='codex'?'$prism ui':agent?'/prism ui':'Open Prism.html',
   invocation:agent==='codex'?'$prism decide <question>':agent?'/prism decide <question>':'Ask the host to use the Prism SKILL.md',
   host_session_verified:false,external_dependencies_installed:false};
 }

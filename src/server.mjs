@@ -34,6 +34,12 @@ const server=http.createServer(async(req,res)=>{
   try{
     if(!['127.0.0.1', 'localhost'].some(h=>req.headers.host===`${h}:${port}`))return fail(res,'Invalid host',403);
     const u=new URL(req.url||'/',`http://${host}:${port}`);
+    if(u.pathname==='/agents/prism/workspace'&&req.method==='GET'){
+      const html=await readFile(join(root,'skills/prism/Prism.html'));
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',
+       'X-Content-Type-Options':'nosniff','Content-Security-Policy':"frame-ancestors 'none'; connect-src 'none'"});
+      return res.end(html);
+    }
     const agentAssets={
       '/agents/prism':['prism.html','text/html; charset=utf-8'],
       '/agents/prism/':['prism.html','text/html; charset=utf-8'],

@@ -26,5 +26,19 @@
       "file": "knowledge/pack.json",
       "sha256": "ccf6c305a94afde95d1299eb3670f692b0c4088f73e4fbaa2779aa362c558e3c"
     }
-  ]
+  ],
+  "learning": [
+    {
+      "file": "references/curriculum.json",
+      "sha256": "725500df01a39fd104739c8438b2c64de69a05ee29541dcf22c12429ffe3bf43"
+    },
+    {
+      "file": "scripts/lab.cjs",
+      "sha256": "551bbccf879d8acb6af5c783fafea0f49970bd26390215c4e768eda75495fd54"
+    }
+  ],
+  "workspace": {
+    "file": "Prism.html",
+    "sha256": "8bb2123d3b687710e681f50c0cc8e8e6d49e42b65c09ab1000a10be2e7ee0d95"
+  }
 }

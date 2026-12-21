@@ -35,3 +35,10 @@
  #pc-site .prism-form{padding-right:0}
 }
 @media(max-width:465px){#pc-site .prism-selects{grid-template-columns:1fr}}
+#pc-site .prism-chooser{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 15px}
+#pc-site .prism-chooser :is(select,button){background:transparent;min-height:46px;min-width:0;max-width:100%;padding:10px 14px;border:1px solid currentColor;border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}
+#pc-site .prism-chooser select{flex:1 1 300px}
+#pc-site .prism-chooser #prism-open{background:var(--ink);color:var(--paper)}
+#pc-site .prism-chooser button:hover{text-decoration:underline;text-underline-offset:4px}
+#pc-site .prism-study .prism-fine{font-size:14px}
+#pc-site #composer{scroll-margin-top:80px}

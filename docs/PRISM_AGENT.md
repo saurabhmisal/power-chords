@@ -8,11 +8,14 @@ Run `npm start`, then open `http://127.0.0.1:4327/agents/prism`. The existing Wo
 
 | Command | Behavior | Model required |
 |---|---|---|
+| `/prism ui` | Show the installed workspace path. The local server also serves the browser UI at /agents/prism/workspace | No |
 | `/prism decide <question>` | Provisional recommendation, alternatives, counterargument, validation plan and revisit trigger | Yes |
 | `/prism critique <draft>` | Specific findings, effective reasoning, corrections and verification steps | Yes |
 | `/prism practice <topic>` | Fictional case, exercise, rubric and worked approach | Yes |
 | `/prism sources [topic]` | Pack coverage and matching evidence with source limits | No |
 | `/prism gaps [topic]` | Coverage report, missing source families and any named-work gap | No |
+| `/prism study [topic or ID]` | Find a reading or drill, its limits and a testable exercise | No |
+| `/prism build [idea]` | Plan a ten-user field test or tally anonymous results | No |
 | `/prism refresh` | Unpublished research backlog for the current pack | No |
 
 `/product-sense` is an equivalent alias inside the Power Chords app. A bare `/prism <question>` selects `decide`. These commands work in Prism's interface and CLI. They are not registered as global ChatGPT slash commands. A self-contained [portable skill and host-specific installer](PRISM_HOST_COMMANDS.md) make Prism available to compatible external hosts without the Power Chords runtime.

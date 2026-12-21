@@ -53,6 +53,8 @@ export async function searchMetadata(directory,capabilities,canonicalLinks){
  const skills=new Map(capabilities.map(c=>['/capabilities/'+c.slug+'/',c]));
  const urls=[];
  for(const file of (await readdir(directory,{recursive:true})).filter(f=>f.endsWith('.html')).sort()){
+   // Preserve the exact standalone document and omit workbook pages from search.
+   if(file==='workflows/prism/Prism.html')continue;
    const path='/'+file.replace(/(^|\/)index\.html$/,'$1');
    const filename=join(directory,file);
    const html=await readFile(filename,'utf8');
