@@ -30,7 +30,7 @@ npm run agents -- run '/prism sources'
 
 ## Knowledge and boundaries
 
-The current pack contains 22 research cards, 26 competencies and 120 author pointers. Its review date is 24 October 2026. Every card is a research candidate. HBR, MIT Sloan, Stanford and INSEAD currently have no reviewed cards in this pack. Stanford has a roster pointer. Author pointers and show notes do not establish full source review.
+The current pack contains 23 research cards with three separately attributed annotations, 26 competencies and 120 author pointers. Its review date is 19 December 2026. Every card is a research candidate. HBR, MIT Sloan, Stanford and INSEAD currently have no reviewed cards in this pack. Stanford has a roster pointer. Author pointers and show notes do not establish full source review.
 
 The agent has no automatic cross-run memory. Explicitly supplied context and up to four selected history messages are used only for that run. Completed UI runs are persisted locally, including their supplied context, in user-scoped artifacts. These artifacts are not automatically retrieved as memory. Model analysis sends the selected run data to the existing Codex connection.
 

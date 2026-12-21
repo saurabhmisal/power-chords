@@ -35,7 +35,7 @@ test('Prism routes preserve sessions, origins, controls and downloadable outputs
  assert.match(ui.headers['Content-Security-Policy'],/connect-src 'none'/);
  const cookie=page.headers['Set-Cookie'].split(';')[0],headers={cookie,origin:base,'content-type':'application/json'};
  const send=(path,body,origin=base)=>request(app.server,'/api/agents'+path,{method:'POST',headers:{...headers,origin},body});
- const catalog=(await request(app.server,'/api/agents',{headers})).json();assert.equal(catalog.agents[0].name,'Prism');assert.equal(catalog.coverage.counts.cards,22);
+ const catalog=(await request(app.server,'/api/agents',{headers})).json();assert.equal(catalog.agents[0].name,'Prism');assert.equal(catalog.coverage.counts.cards,23);
  assert.equal((await send('/prepare',{question:'AI evaluation'},'https://unrelated.example')).status,403);
  const prepared=(await send('/prepare',{question:'/prism decide How should we evaluate an AI product?'})).json();
  assert.equal(prepared.status,'prepared_for_model');assert(prepared.knowledge.trace.selected_card_ids.includes('C11'));

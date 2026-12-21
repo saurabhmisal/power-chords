@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "id": "product_judgement",
-  "version": "2026.10.26.2",
-  "reviewed_at": "2026-10-24",
+  "version": "2026.12.19.1",
+  "reviewed_at": "2026-12-19",
   "rights": "Original attributed research summaries and original Lazo synthesis. Linked third-party works retain their own rights; no full books, source articles, transcripts or private inbox messages are bundled.",
   "limitations": [
     "120 research entries are not 120 completed dossiers.",
@@ -1674,6 +1674,33 @@
             "hallucinations"
           ]
         ]
+      ],
+      "annotations": [
+        {
+          "version": "2026.12.19.1",
+          "author": "Uday Kiran Medisetty, Johannes Gehrke, Qiushen Wang and Uber coauthors",
+          "date": "2026-12-16",
+          "source_url": "https://www.uber.com/us/en/blog/uber-swe-benchmark/",
+          "locator": "Task construction, validity check, fixture rename and leakage discussion",
+          "read_scope": "Summary through the composite score introduction. Later results and charts excluded.",
+          "lesson": "Uber describes a renamed fixture that passed without exercising the fix. Verify that the same case fails on the intended error and passes after correction. Separate a broken test from a broken product and check for solution leakage.",
+          "evidence": "Company implementation and failure report",
+          "limits": "Selected merged changes. No independent outcome or universal threshold.",
+          "competency_ids": [
+            "K13",
+            "K14",
+            "K26"
+          ],
+          "retrieval_terms": [
+            "oracle validity",
+            "fixture-only test",
+            "fail-to-pass",
+            "solution leakage"
+          ],
+          "validation_status": "research_candidate",
+          "independent_validation": false,
+          "lazo_validated": false
+        }
       ]
     },
     {
@@ -1901,6 +1928,33 @@
         "funnel",
         "monetization",
         "monetisation"
+      ],
+      "annotations": [
+        {
+          "version": "2026.12.19.1",
+          "author": "Elena Verna",
+          "date": "2026-12-17",
+          "source_url": "https://www.elenaverna.com/p/my-predictions-for-b2b-in-2027",
+          "locator": "Sections 2, 3 and 6",
+          "read_scope": "Public sections 1 through 7, with emphasis on 2, 3 and 6.",
+          "lesson": "Track human sessions, authorized agent runs, completed customer jobs, review time and cost per completed job separately. Lower human activity could reflect automation or genuine churn. Withhold a retention conclusion without actor and job evidence.",
+          "evidence": "Practitioner forecast and original measurement hypothesis",
+          "limits": "No measured adoption or causal evidence. Completed work and economics need separate checks.",
+          "competency_ids": [
+            "K07",
+            "K10",
+            "K14"
+          ],
+          "retrieval_terms": [
+            "agent activity",
+            "human engagement",
+            "completed job",
+            "oversight cost"
+          ],
+          "validation_status": "research_candidate",
+          "independent_validation": false,
+          "lazo_validated": false
+        }
       ]
     },
     {
@@ -1979,6 +2033,65 @@
         "code review",
         "generated code",
         "verification"
+      ],
+      "annotations": [
+        {
+          "version": "2026.12.19.1",
+          "author": "Jeff Patton with Lenny Rachitsky",
+          "date": "2026-12-13",
+          "source_url": "https://www.lennysnewsletter.com/p/a-grounding-conversation-on-what",
+          "locator": "06:57 to 08:06 and 09:14 to 09:50",
+          "read_scope": "Selected English transcript through the 11:57 question. Text only. Incomplete turn at 09:49.",
+          "lesson": "Keep a speaker’s self-correction, the population observed and any unresolved uncertainty. A host’s stronger restatement cannot turn uncertainty into impossibility.",
+          "evidence": "Practitioner conversation and original interpretation",
+          "limits": "No audio or representative sample. Infer neither tone nor agreement.",
+          "competency_ids": [
+            "K20",
+            "K21",
+            "K26"
+          ],
+          "retrieval_terms": [
+            "sample bias",
+            "speaker correction",
+            "unknown versus impossible"
+          ],
+          "validation_status": "research_candidate",
+          "independent_validation": false,
+          "lazo_validated": false
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "version": "v1",
+      "skill_id": "PS10",
+      "title": "Reassess a personal prototype when its exposure changes",
+      "author": "Teresa Torres and Petra Wille",
+      "date": "2026-12-15",
+      "source_url": "https://allthingsproduct.podigee.io/83-2026-retro-ai-experiments",
+      "read_scope": "Selected English machine transcript, text only. Speaker labels may be imperfect.",
+      "locator": "02:00 to 07:05 and 10:23 to 17:38",
+      "lesson": "Wille keeps invoice review manual. Torres describes a trip where a small app failed. Reassess the risk when a personal tool gains users, external effects or dependencies.",
+      "evidence": "Practitioner recollections and self-reported use. Transfer to shared tools is an inference.",
+      "limits": "Personal, internal and B2B workflow tools. A private learning project may stay small. Financial, safety and sensitive workflows need proportionate evidence. No permission, release certification or compliance conclusion follows.",
+      "exercise": "Compare current and intended users, workflow, data and actions. Separate observed utility from assumptions. Identify one amplified failure, a review and support owner, the smallest missing evidence, a reversible trial and when to stop and recover.",
+      "validation_status": "research_candidate",
+      "independent_validation": false,
+      "lazo_validated": false,
+      "competency_ids": [
+        "K05",
+        "K15",
+        "K17",
+        "K19",
+        "K26"
+      ],
+      "retrieval_terms": [
+        "personal prototype",
+        "shared tool",
+        "external effects",
+        "prototype handoff",
+        "new users",
+        "deployment boundary"
       ]
     }
   ],

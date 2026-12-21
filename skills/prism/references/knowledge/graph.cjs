@@ -29,6 +29,10 @@ function createEvidenceGraph(pack, routes) {
     addNode(card.id, 'research_candidate', card.title);
     for (const id of card.competency_ids) link(card.id, 'addresses', id);
     link(card.id, 'cites', source(card.source_url), { locator: card.locator, read_scope: card.read_scope });
+    for (const note of card.annotations || []) {
+      link(card.id, 'annotated_by', source(note.source_url), {version:note.version, locator:note.locator, read_scope:note.read_scope});
+      for (const id of note.competency_ids) link(card.id, 'annotation_addresses', id, {version:note.version});
+    }
     const attribution = ' ' + normalize(card.author) + ' ';
     for (const person of pack.leaders) {
       if (attribution.includes(' ' + normalize(person.name) + ' ')) link(person.id, 'named_in_attribution', card.id);
@@ -41,7 +45,9 @@ function createEvidenceGraph(pack, routes) {
     addNode(route.id, 'decision_pattern', route.label);
     for (const id of route.cards) {
       if (nodes.get(id)?.kind !== 'research_candidate') throw Error('Unknown candidate card: ' + id);
-      link(route.id, 'suggests_reading', id);
+      if (route.annotation && !pack.cards.find(card => card.id === id)?.annotations?.some(note => note.version === route.annotation))
+        throw Error('Unknown annotation for ' + route.id);
+      link(route.id, 'suggests_reading', id, route.annotation ? { annotation: route.annotation } : {});
     }
 
     if (route.work) {
@@ -64,7 +70,7 @@ function createEvidenceGraph(pack, routes) {
     const links = (raw.match(/https?:\/\/[^\s<>"`]+/gi) || []).map(url => url.replace(/[.,;:!?')\]]+$/, ''));
     const cardIds = new Set(named.flatMap(work => work.cards));
     const urls = new Set(links);
-    for (const card of pack.cards) if (urls.has(card.source_url)) cardIds.add(card.id);
+    for (const card of pack.cards) if (urls.has(card.source_url) || card.annotations?.some(a => urls.has(a.source_url))) cardIds.add(card.id);
     if (cardIds.size) return cardIds;
     // The pack records card excerpts; it has no book/chapter coverage manifest.
     const bookLookup = /\b(?:b\d+ is retrieved|every page of|cite exact pages|(?:summarize|summarise|review) the book|which chapter of|chapter \d+ of)\b/.test(query);
@@ -75,8 +81,8 @@ function createEvidenceGraph(pack, routes) {
     const byCard = new Map();
     function visit(origin, relation) {
       for (const edge of outgoing.get(origin)) {
-        if (edge.relation !== relation || byCard.has(edge.to)) continue;
-        byCard.set(edge.to, { origin, relation, card: edge.to });
+        if (edge.relation !== relation || (byCard.has(edge.to) && !edge.annotation)) continue;
+        byCard.set(edge.to, { origin, relation, card: edge.to, ...(edge.annotation && {annotation:edge.annotation}) });
       }
     }
     for (const person of people) visit(person.id, 'named_in_attribution');
@@ -86,8 +92,8 @@ function createEvidenceGraph(pack, routes) {
     return byCard;
   }
   function describe(card, path) {
-    const citation = outgoing.get(card.id).find(edge => edge.relation === 'cites');
-    return { ...(path || { card: card.id }), source: citation.to };
+    return { ...(path || { card: card.id }), source: 'source:' + card.source_url,
+      ...(card.annotation_version && { annotation: card.annotation_version }) };
   }
   return {
     paths, describe, lookupWork, label: id => nodes.get(id)?.label,

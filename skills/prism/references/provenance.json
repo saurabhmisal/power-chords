@@ -2,8 +2,8 @@
   "schema_version": 1,
   "skill": "prism",
   "source": "https://github.com/saurabhmisal/power-chords",
-  "pack_version": "2026.10.26.2",
-  "reviewed_at": "2026-10-24",
+  "pack_version": "2026.12.19.1",
+  "reviewed_at": "2026-12-19",
   "rights": "Original attributed research summaries and original Lazo synthesis. Linked third-party works retain their own rights; no full books, source articles, transcripts or private inbox messages are bundled.",
   "files": [
     {
@@ -12,19 +12,19 @@
     },
     {
       "file": "knowledge/core.cjs",
-      "sha256": "846af00da28d22b2abba72f8679bbaf36d006ce2b4ab4fbbfb3fed62cf92b9f9"
+      "sha256": "1c9280331a2a1624799c3f25cb9c6213444943253716af548918e68ce0c96d12"
     },
     {
       "file": "knowledge/graph.cjs",
-      "sha256": "6454fd73d415ed87d57ae64c9159e51eb04e217263679ea2f44bf9d4ee048b47"
+      "sha256": "da8872efaf99adb3bdea79a052d696dd776fce4d741db94e615ea83e3fd13322"
     },
     {
       "file": "knowledge/decision-routes.json",
-      "sha256": "2df2e0fe9b23a29199b69bbe277bbc862ba227989b2737d983e98aabb9495116"
+      "sha256": "75f62730c1a77b76148ca775d38c20516d43e936b9d268c1f22f481e82fc3ca0"
     },
     {
       "file": "knowledge/pack.json",
-      "sha256": "ccf6c305a94afde95d1299eb3670f692b0c4088f73e4fbaa2779aa362c558e3c"
+      "sha256": "3b64ea4ac6a85d05a94990eb5dfcf97a0b56570f855926bf4e32b6a99602658d"
     }
   ],
   "learning": [
@@ -39,6 +39,6 @@
   ],
   "workspace": {
     "file": "Prism.html",
-    "sha256": "8bb2123d3b687710e681f50c0cc8e8e6d49e42b65c09ab1000a10be2e7ee0d95"
+    "sha256": "0c87dbe71bf4a61bcbdefcadb993b940e59586a7f75a406011d7232b6fa2e680"
   }
 }
