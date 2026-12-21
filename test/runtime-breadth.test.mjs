@@ -1,3 +1,4 @@
+import {suiteFiles} from '../scripts/live-checks.mjs';
 import {existsSync} from 'node:fs';
 import {mkdtemp,mkdir,rm,writeFile,readdir,copyFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -88,12 +89,10 @@ test('fresh verifier ignores old successes, detects artifact changes and isolate
  const dir=await scratch(t);
  const data=join(dir,'data'),output=join(dir,'.local/runtime'),script=join(dir,'scripts/verify-runtime.mjs');
  for(const path of [data,output,join(dir,'scripts')])await mkdir(path,{recursive:true});
- for(const file of ['live-checks','live-research','live-delivery','live-field','verify-runtime']){
-   await copyFile(join(import.meta.dirname,'../scripts',file+'.mjs'),join(dir,'scripts',file+'.mjs'));
+ for(const file of suiteFiles){
+   await mkdir(join(dir,file,'..'),{recursive:true});
+   await copyFile(join(import.meta.dirname,'..',file),join(dir,file));
  }
- await mkdir(join(dir,'src/runtime'),{recursive:true});
- await copyFile(join(import.meta.dirname,'../src/runtime/examples.mjs'),join(dir,'src/runtime/examples.mjs'));
- await copyFile(join(import.meta.dirname,'../src/runtime/engine.mjs'),join(dir,'src/runtime/engine.mjs'));
  const capabilities=guides.capabilities.slice(0,2);
  await writeFile(join(data,'capability-guides.json'),JSON.stringify({capabilities}));
  const prior=JSON.stringify({passed:2,cases:capabilities.map(({id})=>({id,passed:true}))});

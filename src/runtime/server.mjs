@@ -13,7 +13,7 @@ if(!Number.isInteger(concurrency)||concurrency<1||concurrency>6)throw Error('Use
 const timeout=process.env.POWER_CHORDS_CODEX_TIMEOUT_MS===undefined?undefined:Number(process.env.POWER_CHORDS_CODEX_TIMEOUT_MS);
 if(timeout!==undefined&&(!Number.isSafeInteger(timeout)||timeout<=0||timeout>2147483647))throw Error('Invalid Codex timeout in milliseconds.');
 const runtime=await new CapabilityRuntime({concurrency,codex:new CodexConnection({timeout}),directory:process.env.POWER_CHORDS_RUNTIME_DIR||join(root,'.local/runtime'),fixtureOrigin:`http://${host}:${port}`}).initialize();
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.gif':'image/gif','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.md':'text/markdown','.webp':'image/webp','.xml':'application/xml'};
+const types={'.woff2':'font/woff2','.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.gif':'image/gif','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.md':'text/markdown','.webp':'image/webp','.xml':'application/xml'};
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'};
 const send=(res,value,status=200)=>{res.writeHead(status,{...headers,'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(value));};
 const hasSession=req=>{const value=(req.headers.cookie||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(cookieName+'='))?.slice(cookieName.length+1)||'';const a=Buffer.from(value),b=Buffer.from(session);return a.length===b.length&&timingSafeEqual(a,b);};
@@ -63,7 +63,10 @@ const server=http.createServer(async(req,res)=>{
   const decoded=decodeURIComponent(url.pathname);let path=resolve(publicRoot,'.'+decoded);if(!path.startsWith(publicRoot+'/')&&path!==publicRoot)return send(res,{error:'Not found.'},404);
   try{if((await stat(path)).isDirectory())path=join(path,'index.html');}catch{return send(res,{error:'Not found.'},404);}
   const bytes=await readFile(path),ext=extname(path);
-  res.writeHead(200,{...headers,'Content-Type':types[ext]||'application/octet-stream',...(ext==='.html'?{'Set-Cookie':`${cookieName}=${session}; HttpOnly; SameSite=Strict; Path=/`,'Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"}:{})});res.end(bytes);
+  if(path===join(publicRoot,'Prism.html')){
+    res.writeHead(200,{...headers,'Content-Type':'text/html','Content-Security-Policy':"frame-ancestors 'none'; connect-src 'none'; base-uri 'none'"});return res.end(bytes);
+  }
+  res.writeHead(200,{...headers,'Content-Type':types[ext]||'application/octet-stream',...(ext==='.html'?{'Set-Cookie':`${cookieName}=${session}; HttpOnly; SameSite=Strict; Path=/`,'Content-Security-Policy':"default-src 'self'; script-src 'self'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'"}:{})});res.end(bytes);
  }catch(error){send(res,{error:error.message||'Request failed.'},400);}
 });
 server.listen(port,host,()=>console.log(`Power Chords private working preview: http://${host}:${port}/workspace.html`));
