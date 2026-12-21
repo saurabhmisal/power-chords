@@ -12,7 +12,7 @@ const pages=new Map([
  ['/workflows/reel-to-knowledge/',['ReverseReel video to notes workflow | Power Chords','Turn a short video into a searchable note with timestamps. Trace each observation back to the moment it appears in the clip.']],
  ['/updates/',['AI skill updates and release notes | Power Chords','Browse dated Power Chords releases and review the changes to each AI skill before updating your installed workflows.']]
 ]);
-const utilities=new Set(['/404.html','/workspace.html','/verification.html','/third-party-notices.html','/workroom.html']);
+const utilities=new Set(['/404.html','/workspace.html','/third-party-notices.html','/workroom.html']);
 
 function decorate(head,path,skills){
  const url=origin+path;

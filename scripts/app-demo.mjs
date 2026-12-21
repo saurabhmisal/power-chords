@@ -34,6 +34,7 @@ export function appDemo(c, app, icon) {
       <div class="sd-script" aria-live="polite" aria-atomic="true">
         ${[task, work, ...results].map((text, i) => `<div data-line="${i}" ${i === 2 || i === 0 ? '' : 'hidden'}><span>${labels[Math.min(2, i)]}</span><p>${escape(text)}</p></div>`).join('')}
       </div>
+      <p class="sd-invite" data-invite hidden>Switch between “${escape(choices[0])}” and “${escape(choices[1])}” to compare results.</p>
       <div class="sd-playback" hidden>
         <div class="sd-progress" aria-hidden="true"><i></i><i></i><i></i></div>
         <button type="button" data-toggle>${symbol('pause')}<span>Pause</span></button>

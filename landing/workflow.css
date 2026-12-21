@@ -211,14 +211,6 @@
 #pc-site .guided .skill-rows li[hidden] {display:none}
 #pc-site .guided .skill-review {border:0;padding:0}
 #pc-site .guided .skill-review>.skill-columns {align-items:start;gap:24px;margin:22px 0 0}
-#pc-site .guided .skill-manual p {font-size:14px;margin:0}
-#pc-site .guided .skill-live {margin:0;padding:16px 20px 8px}
-#pc-site .guided .skill-live-header .guide-art {width:48px}
-#pc-site .guided .skill-live-header {margin-bottom:8px;gap:6px 10px}
-#pc-site .guided .skill-live-header strong {margin-left:auto}
-#pc-site .guided .skill-live-run {font-size:15px}
-#pc-site .guided .skill-live time {color:#514c46;font-size:13px}
-#pc-site .guided .guide-evidence {border-top:1px solid var(--brand-line);margin:12px 0 0;padding-top:12px}
 #pc-site .guided .skill-more {margin:0;border-bottom:0;padding:4px 0}
 #pc-site .guided .sd {margin:36px 0}
 #pc-site .guided .wf-related {padding-top:24px}
@@ -269,8 +261,149 @@
   #pc-site .guided .wf-journey strong {hyphens:auto}
 }
 @media(max-width:400px) {
-  #pc-site .guided .skill-live-header .guide-art {display:none}
-  #pc-site .guided .skill-live-header h3 {font-size:16px}
-  #pc-site .guided .skill-live {padding-inline:14px}
-  #pc-site .guided .skill-live-run {font-size:14px}
+}
+
+/* Give the illustrated walkthrough room for its captions. */
+body#pc-site .wf-page .guide-example.guide-walkthrough {
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);align-items:start
+}
+body#pc-site .guided .wf-method ol {gap:0;margin-top:4px}
+body#pc-site .guided .wf-method li {position:relative;padding-bottom:20px;gap:10px}
+body#pc-site .guided .wf-method li:not(:last-child)::after {
+  content:"";position:absolute;left:12px;top:30px;bottom:4px;border-left:1px dashed var(--brand-line)
+}
+body#pc-site .guided .wf-example .pc-demo {border-color:var(--brand-line);border-radius:10px}
+body#pc-site .guided .wf-example .pc-demo figcaption {
+  padding:2px 14px;background:#ffead9;border-top:1px solid var(--brand-line)
+}
+body#pc-site .guided .wf-example .pc-demo figcaption :is(a,button) {
+  font:var(--control);min-height:44px;display:inline-flex;align-items:center;gap:8px
+}
+body#pc-site .guided .wf-example .pc-demo figcaption button::before {
+  content:"";width:16px;height:16px;background:currentColor;mask:url(assets/workflow-icons/pause.svg) center/contain no-repeat
+}
+body#pc-site .guided .wf-example .pc-demo figcaption button[aria-pressed=false]::before {
+  mask-image:url(assets/workflow-icons/play.svg)
+}
+@media(max-width:920px) {
+  body#pc-site .wf-page .guide-example.guide-walkthrough {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:500px) {
+  body#pc-site .guided .wf-example .pc-demo figcaption {gap:0;justify-content:center;padding-inline:8px}
+  body#pc-site .guided .wf-example .pc-demo figcaption :is(a,button) {font-size:14px}
+}
+@media(max-width:600px) {
+  body#pc-site .guided .wf-example .pc-demo img {aspect-ratio:640/860}
+  body#pc-site .guided .wf-example .pc-demo figcaption {
+    justify-content:space-around;column-gap:16px;row-gap:0;padding-block:4px
+  }
+  body#pc-site .guided .guide-heading .guide-art {width:48px}
+}
+
+/* Keep the example and the three illustrated shortcuts together. */
+body#pc-site .wf-page .guide-story {
+  margin-block:24px; padding:clamp(18px,2.3vw,32px);
+  background:var(--brand-panel);border-block:1px solid var(--brand-line)
+}
+body#pc-site .guide-story .story-heading {
+  display:flex;justify-content:space-between;align-items:center;gap:8px 24px;
+  flex-wrap:wrap;border-bottom:1px solid #e4d9ca;padding-bottom:16px
+}
+body#pc-site .guide-story .story-heading p {
+  font:500 15px/22px var(--brand-font);margin:0 0 4px;color:var(--brand-light)
+}
+body#pc-site .guide-story .story-heading h2 {font:var(--section-title);margin:0;text-wrap:balance;scroll-margin-top:100px}
+body#pc-site .guide-story .story-heading a,body#pc-site .method-notes a {
+  display:inline-flex;align-items:center;gap:8px;font:var(--control);color:var(--brand-light);min-height:40px
+}
+body#pc-site .wf-page.guided .guide-story .wf-journey,
+body#pc-site .guide-story .companion-stages {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 5%;list-style:none;
+  padding:20px 0 0;margin:0;border:0;background:transparent
+}
+body#pc-site .guide-story li {container-type:normal;display:grid;grid-row:span 2;grid-template-rows:subgrid}
+body#pc-site .guide-story li p {margin:0;font:var(--reading);color:var(--brand-muted);text-wrap:pretty}
+body#pc-site .wf-page.guided .guide-story .wf-journey a {
+  display:grid;grid-template-columns:clamp(58px,6vw,88px) minmax(0,1fr);gap:2px 12px;
+  text-align:left;justify-items:start;align-content:center;height:auto;min-height:68px
+}
+body#pc-site .guided .guide-story .wf-journey span {align-self:end}
+body#pc-site .guided .guide-story .wf-journey strong {align-self:start}
+body#pc-site .guided .guide-story .wf-journey li:not(:last-child)::after {left:102%;width:12%;top:34px}
+body#pc-site .guide-story .companion-stages h3 {display:flex;align-items:center;gap:10px;font:var(--subheading);margin:0}
+body#pc-site .guide-story .wf-symbol {color:var(--brand-light)}
+body#pc-site .method-notes {margin-block:36px;max-width:820px;font:var(--reading)}
+body#pc-site .method-notes details {border-top:1px solid var(--brand-line)}
+body#pc-site .method-notes summary {padding:16px 0;font:var(--subheading);cursor:pointer}
+body#pc-site .method-notes summary::marker {color:var(--brand-light)}
+body#pc-site .method-notes details div {scroll-margin-top:140px;padding:16px 24px;background:var(--brand-panel);overflow-wrap:anywhere}
+body#pc-site .method-notes details:has(:target) summary {color:var(--brand-light)}
+body#pc-site .method-notes ul {list-style:none;padding:0;margin:0}
+body#pc-site .method-notes li p {margin:4px 0 16px}
+body#pc-site .method-notes code {color:var(--brand-muted);font-size:14px}
+@media(max-width:850px){
+  body#pc-site .wf-page.guided .guide-story .wf-journey,
+  body#pc-site .guide-story .companion-stages {grid-template-columns:1fr;gap:8px;padding-top:12px}
+  body#pc-site .guide-story li+li {border-top:1px solid #e4d9ca;padding-top:12px;margin-top:8px}
+  body#pc-site .guided .guide-story .wf-journey li::after {display:none}
+  body#pc-site .wf-page.guided .guide-story .wf-journey a {min-height:52px}
+}
+body#pc-site .guided .example-check {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:4px 12px;
+  margin:18px 0 24px;padding:16px 18px;background:var(--brand-tint);border-left:3px solid #fd5904
+}
+body#pc-site .guided .example-check p {margin:0;font:var(--reading);text-wrap:pretty}
+body#pc-site .guided .example-check strong {display:block;font-weight:600}
+body#pc-site .guided .example-check>.wf-symbol {margin-top:3px;color:var(--brand-light)}
+body#pc-site .guided .example-check a {display:inline-flex;align-items:center;gap:6px;align-self:center;color:var(--brand-light);font:var(--control);min-height:40px}
+@media(max-width:680px) {
+  body#pc-site .guided .example-check {grid-template-columns:auto 1fr;padding:12px}
+  body#pc-site .guided .example-check a {grid-column:2}
+}
+
+/* Let visitors recognize their task before they choose an app. */
+body#pc-site .wf-page .skill-uses {
+  display:flex;align-items:center;gap:18px 4%;padding:18px 0;
+  border-top:1px solid #deceba;margin:0
+}
+body#pc-site .wf-page .skill-uses h2 {
+  display:flex;align-items:center;gap:10px;font:var(--subheading);margin:0;flex-shrink:0
+}
+body#pc-site .wf-page .skill-uses ul {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 5%;
+  list-style:none;margin:0;padding:0;flex:1
+}
+body#pc-site .wf-page .skill-uses li {display:flex;align-items:flex-start;gap:9px;font:var(--reading);color:var(--brand-muted)}
+body#pc-site .skill-uses .wf-symbol {color:var(--brand-light);flex:none}
+body#pc-site .skill-uses li .wf-symbol {width:18px;height:18px;margin-top:4px}
+body#pc-site .wf-page .skill-uses + .guide-story {margin-top:6px}
+body#pc-site .wf-page .guide-start {
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 28px
+}
+body#pc-site .wf-page .guide-start h2 {font:var(--section-title);margin:0}
+body#pc-site .wf-page .guide-start p {margin:0;font:var(--reading);max-width:68ch}
+body#pc-site .wf-page .guide-start a {
+  grid-area:1/2/3/3;display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  font:var(--control);color:var(--brand-light)
+}
+body#pc-site .wf-page .get-first {margin:0;font:var(--reading)}
+body#pc-site .skill-companion .guide-actions {display:flex;flex-wrap:wrap;gap:12px}
+body#pc-site .skill-companion .guide-actions a {display:inline-flex;align-items:center;gap:8px}
+body#pc-site .wf-page .story-options:not([hidden]) {display:flex;flex-wrap:wrap;gap:6px}
+body#pc-site .story-options button {
+  cursor:pointer;min-height:44px;padding:8px 14px;background:transparent;color:var(--brand-text);
+  border:1px solid var(--brand-line);border-radius:6px;font:var(--control)
+}
+body#pc-site .story-options button:hover {background:var(--brand-tint)}
+body#pc-site .story-options button[aria-pressed="true"] {background:var(--brand-text);border-color:var(--brand-text);color:var(--brand-panel)}
+body#pc-site .wf-page .story-heading {scroll-margin-top:30px}
+body#pc-site .wf-page .sd .sd-invite {grid-column:1/-1;margin:6px 0;color:var(--brand-light);font:var(--secondary);font-weight:500}
+@media(max-width:820px) {
+  body#pc-site .wf-page .skill-uses {display:grid;gap:12px}
+  body#pc-site .wf-page .guide-start {grid-template-columns:1fr}
+  body#pc-site .wf-page .guide-start a {grid-area:auto;justify-self:start}
+}
+@media(max-width:600px) {
+  body#pc-site .wf-page .skill-uses ul {grid-template-columns:1fr;gap:8px}
+  body#pc-site .wf-page .skill-uses li {font:var(--secondary)}
 }

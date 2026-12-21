@@ -18,6 +18,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   accountOrigin=checkedAccountOrigin(accountOrigin);
   const catalog=await skillCatalog(root);
   const {capabilities,skills}=catalog;
+  const intros=JSON.parse(await readFile(join(root,'data/skill-intros.json'),'utf8'));
+  for(const item of skills){
+    const intro=intros[item.id||item.slug];
+    if(!intro?.lead || intro.uses?.length!==2)throw Error('Missing introduction for '+item.slug);
+  }
   const highlights=featured.map(slug=>skills.find(item=>item.slug===slug));
   // Preserve the featured order and surface new entries in the first batch.
   const ordered=[...highlights,...skills.filter(item=>!highlights.includes(item))
@@ -27,7 +32,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await mkdir(join(directory,'assets'),{recursive:true});
   await mkdir(join(directory,'downloads'),{recursive:true});
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
-  for(const font of ['oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
+  for(const font of ['work-sans-latin.woff2', 'work-sans-latin-ext.woff2', 'work-sans-OFL.txt', 'oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
   const styles={};
   for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css','app-demo.css','catalog.css']){
     const css=await readFile(join(root,'landing',filename),'utf8')+(filename==='workflow.css'?await readFile(join(root,'landing/get-skill.css'),'utf8')+await readFile(join(root,'landing/skill-review.css'),'utf8'):'');
@@ -43,10 +48,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const workflows=await experiences(root,capabilities);
   function card(item){
     const view=guideView(item);
+    const intro=intros[item.id||item.slug];
     const name=escape(item.name);
     const path=guidePath(item);
     const setup=item.id?'#pc-setup':path+'#use-it';
-    const keywords=[item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
+    const keywords=[...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
     const preview=item.id
       ?`<a href="${path}#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`
       :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
@@ -55,7 +61,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       <div class="catalog-info">
         <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
         <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(view.outcome.replace(/[.]?$/,'.'))}</p>
+        <p>${escape(intro.lead)}</p>
       </div>
       <div class="catalog-tools">${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;
@@ -109,20 +115,18 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'library.html'),library);
   for(const filename of ['brand-theme.css','brand-type.css','landing.css','theme.css','capabilities.css','landing.js','analytics.js'])await copyFile(join(root,'landing',filename),join(directory,filename));
   let workspace=await readFile(join(root,'landing/workspace.html'),'utf8');
-  const workspaceAssets={};
   for(const filename of ['workspace.css','workspace.js']){
     const content=await readFile(join(root,'landing',filename),'utf8');
     const versioned=filename.replace(/\.(css|js)$/,(_,ext)=>`-${createHash('sha256').update(content).digest('hex').slice(0,12)}.${ext}`);
     await writeFile(join(directory,versioned),content);
-    workspaceAssets[filename]=versioned;
     workspace=workspace.replace(filename,versioned);
   }
   await writeFile(join(directory,'workspace.html'),workspace);
-  const verificationScript=await readFile(join(root,'landing/verification.js'),'utf8');
-  const verificationName=`verification-${createHash('sha256').update(verificationScript).digest('hex').slice(0,12)}.js`;
-  await writeFile(join(directory,verificationName),verificationScript);
-  const verification=await readFile(join(root,'landing/verification.html'),'utf8');
-  await writeFile(join(directory,'verification.html'),verification.replace('workspace.css',workspaceAssets['workspace.css']).replace('verification.js',verificationName));
+  // Verification belongs only to the private runtime preview.
+  await rm(join(directory,'verification.html'),{force:true});
+  for(const file of await readdir(directory)){
+    if(/^workspace-[a-f0-9]{12}\.js$/.test(file)&&!workspace.includes(file))await rm(join(directory,file));
+  }
   for(const filename of ['lazo-mark.svg','discord-symbol-white.svg','power-chords-loop-pc-icon.png','power-chords-loop-pc-logo.png','power-chords-favicon-32.png','power-chords-favicon-16.png','power-chords-apple-touch-icon.png'])await copyFile(join(root,'assets',filename),join(directory,'assets',filename));
   for(const filename of await readdir(join(directory,'downloads')))if(filename.endsWith('.md')&&filename!=='power-chords-agent-guide.md')await rm(join(directory,'downloads',filename));
   const agentGuide=await readFile(join(root,'docs/PORTABLE_AGENT_GUIDE.md'),'utf8');
@@ -130,7 +134,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
-  await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin});
+  await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
   for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js']) {

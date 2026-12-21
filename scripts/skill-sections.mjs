@@ -1,5 +1,4 @@
-import {stages,outcomeDetail} from './live-results.mjs';
-import {shortcutArt,evidenceArt,illustration} from './skill-art.mjs';
+import {shortcutArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
 
 export const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -44,69 +43,42 @@ export function commandList(c,{name}) {
   </section>`.replace(/^[ \t]+$/gm,'');
 }
 
-const liveDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-export function liveResult(live,criterion,fullRun) {
-  const [status]=stages[live.stage];
-  const date=liveDate.format(new Date(live.completed))+' · '+live.completed.slice(11,16);
-  const score=fullRun?`<div class="skill-live-run" data-run-start="${fullRun.started}" data-run-end="${fullRun.finished}">
-      <strong>${fullRun.passed}/${fullRun.total} passed in the full run</strong>
-    </div>`:'';
-  const prior=live.original;
-  const note=outcomeDetail(live);
-  const explain=note!==stages.complete[1]?`<p class="skill-live-detail">${escape(note)}</p>`:'';
-  return `<section id="live-eval" class="skill-live" data-outcome="${status.toLowerCase()}" aria-labelledby="live-title">
-    <div class="skill-live-header">${evidenceArt}<h3 id="live-title">${prior?'Live follow-up':'Live evaluation'}</h3><strong>${status}</strong></div>
-    ${score}
-    <time datetime="${live.completed}">${date} UTC</time>
-    <p class="guide-evidence">The test ${escape(criterion)}.</p>
-    ${explain}
-    ${prior?`<p>Earlier full run · ${stages[prior.stage][0]} · ${prior.completed.slice(11,16)} UTC. ${escape(outcomeDetail(prior))}</p>`:''}
-    ${reportLink}
-  </section>`;
-}
+const reportLink=`<a class="skill-report-link" href="#evals">${symbol('book-open')} Try two examples ${symbol('arrow-right')}</a>`;
 
-const reportLink=`<a class="skill-report-link" href="#evals">Test details and examples ${symbol('arrow-right')}</a>`;
-
-export function runEvidence(live,fullRun) {
-  const start=fullRun?`<p>Full run started ${liveDate.format(new Date(fullRun.started))} at ${fullRun.started.slice(11,16)} UTC.</p>`:'';
-  const counts=live.files?` · ${live.files} files verified · ${live.modelCalls} Codex ${live.modelCalls===1?'call':'calls'}${live.toolCalls?` · ${live.toolCalls} tool ${live.toolCalls===1?'step':'steps'}`:''}`:'';
-  return `${start}<p>1 synthetic case${counts}</p>`;
-}
-
-export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
+export function reviewSection(c,{checks,cases,coverage}) {
   const {route,automated,limit}=coverage;
   const rule=c.validation.replace('; ','. ').replace(/\. ([a-z])/,(_,x)=>'. '+x.toUpperCase());
+  const pointers=[rule.replace(/[.]?$/,'.'),...checks];
   const manual=`<div class="skill-manual">
-    <h3>What to check yourself</h3>
-    <ul>${list([rule.replace(/[.]?$/,'.'),...checks])}</ul>
-    <p>${escape(limit)}</p>
+    <div class="review-heading">
+      <h3>${symbol('list-checks')} What to check yourself</h3>
+      <output data-review-count hidden></output>
+    </div>
+    <ul>${pointers.map(text=>`<li><label><input type="checkbox" autocomplete="off"><span>${escape(text)}</span></label></li>`).join('')}</ul>
   </div>`;
-  const runtime=`<div>
-    <h3>${c.id?'Power Chords runtime':'Execution'}</h3><p>${escape(route)}</p>
+  const reminder=`<aside class="review-note">
+    <h3>${symbol('circle-help')} Keep in mind</h3>
+    <p>${escape(limit)}</p>
+    ${reportLink}
+  </aside>`;
+  const runtime=c.id?'':`<div>
+    <h3>Execution</h3><p>${escape(route)}</p>
     <h3>Automated checks</h3><p>${escape(automated)}</p>
-    ${c.id?`<p class="skill-offline">${escape(coverage.offline)}</p>`:''}
   </div>`;
   return `${c.id?`<div class="skill-section skill-review">
-    <div class="skill-columns">${manual}${liveResult(live,coverage.liveCheck,fullRun)}</div>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
+    <div class="skill-columns">${manual}${reminder}</div>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
     <p class="pc-eyebrow">${symbol('clipboard-check')} Quality checks</p>
     <h2 id="checks-title">How this skill works</h2>
-    <div class="skill-columns">${runtime}${manual}</div>
-    ${reportLink}`}
+    <div class="skill-columns">${runtime}<div>${manual}${reminder}</div></div>`}
     <section id="evals" data-reference class="skill-evals" aria-labelledby="evals-title">
       <header class="report-heading">
-        <h3 id="evals-title">Test details and examples</h3>
+        <h3 id="evals-title">Try these examples</h3>
         <button type="button" data-close-report hidden>Close</button>
       </header>
-      ${c.id?`${runtime}
-      <p>Other apps use their own tools to run this skill.</p>
-      <h3>Live evaluation</h3>
-      ${runEvidence(live,fullRun)}
-      <p>The evaluator checks the Codex completion receipt, output headings, file sizes and hashes. It then applies the skill-specific test to this example. Counts cover the main job.</p>`:''}
-      <h3>Try these examples</h3>
       <p>Run each task separately with the requested files. Compare your output with the expected result.</p>
       <div class="skill-columns">
         ${cases.map(({input,expected},i)=>`<article data-eval="${i?'boundary':'standard'}">
-          <h4>${i?'02 / Edge case':'01 / Typical task'}</h4>
+          <h4>${symbol(i?'compass':'file-text')} ${i?'Edge case':'Typical task'}</h4>
           <p data-eval-input>${escape(input)}</p>
           <button type="button" data-case-copy aria-label="Copy ${i?'edge case':'typical task'} input" aria-live="polite">Copy input</button>
           <p class="skill-expected"><strong>Expected result</strong>${escape(expected)}</p>
@@ -116,21 +88,35 @@ export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
   ${c.id?'</div>':'</section>'}`.replace(/^[ \t]+$/gm,'');
 }
 
-export function companionIntro(c) {
+export function useCases({uses}){
+  return `<section class="skill-uses" aria-labelledby="use-cases">
+    <h2 id="use-cases">${symbol('compass')} When to use it</h2>
+    <ul>${uses.map(use=>`<li>${symbol('circle-check')}${escape(use)}</li>`).join('')}</ul>
+  </section>`;
+}
+
+export function companionIntro(c,intro) {
   const command=agent=>`node workflows/${c.slug}/install.mjs --agent ${agent} --project ../my-project`;
   return `<header class="skill-companion">
     <p class="pc-eyebrow">${symbol(c.icon)} ${escape(c.family)}</p>
     ${illustration(c)}
     <h1 id="workflow-title">${escape(c.name)}</h1>
-    <p class="wf-outcome">${escape(c.outcome)}</p>
+    <p class="wf-outcome">${escape(intro.lead)}</p>
+    <div class="guide-actions">
+      <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
+      <a class="pc-button" href="#story-title">${symbol('play')} Try an example</a>
+    </div>
     ${pageLinks(false)}
+  </header>
+  ${useCases(intro)}
+  ${companionStory(c.slug)}
+  <section class="skill-section" id="use-it">
+    <h2>Use ${escape(c.name)} in your project</h2>
     <div class="skill-columns">
       <div><h2>What to bring</h2><ul>${list(c.inputs)}</ul></div>
       <div><h2>What you’ll get</h2><ul>${list(c.outputs)}</ul></div>
     </div>
-  </header>
-  <section class="skill-section" id="use-it">
-    <h2>Install this workflow</h2>
+    <h3>Install this workflow</h3>
     <p>Run the installer from a Power Chords source checkout with Node.js 24. Replace <code>../my-project</code> with your project folder.</p>
     <p>${escape(c.setup)}</p>
     <ul class="skill-rows">${[['codex','Codex / Antigravity'],['claude','Claude Code'],['cursor','Cursor'],['gemini','Gemini CLI']].map(([key,label])=>`<li><h3>${label}</h3>${copy(command(key),label+' install command')}</li>`).join('')}</ul>
@@ -139,5 +125,53 @@ export function companionIntro(c) {
 }
 
 export function pageLinks(demo=true) {
-  return `<div class="skill-links">${demo?`<a class="wf-example-link" href="#demo">Try the demo ${symbol('arrow-right')}</a>`:''}<a href="#commands">Slash commands</a><a href="#checks">Checks &amp; evals</a></div>`;
+  return `<div class="skill-links">${demo?`<a class="wf-example-link" href="#demo">Try the demo ${symbol('arrow-right')}</a>`:''}<a href="#commands">Slash commands</a><a href="#checks">Checks &amp; examples</a></div>`;
+}
+
+const examples={
+  'no-ai-slop':{
+    title:'What can the team say about retention?',
+    choices:['Shorten the draft','Review only'],
+    alternate:[
+      ['What to flag','“The pilot improves retention” would turn a possibility into a claim. The team has no measurement yet.'],
+      ['Editorial note','Keep the original wording. It tells readers that the effect is still unknown.']
+    ],
+    stages:[
+      ['Original draft','“The pilot may improve retention. We have not measured the effect yet.”'],
+      ['What to keep','The team hasn’t measured whether customers stay longer. A shorter version still needs to say that.'],
+      ['Shorter draft','“We haven’t measured whether the pilot improves retention.”']
+    ]
+  },
+  'reel-to-knowledge':{
+    title:'Finding a launch reminder in a saved clip',
+    choices:['Use captions','No transcript available'],
+    alternate:[
+      ['Check the audio','The clip has no captions and there’s no approved speech tool available. There are no words to index yet.'],
+      ['Next step','Pause the import. Supply the captions or set up local transcription before creating the note.']
+    ],
+    stages:[
+      ['Source clip','You have permission to use a three-second clip. At 00:01.300 the speaker says, “Measure activation before launch.”'],
+      ['Capture the line','Save the caption with the timestamp and a link to the clip. Importing the same clip again should keep a single note.'],
+      ['Search for “activation”','One note matches. The timestamp at 00:01.300 takes you back to the launch reminder.']
+    ]
+  },
+  prism:{
+    title:'Should an AI assistant reply to customers?',
+    stages:[
+      ['The decision','Support wants faster replies. A polished demo leaves one question open. Will the assistant recognize when a customer needs a person?'],
+      ['Compare options','Consider automatic replies, drafts reviewed by staff, or waiting. Use approved examples of routine requests and cases that require a handoff.'],
+      ['A first test','Start with reviewed drafts. Track missed handoffs and harmful omissions. Agree on a stop rule with support before expanding the pilot.']
+    ]
+  }
+};
+
+export function companionStory(slug){
+  const {title,stages,choices,alternate}=examples[slug];
+  const icons=['file-text','scan-search','clipboard-check'];
+  const renderStages=items=>`<ol class="companion-stages">${items.map(([heading,body],i)=>`<li><h3>${symbol(icons[i])}${escape(heading)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>`;
+  return `<section class="guide-story" aria-labelledby="story-title">
+    <div class="story-heading"><div><p>Worked example</p><h2 id="story-title">${escape(title)}</h2></div>${choices?`<div class="story-options" hidden role="group" aria-label="Compare example results">${choices.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${escape(label)}</button>`).join('')}</div>`:''}
+    </div>
+    ${alternate?`<div aria-live="polite" aria-atomic="true"><div>${renderStages(stages)}</div><div hidden>${renderStages([stages[0],...alternate])}</div></div>`:renderStages(stages)}
+  </section>`;
 }

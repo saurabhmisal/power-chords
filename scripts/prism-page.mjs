@@ -5,9 +5,9 @@ import {illustration} from './skill-art.mjs';
 import {buildPrismAssets} from './prism-assets.mjs';
 import {geminiCommand} from './install-prism.mjs';
 import {symbol} from './workflow-experience.mjs';
-import {escape} from './skill-sections.mjs';
+import {escape,companionStory,useCases} from './skill-sections.mjs';
 
-export async function prismPage(root,dir,c){
+export async function prismPage(root,dir,c,intro){
   const {engine,archive}=await buildPrismAssets(root,dir);
   await writeFile(join(dir,'prism.toml'),geminiCommand);
   const assets={};
@@ -44,15 +44,16 @@ export async function prismPage(root,dir,c){
     content:`<header class="prism-hero">
       <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
         <h1 id="workflow-title">Prism</h1>
-        <p class="wf-outcome">${escape(c.outcome)}</p>
+        <p class="wf-outcome">${escape(intro.lead)}</p>
         <div class="skill-links"><a href="Prism.html">Open Prism ↗</a><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
     </header>
+    ${useCases(intro)}
     <section id="composer" data-analytics-private aria-label="Prism command builder" class="prism-shell">
       <div class="prism-form">
         <h2>Try a question</h2>
-        <p>Study, test an idea or check sources here. Copy a command into your AI app for tailored feedback.</p>
+        <p>Try the support question below to see relevant research in this browser. After installing Prism, copy the command into your AI app for a full answer.</p>
         <div class="prism-selects">
           <label>App<select id="prism-app">${apps.map(([id,label])=>`<option value="${id}">${label}</option>`).join('')}</select></label>
           <label>Task<select id="prism-mode">${modes.map(([id,label,example])=>`<option value="${id}" data-example="${escape(example)}"${id==='sources'?' selected':''}>${label}</option>`).join('')}</select></label>
@@ -76,6 +77,7 @@ export async function prismPage(root,dir,c){
         <p id="prism-scope" class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
       </section>
     </section>
+    ${companionStory(c.slug)}
     <section class="skill-section prism-study" id="study">
       <h2>Study and practise</h2>
       <p>Choose a case, then spend as much time trying the exercise as you spent reading. Use the ten-user test to try your own idea.</p>

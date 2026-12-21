@@ -1,5 +1,4 @@
 import {liveChecks} from '../scripts/live-checks.mjs';
-import {stages} from '../scripts/live-results.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -53,18 +52,13 @@ test('every installed skill has an individual page, exact commands and two disti
   assert.equal(inputs.size,skills.length*2);
 });
 
-test('every live panel identifies the same full run and excludes any older follow-up',async()=>{
-  const full=JSON.parse(await read('data/skill-live-results.json'));
-  const passed=full.results.filter(r=>r.stage==='complete').length;
-  for(const row of full.results){
-    const page=await read('site/capabilities/'+row.slug+'/index.html');
-    assert.equal(page.split('data-run-start="'+full.started+'"').length,2,row.id);
-    assert(page.includes('data-run-end="'+full.finished+'"'));
-    assert(page.includes(passed+'/'+full.results.length+' passed in the full run'));
-    if(row.stage==='complete'){
-      assert(page.includes('datetime="'+row.completed+'"'));
-      assert(!page.includes('Live follow-up')&&!page.includes('Earlier full run'));
-    }
+test('public pages expose manual checks and examples without run metadata',async()=>{
+  for(const skill of skills){
+    const path=(skill.id?'capabilities/':'workflows/')+skill.slug;
+    const page=await read('site/'+path+'/index.html');
+    assert.match(page,/What to check yourself/);
+    assert.match(page,/Try two examples/);
+    assert.doesNotMatch(page,/live-eval|live evaluation|skill-live|data-run-(start|end)|full run|live follow-up|files verified|passing live result|test results and examples/i);
   }
 });
 
@@ -76,7 +70,7 @@ test('incomplete, repeated and misassigned cases fail the build',()=>{
   }
 });
 
-test('each catalog page uses the same live criterion as its verifier and displays its own result',async()=>{
+test('the verifier retains its own criterion without publishing it on the skill page',async()=>{
   assert.deepEqual([...liveChecks.keys()].sort(),capabilities.map(c=>c.id));
   assert.equal(new Set([...liveChecks.values()].map(check=>check.description)).size,52);
   assert.equal(capabilities.filter(c=>coverageFor(c.id).rejectionOnly).length,7);
@@ -85,21 +79,13 @@ test('each catalog page uses the same live criterion as its verifier and display
     const html=reviewSection(c,review);
     assert.doesNotMatch(html,/<(details|summary)\b/);
     assert.equal((html.match(/href="#evals"/g)||[]).length,1);
-    assert.equal(html.includes('id="live-eval"'),Boolean(c.id));
+    assert(!('live' in review || 'fullRun' in review));
     if(!c.id)continue;
-    const {live,coverage}=review;
-    assert.equal(live.id,c.id);
+    const {coverage}=review;
     assert.equal(coverage.liveCheck,liveChecks.get(c.id).description);
-    const visible=html.split('<section id="evals"')[0];
-    assert(visible.includes(escape(coverage.liveCheck)));
-    assert(visible.includes(escape(coverage.limit)));
-    assert(!visible.includes('files verified'));
-    assert(html.includes(' · '+live.completed.slice(11,16)+' UTC'));
-    assert(html.includes('datetime="'+live.completed+'"'));
-    assert(html.includes('data-outcome="'+stages[live.stage][0].toLowerCase()+'"'));
-    assert.equal(html.includes('Live follow-up'),Boolean(live.original));
-    if(live.original)assert(html.includes('Earlier full run · '+stages[live.original.stage][0]));
-    assert(!html.includes('no additional assertion'));
+    assert(!html.includes(escape(coverage.liveCheck)));
+    assert(html.split('<section id="evals"')[0].includes(escape(coverage.limit)));
+    assert.equal(reviewSection(c,{...review,live:{stage:'complete'},fullRun:{passed:52}}),html);
   }
 });
 

@@ -1,4 +1,3 @@
-import {fullRunSummary,loadLatest} from './live-results.mjs';
 import {readFile, readdir, stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {instructionsPath} from './skill-catalog.mjs';
@@ -17,9 +16,6 @@ export function validateReview(skill, review) {
 export async function skillReviews(root,{capabilities,skills}) {
   const json=async path=>JSON.parse(await readFile(join(root,path),'utf8'));
   const reviews=await json('data/skill-evals.json');
-  const snapshot=await json('data/skill-live-results.json');
-  const fullRun=fullRunSummary(snapshot);
-  const live=await loadLatest(snapshot);
   const bySlug=new Map();
   if(Object.keys(reviews).length!==capabilities.length)throw Error('Unexpected evaluation count.');
   for(const folder of ['capabilities','workflows']){
@@ -43,7 +39,7 @@ export async function skillReviews(root,{capabilities,skills}) {
          ![...c.inputs,...c.outputs,c.validation].every(text=>source.includes(text)))
         throw Error('The instructions no longer match the pipeline for '+c.slug);
     }
-    const review=c.id?{...reviews[c.id],coverage:coverageFor(c.id),live:live.get(c.id),fullRun}:{...c};
+    const review=c.id?{...reviews[c.id],coverage:coverageFor(c.id)}:{...c};
     if(!c.id && c.cases.some(test=>test.caseId)){
       const examples=await json('workflows/'+c.slug+'/cases.json');
       review.cases=c.cases.map(test=>{

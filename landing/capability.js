@@ -1,6 +1,8 @@
 (()=>{
  const demo=document.querySelector('[data-demo-image]');
  const play=document.querySelector('[data-demo-toggle]');
+ const mobile=document.querySelector('[data-mobile-demo]');
+ const mobilePoster=document.querySelector('[data-mobile-poster]');
  const reducedPoster=document.querySelector('[data-reduced-poster]');
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
  let playing=!preference.matches;
@@ -8,6 +10,8 @@
  function setPlaying(value){
    playing=value;
    demo.src=value?demo.dataset.gif:demo.dataset.poster;
+   if(mobile)mobile.srcset=value?mobile.dataset.gif:mobile.dataset.poster;
+   if(mobilePoster)mobilePoster.media=value?'not all':'(max-width:600px) and (prefers-reduced-motion: reduce)';
    if(reducedPoster)reducedPoster.media=value?'not all':'(prefers-reduced-motion: reduce)';
    play.textContent=value?'Pause animation':'Resume animation';
    play.setAttribute('aria-pressed',String(value));
@@ -149,3 +153,110 @@
   });
  }
 })();
+
+// Enhance the published guide in place. Without JavaScript every step stays readable.
+(() => {
+  const steps = [...document.querySelectorAll('.guided > .guide-step')];
+  if (!steps.length) return;
+  const group = document.createElement('div');
+  group.className = 'guide-controls';
+  const toggleAll = document.createElement('button');
+  toggleAll.type = 'button';
+  group.append(toggleAll);
+  steps[0].before(group);
+  // The copy button reads textContent. Keep both paragraph breaks intact.
+  const prompt = document.getElementById('pc-example-prompt');
+  const parts = prompt?.textContent.split('\n\n');
+  if (parts?.length === 3) {
+    const sample = document.createElement('span');
+    sample.className = 'prompt-sample';
+    const split = parts[1].indexOf('\n');
+    if (split > 0) {
+      const title = document.createElement('strong');
+      title.textContent = parts[1].slice(0, split);
+      sample.append(title, parts[1].slice(split));
+    } else {
+      sample.textContent = parts[1];
+    }
+    prompt.replaceChildren(parts[0] + '\n\n', sample, '\n\n' + parts[2]);
+  }
+
+  const hints = {
+    'use-it': 'Download and setup',
+    example: 'Inputs, starter prompt and commands',
+    checks: 'Outputs, checklist and examples'
+  };
+  const initialTarget = document.getElementById(location.hash.slice(1));
+  const controls = steps.map(step => {
+    const heading = step.querySelector('.guide-heading h2');
+    const content = step.querySelector('.guide-heading + *');
+    content.id ||= step.id + '-content';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'guide-toggle';
+    toggle.setAttribute('aria-controls', content.id);
+    toggle.setAttribute('aria-expanded', 'true');
+    const hint = document.createElement('small');
+    hint.textContent = hints[step.id];
+    hint.setAttribute('aria-hidden', 'true');
+    toggle.append(...heading.childNodes, hint);
+    heading.append(toggle);
+    const setOpen = open => {
+      content.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    setOpen(step === steps[0] || step.contains(initialTarget));
+    toggle.addEventListener('click', () => { setOpen(content.hidden); sync(); });
+    return {step, content, setOpen};
+  });
+  const allOpen = () => controls.every(({content}) => !content.hidden);
+  function sync() { toggleAll.textContent = allOpen() ? 'Collapse all' : 'Expand all'; }
+  toggleAll.setAttribute('aria-controls', controls.map(({content}) => content.id).join(' '));
+  toggleAll.addEventListener('click', () => {
+    const open = !allOpen();
+    controls.forEach(item => item.setOpen(open));
+    sync();
+  });
+  sync();
+
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const item = controls.find(({step}) => step.contains(target));
+    if (!item || !item.content.hidden) return;
+    item.setOpen(true);
+    sync();
+    target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(anchor.hash);
+  });
+})();
+
+// Checks belong to this reading session. Nothing is sent or stored.
+for (const list of document.querySelectorAll('.skill-manual')) {
+  const count = list.querySelector('[data-review-count]');
+  const boxes = [...list.querySelectorAll('input[type=checkbox]')];
+  const update = () => {
+    const checked = boxes.filter(box => box.checked).length;
+    count.textContent = checked + ' of ' + boxes.length + ' checked';
+  };
+  list.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  update();
+  count.hidden = false;
+}
+
+// Companion examples switch between prepared outcomes without uploading material.
+for (const choices of document.querySelectorAll('.story-options')) {
+  const buttons = choices.querySelectorAll('button');
+  const results = choices.closest('.guide-story').querySelector('[aria-live]').children;
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach((option, j) => {
+      option.setAttribute('aria-pressed', String(i === j));
+      results[j].hidden = i !== j;
+    });
+  }));
+  choices.hidden = false;
+}

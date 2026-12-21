@@ -1,3 +1,22 @@
+/* work-sans-latin-ext-wght-normal */
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/work-sans-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* work-sans-latin-wght-normal */
+@font-face {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./assets/fonts/work-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 /* Latin type is hosted with each product. Preserve Commissioner for additional scripts. */
 @font-face {
  font-family:"Oswald"; font-weight:200 700; font-display:swap;
@@ -85,3 +104,28 @@ html { scroll-padding-top:28px; }
 body :is(p,li) { text-wrap:pretty; }
 body :is(h1,h2,h3) { font-optical-sizing:auto; }
 body :is(button,.button,.pc-button,.header-cta) { font-weight:550; }
+
+/* Use Work Sans throughout the interface. Keep the monospace face for code. */
+/* Preserve the letterforms when component font shorthands reset font features. */
+html[data-brand="power-chords"] body :is(h1,h2,h3,h4,h1 em,p,li,button,.pc-button) {
+  font-feature-settings:"liga" off,"clig" off !important;
+}
+html[data-brand="power-chords"] body :is(p,li) {letter-spacing:normal}
+
+html:root:not([data-brand="zero"]) {
+  --brand-font: "Work Sans", "Commissioner", sans-serif;
+  --brand-display: var(--brand-font);
+  --brand-mono: var(--brand-font);
+  --page-title: 500 40px/44px var(--brand-font);
+  --section-title: 500 25px/33px var(--brand-font);
+  --subheading: 500 20px/26px var(--brand-font);
+  --lead: 400 18px/28px var(--brand-font);
+  --reading: 400 16px/26px var(--brand-font);
+  --secondary: 400 15px/24px var(--brand-font);
+  --control: 600 15px/22px var(--brand-font);
+  --measure: min(1104px, 100% - 40px);
+  --section-space: clamp(40px, 5vw, 64px);
+}
+html:root:not([data-brand="zero"]) body :is(code,kbd,pre) {
+  font-family: "JetBrains Mono", monospace;
+}

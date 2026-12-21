@@ -36,7 +36,7 @@ test('landing builds include complete standalone instructions and valid capabili
     const hero=html.match(/<img class="catalog-art" src="(assets\/power-chords-builder-[a-f0-9]{12}\.webp)"/);
     assert(hero,'Homepage must use the themed README illustration');
     assert.deepEqual(await readFile(join(destination,hero[1])),await readFile(join(root,'assets/power-chords-builder.webp')));
-    for (const name of ['oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
+    for (const name of ['work-sans-latin.woff2','work-sans-latin-ext.woff2','work-sans-OFL.txt','oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
     assert.equal((html.match(/class="capability-card"/g)||[]).length,6);
@@ -118,18 +118,20 @@ test('landing builds include complete standalone instructions and valid capabili
         assert.equal(page.includes(marker), hasTemplate, item.slug + ' ' + marker);
       }
       assert(page.includes('href="#demo"')&&page.includes('data-app="'+item.id+'"'));
-      const order=['class="wf-hero"','id="use-it"','id="example"','id="commands"','id="checks"','id="demo"'];
+      const order=['class="wf-hero"','id="use-cases"','id="story-title"','id="demo"','id="use-it"','id="example"','id="commands"','id="checks"'];
       assert(order.every((part,i)=>page.includes(part)&&(!i||page.indexOf(part)>page.indexOf(order[i-1]))));
       assert.equal((page.match(/class="guide-step"/g)||[]).length,3);
       assert.equal((page.match(/<svg class="guide-art"/g)||[]).length,2);
-      assert(page.indexOf('class="skill-live-run"')<page.indexOf('class="guide-evidence"'));
+      assert.doesNotMatch(page,/skill-live|live-eval|data-run-start|passing live result|live evaluation|live run|live case passed|full-run check/i);
+      assert.equal((page.match(/class="output-art"/g)||[]).length,item.outputs.length);
+      assert.equal((page.match(/type="checkbox" autocomplete="off"/g)||[]).length,3);
       assert.doesNotMatch(page,/<(?:details|summary)\b/i);
       assert.match(page,/<pre class="wf-starter" id="pc-example-prompt">[^<]+<\/pre>/);
       assert.equal(page.match(/data-copy-prompt/g)?.length,1);
       assert.equal(page.match(/<dd>/g)?.length,item.inputs.length);
       assert.match(page,/<section class="wf-method" id="workflow"/);
       assert(page.indexOf('id="pc-example-prompt"')<page.indexOf('id="workflow"'));
-      assert(page.includes('data-command-filter')&&page.includes('id="live-eval"'));
+      assert(page.includes('data-command-filter')&&page.includes('data-review-count'));
       assert.match(page,/app-demo-[a-f0-9]{12}\.css/);
       assert.equal((page.match(/data-sample hidden/g)||[]).length,1);
       assert(page.includes('data-restart') && page.includes('data-toggle'));
@@ -162,8 +164,8 @@ test('landing builds include complete standalone instructions and valid capabili
         assert(journey.includes('href="#'+id+'"')&&page.includes('id="'+id+'"'));
       }
       assert.equal((page.match(/class="wf-spot"/g)||[]).length,3);
-      assert.equal((page.match(/class="setup-gif"/g)||[]).length,3);
-      for(const scene of ['download','chat','notes'])assert(page.includes('data-scene="../../assets/setup/'+scene+'"'));
+      assert.equal((page.match(/class="setup-gif"/g)||[]).length,2);
+      for(const scene of ['download','chat'])assert(page.includes('data-scene="../../assets/setup/'+scene+'"'));
       assert.doesNotMatch(page,/github\.com|assets\/setup\/[^"]+\.gif/i);
       assert.equal((page.match(/data-app-name=/g)||[]).length,4);
       assert(page.includes('data-get-one'));
@@ -175,7 +177,10 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(page.includes('What you’ll get'));
       const masks=await readFile(join(root,'landing/workflow-icons.css'),'utf8');
       for(const match of page.matchAll(/wf-icon-([a-z0-9-]+)/g)){assert(masks.includes('.wf-icon-'+match[1]+'{mask-image:'),`Missing icon ${match[1]}`);await stat(join(destination,'assets/workflow-icons',match[1]+'.svg'));}
-      for(const ext of ['gif','png'])assert((await stat(join(destination,'assets/capability-demos',item.slug+'.'+ext))).size>1000);
+      for(const suffix of ['.gif','.png','-mobile.gif','-mobile.png']){
+        assert(page.includes(item.slug+suffix),item.slug+suffix);
+        assert((await stat(join(destination,'assets/capability-demos',item.slug+suffix))).size>1000);
+      }
       const gif=await readFile(join(destination,'assets/capability-demos',item.slug+'.gif'));
       assert.equal(gif.toString('ascii',0,6),'GIF89a');
       for(const match of page.matchAll(/(?:href|src|data-gif|data-poster)="([^"#]+)"/g)){
@@ -187,6 +192,8 @@ test('landing builds include complete standalone instructions and valid capabili
       if(isLocalAsset(match))await stat(join(destination,match[1].split(/[?#]/)[0]));
     }
     await buildLanding(destination,{hosted:true});
+    await assert.rejects(stat(join(destination,'verification.html')),{code:'ENOENT'});
+    assert.doesNotMatch(await readFile(join(destination,'workspace.html'),'utf8'),/verification\.html/);
     assert(!(await readFile(join(destination,'index.html'),'utf8')).includes('href="workspace.html'));
   }finally{await rm(destination,{recursive:true,force:true});}
 });

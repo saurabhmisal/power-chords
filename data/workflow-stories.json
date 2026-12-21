@@ -1,0 +1,431 @@
+{
+  "10": {
+    "title": "Two diners share one starter",
+    "start": "One diner orders tea for ₹60 and the other orders pasta for ₹240. They share a ₹180 starter.",
+    "turn": "Split just the starter. Each person owes another ₹90, bringing their shares to ₹150 and ₹330.",
+    "result": "The shares add up to ₹480. Turn that balance into an acceptance test before measuring whether the feature makes checkout easier.",
+    "brief": "Specify what happens when an item has no owner, and test that every share still reconciles to the bill.",
+    "check": "Add the two shares. The ₹180 starter must appear only once in the ₹480 total."
+  },
+  "11": {
+    "title": "A missed pickup changes the return",
+    "start": "A shopper packs a jacket at 10 am. The pickup window closes at 1 pm without a courier.",
+    "turn": "Trace the handoff at a locker instead. The shopper scans a code and the courier collects the parcel later.",
+    "result": "A locker removes the wait at home. The return map still needs to show who handles a failed scan.",
+    "brief": "Show what the shopper and courier each see, who owns the parcel and what happens when a handoff fails.",
+    "check": "Follow the jacket from the locker to the courier. Identify who is responsible for it while it waits."
+  },
+  "12": {
+    "title": "Getting readers back to their books",
+    "start": "Readers lose their place across devices. Others want to try a sample before choosing a book.",
+    "turn": "A reminder helps someone finish only if it reopens the right page. A sample helps a different reader start.",
+    "result": "Prioritize saving the reading position for completions. If the goal changes to starts, put chapter previews ahead of recommendations.",
+    "brief": "Connect each milestone to the reading outcome it serves and name the dependency that could delay it.",
+    "check": "Switch the goal from finishing books to starting them. Chapter previews should move to the front."
+  },
+  "13": {
+    "title": "Which grocery feature comes first",
+    "start": "Shared lists score highest on impact. Repeat orders take the least effort in the team’s estimates.",
+    "turn": "Give impact more weight, then give ease more weight. Watch which feature moves up the list.",
+    "result": "The ranking depends on the weighting. Check the one-point effort estimate for repeat orders before committing the team.",
+    "brief": "Show the scoring rule and an alternative weighting. Treat simulated opinions as hypotheses.",
+    "check": "Recalculate both rankings with the same effort estimates. Only the weights should change.",
+    "context": "Scoring rules · 2 × impact − effort, then impact − 2 × effort"
+  },
+  "14": {
+    "title": "A different way to find a cinema seat",
+    "start": "A cinema wants to replace its section map with rows. Faster seat selection matters only if visitors finish booking.",
+    "turn": "Assign eligible visitors to one layout and count completed bookings against everyone assigned to that layout.",
+    "result": "For a first-visit test, filter returning visitors before assignment. Otherwise the two layouts may reach different audiences.",
+    "brief": "Define eligibility, the assignment event and the success measure before comparing results.",
+    "check": "Check when the experiment filters returning visitors. Eligibility must be set before assigning a layout."
+  },
+  "15": {
+    "title": "The bus seat with two replies",
+    "start": "A rider asks for seat 12B on trip B13. The request carries key 842, but the response times out.",
+    "turn": "A timeout says nothing about whether the seat was reserved. Look up the original request before retrying.",
+    "result": "Use the reservation ID to request a ticket once confirmed. Test a delayed first reply so a retry cannot create a second booking.",
+    "brief": "Document how the service handles repeated keys, late replies and an unknown reservation state.",
+    "check": "Trace a late reply to request key 842. The retry should refer to the original reservation."
+  },
+  "16": {
+    "title": "Switching from delivery to pickup",
+    "start": "A pizza and an iced tea cost ₹380. Delivery adds ₹40 and requires an address.",
+    "turn": "Switch to pickup. The basket should stay intact, the total should fall to ₹380 and the address error should disappear.",
+    "result": "Switch back to delivery and check for ₹420 and a required address. The prototype should finish without placing an order.",
+    "brief": "Test both transitions, keyboard navigation and blank addresses. Keep the order simulated.",
+    "check": "Switch to pickup with an empty address. Both items should remain and the total should change from ₹420 to ₹380."
+  },
+  "17": {
+    "title": "Where a saved episode goes",
+    "start": "A listener saves episode 14. The visible button calls save, but the queue has to survive a restart.",
+    "turn": "Trace the queue update to the storage write. Then follow the remove action to the same function.",
+    "result": "Both paths write the queue. Check the shared write and the restored queue before changing either button.",
+    "brief": "Cite the file and function behind each link. Mark any behavior that still needs a runtime check.",
+    "check": "Trace save and remove to the same storage write. Check which queue each action passes in."
+  },
+  "18": {
+    "title": "A photo upload loses its connection",
+    "start": "A phone starts uploading Beach.jpg under storage key A84. The network drops before confirmation.",
+    "turn": "Compare waiting online with holding the upload in a local queue. Reuse A84 when connectivity returns.",
+    "result": "Request a thumbnail after storage confirms the photo. A retry should leave one image and one thumbnail request.",
+    "brief": "Document where a pending upload lives, who retries it and how duplicate work is prevented.",
+    "check": "Follow A84 through a lost connection. One upload should trigger one thumbnail request."
+  },
+  "19": {
+    "title": "One message appears twice",
+    "start": "A sender writes “Meet by the fountain.” The reply times out, so the app sends the message again.",
+    "turn": "The retry carries a new ID. Compare that sequence with a retry that keeps the original ID.",
+    "result": "The stable ID should leave one copy. Reproduce the timeout and test the fix before closing the bug.",
+    "brief": "Record the failing sequence, the smallest proposed change and the regression test. Label any test you haven’t run.",
+    "check": "Count messages after the timeout. With the same ID on both attempts, only one copy should remain."
+  },
+  "20": {
+    "title": "A scanner update before doors open",
+    "start": "Version 2.4 has three required checks. Staff still have the previous scanner version available.",
+    "turn": "Let the offline check fail. Even if the other checks pass, the entrance could stop working when connectivity drops.",
+    "result": "Hold the rollout and keep version 2.3 ready. Repeat the offline check and take the evidence to the release owner.",
+    "brief": "Pair each release gate with evidence, a responsible person and a rollback step. Leave deployment to the release owner.",
+    "check": "Fail the offline check. The release decision should change to hold and identify version 2.3 as the fallback."
+  },
+  "21": {
+    "title": "Booking the same laundry pickup again",
+    "start": "A regular customer enters the same address every week. Someone booking for the first time still needs to supply it.",
+    "turn": "Sketch a blank booking form beside one that reuses the last address and time slot.",
+    "result": "The shorter form saves typing but could hide a stale address. Test whether a keyboard user can find and change it.",
+    "brief": "Annotate the editing path, focus order and confirmation state. Separate design predictions from observed behavior.",
+    "check": "Find the edit action without a mouse before accepting the saved address and slot."
+  },
+  "22": {
+    "title": "A court disappears during booking",
+    "start": "A player chooses Indoor Court 2 for Friday at 6 pm. Another player takes the slot before confirmation.",
+    "turn": "Keep the chosen court and day visible. Offer 7 pm as an alternative the player can accept or decline.",
+    "result": "Confirm only the selected time. Go back once and check that the day and court survived the change.",
+    "brief": "Build both the successful booking and the unavailable-slot path. Check keyboard, touch and back navigation.",
+    "check": "Let the 6 pm slot fill up. Check that 7 pm requires a fresh choice and keeps Court 2 selected.",
+    "context": "If 6 pm fills up, offer 7 pm on the same court and day."
+  },
+  "23": {
+    "title": "When the resident never answers",
+    "start": "Sam is waiting at the entrance for a visit to Unit 12. The desk sends a request to the resident.",
+    "turn": "Trace the approval back to the desk before issuing a pass. Then draw the same request with no reply.",
+    "result": "An unanswered request expires. The desk gets a notice and Sam receives no pass.",
+    "brief": "Label each message with its sender, recipient and condition. Show the timeout beside the approved path.",
+    "check": "Follow the unanswered request to expiry. The desk should receive a notice and Sam should receive no pass."
+  },
+  "24": {
+    "title": "Fitting a shelving unit into a 90 cm opening",
+    "start": "Two shelf cabinets look similar in a sketch. One measures 84 cm across and the other measures 94 cm.",
+    "turn": "Draw both to the same scale. The smaller one leaves 6 cm of total clearance, or 3 cm on each side when centered.",
+    "result": "The wider cabinet exceeds the opening by 4 cm. Verify the physical measurements before using the drawing for fabrication.",
+    "brief": "Label units, tolerances and unverified dimensions. State whether the deliverable is an illustration or an editable model.",
+    "check": "Subtract each width from 90 cm. A negative clearance means the unit won’t fit."
+  },
+  "25": {
+    "title": "A birthday party outgrows the room",
+    "start": "The room holds 20 people. A plan for 12 guests leaves room for catering and invitations to progress together.",
+    "turn": "Change the guest list to 30. Catering can quote for a larger group, but the invitations have to wait for a venue.",
+    "result": "Assign one person to confirm the venue and share the result with both teams before anything goes out.",
+    "brief": "Specify what each person needs, what they return and who approves external actions.",
+    "check": "Raise attendance to 30. The team can get a quote for 30 meals while invitations stay on hold."
+  },
+  "26": {
+    "title": "A fern that still has damp soil",
+    "start": "Three days have passed since the last watering. A calendar reminder alone would tell the owner to water again.",
+    "turn": "Add a moisture check. Dry soil calls for watering, while damp soil calls for another check tomorrow.",
+    "result": "Draft the reminder with both paths and a fallback for a missing reading. Leave scheduling to the owner.",
+    "brief": "Define the trigger, skip condition and manual fallback. Prepare a draft without activating the routine.",
+    "check": "Choose damp soil. The next action should be another moisture check tomorrow."
+  },
+  "27": {
+    "title": "A download that can safely stop",
+    "start": "A utility customer wants a May statement. The plan needs to identify the correct month and avoid saving the file twice.",
+    "turn": "Check the authorized session and selected month first. If the session has expired, stop and return control to the owner.",
+    "result": "Once access is restored, check for an existing May.pdf before proposing another download.",
+    "brief": "Describe the authorized target, the stop condition and how to verify the file. Never request sign-in secrets.",
+    "check": "Expire the session. The plan should stop before downloading or replacing May.pdf."
+  },
+  "28": {
+    "title": "A flight email becomes a draft event",
+    "start": "Flight 316 leaves North Airport at 08:40 on 18 August. The traveller wants a calendar entry.",
+    "turn": "Pass the date, airport and time to the draft step. Remove the time and the next step no longer has a usable departure.",
+    "result": "Hold the incomplete entry for review. Confirm the time zone and calendar before adding a complete one.",
+    "brief": "Show the fields each step passes on, what stops the chain and which action needs approval.",
+    "check": "Remove the departure time. The calendar item should wait for review with the missing field marked."
+  },
+  "29": {
+    "title": "A guest joins the household",
+    "start": "A household shares a chores list. Residents also keep their own rent records in the same app.",
+    "turn": "Compare what a resident can edit with what a guest can read. Test each action separately.",
+    "result": "A guest can see the chores without seeing rent records. Include both an allowed action and a denied one in the review.",
+    "brief": "List each role, record and permitted action. Treat anything outside the agreed scope as unavailable.",
+    "check": "Switch to guest access. Check that chores stay readable and private records stay hidden.",
+    "context": "Residents may edit chores and view only their own rent records."
+  },
+  "30": {
+    "title": "A refund changes the shopping total",
+    "start": "The sample groups ₹200 of shopping with a ₹400 purchase that was refunded. Food entries total ₹300.",
+    "turn": "Run the grouping with and without the refunded row. Only shopping should change, from ₹600 to ₹200.",
+    "result": "The spending summary depends on how refunds are defined. Keep the filter with the query so someone else can reproduce the totals.",
+    "brief": "State the row definition and refund rule. Reconcile category totals to the included rows and flag duplicates.",
+    "check": "Exclude the refunded row. Shopping should fall by ₹400 while food stays at ₹300."
+  },
+  "31": {
+    "title": "An evening spike on the meter",
+    "start": "A household has seven evening readings. Friday stands out at 8 kWh.",
+    "turn": "Switch the chart from energy to cost. At the sample tariff of ₹6 per kWh, Friday’s reading costs ₹48.",
+    "result": "Keep the units and tariff beside the chart. The spike tells the household when to investigate, but it can’t identify the appliance.",
+    "brief": "Show the unit, date range and conversion behind each measure. Check the chart against the original readings.",
+    "check": "Multiply Friday’s 8 kWh by ₹6. The chart should show ₹48 and label the new unit."
+  },
+  "32": {
+    "title": "A missing review may be a missing event",
+    "start": "Of 100 sign-ups, 80 learners start a lesson and 40 have a recorded review.",
+    "turn": "That looks like a 50% drop after starting. The mobile view reveals gaps in the review logs.",
+    "result": "Audit the missing events before changing the lesson. A missing record alone can’t tell us who gave up.",
+    "brief": "Keep each denominator visible. Separate tracking gaps from behavior and propose a way to distinguish them.",
+    "check": "Check the denominator. There are 40 logged reviews for 80 starts, and one mobile version has gaps.",
+    "context": "Mobile subset · 60 sign-ups, 40 starts and 12 reviews logged. One version has incomplete logs."
+  },
+  "33": {
+    "title": "An accurate reply still needs a source",
+    "start": "A customer asks how long a refund takes. Section 3 of the sample policy allows three to five days.",
+    "turn": "One reply gives the right window. Another promises an instant refund. Score accuracy first, then add a citation requirement.",
+    "result": "The first reply still needs a reference to section 3. Keep separate scores so a missing citation gets the right fix.",
+    "brief": "Define the expected answer and evidence for each case. Report scores only for checks actually performed.",
+    "check": "Require a citation. Reply A should pass the accuracy check and still need a reference to section 3."
+  },
+  "34": {
+    "title": "The fare stays flat as the group grows",
+    "start": "A family is comparing return fares of ₹4,000, ₹6,000 and ₹8,000 per person.",
+    "turn": "At the middle fare, two people cost ₹12,000. Four cost ₹24,000 even though the fare hasn’t moved.",
+    "result": "Separate headcount from fare uncertainty. Compare all three scenarios before checking actual availability.",
+    "brief": "Hold one assumption constant while changing the other. Label every amount as a scenario until a current quote is available.",
+    "check": "Double the group size. Each trip total should double and the per-person fare should stay the same."
+  },
+  "35": {
+    "title": "One renewal, two possible outcomes",
+    "start": "A studio expects a June membership renewal. Staff need to know when to close the invoice.",
+    "turn": "Trace a confirmed payment and a failed attempt separately. Only the confirmed payment closes the invoice.",
+    "result": "Leave a failed attempt open for review. Check for a delayed confirmation before suggesting a retry.",
+    "brief": "Describe success, failure and duplicate notifications. Keep the exercise to a state diagram and test cases.",
+    "check": "Compare both paths. Only a confirmed renewal should close the invoice."
+  },
+  "36": {
+    "title": "A delivery quote eats into the margin",
+    "start": "A bakery sells a cake for ₹500. Ingredients and packaging cost ₹300, and the first delivery quote is ₹50.",
+    "turn": "That leaves ₹150 toward fixed costs. A delivery quote of ₹80 brings it down to ₹120.",
+    "result": "The contribution margin falls from 30% to 24%. Check how often the higher delivery rate applies before changing prices.",
+    "brief": "Separate variable costs from overhead and show the calculation behind both margins.",
+    "check": "Raise delivery by ₹30. The same ₹500 sale should now leave ₹120 toward fixed costs."
+  },
+  "37": {
+    "title": "The repair queue loses a team member",
+    "start": "Dev has an overdue leak repair and a fan repair due at 2 pm. Tara has a lock repair at 4 pm.",
+    "turn": "Take Dev off the schedule. Two jobs need owners and the leak is already late.",
+    "result": "Put the leak first. Check availability before moving either job and keep proposed assignments separate from confirmed ones.",
+    "brief": "Give each job a deadline, accountable owner and next action. Flag unresolved ownership for review.",
+    "check": "Remove Dev from the schedule. Both of Dev’s jobs should need owners, with the leak flagged as overdue."
+  },
+  "38": {
+    "title": "An earlier shift moves the staffing gap",
+    "start": "A café needs three people at breakfast. Only two are scheduled from 8 to 10.",
+    "turn": "Move a shift two hours earlier. Breakfast is covered, but lunch now has one person too few.",
+    "result": "Compare both gaps side by side before approving a change. The same total hours can leave a different queue waiting.",
+    "brief": "Reconcile scheduled hours and uncovered slots across the whole day, including the period that loses coverage.",
+    "check": "Move the shift earlier and count coverage again at noon. Two people remain where three are needed.",
+    "context": "Moving a shift adds one person from 8 to 10 am and removes one from noon to 2 pm."
+  },
+  "39": {
+    "title": "A meeting turns into one clear commitment",
+    "start": "The club agrees on Saturday. At 00:14 Maya offers to book the hall by Friday.",
+    "turn": "Link the action to Maya’s words. Keep Ari’s suggestion of noon separate from the day everyone agreed on.",
+    "result": "The follow-up list has a named owner and deadline. Check the proposed time against the recording before announcing it.",
+    "brief": "Use authorized audio or a supplied transcript. Keep speaker uncertainty and timestamps attached to each decision.",
+    "check": "Read the 00:14 line. The task should name Maya and Friday, while noon remains a suggestion.",
+    "context": "The lines begin at 00:05, 00:14 and 00:21 respectively."
+  },
+  "40": {
+    "title": "A longer pause in a bedtime story",
+    "start": "The narrator wants a longer pause after the comma in Mira’s story. The illustrated reading takes about eight seconds.",
+    "turn": "Slow the reading and the timing grows by four seconds. The word highlights need to move with the voice.",
+    "result": "Listen to the rendered line before accepting the timing. The illustration alone can’t establish pronunciation or pacing.",
+    "brief": "Use an approved voice and text. Report the actual duration and pronunciation checks only if audio was generated.",
+    "check": "Compare the last cue in both previews. It should move from 6 to 9 seconds as the reading slows.",
+    "context": "Illustrated timing · Four equal phrases over 8 seconds, then 12 seconds."
+  },
+  "41": {
+    "title": "Finding the chorus in a rehearsal",
+    "start": "A singer wants to rehearse with the backing track. The chorus begins at 00:12 in the example.",
+    "turn": "Hide the vocal track and follow the backing part through the chorus. Both tracks should share the same starting point.",
+    "result": "On the actual recording, listen for vocals leaking into the backing track and instruments leaking into the vocal. The diagram only shows timing.",
+    "brief": "Use authorized audio. Check each exported track against the original duration and listen to both active and quiet passages.",
+    "check": "Locate the chorus at 00:12 in both views. Isolating a track should preserve the timing."
+  },
+  "42": {
+    "title": "A tomato toast recipe in half the time",
+    "start": "A 30-second recipe has room for chopping tomatoes, toasting bread and showing the finished plate.",
+    "turn": "For a 15-second cut, combine the prep into one shot. Keep the last shot long enough to see how the toast comes together.",
+    "result": "Review the timed captions against each shot before rendering. Clear rights to the footage and music before sharing.",
+    "brief": "List each shot, duration and caption. Distinguish a storyboard from a rendered video and leave publishing for approval.",
+    "check": "Add the three shots in the short cut. Five seconds each should leave room for the finished toast."
+  },
+  "43": {
+    "title": "What a family needs before a hike",
+    "start": "The Meadow Loop page describes a 2 km walk through an orchard and a trailhead near the station.",
+    "turn": "Change the search from weekend hikes to easy walks with kids. Distance alone leaves terrain and rest stops unanswered.",
+    "result": "Check both details with a reliable trail source before adding them. Compare search clicks and impressions over equal periods afterward.",
+    "brief": "Separate page observations from suggested edits. Include a baseline, a review window and the evidence needed for each factual claim.",
+    "check": "Look for the stated 2 km distance. Mark terrain and rest stops as details to verify."
+  },
+  "44": {
+    "title": "A bike launch moves from the station to campus",
+    "start": "For commuters, a station campaign depends on bikes being available at rush hour.",
+    "turn": "Switch the audience to students. A campus message makes more sense, but riders also need somewhere to park.",
+    "result": "Verify parking before announcing the launch. Give the launch owner the evidence and any unresolved conditions.",
+    "brief": "Name the audience, channel, readiness threshold and decision owner. Keep outreach in draft until approved.",
+    "check": "Switch to students. The plan should check campus parking before anyone announces the launch."
+  },
+  "45": {
+    "title": "One flower offer in two messages",
+    "start": "The florist can deliver bouquets today if customers reply by 2 pm. The offer has to work in email and WhatsApp.",
+    "turn": "Use the email to explain delivery. In the shorter message, keep the bouquet, the deadline and the way to order.",
+    "result": "Read each draft on its own. Someone who sees only the WhatsApp message still needs to know what to do by 2 pm.",
+    "brief": "Check both drafts against the same offer and deadline. Do not send either one.",
+    "check": "Read the WhatsApp draft alone. It should say what to order, how to reply and when the offer ends."
+  },
+  "46": {
+    "title": "Where new sellers stop listing",
+    "start": "New sellers start 90 drafts. Only 42 include photos, and 39 reach publication.",
+    "turn": "The largest loss comes before a photo appears. A photo guide is one possible test, but the counts don’t explain why people stop.",
+    "result": "Measure photo completion for new sellers. Separately, test whether reusing a listing saves time for repeat sellers.",
+    "brief": "Define the cohort and success measure for each test. Keep observations separate from possible causes.",
+    "check": "Keep the two tests separate. Measure photo completion for new sellers and time to publish for returning sellers.",
+    "context": "Repeat sellers · 90 opened a prior listing, 35 prepared details and 30 published."
+  },
+  "47": {
+    "title": "A promising job with no location listed",
+    "start": "A fictional product designer compares four openings against a UI and UX portfolio. Two roles look like close matches.",
+    "turn": "Add a remote-only requirement. One listing explicitly allows remote work and another leaves the location unclear.",
+    "result": "Keep the confirmed role on the shortlist and log the missing detail as a follow-up. An unstated location is still unknown.",
+    "brief": "Cite the listing behind each match and mark missing qualifications or location details. Stop before applying.",
+    "check": "Filter to remote roles. Keep Nook on the shortlist and Bend separate until its location is confirmed.",
+    "context": "Nook · UI, remote. Spool · UX, on-site. Acre · front end, on-site. Bend · design, location unknown."
+  },
+  "48": {
+    "title": "The same project tells two interview stories",
+    "start": "A candidate simplified an intake form. The notes say the wait fell by five minutes and the candidate led a team vote.",
+    "turn": "For problem solving, explain the form change and the measured wait. For leadership, focus on how the vote worked.",
+    "result": "The notes don’t show what the vote changed. Ask for that evidence before crediting the vote with the shorter wait.",
+    "brief": "Keep the candidate’s actions distinct from team outcomes. Leave unsupported results as questions for practice.",
+    "check": "Check the leadership version against the notes. The five-minute improvement cannot be attributed to the vote."
+  },
+  "49": {
+    "title": "The nearest library closes too early",
+    "start": "A student needs a desk after 7 pm. West Library is only 450 metres away but closes at 6.",
+    "turn": "Filter by closing time before comparing distance. Hill closes at 7 and Lake stays open until 9.",
+    "result": "Lake is 900 metres away and the only match in the sample. Verify today’s opening hours before setting out.",
+    "brief": "Record the source and date of each listing. Distinguish posted hours from confirmed access.",
+    "check": "Apply the after-7 pm filter. Hill closes at 7 and only Lake qualifies."
+  },
+  "50": {
+    "title": "Twelve minutes or a toll",
+    "start": "Two roads connect the station to the park. The toll route takes 24 minutes and costs ₹120.",
+    "turn": "Trace the local road through the junction. It reaches the same park in 36 minutes with no toll.",
+    "result": "The alternative saves ₹120 and adds 12 minutes. Check road access and turn restrictions before recommending it.",
+    "brief": "Verify each connection and label time and toll assumptions. Flag restrictions the road data cannot establish.",
+    "check": "Compare the same endpoints. Avoiding the toll should save ₹120 at a cost of 12 extra minutes."
+  },
+  "51": {
+    "title": "More parks do not always mean more shade",
+    "start": "North has six parks. West has three. A map of park counts makes North stand out.",
+    "turn": "Change the measure to shade coverage. West now leads at 68%, compared with 32% in North.",
+    "result": "For a shaded walk, start by checking West. Verify how coverage was measured before comparing neighbourhoods.",
+    "brief": "State the area, units, source date and coverage definition. Update the legend whenever the measure changes.",
+    "check": "Change the legend from count to coverage. The leading area should switch from North to West."
+  },
+  "52": {
+    "title": "A broken tap and a hidden entrance",
+    "start": "Across 12 visits, five reports mention signs and three mention broken taps. Three field notes show what visitors saw.",
+    "turn": "At North a visitor missed the entrance. At West the sign faced away. At East the problem was a broken tap.",
+    "result": "Try an entrance sign and count visitors who find the station unaided. Check the repair separately before drawing conclusions.",
+    "brief": "Keep each observation tied to its site. Report the sample size and define how to compare visits before and after the change.",
+    "check": "Keep the three quoted examples separate from the 12 visits. Five visits had a sign problem and three had a broken tap.",
+    "context": "Full sample · 12 observations including the three excerpts above. Five sign problems, three broken taps and four working stations."
+  },
+  "01": {
+    "title": "Why a workout ends early",
+    "start": "Six members describe unfinished workouts. Two work late shifts and one struggles with the pace.",
+    "turn": "Three others mention equipment. Read their comments together before assuming that all three need the same fix.",
+    "result": "Ask those members what they have at home. Six interviews can shape the next question, but they can’t establish how common the problem is.",
+    "brief": "Tie each pain point to a specific interview and suggest a question that could disprove it.",
+    "check": "Count three equipment comments, then check that the follow-up distinguishes a mat, missing weights and no gear."
+  },
+  "02": {
+    "title": "Planning the first lunch delivery",
+    "start": "There are 2,000 workers nearby, but the kitchen can only deliver to 800 of them.",
+    "turn": "If 10% try lunch, that’s 80 first orders. At 15%, the kitchen would need to prepare 120.",
+    "result": "Check preorders before preparing 40 extra lunches. The sizing memo still needs a price and repeat order rate to estimate revenue.",
+    "brief": "Separate total, reachable and likely demand. Show the arithmetic for both trial rates. Flag the missing price, order frequency and evidence for adoption. Leave unsupported scenarios open.",
+    "check": "Use 800 as the base for both rates. The difference should be 40 first orders, with no claim about repeat sales."
+  },
+  "03": {
+    "title": "The price a guest actually sees",
+    "start": "A guest compares three stays. Pine Inn shows a price including fees in the search results.",
+    "turn": "Orchard reveals fees on the room page. Harbour House waits until checkout.",
+    "result": "Show where each price became visible. Check the missing cancellation terms at Harbour House before assuming a penalty.",
+    "brief": "Attach each observation to a screen and distinguish missing information from a confirmed restriction.",
+    "check": "Check that the comparison shows where fees first appear and leaves Harbour House’s cancellation terms unknown.",
+    "context": "Cancellation terms · Pine Inn free up to 24 hours before arrival, Orchard nonrefundable, Harbour House unknown"
+  },
+  "04": {
+    "title": "A teacher wants to try one class",
+    "start": "A teacher likes the software. The principal can approve a trial once finance reviews the request.",
+    "turn": "Finance needs to know whether the equipment budget covers software. That puts one decision ahead of the others.",
+    "result": "Give finance the budget question and the principal the approval request. Keep both open until someone answers.",
+    "brief": "Identify who asked, who reviews and who approves. Draft any follow-up for review before sending.",
+    "check": "Follow the request from the teacher through finance to the principal. The budget question should still be open."
+  },
+  "05": {
+    "title": "The recipe that never gets cooked",
+    "start": "A kitchen diary records two skipped recipes. One survey response says the cook ran out of rice.",
+    "turn": "Remove the survey and the diary still shows the skips. It no longer gives a reason for either one.",
+    "result": "Test an ingredient substitution on the rice recipe. Ask separately what happened to the lentil bowl.",
+    "brief": "Link each explanation to its evidence and say which ideas still need a test.",
+    "check": "Hide the survey. The two skipped meals should remain, and the explanation about missing rice should disappear."
+  },
+  "06": {
+    "title": "Finding the right page during a repair",
+    "start": "A washer stops draining. Its owner has a receipt, a warranty and a 24-page manual for model W8.",
+    "turn": "Keep the three files separate, then index the model number and page references across them.",
+    "result": "The owner can check service terms on page 2 of the warranty and the drain instructions on page 18 of the manual.",
+    "brief": "Verify page numbers against the originals and flag missing pages, unreadable scans or tables that lost their structure.",
+    "check": "Trace each repair instruction back to a file and page. The receipt alone cannot establish service coverage.",
+    "context": "Index entries · Warranty p. 2 covers service terms. Manual p. 18 covers the drain filter. Original files are unavailable."
+  },
+  "07": {
+    "title": "One unreadable digit",
+    "start": "A taxi receipt shows a clear trip number and date, but the middle digit of the fare is blurred.",
+    "turn": "Keep the original crop and mark the amount for review. Guessing would make the record look complete.",
+    "result": "The clearer crop confirms ₹480. Record which image resolved the uncertainty so the next reviewer can check it.",
+    "brief": "Keep uncertain fields empty until the source confirms them. Include a page or crop reference for every correction.",
+    "check": "Compare both crops. The amount should stay blank until the middle digit is legible.",
+    "context": "In the second view only, a clearer crop shows ₹480. Treat this as a supplied reading."
+  },
+  "08": {
+    "title": "Two letters and a missing family link",
+    "start": "In a 1976 letter Dev calls Asha his sister. Asha writes that Leela joined her after lunch.",
+    "turn": "The first sentence names a family relationship. The second only places two people together.",
+    "result": "Draw the sibling link and leave Leela’s parentage open. Each line should lead back to the letter behind it.",
+    "brief": "Separate stated relationships from inferences and cite the passage behind each link.",
+    "check": "Check the dotted link against both letters. Neither says who Leela’s parent is."
+  },
+  "09": {
+    "title": "Milo’s next grooming visit",
+    "start": "A receipt records Milo’s grooming visit on 6 May. A care note suggests trying June.",
+    "turn": "Both records match a search for grooming, but only one shows that a visit took place.",
+    "result": "Report 6 May as the last confirmed visit. Look for a booking confirmation before adding a June appointment.",
+    "brief": "Cite the receipt and the note separately. Explain which records were available to search.",
+    "check": "Check that June appears as a suggestion and that 6 May remains the last documented visit."
+  }
+}

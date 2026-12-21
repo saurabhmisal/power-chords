@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {publicFollowup,fullRunSummary,loadLatest,latestResults,publicSnapshot,validateSnapshot,stages,outcomeDetail,compareRuns,loadPrevious} from '../scripts/live-results.mjs';
-import {liveResult,runEvidence} from '../scripts/skill-sections.mjs';
 import guides from '../data/capability-guides.json' with {type:'json'};
 import notes from '../data/skill-live-notes.json' with {type:'json'};
 import saved from '../data/skill-live-results.json' with {type:'json'};
@@ -50,16 +49,15 @@ test('a subset, incorrect fixture, stale check or conflicting evidence cannot ce
   }
 });
 
-test('all stages render explicitly and do not credit unverified files',()=>{
-  for(const [stage,[label]] of Object.entries(stages)){
+test('all stages remain distinct in the verification snapshot and do not credit unverified files',()=>{
+  for(const stage of Object.keys(stages)){
     const r=sample(), first=r.cases[0];
     first.stage=stage;
     if(stage!=='complete'){first.passed=false;r.passed--}
     if(!['specific','complete'].includes(stage))delete first.output_files;
     const live=publicSnapshot(r,version).results[0];
-    const html=liveResult(live,'checks a synthetic example');
-    assert(html.includes('<strong>'+label+'</strong>'));
-    assert.equal(runEvidence(live).includes('files verified'),Boolean(first.output_files));
+    assert.equal(live.stage,stage);
+    assert.equal(live.files,first.output_files?.length??0);
   }
 });
 
@@ -95,9 +93,8 @@ test('follow-ups require fresh jobs for exactly the missed cases with identical 
   assert.equal(stored.results[0].stage,'specific');
   const summary=fullRunSummary(stored);
   assert.equal(summary.passed,stored.results.length-2);
-  const page=liveResult(combined.get('01'),'checks a synthetic case',summary);
-  assert(page.includes('50/52 passed in the full run'));
-  assert(!page.includes('52/52 passed'));
+  assert.equal(summary.total,stored.results.length);
+  assert.equal([...combined.values()].filter(c=>c.stage==='complete').length,summary.passed+2);
   assert.equal(combined.get('03').original,undefined);
   assert.equal(latestResults(stored,{...extra,fullFinished:later}).get('01').stage,'specific');
   for(const corrupt of [r=>r.cases.pop(), r=>r.cases[0].example_sha256='c'.repeat(64),
@@ -137,7 +134,7 @@ test('the verification report reflects each published skill result and criterion
   }
   for(const r of saved.results){
     const row=md.split('\n').find(line=>line.startsWith('|'+' '+r.id+' |'));
-    assert(row?.includes('/'+r.slug+'/index.html#live-eval) | '+stages[r.stage][0]+' |'));
+    assert(row?.includes('/'+r.slug+'/index.html#checks) | '+stages[r.stage][0]+' |'));
     assert(row.includes(liveChecks.get(r.id).description));
     if(r.stage!=='complete')assert(md.includes(outcomeDetail(r)));
   }
