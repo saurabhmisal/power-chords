@@ -9,7 +9,7 @@
   <script type="module" src="/agents/prism.js"></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/">POWER CHORDS <span>/ Agents</span></a><span class="local">PRIVATE LOCAL PREVIEW</span></header>
+  <header class="topbar"><a class="brand" href="/">POWER CHORDS <span>/ Agents</span></a><a class="local" href="/agents/prism/workspace" target="_blank" rel="noopener">Open Prism workspace ↗</a></header>
   <main>
     <section class="intro">
       <div><div class="eyebrow">YOUR PRODUCT SENSE AGENT</div><h1>Prism<span>.</span></h1><p class="lede">See the decision clearly.</p><p class="description">Work through a product decision, challenge your assumptions, or practice your judgment. Keep the evidence and its limits in view.</p></div>
@@ -20,13 +20,13 @@
         <div class="section-label">01 / THE QUESTION</div><h2 id="task-heading">What are you working through?</h2>
         <form id="prism-form">
           <label for="operation">I want to</label>
-          <select id="operation"><option value="decide">Make a product decision</option><option value="critique">Critique my thinking</option><option value="practice">Practice product sense</option><option value="sources">Inspect source coverage</option><option value="gaps">Review knowledge gaps</option><option value="refresh">Draft a research backlog</option></select>
+          <select id="operation"><option value="decide">Make a product decision</option><option value="critique">Critique my thinking</option><option value="practice">Practice product sense</option><option value="sources">Inspect source coverage</option><option value="gaps">Review knowledge gaps</option><option value="refresh">Draft a research backlog</option><option value="study">Study a case or drill</option><option value="build">Test with ten users</option></select>
           <label for="question">Your question or draft</label><textarea id="question" rows="5" maxlength="16000" placeholder="How should we evaluate an AI assistant before launching it to customers?"></textarea>
           <details><summary>Add selected context</summary><label for="context">Evidence, constraints, and what you already know</label><textarea id="context" rows="4" maxlength="6000" placeholder="Paste context you want Prism to use for this run."></textarea></details>
           <div class="actions"><button type="button" class="secondary" id="prepare">Inspect evidence</button><button type="submit" id="run">Run Prism <span aria-hidden="true">↗</span></button></div>
           <p id="connection" class="hint">Checking your existing Codex connection…</p>
         </form>
-        <div class="command-help"><strong>Try a command</strong><button type="button" data-example="/prism decide How should we evaluate an AI product?">/prism decide</button><button type="button" data-example="/prism critique We plan to ship an AI assistant because the demo impressed executives. We have not tested real customer tasks.">/prism critique</button><button type="button" data-example="/prism sources">/prism sources</button><button type="button" data-example="/prism refresh">/prism refresh</button></div>
+        <div class="command-help"><strong>Try a command</strong><button type="button" data-example="/prism study Duolingo">/prism study</button><button type="button" data-example="/prism build A support triage prototype">/prism build</button><button type="button" data-example="/prism decide How should we evaluate an AI product?">/prism decide</button><button type="button" data-example="/prism critique We plan to ship an AI assistant because the demo impressed executives. We have not tested real customer tasks.">/prism critique</button><button type="button" data-example="/prism sources">/prism sources</button><button type="button" data-example="/prism refresh">/prism refresh</button></div>
       </section>
       <section class="output" aria-labelledby="output-heading">
         <div class="section-label">02 / THE WORK</div><div class="output-head"><h2 id="output-heading">Evidence before conviction.</h2><span class="badge" id="result-state">Ready</span></div>

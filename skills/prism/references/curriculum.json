@@ -1,0 +1,598 @@
+{
+  "version": "2026-12-20",
+  "inspiration": "https://www.linkedin.com/posts/productfaculty_ai-productmanagement-productmanagers-share-7540079949051965440-nKiC/",
+  "credit": "Reading list inspired by Moe Ali. Prism exercises and review criteria are original. Linked works belong to their authors.",
+  "lessons": [
+    {
+      "id": "S01",
+      "title": "Manual work before automation",
+      "aliases": [
+        "Paul Graham",
+        "Do Things That Don't Scale",
+        "do things that dont scale",
+        "manual recruitment",
+        "unscalable"
+      ],
+      "url": "https://www.paulgraham.com/ds.html",
+      "scope": "Essay · Recruit",
+      "lesson": "Early founders can recruit and onboard customers individually to see where the product fails.",
+      "limit": "Founder time can conceal poor economics.",
+      "exercise": "Personally walk three prospects through a task. Mark each rescue and its minutes. Which rescue should disappear first?",
+      "drill": "D10"
+    },
+    {
+      "id": "S02",
+      "title": "Customer experience before technology",
+      "aliases": [
+        "Steve Jobs",
+        "WWDC 1997",
+        "1997 WWDC",
+        "customer first speech",
+        "OpenDoc"
+      ],
+      "url": "https://sebastiaanvanderlans.com/steve-jobs-wwdc-1997/",
+      "scope": "1997 Q&A transcript · customer experience and technology",
+      "lesson": "Start with what changes for the customer and work back to the technical choice.",
+      "limit": "A design principle offers no evidence of current demand.",
+      "exercise": "Remove the technology name from a pitch. What should someone now finish faster, and how would you see it?",
+      "drill": "D01"
+    },
+    {
+      "id": "S03",
+      "title": "Amazon PR/FAQ and six-page narratives",
+      "aliases": [
+        "Amazon PR FAQ",
+        "Amazon",
+        "Amazon memo",
+        "working backwards",
+        "PRFAQ",
+        "PR FAQ",
+        "six page memo",
+        "6 page memo",
+        "Amazon six pager"
+      ],
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2024-letter-to-shareholders",
+      "scope": "Andy Jassy · 2024 shareholder letter, Narratives and Working backwards documents",
+      "lesson": "A future announcement and FAQ test the customer promise before development. A narrative memo supports scrutiny of a decision.",
+      "limit": "These documents serve different purposes. Page count says little about evidence.",
+      "exercise": "Draft a benefit, a skeptical customer FAQ and an internal cost FAQ. Outline a memo covering decision, context, evidence, alternatives, risks and owner.",
+      "drill": "D11"
+    },
+    {
+      "id": "S04",
+      "title": "Airbnb and the 11-star experience",
+      "aliases": [
+        "Brian Chesky",
+        "Chesky",
+        "Airbnb",
+        "11 star",
+        "eleven star"
+      ],
+      "url": "https://mastersofscale.com/brian-chesky/",
+      "scope": "Masters of Scale · Chesky’s arrival exercise",
+      "lesson": "Imagining an extravagant arrival helped isolate improvements between basic service and fantasy.",
+      "limit": "An expensive gesture can delight one guest while breaking service for others.",
+      "exercise": "Sketch an ordinary arrival and an impossible welcome. Pick one affordable detail and set a cost ceiling.",
+      "drill": "D01"
+    },
+    {
+      "id": "S05",
+      "title": "Google Project Aristotle",
+      "aliases": [
+        "Project Aristotle",
+        "Google teams",
+        "psychological safety"
+      ],
+      "url": "https://rework.withgoogle.com/intl/en/guides/understand-team-effectiveness/",
+      "scope": "Google re:Work · team selection and team dynamics",
+      "lesson": "Google studied 180 teams. Psychological safety was among the dynamics associated with effectiveness.",
+      "limit": "Internal associations cannot predict the effect of a policy on your team.",
+      "exercise": "Design a review where a junior colleague can contradict the lead. How will you tell whether dissent changed a decision?",
+      "drill": "D11"
+    },
+    {
+      "id": "S06",
+      "title": "Netflix artwork personalization",
+      "aliases": [
+        "Netflix",
+        "thumbnails",
+        "artwork personalization",
+        "thumbnail experiment"
+      ],
+      "url": "https://netflixtechblog.com/artwork-personalization-c589f074ad76",
+      "scope": "Netflix Technology Blog · exploration and quality of engagement",
+      "lesson": "Artwork choice can change what people play. Measuring the quality of the play helps catch misleading images.",
+      "limit": "A click alone can reward a misleading thumbnail.",
+      "exercise": "Design a randomized artwork test. Pair play starts with a downstream measure of viewer satisfaction.",
+      "drill": "D09"
+    },
+    {
+      "id": "S07",
+      "title": "Duolingo Streak Wager",
+      "aliases": [
+        "Duolingo",
+        "streaks",
+        "streak experiment",
+        "streak wager",
+        "day 7 retention"
+      ],
+      "url": "https://blog.duolingo.com/how-streaks-keep-duolingo-learners-committed-to-their-language-goals/",
+      "scope": "Duolingo · Streak Wager A/B Test",
+      "lesson": "Duolingo reported a 14% improvement in day-seven retention when it offered a seven-day wager using in-app currency.",
+      "limit": "This is a reported lift for that offer. Do not convert it to percentage points or forecast the effect of any streak.",
+      "exercise": "Specify eligibility, control, day-seven denominator and a follow-up after the wager expires. How would you detect pressure to return without learning?",
+      "drill": "D02"
+    },
+    {
+      "id": "S08",
+      "title": "Spotify Discover Weekly",
+      "aliases": [
+        "Spotify",
+        "Discover Weekly",
+        "Hack Week"
+      ],
+      "url": "https://newsroom.spotify.com/2023-03-16/tips-for-creating-a-successful-hack-week/",
+      "scope": "Spotify Newsroom · Hack Week examples",
+      "lesson": "Spotify traces Discover Weekly to a Hack Week idea.",
+      "limit": "An origin story omits rejected prototypes and says little about launch impact.",
+      "exercise": "Prototype a recurring recommendation from a small sample. What would bring someone back for the second edition?",
+      "drill": "D04"
+    },
+    {
+      "id": "S09",
+      "title": "Superhuman and product-market fit",
+      "aliases": [
+        "Superhuman",
+        "Rahul Vohra",
+        "PMF engine",
+        "product market fit engine"
+      ],
+      "url": "https://review.firstround.com/how-superhuman-built-an-engine-to-find-product-market-fit/",
+      "scope": "First Round · Vohra on segmentation and the loss survey",
+      "lesson": "Segment respondents by how much they would miss the product. Identify the benefit valued by enthusiasts and barriers faced by adjacent users.",
+      "limit": "Selecting the happiest segment can raise a survey score without improving the product.",
+      "exercise": "Set eligibility before surveying. Compare stated reliance with repeat use and actual purchases by cohort.",
+      "drill": "D10"
+    },
+    {
+      "id": "S10",
+      "title": "Linear feature roasts",
+      "aliases": [
+        "Linear feature roast",
+        "feature roasts",
+        "Linear",
+        "feature roast",
+        "Karri Saarinen",
+        "Linear internal",
+        "Linear’s internal feature roasts"
+      ],
+      "url": "https://usefollowed.com/episodes/lenny-s-podcast-context-is-now-the-product-product-leadership-when-software-can-build-itself",
+      "scope": "Followed · summary of Saarinen interview, 11:39",
+      "lesson": "A prelaunch review invites teammates to point out confusing details in a working feature.",
+      "limit": "Secondary episode summary. Internal reviewers cannot represent first-time customers.",
+      "exercise": "Run a silent first attempt. Record the confusing step, severity, owner and retest for each issue.",
+      "drill": "D04"
+    },
+    {
+      "id": "S11",
+      "title": "Stripe and API design",
+      "aliases": [
+        "Stripe",
+        "PaymentIntents",
+        "payments API",
+        "API design"
+      ],
+      "url": "https://stripe.dev/blog/payment-api-design",
+      "scope": "Stripe developer retrospective · pending charges and PaymentIntents",
+      "lesson": "Payment methods with delayed outcomes forced the API to represent intermediate states explicitly.",
+      "limit": "A payments state machine is a design example, not a universal interface.",
+      "exercise": "Map success, pending, retry and failure. Explain how an existing integration can migrate without charging twice.",
+      "drill": "D06"
+    },
+    {
+      "id": "S12",
+      "title": "Inspired",
+      "aliases": [
+        "Marty Cagan",
+        "Inspired",
+        "Cagan"
+      ],
+      "url": "https://www.svpg.com/books/inspired-how-to-create-tech-products-customers-love-2nd-edition/",
+      "scope": "SVPG · second edition overview only",
+      "lesson": "Cagan connects product discovery, team design and delivery with value for customers and the business.",
+      "limit": "No chapter text reviewed. The overview cannot substantiate a roadmap claim.",
+      "exercise": "For a proposed feature, identify the riskiest belief about desirability, usability, feasibility or business viability and how to test it.",
+      "drill": "D01"
+    },
+    {
+      "id": "S13",
+      "title": "Continuous Discovery Habits",
+      "aliases": [
+        "Teresa Torres",
+        "continuous discovery",
+        "discovery habits"
+      ],
+      "url": "https://www.producttalk.org/glossary-discovery-continuous-discovery/",
+      "scope": "Product Talk · glossary definition",
+      "lesson": "Connect frequent small research activities by the team building the product to a specific outcome.",
+      "limit": "The public definition covers cadence. A weekly meeting alone does not show learning.",
+      "exercise": "Write a learning question for this week, identify who can answer it and state which choice their answer changes.",
+      "drill": "D03"
+    },
+    {
+      "id": "S14",
+      "title": "Jobs to Be Done",
+      "aliases": [
+        "Clayton Christensen",
+        "Christensen",
+        "JTBD",
+        "jobs to be done",
+        "jobs to be done theory"
+      ],
+      "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/",
+      "scope": "Christensen Institute · theory overview",
+      "lesson": "The circumstances around a decision help explain what progress someone seeks and which alternative they pick.",
+      "limit": "A plausible job description still needs evidence from an actual switch.",
+      "exercise": "Reconstruct the last switch from trigger to action. Include the prior workaround, anxiety and why acting now mattered.",
+      "drill": "D03"
+    },
+    {
+      "id": "S15",
+      "title": "Good Strategy Bad Strategy",
+      "aliases": [
+        "Richard Rumelt",
+        "Rumelt",
+        "good strategy bad strategy",
+        "strategy kernel"
+      ],
+      "url": "https://bobmorris.biz/richard-p-rumelt-an-interview-by-bob-morris",
+      "scope": "Bob Morris interview · Rumelt on diagnosis",
+      "lesson": "A strategy is hard to assess until the obstacle is clear.",
+      "limit": "Interview excerpt only. The diagnosis remains a hypothesis to test.",
+      "exercise": "Name the obstacle, choose a guiding policy and specify two actions that reinforce each other. What gets cut?",
+      "drill": "D12"
+    },
+    {
+      "id": "S16",
+      "title": "The Design of Everyday Things",
+      "aliases": [
+        "Don Norman",
+        "design of everyday things",
+        "signifiers"
+      ],
+      "url": "https://jnd.org/preface-design-of-everyday-things-revised-edition/",
+      "scope": "Don Norman · revised preface, discussion of signifiers",
+      "lesson": "A visible cue can help a person discover a possible action.",
+      "limit": "The preface cannot tell you which cue will work in your interface.",
+      "exercise": "Observe a first attempt without hints. Change one cue and test whether a different newcomer notices it.",
+      "drill": "D02"
+    },
+    {
+      "id": "S17",
+      "title": "Thinking, Fast and Slow",
+      "aliases": [
+        "Daniel Kahneman",
+        "Kahneman",
+        "thinking fast and slow",
+        "system 1",
+        "system 2"
+      ],
+      "url": "https://academic.macmillan.com/academictrade/9780374533557/thinkingfastandslow/",
+      "scope": "Macmillan · introductory excerpt on two systems",
+      "lesson": "An intuitive judgment and a deliberate check can lead to different conclusions.",
+      "limit": "This framework cannot diagnose an individual’s motive from a click.",
+      "exercise": "Write an estimate before seeing the team forecast. Compare both with a reference class and name the assumption behind the difference.",
+      "drill": "D02"
+    },
+    {
+      "id": "S18",
+      "title": "DHM strategy",
+      "aliases": [
+        "Gibson Biddle",
+        "DHM",
+        "delight hard to copy margin"
+      ],
+      "url": "https://gibsonbiddle.medium.com/2-the-dhm-model-6ea5dfd80792",
+      "scope": "Biddle · DHM overview and margin section",
+      "lesson": "Evaluate what delights the user, what competitors would struggle to copy and how margins could improve.",
+      "limit": "Each of the three claims needs its own evidence.",
+      "exercise": "Write a falsifiable claim for each dimension. Show which variable cost could erase the gain.",
+      "drill": "D12"
+    },
+    {
+      "id": "S19",
+      "title": "Software Is Changing (Again)",
+      "aliases": [
+        "Andrej Karpathy",
+        "Karpathy",
+        "software is changing",
+        "software 3 0",
+        "autonomy slider"
+      ],
+      "url": "https://www.youtube.com/watch?v=LCEmiRjPEtQ",
+      "scope": "YC keynote · chapter guide at 04:40, 18:22 and 23:40",
+      "lesson": "The talk pairs natural-language programming with partial autonomy and human review.",
+      "limit": "Chapter guide only. The right level of autonomy depends on error cost.",
+      "exercise": "Split a task into deterministic code, model suggestions and user decisions. Where does a person need an undo button?",
+      "drill": "D06"
+    },
+    {
+      "id": "S20",
+      "title": "Uber Vibe",
+      "aliases": [
+        "Uber Vibe",
+        "Ubers Vibe",
+        "Vibe platform",
+        "AI built apps",
+        "Vibe at Uber",
+        "Uber vibe coding"
+      ],
+      "url": "https://www.uber.com/us/en/blog/ai-vibe-coding/",
+      "scope": "Uber Engineering · release controls and figures 7–8",
+      "lesson": "Uber reports over 30,000 apps created and over 7,500 used weekly. Teams can move an app into stricter release control.",
+      "limit": "Creation counts are different from adoption, sustained value and production readiness.",
+      "exercise": "Define when a prototype needs an owner, reviewed releases and recovery. Track repeated team use separately from creations.",
+      "drill": "D04"
+    },
+    {
+      "id": "S21",
+      "title": "Codex and harness engineering",
+      "aliases": [
+        "Codex experiment",
+        "Codex",
+        "million line Codex",
+        "harness engineering",
+        "OpenAI Codex",
+        "million lines of code"
+      ],
+      "url": "https://openai.com/index/harness-engineering/",
+      "scope": "OpenAI · engineering experiment and repository scope",
+      "lesson": "A repository grew to roughly one million lines across code, infrastructure, tools and documentation. Engineers shaped instructions and feedback.",
+      "limit": "Repository size cannot establish development efficiency or product quality.",
+      "exercise": "Pick one failed generated change. Replace a verbal reminder with a runnable check and a recovery path.",
+      "drill": "D05"
+    },
+    {
+      "id": "S22",
+      "title": "Multi-agent research at Anthropic",
+      "aliases": [
+        "multi agent research",
+        "Anthropic multi agent",
+        "Anthropics multi agent",
+        "multi agent system",
+        "90 2"
+      ],
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "scope": "Anthropic · internal research evaluation and token use",
+      "lesson": "Anthropic reports a 90.2% improvement over a single Opus 4 agent on its internal research evaluation with an Opus 4 lead and Sonnet 4 workers.",
+      "limit": "The benchmark and model mix matter. Parallel work can increase token use considerably.",
+      "exercise": "Compare one agent with parallel searches on independent and sequential tasks. Measure quality, time and cost per accepted answer.",
+      "drill": "D08"
+    },
+    {
+      "id": "S23",
+      "title": "Claude Code prompt reduction",
+      "aliases": [
+        "Claude Code",
+        "Boris Cherny",
+        "system prompt reduction",
+        "system prompt removal"
+      ],
+      "url": "https://www.ycombinator.com/library/UN-boris-cherny-we-cut-80-of-claude-code-s-prompt",
+      "scope": "YC interview · Cherny on updating prompts for new models",
+      "lesson": "Cherny describes removing about 80% of a system prompt as a new model made older corrections redundant.",
+      "limit": "This was a particular model transition. A percentage is a poor target for prompt editing.",
+      "exercise": "Remove one obsolete instruction, rerun past failures and keep permission boundaries intact. Which regressions require reverting?",
+      "drill": "D05"
+    },
+    {
+      "id": "S24",
+      "title": "OpenAI internal IT support evaluations",
+      "aliases": [
+        "IT agent",
+        "IT support agent",
+        "internal IT",
+        "IT support evals"
+      ],
+      "url": "https://www.zenml.io/llmops-database/evaluating-an-internal-it-support-agent",
+      "scope": "ZenML · secondary summary of OpenAI’s IT evaluation process",
+      "lesson": "Inspect traces, cluster errors, create step-level tests, compare automated graders with human labels and rerun on fresh examples.",
+      "limit": "The summary gives no measured improvement or safety guarantee.",
+      "exercise": "Find the first bad action in a fictional ticket. Write a check using only information then available, plus a held-out case.",
+      "drill": "D07"
+    },
+    {
+      "id": "S25",
+      "title": "Building Effective Agents",
+      "aliases": [
+        "Anthropic building effective agents",
+        "building effective agents",
+        "building effective AI agents"
+      ],
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "scope": "Anthropic · choosing between workflows and agents",
+      "lesson": "Start with a simple solution. Fixed steps fit predictable work, while dynamic tool choice can help when the route changes.",
+      "limit": "An agent can increase latency and cost. Measure against the simpler path.",
+      "exercise": "Compare a single request, a fixed workflow and dynamic tool use. Define the failure that justifies each extra step.",
+      "drill": "D06"
+    },
+    {
+      "id": "S26",
+      "title": "A Practical Guide to Building Agents",
+      "aliases": [
+        "OpenAI practical guide",
+        "practical guide to building agents",
+        "practical guide to building AI agents"
+      ],
+      "url": "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf",
+      "scope": "OpenAI guide · orchestration, single agents and handoffs",
+      "lesson": "Define the model, tools and instructions for a single agent before splitting work across specialists.",
+      "limit": "A design guide cannot certify a real deployment.",
+      "exercise": "Define a tool contract, stop condition, human approval point and fallback for an ambiguous request.",
+      "drill": "D06"
+    },
+    {
+      "id": "S27",
+      "title": "AI Product Manager Foundations",
+      "aliases": [
+        "Rohan Varma",
+        "AI PM Foundations",
+        "AgentZero",
+        "Product Faculty",
+        "AI product manager foundations"
+      ],
+      "url": "https://agentfellow.ai/agentzero-pm",
+      "scope": "Product Faculty · public enrollment outline only",
+      "lesson": "The syllabus covers LLM basics, an AI impact map, orchestration and the AI product stack.",
+      "limit": "Course lessons and slides require enrollment. Only the outline was inspected.",
+      "exercise": "Map a user problem to a model capability, workflow, tool and evaluation. Where could a simpler solution work?",
+      "drill": "D03"
+    }
+  ],
+  "drills": [
+    {
+      "id": "D01",
+      "title": "Product sense and judgment",
+      "aliases": [
+        "product sense",
+        "product judgment",
+        "product judgement"
+      ],
+      "exercise": "Choose one group struggling with repeat orders. Compare a product fix with a service change and doing nothing.",
+      "rubric": "Identify the observed problem, the opportunity cost and one result that would reverse your choice."
+    },
+    {
+      "id": "D02",
+      "title": "Consumer psychology",
+      "aliases": [
+        "behavioral design",
+        "consumer psychology",
+        "behavioural design"
+      ],
+      "exercise": "Two users break a streak and never return. Propose two competing explanations and a recovery experience.",
+      "rubric": "Distinguish observations from motives. Test voluntary return and include a measure of regret or pressure."
+    },
+    {
+      "id": "D03",
+      "title": "AI-assisted product discovery",
+      "aliases": [
+        "AI discovery",
+        "AI assisted discovery",
+        "AI assisted product discovery"
+      ],
+      "exercise": "Cluster five anonymized research notes with AI. Check each theme against the original notes and find a counterexample.",
+      "rubric": "Retain note IDs, flag unsupported synthesis and draft one neutral follow-up question."
+    },
+    {
+      "id": "D04",
+      "title": "Rapid functional prototyping",
+      "aliases": [
+        "rapid prototyping",
+        "functional prototyping",
+        "prototype"
+      ],
+      "exercise": "Build a working flow from sample input to a useful result and a retry path. Observe a first-time user.",
+      "rubric": "Demonstrate completion without coaching. Identify mocked steps, failures and the next iteration."
+    },
+    {
+      "id": "D05",
+      "title": "Prompt and context engineering",
+      "aliases": [
+        "prompt engineering",
+        "context engineering",
+        "context window"
+      ],
+      "exercise": "Hold the model fixed. Remove a context block, then test clean, conflicting and incomplete inputs.",
+      "rubric": "Report changed behavior, token cost and a rollback rule. Preserve authority boundaries."
+    },
+    {
+      "id": "D06",
+      "title": "Agentic system design",
+      "aliases": [
+        "agent design",
+        "agentic systems",
+        "agent architecture"
+      ],
+      "exercise": "Draw the path for an ambiguous refund request with a deterministic alternative, bounded tools and escalation.",
+      "rubric": "Show the exact point of human approval, a retry limit and how duplicate actions are prevented."
+    },
+    {
+      "id": "D07",
+      "title": "AI evals and error analysis",
+      "aliases": [
+        "AI evaluation",
+        "AI evaluations",
+        "AI evals",
+        "error analysis",
+        "agent evals"
+      ],
+      "exercise": "Label the first failure in ten synthetic support traces. Turn recurring errors into tests and compare a grader with human labels.",
+      "rubric": "Separate severity from frequency and reserve unseen cases. Report false accepts and false rejects."
+    },
+    {
+      "id": "D08",
+      "title": "Model selection and unit economics",
+      "aliases": [
+        "model choice",
+        "model selection",
+        "unit economics",
+        "cost per task"
+      ],
+      "exercise": "Compare two models on identical tasks. Divide total inference, retry, tool and review costs by accepted outcomes. Stress-test a higher retry rate.",
+      "rubric": "Show quality and latency thresholds, volume assumptions and contribution per accepted outcome. With zero accepts, cost per success is undefined."
+    },
+    {
+      "id": "D09",
+      "title": "Data analysis and experimentation",
+      "aliases": [
+        "A B test",
+        "experimentation",
+        "data analysis",
+        "experiment design"
+      ],
+      "exercise": "Design a test for a retention change. Define randomization unit, eligibility and exposure before counting outcomes.",
+      "rubric": "Give numerator, denominator, time window, uncertainty and a harm threshold. Distinguish relative lift from percentage points."
+    },
+    {
+      "id": "D10",
+      "title": "Distribution and growth",
+      "aliases": [
+        "growth loops",
+        "distribution",
+        "acquisition channel"
+      ],
+      "exercise": "Pick one place to reach the first ten target users. Map invitation, first value, repeat use and referral.",
+      "rubric": "Name the channel cost and bottleneck. Compare return rates by cohort before expanding spend."
+    },
+    {
+      "id": "D11",
+      "title": "Executive communication",
+      "aliases": [
+        "executive memo",
+        "executive communication",
+        "decision memo"
+      ],
+      "exercise": "Turn a disputed roadmap item into a one-page decision memo and a short verbal ask.",
+      "rubric": "Lead with a decision and owner. Include evidence, strongest objection, downside, timing and what stops."
+    },
+    {
+      "id": "D12",
+      "title": "Strategic decision-making",
+      "aliases": [
+        "strategy decision",
+        "strategic decisions",
+        "strategic decision making"
+      ],
+      "exercise": "Allocate a fixed team to one of two competing bets. Identify the obstacle, choice and actions you will decline.",
+      "rubric": "Connect the choice to a constraint, a defensible advantage and a dated review trigger."
+    }
+  ],
+  "build": [
+    "Pick one narrow problem. Build a fresh working prototype that takes a real input to a useful output. Define what counts as use and how to recover from a failed attempt.",
+    "Find ten consenting people outside your existing circle who face this problem. Observe each attempt. Invitations, demos and friends do not count as independent use.",
+    "State a clear paid offer and price. Aim for one actual purchase. Keep an expression of interest, a pending offer and a completed payment separate. Do not contact anyone or collect money through this command.",
+    "Keep one anonymous row per participant. Record task attempted, observed friction, offer status, payment outcome, predicted reason, reported reason and next question. Keep unknowns explicit.",
+    "Ask each non-buyer what they did instead and what stopped them. Compare what the buyer replaced with the alternatives others kept. Separate people who never saw an offer. Never infer nine rejections from one payment.",
+    "Change one assumption, specify a success measure and repeat with a fresh cohort. Ten trials guide the next experiment. They cannot establish market fit."
+  ]
+}

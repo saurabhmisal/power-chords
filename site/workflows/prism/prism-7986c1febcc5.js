@@ -12,6 +12,11 @@
   };
   function render(){
     const backlog=mode.value==='refresh';
+    const study=mode.value==='study',build=mode.value==='build';
+    get('label').textContent=study?'Title, author, drill or ID':build?'Idea or anonymous results':'Question or draft';
+    get('action').textContent=study?'Open lesson':build?'Review test':'Check sources';
+    get('kind').textContent=study?'27 READINGS · 12 DRILLS':build?'FIELDWORK · 10 USERS':'LOCAL EVIDENCE · '+(engine?.pack.cards.length||0)+' SUMMARIES';
+    get('scope').hidden=study||build;
     get('field').hidden=backlog;
     get('example').hidden=backlog;
     get('search').hidden=backlog;
@@ -24,6 +29,19 @@
     heading.textContent=message;
     output.replaceChildren();
   }
+  function showLesson(item){
+    const article=add(output,'article','');
+    const title=add(article,'h3','');
+    if(item.url){
+      const link=add(title,'a',item.title+' ↗');
+      link.href=item.url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+    }else title.textContent=item.title;
+    for(const line of engine.lab.lessonText(item).split('\n\n').slice(1)){
+      if(line!==item.url)add(article,'p',line);
+    }
+  }
   function lookup(){
     render();
     if(mode.value==='refresh'){
@@ -33,10 +51,19 @@
     }
     if(!query.value.trim()){clear('Enter a question to look up sources.');return;}
     if(!engine){clear('Search could not load. Try refreshing the page or use the downloaded pack.');return;}
+    if(['study','build'].includes(mode.value)){
+      const activity=engine.lab.run(mode.value,query.value);
+      clear(activity.items?'Study material':activity.title);
+      if(activity.items)activity.items.forEach(showLesson);
+      else for(const line of activity.content.split(/\n+/))add(output,'p',line);
+      return;
+    }
     const result=engine.prepareQuestion(query.value.trim());
+    const related=engine.lab.search(query.value).slice(0,3);
     if(result.trace.status==='source_coverage_gap'){
       clear('Source missing from this pack');
       add(output,'p','There is no reviewed passage here for the requested work. Check the original before citing a chapter or making this claim.');
+      if(related.length)add(output,'p','For related study notes, choose Study a case or drill. These cannot verify a missing passage.');
       return;
     }
     const cards=result.cards;
@@ -57,6 +84,10 @@
         line.append(text);
       }
     }
+    if(related.length){
+      add(output,'h3','Related study material');
+      related.forEach(showLesson);
+    }
     for(const person of result.research_pointers){
       const line=add(output,'p','Research pointer only · ');
       const link=add(line,'a',person.name);
@@ -66,6 +97,16 @@
     }
   }
   let previousExample=mode.selectedOptions[0].dataset.example;
+  function openActivity(operation,text){
+    mode.value=operation;
+    query.value=text;
+    previousExample=text;
+    lookup();
+    query.focus({preventScroll:true});
+    document.getElementById('composer').scrollIntoView({block:'start'});
+  }
+  get('open').addEventListener('click',()=>openActivity('study',get('topic').value));
+  get('start').addEventListener('click',()=>openActivity('build', 'A weekly meal planner for shift workers'));
   app.addEventListener('change',render);
   mode.addEventListener('change',()=>{
     const example=mode.selectedOptions[0].dataset.example;
@@ -75,7 +116,7 @@
   });
   query.addEventListener('input',()=>{
     render();
-    clear('Check sources for the updated question');
+    clear('Run the updated question');
   });
   get('example').addEventListener('click',()=>{
     query.value=mode.selectedOptions[0].dataset.example;

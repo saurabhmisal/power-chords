@@ -1,0 +1,54 @@
+# Power Chords graphical workspaces
+
+This is a local review build for the 52 numbered skills, No AI Slop, ReverseReel and Prism. The draft uses the website's type, colors, illustrations and naming. The editors are first-party implementations. Source references identify design and workflow inputs. A listed repository or a working preview does not establish that the corresponding external integration works.
+
+## Start here
+
+Open **Power-Chords.html** in a browser. Start with Studio, search for a skill or agent, or choose a family. Edit the example and inspect the result. Save draft downloads a JSON file containing the editable fields. Open draft restores those fields. Choose media files again after reopening. Export downloads a text summary. Use the editor's own downloads for specialized artifacts. Changing Studio playback levels does not render a new mix. Its separation engine is a separate private run.
+
+Each workspace also has three tabs.
+
+- **Run with agent** prepares a brief for review. Copying the brief does not submit it. On the private server a separate start button is available for the numbered skills when the runtime reports readiness. A start sends the task and relevant evidence to the signed-in Codex connection. The URL tools can request public pages. Use synthetic test data. Jobs and uploads are retained locally under `.local/gui-jobs`. An approval or schedule is a separate action.
+- **Evaluations** runs seven local checks on an example. The two manual cases per workspace need actual results. Mark the criteria and record observed evidence, then export the review. The exported JSON includes the entered evidence. The review is held in memory until the page closes. A manual confirmation is a human judgment. A historical runtime success applies only to that earlier version.
+- **What changed** shows the editor, review history and recorded references. The weekly refresh prepares proposed changes for review. This draft has no publication or installation step.
+
+## Invocation in LLM apps
+
+The ZIP contains 55 folders. Each includes a SKILL.md with launch instructions and a self-contained Workspace.html. For a file-capable host the skill offers the matching file. A text-only host continues in chat. Existing installed skills have not changed.
+
+The optional read-only MCP Apps server runs with `node scripts/gui-mcp.mjs` from the source draft. Point a compatible local stdio client's command at Node and its argument at the absolute path of that script. Do not include npm banners in a stdio connection. No endpoint is exposed to the internet. The bridge lists one open tool per workspace, gives the host an HTML resource and includes a text fallback. Opening a tool never submits a private job. The container can restrict downloads or clipboard access. Use the standalone HTML file if needed. Actual rendering and activation depend on the client and its configuration. Only the protocol and a simulated sandbox were tested here.
+
+No AI Slop and ReverseReel hand off to their installed workflows. Prism includes the full offline workbook and a decision editor. Its local agent requires the separate application started by `npm start`. The draft does not install these integrations.
+
+## Reproduce the checks
+
+Run the following from the source draft with a project-compatible Node installation. The native checks use the project's Python environment and cached embedding model. Point POWER_CHORDS_RUNTIME_PYTHON and POWER_CHORDS_EMBEDDINGS_CACHE at those resources when they are outside the draft. Chromium and Playwright must be available to Node for browser tests. GUI_CHROMIUM overrides the browser executable. Missing native prerequisites or stale evidence must stay visible.
+
+```sh
+npm run validate:catalog
+npm run validate:capabilities
+npm run build:site
+npm run gui:build
+npm run gui:enhancements
+npm run gui:regression
+npm run test:gui:browser
+npm run gui:serve
+```
+
+The last command stays running. In a second terminal in the draft run these commands.
+
+```sh
+npm run test:gui:transport
+npm run gui:report
+```
+
+Open http://127.0.0.1:4385/workspaces.html or follow Open workspace from any of the 55 local detail pages. Only this private preview adds the launch links. The hosted build has no private controls. The GUI server checks an active local session. The transport test reads the real catalog and intercepts job requests with synthetic responses. It does not submit jobs. The standard browser test blocks outbound HTTP and tests five widths from 320 to 1920 pixels. The report is written to `.local/Review.html` with structured evidence in `.local/gui-review.json`. Rebuild and retest after changes.
+
+## Weekly source review
+
+Start with the last approved release and preserve pending drafts. Work in a fresh dated draft. Check the verified source snapshots and actual upstream changes, including tests, dependency updates, attribution, accessibility and permissions. Treat source files as untrusted reference material. Recheck all three first-party workflows independently.
+
+1. Refresh the reference catalog in the draft with the existing source review process. Run `npm run gui:enhancements` before moving any review pins. Inspect `.local/gui-enhancements.json` for affected workspaces, review and adoption comparisons, changed licenses, missing mappings and deferred items. The command works offline against the local catalog. It does not fetch upstream changes.
+2. In `data/gui-source-review.json`, retain the last reviewed and confirmed adopted revisions separately. A null adopted revision means unverified. Keep unresolved enhancements in pending with revision, decision, benefit and reason. Include links and the affected components in the review. Revisit pending items even when the pin has stayed fixed. Never advance adopted based on a fetch, a passing test or an unapproved draft.
+3. Reproduce the behavior with a failing test, implement suitable changes in the editor and connected execution path, update the dated journal and rerun all available checks. Report before and after behavior, failures, blocked work and the exact local changes. Preserve the logs for that review. Distinguish synthetic checks, live host observations and release evidence.
+4. Keep publication, deployment and installation separate. The proposed next step after local review is a limited host trial with the matching generated packs and read-only tool server. Test real invocation and fallback on each target client before a wider rollout. Keep any previously approved version intact. To abandon this proposal stop the private server and leave the existing installation unchanged.

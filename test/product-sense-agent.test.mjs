@@ -26,7 +26,7 @@ async function fixture(t){
 test('Prism is a named agent with stable identity, commands and scope',()=>{
  const agent=productSenseDefinition();assert.equal(agent.id,'product-sense');assert.equal(agent.name,'Prism');
  assert.deepEqual(agent.commands,['/prism','/product-sense']);assert.equal(agent.permissions.external_writes,false);
- agent.operations.pop();assert.equal(productSenseDefinition().operations.length,6);
+ agent.operations.pop();assert.equal(productSenseDefinition().operations.length,8);
 });
 
 test('commands route exact aliases and operations, and reject conflicting inputs',()=>{
@@ -149,4 +149,28 @@ test('CLI routes real slash commands and produces a local packet',async()=>{
  const {stdout}=await promisify(execFile)(process.execPath,['scripts/agents-cli.mjs','prepare','/product-sense sources']);
  const result=JSON.parse(stdout);assert.equal(result.agent.name,'Prism');assert.equal(result.status,'completed_local_inspection');
  await assert.rejects(promisify(execFile)(process.execPath,['scripts/agents-cli.mjs','prepare','/unknown task']));
+});
+
+test('decisions can cite a matched lesson with its limits, while unrelated and missing works remain excluded',async()=>{
+ const value=modelValue();
+ value.citation_ids=['PCJ:S07'];
+ value.reasoning='Reported wager experiment only [PCJ:S07].';
+ const agent=new ProductSenseAgent({connection:connection(value)});
+ const question='/prism decide Duolingo Streak Wager for our course?';
+ const run=await agent.run({question},{directory:'/tmp'});
+ assert.match(run.content,/PCJ:S07 · .*Duolingo/);
+ assert.match(run.content,/blog.duolingo.com/);
+ assert.match(run.content,/percentage points/);
+ assert.equal(agent.prepare({question:'Which chapter of Inspired supports my roadmap?'}).study_notes.length,0);
+ await assert.rejects(agent.run({question:'Discuss Netflix thumbnails'},{directory:'/tmp'}),/citation IDs/);
+});
+
+test('UI shortcut locates the actual workspace without invoking a provider',async()=>{
+ const agent=new ProductSenseAgent();
+ for(const alias of ['/prism ui','/product-sense ui']){
+  const run=await agent.run({question:alias});
+  assert.equal(run.model_calls,0);assert.equal(run.external_actions,false);
+  assert.equal(run.activity.workspace,join(import.meta.dirname,'..','skills','prism','Prism.html'));
+ }
+ assert.equal(parseProductSenseRequest({question:'/prism ui design for a shop'}).operation,'decide');
 });

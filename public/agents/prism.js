@@ -6,7 +6,7 @@ async function api(path,body){
 }
 const localOperation=()=>{
  const question=$('#question').value.trim();
- return question.startsWith('/')? /^\/(?:prism|product-sense)\s+(sources|gaps|refresh)(?:\s|$)/.test(question):['sources','gaps','refresh'].includes($('#operation').value);
+ return question.startsWith('/')? /^\/(?:prism|product-sense)\s+(sources|gaps|refresh|study|build|ui)(?:\s|$)/.test(question):['sources','gaps','refresh','study','build'].includes($('#operation').value);
 };
 function syncButtons(){
  $('#run').disabled=busy||(!connected&&!localOperation());$('#prepare').disabled=busy;

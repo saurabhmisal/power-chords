@@ -4,7 +4,14 @@ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 export function validateRelease(release){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(release.date)||!/^\w{40}$/.test(release.revision)||release.skills.length!==new Set(release.skills.map(s=>s.invocation)).size)throw Error('Invalid release identifiers');
  const core=release.skills.filter(s=>s.core),names=new Set(core.map(s=>s.id));
- if(core.length!==52||names.size!==52||release.skills.length!==54)throw Error('Release must cover every core skill and both bundled workflows');
+ const expected=release.date==='2026-12-19'
+   ?[...Array.from({length:52},(_,i)=>String(i+1).padStart(2,'0')),'no-ai-slop','reel-to-knowledge']
+   :release.catalog_ids;
+ const actual=new Set(release.skills.map(s=>s.id));
+ if(!Array.isArray(expected)||!expected.length||new Set(expected).size!==expected.length||
+    actual.size!==expected.length||release.skills.length!==expected.length||expected.some(id=>!actual.has(id))||
+    core.length!==names.size||release.skills.some(s=>Boolean(s.core)!==/^\d+$/.test(s.id)))
+    throw Error('Release must cover its exact versioned catalog.');
  for(const s of release.skills){if(typeof s.summary!=='string'||!s.summary||s.exact_changes.length>0!==s.guidance_changed)throw Error('Instruction change status must match literal evidence');}
  if(release.skills.reduce((n,s)=>n+s.duplicate_pairs,0)!==release.duplicate_cleanups.reduce((n,c)=>n+c.pair_count,0))throw Error('Duplicate evidence must match the table');
  if(/\/Users\/|backup_directory|installed_directory|GITHUB_TOKEN|APPROVED_COMMIT/.test(JSON.stringify(release)))throw Error('Release contains private staging details');

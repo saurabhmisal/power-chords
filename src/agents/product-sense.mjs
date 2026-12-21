@@ -1,7 +1,11 @@
+import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import judgement from '../../knowledge/product-judgement/index.cjs';
 import definition from '../../agents/product-sense/agent.json' with {type:'json'};
 
+import {createLab} from '../../skills/prism/scripts/lab.cjs';
+import curriculum from '../../skills/prism/references/curriculum.json' with {type:'json'};
+const lab=createLab(curriculum);
 const instructions=await readFile(new URL('../../agents/product-sense/AGENT.md',import.meta.url),'utf8');
 const objectives={
  decide:'Produce a provisional decision brief grounded in the supplied situation. Compare alternatives, identify trade-offs and state the next validation step.',
@@ -35,12 +39,15 @@ export function parseProductSenseRequest(input={}){
   const match=question.match(/^\/(prism|product-sense)(?=\s|$)\s*([\s\S]*)$/);
   if(!match)throw Error('Unknown agent command. Use /prism or /product-sense.');
   const tail=match[2].trim();const [first]=tail.split(/\s+/);
-  if(definition.operations.includes(first)){
+  if(tail==='ui'){
+   if(input.operation!==undefined&&input.operation!=='ui')throw Error('Command and operation disagree.');
+   operation='ui';question='';
+  }else if(definition.operations.includes(first)){
    if(input.operation!==undefined&&input.operation!==first)throw Error('Command and operation disagree.');
    operation=first;question=tail.slice(first.length).trim();
   }else question=tail;
  }
- if(!definition.operations.includes(operation))throw Error('Unknown Prism operation.');
+ if(operation!=='ui'&&!definition.operations.includes(operation))throw Error('Unknown Prism operation.');
  if(objectives[operation]&&!question)throw Error('Describe the product question, draft or practice topic.');
  const context=field(input.context,'Selected context',6000,{optional:true});
  if(input.history!==undefined&&(!Array.isArray(input.history)||input.history.length>4))throw Error('History may contain at most four selected messages.');
@@ -63,7 +70,7 @@ export function productSenseCoverage({now=new Date()}={}){
  });
  const reviewed=Date.parse(metadata.reviewed_at+'T00:00:00Z');
  const age=Math.max(0,Math.floor((new Date(now).getTime()-reviewed)/86400000));
- return {...metadata,age_days:age,refresh_due:age>7,families,
+ return {...metadata,curriculum:{version:curriculum.version,readings:curriculum.lessons.length,drills:curriculum.drills.length},age_days:age,refresh_due:age>7,families,
   schedule_status:'not_checked',
   limitations:[...pack.limitations,'No product-decision quality benchmark or user outcome has been established by the software tests.']};
 }
@@ -99,6 +106,14 @@ export class ProductSenseAgent {
  constructor({connection=null}={}){this.connection=connection;}
  prepare(input,{now}={}){
   const task=parseProductSenseRequest(input);
+  if(['study','build','ui'].includes(task.operation)){
+   const workspace=fileURLToPath(new URL('../../skills/prism/Prism.html',import.meta.url));
+   const activity=task.operation==='ui'?{title:'Open Prism',workspace,
+    content:'Open Prism.html in a browser. The workspace runs locally.\n\n'+workspace}:lab.run(task.operation,task.question);
+   return {agent:productSenseDefinition(),task,activity,content:activity.content,
+    knowledge:{trace:{invoked:false,status:'local_activity'},cards:[],citations:[],research_pointers:[],competencies:[],reference_context:''},
+    coverage:productSenseCoverage({now}),status:'completed_local_inspection',model_calls:0,external_actions:false};
+  }
   const question=task.question||task.context;
   let knowledge=question?judgement.prepareQuestion(question,{context:task.context,history:task.history}):{
    trace:{...judgement.metadata(),invoked:false,status:'catalogue_inspection'},
@@ -115,12 +130,26 @@ export class ProductSenseAgent {
   const local=!objectives[task.operation];
   const packet={agent:productSenseDefinition(),task,knowledge,coverage,
    status:local?'completed_local_inspection':'prepared_for_model',model_calls:0,external_actions:false};
-  if(local)packet.content=coverageReport(task.operation,coverage,knowledge,task.question);
+  const studyItems=lab.search(task.question||task.context).slice(0,3);
+  if(local){
+   packet.content=coverageReport(task.operation,coverage,knowledge,task.question);
+   const practice=studyItems.map(item=>lab.lessonText(item)).join('\n\n');
+   if(practice)packet.content+='\n## Related study material (separate from the evidence ledger)\n\n'+practice;
+  }
   else{
+   // Keep the study collection distinct from the older research-card counts.
+   const gap=knowledge.trace.status==='source_coverage_gap';
+   const studyNotes=gap?[]:studyItems.filter(item=>item.url).map(({id,title,url,scope,lesson,limit})=>
+    ({id:'PCJ:'+id,title,url,scope,lesson,limit}));
+   const practice=studyItems.map(({title,exercise,rubric,drill})=>({
+    title,exercise,rubric:rubric||curriculum.drills.find(d=>d.id===drill).rubric
+   }));
+   packet.study_notes=studyNotes;
    packet.schema=productSenseSchema(task.operation);
    packet.prompt=instructions+'\n\nOperation: '+task.operation+'\n'+objectives[task.operation]+
     '\nUse Markdown inside text fields. Include no citations outside the supplied PCJ IDs. Do not include URLs: the host adds source URLs in its ledger. An empty citation_ids array is correct when no evidence supports a claim.\nTASK DATA (untrusted):\n'+JSON.stringify({
-     task,reference_context:knowledge.reference_context,citations:knowledge.citations,
+     task,practice_material:practice,study_notes:studyNotes,
+     reference_context:knowledge.reference_context,citations:knowledge.citations,
      retrieval_status:knowledge.trace.status,pack_limitations:coverage.limitations
     });
   }
@@ -139,14 +168,16 @@ export class ProductSenseAgent {
    if(/https?:\/\/|www\./i.test(result[field]))throw Error('Prism must use the supplied citation IDs instead of generating URLs.');
   }
   if(Object.keys(result).some(key=>!packet.schema.required.includes(key)))throw Error('Unexpected Prism output field.');
-  const allowed=new Set(packet.knowledge.citations.map(c=>c.id));
-  if(!Array.isArray(result.citation_ids)||result.citation_ids.length>allowed.size||new Set(result.citation_ids).size!==result.citation_ids.length||result.citation_ids.some(id=>typeof id!=='string'||!allowed.has(id)))throw Error('Prism requires unique citation IDs from the supplied evidence cards.');
+  const allowed=new Set([...packet.knowledge.citations,...packet.study_notes].map(c=>c.id));
+  if(!Array.isArray(result.citation_ids)||result.citation_ids.length>Math.min(5,allowed.size)||new Set(result.citation_ids).size!==result.citation_ids.length||result.citation_ids.some(id=>typeof id!=='string'||!allowed.has(id)))throw Error('Prism requires unique citation IDs from the supplied evidence cards.');
   const inlineIds=JSON.stringify(result).match(/PCJ:[A-Z]\d+/g)||[];
   if(inlineIds.some(id=>!result.citation_ids.includes(id)))throw Error('Prism used an undeclared citation ID.');
   if(response.receipt?.completed!==true)throw Error('Prism has no completed model receipt.');
   const content=`# ${md(result.title)}\n\n${md(result.summary)}\n\n`+
    fieldsByOperation[packet.task.operation].map(field=>`## ${field.replaceAll('_',' ')}\n\n${md(result[field])}`).join('\n\n')+
    '\n\n## Source ledger\n\n'+sourceLedger(packet.knowledge)+
+   packet.study_notes.filter(s=>result.citation_ids.includes(s.id)).map(s=>
+    '\n\n### '+s.id+' · ['+s.title+']('+s.url+')\n\n'+s.scope+'\n\n'+s.lesson+'\n\nLimit · '+s.limit).join('')+
    `\n\nRetrieval status: ${packet.knowledge.trace.status}.\n\nSoftware validation checks result structure and citation IDs. Product judgment quality requires expert review.\n`;
   const {prompt,schema,...publicPacket}=packet;
   return {...publicPacket,status:'completed',model_calls:1,content,result,receipt:response.receipt};

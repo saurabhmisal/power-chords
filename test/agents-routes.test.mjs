@@ -30,6 +30,9 @@ test('Prism routes preserve sessions, origins, controls and downloadable outputs
  assert.equal((await request(app.server,'/agents/prism',{host:'unrelated.example'})).status,403);
  const page=await request(app.server,'/agents/prism');assert.equal(page.status,200);assert.match(page.text,/See the decision clearly/);
  assert.match(page.headers['Content-Security-Policy'],/script-src 'self'/);
+ const ui=await request(app.server,'/agents/prism/workspace');
+ assert.equal(ui.status,200);assert.match(ui.text,/Prism · Power Chords/);
+ assert.match(ui.headers['Content-Security-Policy'],/connect-src 'none'/);
  const cookie=page.headers['Set-Cookie'].split(';')[0],headers={cookie,origin:base,'content-type':'application/json'};
  const send=(path,body,origin=base)=>request(app.server,'/api/agents'+path,{method:'POST',headers:{...headers,origin},body});
  const catalog=(await request(app.server,'/api/agents',{headers})).json();assert.equal(catalog.agents[0].name,'Prism');assert.equal(catalog.coverage.counts.cards,22);

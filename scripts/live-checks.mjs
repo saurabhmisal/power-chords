@@ -61,10 +61,15 @@ for(const [module,entries] of Object.entries({research,delivery,field,native})){
 for(let i=1;i<=52;i++)if(!liveChecks.has(String(i).padStart(2,'0')))throw Error('Missing specific live check '+i);
 if(liveChecks.size!==52)throw Error('Unexpected live check ID');
 
+export const suiteFiles=['scripts/live-checks.mjs','scripts/live-research.mjs','scripts/live-delivery.mjs',
+    'scripts/live-field.mjs','src/runtime/examples.mjs','src/runtime/engine.mjs','scripts/verify-runtime.mjs','scripts/runtime/native.py','data/capability-source-map.json',
+    'data/capability-guides.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs',
+    'src/runtime/codex.mjs','src/runtime/native.mjs','src/runtime/server.mjs','src/agents/product-sense.mjs',
+    'gui/bridge.js','gui/app.js','gui/helpers.js','gui/research.js','gui/tools.js','gui/media.js','gui/prism.js','gui/runtime.js',
+    'gui/style.css','gui/template.html','gui/media.css','gui/research.css','gui/tools.css','scripts/gui-build.mjs','scripts/gui-mcp.mjs'];
 export async function suiteVersion(){
   const hash=createHash('sha256');
-  for(const file of ['scripts/live-checks.mjs','scripts/live-research.mjs','scripts/live-delivery.mjs',
-    'scripts/live-field.mjs','src/runtime/examples.mjs','src/runtime/engine.mjs','scripts/verify-runtime.mjs']){
+  for(const file of suiteFiles){
     hash.update(file).update(await readFile(new URL('../'+file,import.meta.url)));
   }
   return hash.digest('hex');

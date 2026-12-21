@@ -1,3 +1,4 @@
+import {buildWorkspace} from './prism-assets.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,8 +14,17 @@ for(const file of files){
  await writeFile(join(target,'knowledge',file),bytes);
  receipt.push({file:'knowledge/'+file,sha256:createHash('sha256').update(bytes).digest('hex')});
 }
+const learning=[];
+for(const file of ['references/curriculum.json','scripts/lab.cjs']){
+ const bytes=await readFile(join(root,'skills/prism',file));
+ learning.push({file,sha256:createHash('sha256').update(bytes).digest('hex')});
+}
 const pack=JSON.parse(await readFile(join(target,'knowledge/pack.json'),'utf8'));
-await writeFile(join(target,'provenance.json'),JSON.stringify({schema_version:1,skill:'prism',
+const receiptData={schema_version:1,skill:'prism',
  source:'https://github.com/saurabhmisal/power-chords',pack_version:pack.version,reviewed_at:pack.reviewed_at,
- rights:pack.rights,files:receipt},null,2)+'\n');
-console.log(JSON.stringify({status:'bundled',path:join(root,'skills/prism'),pack_version:pack.version,files:receipt.length}));
+ rights:pack.rights,files:receipt,learning};
+const receiptPath=join(target,'provenance.json');
+await writeFile(receiptPath,JSON.stringify(receiptData,null,2)+'\n');
+receiptData.workspace=await buildWorkspace(root);
+await writeFile(receiptPath,JSON.stringify(receiptData,null,2)+'\n');
+console.log(JSON.stringify({status:'bundled',path:join(root,'skills/prism'),pack_version:pack.version,files:receipt.length+learning.length}));

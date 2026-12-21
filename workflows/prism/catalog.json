@@ -3,11 +3,11 @@
   "listedOn": "2026-12-20",
   "family": "Product & Strategy",
   "icon": "compass",
-  "keywords": "product sense judgement judgment decision critique practice interview AI evaluation evidence sources gaps roadmap",
+  "keywords": "product sense judgement judgment decision critique practice interview AI evaluation evidence sources gaps roadmap study drills product management fieldwork experimentation model selection",
   "aliases": [
     "product-sense"
   ],
-  "outcome": "Compare product bets, challenge a proposal or practice a product sense interview.",
+  "outcome": "Compare product bets, study real cases, practise a product interview or test an idea with ten users.",
   "inputs": [
     "A product decision or draft",
     "Who is affected",

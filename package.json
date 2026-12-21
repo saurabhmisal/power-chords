@@ -51,7 +51,16 @@
     "reversereel:list": "node workflows/reel-to-knowledge/cli.mjs list",
     "reversereel:note": "node workflows/reel-to-knowledge/cli.mjs note",
     "reversereel:install": "node workflows/reel-to-knowledge/install.mjs",
-    "reversereel:mcp": "node workflows/reel-to-knowledge/mcp.mjs"
+    "reversereel:mcp": "node workflows/reel-to-knowledge/mcp.mjs",
+    "gui:build": "node scripts/gui-build.mjs --packs",
+    "gui:serve": "node scripts/gui-serve.mjs",
+    "gui:mcp": "node scripts/gui-mcp.mjs",
+    "test:gui": "node --test test/gui.test.mjs",
+    "test:gui:browser": "node scripts/gui-browser.cjs",
+    "test:gui:transport": "node scripts/gui-transport.cjs",
+    "gui:report": "node scripts/gui-report.mjs",
+    "gui:enhancements": "node scripts/gui-enhancements.mjs",
+    "gui:regression": "node scripts/gui-regression.mjs"
   },
   "author": "Saurabh Misal (https://github.com/saurabhmisal)",
   "license": "MIT",

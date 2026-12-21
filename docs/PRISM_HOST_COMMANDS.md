@@ -38,11 +38,16 @@ This creates `prism` beneath that directory. It does not create a host-specific 
 
 | Task | Claude Code, Cursor or installed Gemini command | Codex |
 |---|---|---|
+| Open the workspace | `/prism ui` | `$prism ui` |
 | Decide | `/prism decide Should we launch this feature?` | `$prism decide Should we launch this feature?` |
 | Critique | `/prism critique <draft or reasoning>` | `$prism critique <draft or reasoning>` |
 | Practice | `/prism practice Marketplace product sense` | `$prism practice Marketplace product sense` |
 | Sources | `/prism sources AI evaluation` | `$prism sources AI evaluation` |
 | Gaps | `/prism gaps <question>` | `$prism gaps <question>` |
+| Study a case | `/prism study Netflix` | `$prism study Netflix` |
+| Review a drill | `/prism study D08` | `$prism study D08` |
+| Test an idea | `/prism build A meal planner for shift workers` | `$prism build A meal planner for shift workers` |
+| Review a cohort | `/prism build results paid declined:cost pending` | `$prism build results paid declined:cost pending` |
 | Research backlog | `/prism refresh` | `$prism refresh` |
 
 `refresh` prepares a backlog. It does not retrieve new work or activate a scheduler. A bare Prism invocation should ask for your task or show its modes. `/product-sense` remains an alias inside the Power Chords application and its CLI parser. The portable installer registers only `prism`.

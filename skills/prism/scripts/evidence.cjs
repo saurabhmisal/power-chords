@@ -1,6 +1,8 @@
 'use strict';
 const path=require('node:path');
 const fs=require('node:fs');
+const {createLab}=require('./lab.cjs');
+const lab=createLab(require('../references/curriculum.json'));
 const engine=require(path.join(__dirname,'../references/knowledge/index.cjs'));
 function text(value,label,max,optional=false){
  if(optional&&value===undefined)return '';
@@ -9,6 +11,7 @@ function text(value,label,max,optional=false){
 }
 function inspect(input){
  if(!input||typeof input!=='object'||Array.isArray(input))throw Error('A JSON request object is required.');
+ if(['study','build'].includes(input.operation))return lab.run(input.operation,text(input.question,'Question',16000,true));
  const question=text(input.question,'Question',16000);
  if(!question)throw Error('A question is required.');
  const context=text(input.context,'Selected context',6000,true);
@@ -18,9 +21,10 @@ function inspect(input){
   const content=text(item.content,'History message',2000);if(!content)throw Error('History messages cannot be empty.');
   return {role:item.role,content};
  });
+ const study_items=lab.search(question).slice(0,3);
  const primary=engine.prepareQuestion(question,{context,history});
- if(context&&!primary.trace.history_used&&!primary.trace.source_lookup&&primary.trace.status!=='source_coverage_gap')return engine.prepareQuestion(question+'\n'+context,{history});
- return primary;
+ if(context&&!primary.trace.history_used&&!primary.trace.source_lookup&&primary.trace.status!=='source_coverage_gap')return {...engine.prepareQuestion(question+'\n'+context,{history}),study_items};
+ return {...primary,study_items};
 }
 module.exports={inspect};
 if(require.main===module){

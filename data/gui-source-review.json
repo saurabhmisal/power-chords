@@ -1,0 +1,402 @@
+{
+  "baseline": "2026-12-19T04:29:57.964659+00:00",
+  "note": "Reviewed identifies the recorded source snapshot. A null adoption pin means that shipping this revision has not been verified.",
+  "repositories": {
+    "addyosmani/agent-skills": {
+      "reviewed": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "ai-job-search-dev/ai-job-search": {
+      "reviewed": "0e0d06556d93e8499ba744c3ce6f08f9329973a4",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "lyogavin/airllm": {
+      "reviewed": "e573057636099fa7ed48e552ad9163e298112a02",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "wheresryan22/anatomy": {
+      "reviewed": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "goodnight000/api-anything": {
+      "reviewed": "703f1302dc5653f5eb0597b5a39ff072a7265ae0",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "tt-a1i/archify": {
+      "reviewed": "7c60afd49a38c8b3475acd426df907494669e956",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "meta/astryx": {
+      "reviewed": "c753a1b4cc8fb148c75d2b0c530cdf74f165629b",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "virgiliojr94/book-to-skill": {
+      "reviewed": "47ebe3b06f741a4c751766adc3bb3ebf34a546ff",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "career-ops-hq/career-ops": {
+      "reviewed": "71dd2c3c14fa5954cffdb81ac5e13615daee012c",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "anvaka/city-roads": {
+      "reviewed": "a665d3977796578c79b1561f48f142665f1abcf8",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "AgriciDaniel/claude-seo": {
+      "reviewed": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "EveryInc/compound-engineering-plugin": {
+      "reviewed": "2797c4f322fdd0a11a7f3b1087599fa84442f084",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "adefossez/demucs": {
+      "reviewed": "829d21890023800713e5dd231c67e43ecc06069b",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "affaan-m/ECC": {
+      "reviewed": "5c9d7b2f71b99dfc99c86f7a1cca25ac32156ff9",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "openai/evals": {
+      "reviewed": "8eac7a7de5215c907fbddc30efdaf316913eccdd",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "Bennettxai/FounderOS": {
+      "reviewed": "48d648abfb31d67746a623eed198b1d394318f46",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "zubair-trabzada/geo-seo-claude": {
+      "reviewed": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "bilawalsidhu/gods-eye-view": {
+      "reviewed": "9b80995a5f92cbf603f13715dac19f9c3a34eb25",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "Graphify-Labs/graphify": {
+      "reviewed": "05849b4d4fca94a4cba8b70501346720246106ed",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "garrytan/gstack": {
+      "reviewed": "5f8995cc2232539f9e991e1f7c05064f63d2663a",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "ethanplusai/sellbird": {
+      "reviewed": "b9787e43dd06f75fb000b42aab8cd611fd93abb4",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "Lethe044/hermes-life-os": {
+      "reviewed": "1a18faa8886ebdcc68fc3f3cc5e1769fa27e8c42",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "alchaincyf/huashu-art-motion": {
+      "reviewed": "ca7faa69ef7fd4e811a097ed4363d04810767157",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "heygen-com/hyperframes": {
+      "reviewed": "90499d0a567700609bb4e7ed2d7a0530bf369e5e",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "hypit-ai/hypit": {
+      "reviewed": "11ddf34c5a5f20cc17e82e9277fc879d2c371fd3",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "pbakaus/impeccable": {
+      "reviewed": "28f5b646621cecfd9b632d0064ca1f1bd9cb5076",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "datalab-to/indra": {
+      "reviewed": "94bc666fdfd418a26e4008afc7897bf2cd6e37dc",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "adewaskar/jarvis": {
+      "reviewed": "9ae5ec846b6b20a17b2d264e699d6234c4284b23",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "anthropics/knowledge-work-plugins": {
+      "reviewed": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "langflow-ai/langflow": {
+      "reviewed": "28adacade959d86f06041b86154a5cdefc86b3f1",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "lemomo-ai/lemo-opuscar": {
+      "reviewed": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "Ka1-S/LYNX-SHARE": {
+      "reviewed": "cc1cc5187b5db03494d1b2b63d1635169497d6ab",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "coreyhaines31/marketingskills": {
+      "reviewed": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "midday-ai/midday": {
+      "reviewed": "51587319f26a0ffaa9dfccab1920373cb65689b7",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "666ghj/MiroFish": {
+      "reviewed": "7657031ac01184afe2cb220f5ee3545573b5e843",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "moonshine-ai/moonshine": {
+      "reviewed": "d8d8fa29d05ca67441a7719e70099f9f48917a93",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "HarnessMD/munder-difflin": {
+      "reviewed": "aa9f87adfbe84c1bb33d26c7b1b268a3b35b7728",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "cheaper-inference/OmniRoute": {
+      "reviewed": "41ed20f229a7149e5456c67f0c8296ce6bc4acbb",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "k2-fsa/OmniVoice": {
+      "reviewed": "e3c7218c3b4ed7271d712a47f88085bda802bada",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "feitangyuan/onetake": {
+      "reviewed": "10ca725efa17697e31fd48394df0921b18509d97",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "every-app/open-seo": {
+      "reviewed": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "OpenMontageInc/OpenMontage": {
+      "reviewed": "4daa0566053be270ee6109dee0b0c940bcce7301",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "oblien/openship": {
+      "reviewed": "64522beb27c3905d0b9107d9b1c19bce555afad8",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "DozenTwelve/Papermorph": {
+      "reviewed": "7ccacb929cc2f17868aa71e9d4f8dba087cf6bf4",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "vxcontrol/pentagi": {
+      "reviewed": "bfe9bf15a5748c71d265cad6c1ef8eab293ce98b",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "DietrichGebert/ponytail": {
+      "reviewed": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "morluto/rea": {
+      "reviewed": "473e6227950e6001594b05bc77bcd3ad1b61b210",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "webadderallorg/Recordly": {
+      "reviewed": "8082cdc0d370784a33a24cd31e4bbe16a2e81635",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "KonstantinKai/reelkit": {
+      "reviewed": "02f69d0e28a3db02f8c0b91e49dccfe6f37957dd",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "Jakeschincariol/replica-skill": {
+      "reviewed": "77c9436fb3d18c3d58169efb8caf4fe906b0dc51",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "nateherkai/roast-room": {
+      "reviewed": "e40f40652d5690c4d9f928c4794c673a99f2cd0e",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "cloudflare/security-audit-skill": {
+      "reviewed": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "Saffsanity/sill": {
+      "reviewed": "43765e50327f68912a616ec71b6e3f77deef77fc",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "spacedriveapp/spacedrive": {
+      "reviewed": "538dc3b19de06f5bab890bc521591a7e71e9ddcc",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "danielravina/stemkit": {
+      "reviewed": "8ba74209755a6c9756ca156e7d52f3b9b97577d3",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "superplanehq/superplane": {
+      "reviewed": "291dee58f058427e2b1e07b0aaafd7ab392525a4",
+      "license": "NOASSERTION",
+      "adopted": null,
+      "pending": []
+    },
+    "earthtojake/text-to-cad": {
+      "reviewed": "5ee29e3b846ac38c213a012f77926c92edc8de8a",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "RyanCodrai/turbovec": {
+      "reviewed": "c3b043b992290ff223b903046af7f6683768241c",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "umami-software/umami": {
+      "reviewed": "71b7be542490e6b7b342e4cf6873af592fbc1833",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "KnowifyLab/Understand-Anything": {
+      "reviewed": "de4f1c1d7c726d721026dc7bbdd189a8e2d4fa2f",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "baidu/Unlimited-OCR": {
+      "reviewed": "8dd699a59e36ed1eba6c28ba7d6f17e73fb0f925",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "debpalash/VoiceStudio": {
+      "reviewed": "646edb39c73abb4498e54049a0ef33689c6153c1",
+      "license": "AGPL-3.0",
+      "adopted": null,
+      "pending": []
+    },
+    "OpenBMB/VoxCPM": {
+      "reviewed": "300e4260b509066151d623dc9c0aa922cf82232b",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "Wan-Video/Wan2.2": {
+      "reviewed": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+      "license": "Apache-2.0",
+      "adopted": null,
+      "pending": []
+    },
+    "raunakpatil/youtube-agentic-ai-studio": {
+      "reviewed": "22be5d044138def44e96f0b26a2f1be66f491452",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    },
+    "darkzOGx/youtube-automation-agent": {
+      "reviewed": "33900b02ee17389d39e830b4906d90ca61c54fd8",
+      "license": "MIT",
+      "adopted": null,
+      "pending": []
+    }
+  }
+}

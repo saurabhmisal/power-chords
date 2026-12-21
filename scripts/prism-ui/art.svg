@@ -1,0 +1,25 @@
+<svg viewBox="0 0 300 196" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <pattern id="lines" width="4" height="4" patternTransform="rotate(28)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#15374a" stroke-width=".85"/></pattern>
+  <pattern id="mesh" width="4" height="4" patternTransform="rotate(-31)" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke="#fbfbef" stroke-width=".65"/></pattern>
+  <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="3" cy="3" r=".8" fill="#b3bdae"/></pattern>
+ </defs>
+ <circle cx="149" cy="97" r="92" fill="url(#dots)"/>
+ <circle cx="149" cy="97" r="84" fill="none" stroke="#b0bbaf" stroke-dasharray="3 4"/>
+ <path d="M31 169h222M129 26v156" stroke="#a3b5a5" stroke-width=".8"/>
+ <path d="m129 17 36 15 83 132-35 5Z" fill="#183a4b"/>
+ <path d="m129 17 36 15 83 132-35 5Z" fill="url(#mesh)"/>
+ <path d="M129 17 42 169h171Z" fill="#edf1dc"/>
+ <path d="M129 17 42 169h171Z" fill="url(#lines)" stroke="#183a4b" stroke-width="1.4"/>
+ <path d="m42 169 92-44 79 44Z" fill="#3a8874"/><path d="m42 169 92-44 79 44Z" fill="url(#mesh)"/>
+ <path d="m129 17 5 108 79 44Z" fill="#155342" opacity=".86"/>
+ <path d="M2 81h90l42 37 31-38" fill="none" stroke="#173a4d" stroke-width="2"/>
+ <path d="M2 85h90l42 37 32-38" fill="none" stroke="#699f88" stroke-width="2"/>
+ <path d="m164 79 133-65v21L166 83Z" fill="#d76b45"/>
+ <path d="m166 83 131-45v21L168 87Z" fill="#e9ab51"/>
+ <path d="m168 87 129-25v21L170 91Z" fill="#bbcd88"/>
+ <path d="m170 91 127-5v21L172 95Z" fill="#4a997b"/>
+ <path d="m172 95 125 15v21L174 99Z" fill="#477e90"/>
+ <path d="m174 99 123 35v21L176 103Z" fill="#314c67"/>
+ <g stroke="#163c4a" fill="none"><path d="m39 39 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="15" cy="114" r="3"/><path d="M249 12v12m-6-6h12"/></g>
+</svg>

@@ -1,0 +1,21 @@
+import {spawn} from 'node:child_process';
+import {mkdir,readdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {root,revision} from './gui-build.mjs';
+const dirs=['test','workflows/reel-to-knowledge'];
+const files=(await Promise.all(dirs.map(async d=>(await readdir(join(root,d))).filter(n=>n.endsWith('.test.mjs')||n==='test.mjs').map(n=>join(d,n))))).flat();
+const dir=join(root,'.local');await mkdir(dir,{recursive:true});
+const file=join(dir,'gui-regression.json');
+await writeFile(file,JSON.stringify({revision,status:'running'}));
+const proc=spawn(process.execPath,['--test','--test-concurrency=2','--test-reporter=tap',...files],{cwd:root,stdio:['ignore','pipe','inherit']});
+let output='';
+proc.stdout.setEncoding('utf8');proc.stdout.on('data',text=>output+=text);
+const code=await new Promise(done=>proc.once('close',done));
+const counts=Object.fromEntries(['tests','pass','fail','skipped','cancelled','todo'].map(k=>[k,Number(output.match(new RegExp('^# '+k+' ([0-9]+)$','m'))?.[1])]));
+const jobs=[...output.matchAll(/^ok \d+ - (\d\d) · GUI to private job /gm)].filter(x=>!x.input.slice(x.index).split('\n',1)[0].includes('# SKIP')).map(x=>x[1]);
+const denied=[...output.matchAll(/^ok \d+ - (\d\d) · missing service, input or structured/gm)].map(x=>x[1]);
+const clean=code===0&&counts.tests>0&&counts.pass===counts.tests;
+const summary={revision,status:clean?'passed':'incomplete',counts,jobs,denied};
+await writeFile(file,JSON.stringify(summary,null,2));
+console.log(JSON.stringify({revision,counts,simulated:jobs.length,blocked:denied.length}));
+if(!clean){console.error(output.split('\n').filter(s=>s.startsWith('not ok')).map(s=>s.slice(0,130)).join('\n'));process.exitCode=1}

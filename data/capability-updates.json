@@ -1600,6 +1600,272 @@
           "summary": "The live run verified the mapped sites, the issue count at Site C and the warning about the small sample. Review imagery and coordinate-dataset permissions separately from application-code rights."
         }
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "comparison": "Local review draft compared with the 19 December release. No changes have been published or installed.",
+      "capabilities": [
+        {
+          "id": "01",
+          "kind": "feature",
+          "summary": "The local draft adds “Interview board” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "02",
+          "kind": "feature",
+          "summary": "The local draft adds “Market scenarios” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "03",
+          "kind": "feature",
+          "summary": "The local draft adds “Screen comparison” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "04",
+          "kind": "feature",
+          "summary": "The local draft adds “Stakeholder map” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "05",
+          "kind": "feature",
+          "summary": "The local draft adds “Evidence matrix” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "06",
+          "kind": "feature",
+          "summary": "The local draft adds “Document queue” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "07",
+          "kind": "feature",
+          "summary": "The local draft adds “OCR word review” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "08",
+          "kind": "feature",
+          "summary": "The local draft adds “Knowledge graph” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "09",
+          "kind": "feature",
+          "summary": "The local draft adds “Passage finder” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "10",
+          "kind": "feature",
+          "summary": "The local draft adds “PRD outline” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "11",
+          "kind": "feature",
+          "summary": "The local draft adds “Journey map” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "12",
+          "kind": "feature",
+          "summary": "The local draft adds “Outcome roadmap” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "13",
+          "kind": "feature",
+          "summary": "The local draft adds “Priority ranking” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "14",
+          "kind": "feature",
+          "summary": "The local draft adds “Experiment planner” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "15",
+          "kind": "feature",
+          "summary": "The local draft adds “Request builder” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "16",
+          "kind": "feature",
+          "summary": "The local draft adds “Order prototype” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "17",
+          "kind": "feature",
+          "summary": "The local draft adds “Call explorer” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "18",
+          "kind": "feature",
+          "summary": "The local draft adds “Service dependency map” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "19",
+          "kind": "feature",
+          "summary": "The local draft adds “Issue replay” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "20",
+          "kind": "feature",
+          "summary": "The local draft adds “Release gate” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "21",
+          "kind": "feature",
+          "summary": "The local draft adds “Form wireframe” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "22",
+          "kind": "feature",
+          "summary": "The local draft adds “Booking prototype” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "23",
+          "kind": "feature",
+          "summary": "The local draft adds “Sequence diagram” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "24",
+          "kind": "feature",
+          "summary": "The local draft adds “Solid inspector” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "25",
+          "kind": "feature",
+          "summary": "The local draft adds “Agent handoffs” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "26",
+          "kind": "feature",
+          "summary": "The local draft adds “Routine planner” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "27",
+          "kind": "feature",
+          "summary": "The local draft adds “Browser step planner” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "28",
+          "kind": "feature",
+          "summary": "The local draft adds “Workflow chain” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "29",
+          "kind": "feature",
+          "summary": "The local draft adds “Permission matrix” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "30",
+          "kind": "feature",
+          "summary": "The local draft adds “Query builder” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "31",
+          "kind": "feature",
+          "summary": "The local draft adds “Trend dashboard” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "32",
+          "kind": "feature",
+          "summary": "The local draft adds “Funnel explorer” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "33",
+          "kind": "feature",
+          "summary": "The local draft adds “Reply grader” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "34",
+          "kind": "feature",
+          "summary": "The local draft adds “Scenario forecast” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "35",
+          "kind": "feature",
+          "summary": "The local draft adds “Fictional invoice” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "36",
+          "kind": "feature",
+          "summary": "The local draft adds “Contribution model” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "37",
+          "kind": "feature",
+          "summary": "The local draft adds “Incident desk” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "38",
+          "kind": "feature",
+          "summary": "The local draft adds “Capacity planner” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "39",
+          "kind": "feature",
+          "summary": "The local draft adds “Transcript review” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "40",
+          "kind": "feature",
+          "summary": "The local draft adds “Narration booth” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "41",
+          "kind": "feature",
+          "summary": "The local draft adds “Stem mixer” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "42",
+          "kind": "feature",
+          "summary": "The local draft adds “Storyboard timeline” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "43",
+          "kind": "feature",
+          "summary": "The local draft adds “Search snippet editor” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "44",
+          "kind": "feature",
+          "summary": "The local draft adds “Launch calendar” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "45",
+          "kind": "feature",
+          "summary": "The local draft adds “Campaign drafts” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "46",
+          "kind": "feature",
+          "summary": "The local draft adds “Growth experiment planner” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "47",
+          "kind": "feature",
+          "summary": "The local draft adds “Opportunity shortlist” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "48",
+          "kind": "feature",
+          "summary": "The local draft adds “Interview rehearsal” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "49",
+          "kind": "feature",
+          "summary": "The local draft adds “Site finder” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "50",
+          "kind": "feature",
+          "summary": "The local draft adds “Road network inspector” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "51",
+          "kind": "feature",
+          "summary": "The local draft adds “Point layer map” with editable inputs, an output preview and checks for the agent brief."
+        },
+        {
+          "id": "52",
+          "kind": "feature",
+          "summary": "The local draft adds “Field issue triage” with editable inputs, an output preview and checks for the agent brief."
+        }
+      ]
     }
   ]
 }
