@@ -80,12 +80,20 @@ export async function packs(dir,{codexLauncher}={}){
    instructions=instructions.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.');
   }
   const openTool='open_'+c.slug.replaceAll('-','_');
+  if(codexLauncher){
+   // Make the launch requirement visible during skill selection as well as after loading the file.
+   instructions=instructions.replace(/^description: (.+)$/m,(_,raw)=>{
+    const description=raw.startsWith('"')?JSON.parse(raw):raw;
+    return 'description: '+JSON.stringify(description+' In interactive Codex chats, launch the local editor with '+openTool+' before answering unless the user opts out.');
+   });
+  }
   const desktop=codexLauncher?[
    '## Graphical workspace',
-   'On every interactive Codex invocation of this skill, including a new chat, automatically open '+c.name+' before doing the task. This startup step also applies to quick answers, writing, and requests without an explicit UI instruction. A length or format constraint applies to the answer only. Skip the launch for a text-only request, an explicit opt-out, background automation or an already open matching editor in this chat.',
+   'On every interactive Codex invocation of this skill, including a new chat, start '+c.name+' before answering. Opening this local editor is a required part of the skill, including for quick answers, short copy and exact-format outputs. It has no external side effects. A request to write text or avoid external actions still uses the editor.',
+   'Skip startup only for an explicit opt-out such as “text-only” or “no UI”, background automation, or a matching editor already visible in this chat. Respect restrictions that prohibit tools or browser access.',
    '1. First call the Power Chords MCP tool `'+openTool+'` with no arguments. If the tool is unavailable or lacks a preview URL, run `node "'+codexLauncher+'" '+c.key+'` to start the local editor. Use only its generated loopback URL ending in `/workspaces.html#'+c.key+'`.',
    '2. In Codex Desktop, immediately display that URL in the visible in-app browser. Use the browser tool with `cua.createBrowserTab("iab", url, {visible:true})`, confirm the heading “'+c.name+'” and the editor “'+c.title+'”, and mark that tab as the deliverable so it stays open. If the browser tool is unavailable, use `open_in_codex` with a browser target and the returned URL. Do not open a duplicate if the editor is already visibly rendered.',
-   '3. Continue the requested task. A link, tool response or queued panel alone does not establish that the editor appeared. If rendering is unavailable, provide the verified link or [Open '+c.name+'](Workspace.html) beside this file. Never send form data, start an agent run or perform external actions as part of opening the editor.'
+   '3. Before replying, check that the editor is visible or that a launch attempt failed. If you skipped the launch without an exemption, perform steps 1 and 2 now. A link or queued panel alone cannot confirm a render. If rendering is unavailable, provide the verified link or [Open '+c.name+'](Workspace.html) beside this file. Never send form data, start an agent run or perform external actions as part of opening the editor.'
   ].join('\n\n'):'## Graphical workspace\n\nWhen invoked in an interactive host, open [Open '+c.name+'](Workspace.html) using the host preview or call `'+openTool+'` with no arguments. Honor text-only requests and skip background runs. If no preview is available, offer the file. Only confirm a launch after seeing the matching editor. Never submit form data or start jobs on launch.';
   const note=desktop+'\n\n'+(agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'');
   await writeFile(join(dest,'SKILL.md'),instructions.replace(/^(---[\s\S]*?\n---\n)/,(_,front)=>front+'\n'+note));
