@@ -20,6 +20,7 @@ test('every generated desktop launch names the correct editor and a single unamb
   assert(doc.includes('open_in_codex')&&doc.includes('open_'+c.slug.replaceAll('-','_')));
   assert(doc.includes('](Workspace.html)'));
   assert(doc.includes('On every interactive Codex invocation'));
+  assert(doc.includes('quick answers')&&doc.includes('First call the Power Chords MCP tool `open_'+c.slug.replaceAll('-','_')+'`'));
   assert(doc.includes('visible:true')&&doc.includes('text-only')&&doc.includes('background automation'));
   assert(doc.includes('workspaces.html#'+c.key+'`'));
   assert(doc.includes(c.title)&&doc.includes('mark that tab as the deliverable'));
