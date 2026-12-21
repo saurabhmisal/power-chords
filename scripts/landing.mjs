@@ -27,7 +27,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await mkdir(join(directory,'assets'),{recursive:true});
   await mkdir(join(directory,'downloads'),{recursive:true});
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
-  for(const font of ['oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
+  for(const font of ['work-sans-latin.woff2', 'work-sans-latin-ext.woff2', 'work-sans-OFL.txt', 'oswald-latin.woff2', 'oswald-OFL.txt', 'jetbrains-mono-latin.woff2', 'jetbrains-mono-OFL.txt', 'commissioner-cyrillic-ext.woff2', 'commissioner-cyrillic.woff2', 'commissioner-greek.woff2', 'commissioner-vietnamese.woff2', 'commissioner-latin-ext.woff2', 'commissioner-latin.woff2', 'Commissioner-OFL.txt'])await copyFile(join(root,'assets/fonts',font),join(directory,'assets/fonts',font));
   const styles={};
   for(const filename of ['landing.css','capabilities.css','workflow.css','workflow-icons.css','app-demo.css','catalog.css']){
     const css=await readFile(join(root,'landing',filename),'utf8')+(filename==='workflow.css'?await readFile(join(root,'landing/get-skill.css'),'utf8')+await readFile(join(root,'landing/skill-review.css'),'utf8'):'');

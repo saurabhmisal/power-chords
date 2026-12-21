@@ -36,7 +36,7 @@ test('landing builds include complete standalone instructions and valid capabili
     const hero=html.match(/<img class="catalog-art" src="(assets\/power-chords-builder-[a-f0-9]{12}\.webp)"/);
     assert(hero,'Homepage must use the themed README illustration');
     assert.deepEqual(await readFile(join(destination,hero[1])),await readFile(join(root,'assets/power-chords-builder.webp')));
-    for (const name of ['oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
+    for (const name of ['work-sans-latin.woff2','work-sans-latin-ext.woff2','work-sans-OFL.txt','oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
     assert.equal((html.match(/class="capability-card"/g)||[]).length,6);

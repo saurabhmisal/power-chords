@@ -35,7 +35,7 @@ test('the starter prompt clipboard matches the text on the page',async()=>{
  const copy={querySelector:()=>label,addEventListener:(name,fn)=>listeners.copy=fn};
  const link={href:'https://accounts.lazo.tools/signup?product=power-chords&workflow=customer-problem-discovery'};
  const nodes={'[data-copy-prompt]':copy,'#pc-example-prompt':prompt,'[data-copy-status]':status};
- const context=createContext({URL,URLSearchParams,location:{search:'?analytics=test'},window:{matchMedia:()=>({matches:false})},navigator:{clipboard:{writeText:async text=>copied.push(text)}},document:{querySelector:s=>nodes[s]||null,querySelectorAll:()=>[link]}});
+ const context=createContext({URL,URLSearchParams,location:{search:'?analytics=test'},window:{matchMedia:()=>({matches:false})},navigator:{clipboard:{writeText:async text=>copied.push(text)}},document:{querySelector:s=>nodes[s]||null,querySelectorAll:s=>s.startsWith('a[')?[link]:[]}});
  runInContext(script,context);
  assert.equal(new URL(link.href).searchParams.get('analytics'),'test');
  await listeners.copy({currentTarget:copy});assert.deepEqual(copied,[prompt.textContent]);assert.equal(label.textContent,'Copied');assert.match(status.textContent,/Starter prompt copied/);

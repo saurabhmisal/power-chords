@@ -149,3 +149,56 @@
   });
  }
 })();
+
+// Enhance the published guide in place. Without JavaScript every step stays readable.
+(() => {
+  const steps = [...document.querySelectorAll('.guided > .guide-step')];
+  if (!steps.length) return;
+  const group = document.createElement('div');
+  group.className = 'guide-controls';
+  const toggleAll = document.createElement('button');
+  toggleAll.type = 'button';
+  group.append(toggleAll);
+  steps[0].before(group);
+  const controls = steps.map(step => {
+    const heading = step.querySelector('.guide-heading h2');
+    const content = step.querySelector('.guide-heading + *');
+    content.id ||= step.id + '-content';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'guide-toggle';
+    toggle.setAttribute('aria-controls', content.id);
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.append(...heading.childNodes);
+    heading.append(toggle);
+    const setOpen = open => {
+      content.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => { setOpen(content.hidden); sync(); });
+    return {step, content, setOpen};
+  });
+  const allOpen = () => controls.every(({content}) => !content.hidden);
+  function sync() { toggleAll.textContent = allOpen() ? 'Collapse all' : 'Expand all'; }
+  toggleAll.setAttribute('aria-controls', controls.map(({content}) => content.id).join(' '));
+  toggleAll.addEventListener('click', () => {
+    const open = !allOpen();
+    controls.forEach(item => item.setOpen(open));
+    sync();
+  });
+  sync();
+
+  function reveal(hash) {
+    const target = document.getElementById(hash.slice(1));
+    const item = controls.find(({step}) => step.contains(target));
+    if (!item || !item.content.hidden) return;
+    item.setOpen(true);
+    sync();
+    target.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(anchor.hash);
+  });
+})();
