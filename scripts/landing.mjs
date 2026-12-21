@@ -136,7 +136,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
-  await buildSiteEditors(directory,intros);
+  await buildSiteEditors(directory,intros,new Map(skills.map(skill=>[skill.slug,guideView(skill).outputs])));
   await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};

@@ -3,7 +3,7 @@ import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
-import {commandList,reviewSection,companionIntro,editorButton,useCases,escape} from './skill-sections.mjs';
+import {commandList,reviewSection,companionIntro,editorButton,firstVisit,useCases,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -17,6 +17,7 @@ import {symbol,experiences} from './workflow-experience.mjs';
 // Keep specialist terms searchable in the library, but explain them in the guide.
 const readerLabels=new Map([
   ['Target customer segment','Customers you want to reach'],
+  ['Market sizing memo','A short summary of likely demand'],
   ['TAM/SAM/SOM scenarios','Total market, reachable customers and likely buyers'],
   ['assumption register','List of assumptions to verify'],
   ['Define a precise addressable customer segment','Describe exactly who could buy the product'],
@@ -68,6 +69,10 @@ export {escape};
 
 export function guideView(c){
   const view={...c,inputs:c.inputs.map(plainLabel),steps:c.steps.map(plainLabel),outputs:c.outputs.map(plainLabel)};
+  if(c.id==='02'){
+    view.inputs=[plainLabel(c.inputs[0]),'Area you can deliver to','Other lunch options','What you might charge'];
+    view.outputs=[plainLabel(c.outputs[0]),'How many people are nearby, within reach and likely to buy','A list of guesses to check before you cook'];
+  }
   if(c.id==='45'){
     view.inputs=['Your offer','How you usually write','Customer feedback','Your audience'];
     view.outputs=['Campaign outline','Drafts for each channel','Ideas for images and other assets'];
@@ -189,6 +194,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
      ${illustration(c)}
      <p class="wf-outcome">${escape(intro.lead)}</p>
+    ${firstVisit()}
      <div class="guide-actions">
        ${editorButton(c)}
        <a class="pc-button" href="#use-it">${symbol('download')} Get free skill</a>
@@ -207,7 +213,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    ${appDemo(c,app,meta.icon)}
    <div class="guide-start">
      <h2>Try it in your AI app</h2>
-     <p>Download the instructions for ${escape(c.name)}. Start with the ${escape(app.name)} example or use your own material.</p>
+     <p>A skill is a set of instructions for a task. To use it in a chat app like ChatGPT, follow the steps below. You can practise with the ${escape(app.name)} example first.</p>
      <div class="next-actions"><a href="${editorHref(c.slug,'../../')}">${symbol('panels-top-left')} Edit your own example</a>
        <a href="#prompt-heading">${symbol('messages-square')} Preview starter prompt</a></div>
    </div>
@@ -220,7 +226,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <div>
        <div class="guide-example">
          <div class="guide-inputs">
-           <h3 id="inputs-heading">What to bring</h3>
+           <h3 id="inputs-heading">What to bring</h3><p class="review-intro">Using the sample? The message already includes the details. For your own task, gather these first.</p>
            <dl>${view.inputs.map((label,i)=>`<div><dt>${symbol(subjectIcon(label,'files'))}${escape(label.charAt(0).toUpperCase()+label.slice(1))}</dt><dd>${escape(meta.sources[i])}</dd></div>`).join('')}</dl>
            <p class="guide-privacy">${symbol('lock-keyhole')} Share only material your app is allowed to use.</p>
          </div>
@@ -230,7 +236,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
              <button class="pc-button pc-primary" type="button" data-copy-prompt aria-label="Copy starter prompt">${symbol('copy')}<span>Copy</span></button>
            </div>
            <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
-           <p class="prompt-hint">Try the ${escape(app.name)} example in a new chat, or replace the sample and comparison with your own details.</p>
+           <p class="prompt-hint">A prompt is the message you send to an AI app. Copy this one, paste it into your chat and send it. Check the reply against the example below.</p>
            <p data-copy-status role="status" class="wf-copy-status"></p>
          </section>
        </div>
@@ -249,6 +255,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      ${step(3,'review','Review your result','checks-title')}
      <div>
        <h3 id="outputs-heading">What you’ll get</h3>
+       <p class="review-intro">Read the answer next to your original notes. If the app guessed a detail, check it before you use or share the result.</p>
        ${items(view.outputs)}
        <aside class="example-check">
          ${symbol('scan-search')}

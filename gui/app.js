@@ -49,6 +49,7 @@ function draw(){
   valid=true;
  }catch(error){el.innerHTML='<p role="alert" class="problem">'+esc(error.message)+'</p>'}
  $('#export').disabled=$('#save').disabled=!valid;
+ if(guide)showFirstStep();
  $('#prompt').value=valid?brief(c,t,v):'';$('#copy').disabled=!valid;
 }
 $('#fields').onsubmit=e=>e.preventDefault();
@@ -112,4 +113,4 @@ $('#import').onchange=async e=>{
  }catch{msg('This draft is invalid or belongs to a different version. Your current work is unchanged.')}
 };
 $('#export').onclick=()=>saveFile(c.slug+'.txt',c.name+'\n\n'+$('#output').innerText+'\n\n'+brief(c,t,v));
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#prompt').value);msg('Brief copied.')}catch{$('#prompt').select();msg('Use the copy command to copy the selected brief.')}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#prompt').value);msg(guide?'Message copied. Paste it into your AI chat and review it before sending.':'Brief copied.')}catch{$('#prompt').select();msg('Use the copy command to copy the selected brief.')}};

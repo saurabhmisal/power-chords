@@ -4,11 +4,13 @@ import {createHash} from 'node:crypto';
 import {skillCatalog} from './skill-catalog.mjs';
 import {skillReviews} from './skill-reviews.mjs';
 import {illustration} from './skill-art.mjs';
+import firstSteps from '../gui/first-steps.js';
 import research from '../gui/research.js';
 import tools from '../gui/tools.js';
 import media from '../gui/media.js';
 import prism from '../gui/prism.js';
-import {helpers,defaults,validate,resolveSkill,brief,evaluate} from '../gui/helpers.js';
+import {brief} from '../gui/browser-brief.js';
+import {helpers,defaults,validate,resolveSkill,evaluate} from '../gui/helpers.js';
 export const root=resolve(import.meta.dirname,'..');
 const read=path=>readFile(join(root,path),'utf8');
 const json=async path=>JSON.parse(await read(path));
@@ -70,9 +72,14 @@ export async function buildGui(dir,{privateRuntime=false}={}){
  await writeFile(join(dir,'Prism.html'),prismHTML);
 }
 // Reuse the editor implementations, without the private runtime, review data or MCP bridge.
-export async function buildSiteEditors(dir,intros){
- const records=catalog.map(({key,id,slug,name,title,aliases,invocation,family,outputs,checks,art})=>({
-  key,id,slug,name,title,aliases,invocation,family,outputs,checks,art,outcome:intros[key].lead
+export async function buildSiteEditors(dir,intros,guideOutputs){
+ for(const {key} of catalog){
+  const step=firstSteps[key], tool=gui[key];
+  if(!step || !tool.fields.some(f=>f.key===step[0]) || validate(tool,{...defaults(tool),[step[0]]:step[1]}))throw Error('Missing or invalid first step for '+key);
+ }
+ const records=catalog.map(({key,id,slug,name,title,aliases,invocation,family,checks,art})=>({
+  key,id,slug,name,title,aliases,invocation,family,outputs:guideOutputs.get(slug),art,outcome:intros[key].lead,first:firstSteps[key],
+  checks:key==='02'?['Use the reachable group for both guesses.','Separate possible first orders from confirmed orders.']:checks
  }));
  const chunks=Object.values(parts);
  const css=[await read('gui/style.css'),...chunks.map(p=>p.css),await read('gui/site.css')].join('\n');
@@ -89,7 +96,16 @@ ${await read('gui/site.js')}
   .replace('<!--STYLE-->',`<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'"><!--STYLE-->`)
   .replace('href="#41" id="logo"','href="index.html" id="logo" aria-label="Power Chords home"')
   .replace('Run with agent</button>','AI brief</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
-  .replace('Agent handoff','Use in your AI app')
+  .replace('Agent handoff','Take your example to an AI chat')
+  .replace('Copy brief','Copy message')
+  .replace('Review the brief','Your message')
+  .replace('<p id="help"></p>',`<div class="first-try"><div><strong id="try-title">Try the example</strong>
+    <p id="try-hint" role="status"></p></div><button type="button" id="try-it"></button><button type="button" id="see-result" aria-controls="output">See result ↓</button></div>
+    <details class="editor-help"><summary>How to use this editor</summary><p id="help"></p>
+    <p>Change a field and the preview updates here. Choose Reset example to start over. Save draft downloads a file you can reopen. Export saves a text copy of your result.</p>
+    <p>AI stands for artificial intelligence. In an AI chat, you type a request and the app writes a reply. The AI brief tab prepares a request you can copy. Nothing is sent to an AI app here.</p></details>`)
+  .replace('id="output"','id="output" tabindex="-1"')
+  .replace('Local preview','Your result')
   .replace('Local review draft','Browser editor')
   .replace('<!--STYLE-->',`<link rel="stylesheet" href="brand-type.css"><link rel="stylesheet" href="${styles}">`)
   .replace('<!--SCRIPT-->',`<noscript>Turn on JavaScript to edit a skill or <a href="library.html">open the skill library</a>.</noscript><script defer src="${script}"></script>`);

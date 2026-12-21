@@ -220,3 +220,20 @@ h3 {font-size:20px;line-height:1.3}
  .tabs {justify-content:space-between;gap:2px}
  .tabs button {padding-inline:4px}
 }
+
+.first-try {display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:18px 20px;background:#ffead7;border-inline-start:4px solid var(--accent);border-radius:8px;margin-top:16px}
+.first-try>div {flex:1 1 270px}
+.first-try strong {font-size:18px}
+.first-try p,.editor-help p {line-height:1.55;max-width:64ch}
+#try-it {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#try-it:hover {background:var(--accent)}
+#see-result,.editor-help summary {display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent);width:fit-content}
+.editor-help summary::before {content:'＋';margin-right:8px}
+.editor-help[open] summary::before {content:'−'}
+.editor-help {margin:6px 0 12px}
+.editor-help p {margin:0 0 14px}
+#output {scroll-margin-top:100px}
+:focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:540px){.first-try {padding:15px}.first-try button {width:100%}.first-try #see-result {min-height:44px}}
+
+#see-result {border:none;padding:0;background:none;text-decoration:underline;text-underline-offset:4px}

@@ -365,9 +365,9 @@
     "title": "Planning the first lunch delivery",
     "start": "There are 2,000 workers nearby, but the kitchen can only deliver to 800 of them.",
     "turn": "If 10% try lunch, that’s 80 first orders. At 15%, the kitchen would need to prepare 120.",
-    "result": "Check preorders before preparing 40 extra lunches. The sizing memo still needs a price and repeat order rate to estimate revenue.",
-    "brief": "Separate total, reachable and likely demand. Show the arithmetic for both trial rates. Flag the missing price, order frequency and evidence for adoption. Leave unsupported scenarios open.",
-    "check": "Use 800 as the base for both rates. The difference should be 40 first orders, with no claim about repeat sales."
+    "result": "That difference is 40 lunches. Check actual orders before buying extra food.",
+    "brief": "Show how many workers are nearby, how many the kitchen can reach and how many might order. Show both calculations. Explain what we still need to know about price, repeat orders and actual demand.",
+    "check": "Start with 800 workers in range. The difference between 80 and 120 is 40 lunches. We still don’t know who will order again."
   },
   "03": {
     "title": "The price a guest actually sees",

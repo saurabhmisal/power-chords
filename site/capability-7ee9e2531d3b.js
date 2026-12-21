@@ -139,7 +139,7 @@
      followHash();
    }
  }
- for(const [selector,target,message] of [['[data-copy-prompt]','#pc-example-prompt','Starter prompt copied. Add your own inputs in your agent.'],['[data-copy-setup]','[data-workflow-command]','Install command copied.']]){
+ for(const [selector,target,message] of [['[data-copy-prompt]','#pc-example-prompt','Starter prompt copied. Paste it into a new chat in your AI app.'],['[data-copy-setup]','[data-workflow-command]','Install command copied.']]){
   document.querySelector(selector)?.addEventListener('click',async event=>{
    const button=event.currentTarget,label=button.querySelector('span:last-child')||button,status=document.querySelector('[data-copy-status]');
    try{await navigator.clipboard.writeText(document.querySelector(target).textContent);try{window.lazoAnalytics?.trackEvent?.('copy_success',{product:'power-chords',method:'chat',scope:'one'});}catch{}label.textContent='Copied';if(status)status.textContent=message;}
@@ -182,11 +182,27 @@
   }
 
   const hints = {
-    'use-it': 'Download and setup',
-    example: 'Inputs, starter prompt and commands',
-    checks: 'Outputs, checklist and examples'
+    'use-it': 'Choose your app and get the file',
+    example: 'What to share and what to type',
+    checks: 'What to expect and how to check it'
   };
   const initialTarget = document.getElementById(location.hash.slice(1));
+  const commands=document.getElementById('commands');
+  const commandButton=document.createElement('button');
+  function setCommands(open){
+    if(!commands)return;
+    commands.hidden=!open;
+    commandButton.setAttribute('aria-expanded',String(open));
+    commandButton.textContent=open?'Hide optional commands':'Already installed the skill? Show optional commands';
+  }
+  if(commands){
+    commandButton.type='button';
+    commandButton.className='more-options';
+    commandButton.setAttribute('aria-controls','commands');
+    commands.before(commandButton);
+    commandButton.addEventListener('click',()=>setCommands(commands.hidden));
+    setCommands(commands.contains(initialTarget));
+  }
   const controls = steps.map(step => {
     const heading = step.querySelector('.guide-heading h2');
     const content = step.querySelector('.guide-heading + *');
@@ -222,11 +238,15 @@
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1));
     const item = controls.find(({step}) => step.contains(target));
-    if (!item || !item.content.hidden) return;
+    if (!item) return;
+    const showShortcuts=target?.closest('#commands')&&commands.hidden;
+    if(showShortcuts)setCommands(true);
+    if (!item.content.hidden&&!showShortcuts) return;
     item.setOpen(true);
     sync();
     target.scrollIntoView({block:'start'});
   }
+  if(initialTarget)reveal(location.hash);
   window.addEventListener('hashchange', () => reveal(location.hash));
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href^="#"]');

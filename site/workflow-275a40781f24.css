@@ -419,6 +419,17 @@ body#pc-site .prism-hero .guide-actions a {display:inline-flex;align-items:cente
   body#pc-site .wf-page .guide-actions .pc-button {width:100%;justify-content:center;min-width:0;font-size:14px;padding:10px 4px}
   body#pc-site .wf-page .guide-actions .pc-primary {grid-column:1/-1}
 }
+
+body#pc-site .wf-page .first-visit {display:block;font-size:16px;line-height:1.55;max-width:54ch;margin-top:12px;color:var(--brand-muted)}
+body#pc-site .wf-page .review-intro {font-size:16px;line-height:1.6;max-width:62ch;margin:8px 0 18px}
+body#pc-site .wf-page .more-options {margin-top:18px;border-top:1px solid var(--brand-line)}
+body#pc-site .wf-page .more-options {display:block;background:transparent;border:none;text-align:left;padding:16px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--brand-light)}
+body#pc-site .wf-page .guide-prompt,body#pc-site .wf-page .guide-inputs {overflow-wrap:anywhere}
+
+body#pc-site .guided #commands[hidden] {display:none}
+body#pc-site .guided .wf-hero .skill-art {grid-row:1/6}
+body#pc-site .wf-page .more-options {text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){body#pc-site .guided .wf-hero .skill-art {grid-row:auto}}
 /* Existing Lazo paper, ink and orange. Keep advanced options collapsed. */
 #pc-site .pc-get{--accent:#fd5904;max-width:880px;margin:0 auto;display:grid;gap:20px;min-width:0;font:400 16px/1.65 var(--brand-mono,monospace);color:#090908}
 #pc-site .pc-get h3{font:600 19px/1.4 var(--brand-mono,monospace);margin:0}

@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {Script} from 'node:vm';
 import {join} from 'node:path';
 import {root,catalog} from '../scripts/gui-build.mjs';
-import {evaluate} from '../gui/helpers.js';
+import {defaults,helpers,validate,evaluate} from '../gui/helpers.js';
 
 const read=path=>readFileSync(join(root,path),'utf8');
 const page=path=>read('site/'+path);
@@ -23,7 +23,7 @@ test('every published skill has a working editor with a distinct interactive exa
  // Exercise the actual shipped registry without starting the DOM host.
  const boundary=source.indexOf(read('gui/app.js'));
  assert(boundary>0);
- const packed=new Script(source.slice(0,boundary)+'return {catalog,tools,resolveSkill};})();').runInNewContext({URL});
+ const packed=new Script(source.slice(0,boundary)+'return {catalog,tools,resolveSkill,brief};})();').runInNewContext({URL});
  assert.equal(packed.catalog.length,catalog.length);
  assert.equal(Object.keys(packed.tools).length,catalog.length);
  for(const {slug,key} of catalog){
@@ -32,6 +32,21 @@ test('every published skill has a working editor with a distinct interactive exa
   assert(!('live' in record||'cases' in record||'history' in record));
   const tool=packed.tools[key];
   assert(tool.fields.length>0,slug);
+  const [field,value,action,lesson]=record.first;
+  const sample=defaults(tool),next={...sample,[field]:value};
+  assert(Object.hasOwn(sample,field)&&action&&lesson,slug);
+  assert.notEqual(sample[field],value,slug);
+  assert(!validate(tool,next),slug);
+  const message=packed.brief(record,tool,next);
+  assert(message.includes(record.invocation)&&message.includes('Do not take external actions.'),slug);
+  for(const field of tool.fields)assert(message.includes(field.label+'\n> '),slug);
+  assert(record.outputs.every(item=>message.includes(item)),slug);
+  assert.notEqual(tool.render(next,helpers()),tool.render(sample,helpers()),slug);
+  if(key==='02'){
+   assert.match(tool.render(sample,helpers()),/120/);
+   assert.match(tool.render(next,helpers()),/160/);
+   assert.match(lesson,/160 lunches/);
+  }
   for(const check of evaluate(record,tool,packed.catalog))assert(check.pass,slug+' / '+check.name);
  }
 });
@@ -52,6 +67,7 @@ test('all cards, selectors, guides, related skills and technical notes point to 
   assert(home.includes('data-editor="'+href(slug)+'" value="'+slug+'"'),slug);
   const guide=page((id?'capabilities/':'workflows/')+slug+'/index.html');
   assert(guide.includes('href="../../'+href(slug)+'"'),slug);
+  assert(guide.includes('No AI app, account or download needed.'),slug);
   if(!id)continue;
   assert(notes.includes('href="'+href(slug)+'"'),slug);
   const related=[...guide.matchAll(/<article><a href="\.\.\/([^/]+)\/(?:index\.html)?"[\s\S]*?<\/article>/g)];

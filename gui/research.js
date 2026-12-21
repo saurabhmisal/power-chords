@@ -127,15 +127,15 @@ const tools = {
   },test:test('theme','Timing','1 matching quote')
  },
  '02': {
-  title:'Market scenarios',action:'Estimate trial demand',
-  help:'Compare trial estimates with a fixed baseline. Set the reachable audience and an assumed uptake rate.',
-  fields:[field('segment','Market segment','Workers near the lunch counter'),number('people','Total audience',2000,1,100000000),number('reach','Reachable audience',800,0,100000000),range('base','Baseline uptake (%)',10),range('rate','Projected uptake (%)',15)],
+  title:'How many might order?',action:'Estimate trial demand',
+  help:'The kitchen can deliver to 800 of the 2,000 workers nearby. Compare two guesses about how many will order. A rate of 10% means 10 orders per 100 people.',
+  fields:[field('segment','Customer group','Workers near the lunch counter'),number('people','Total audience',2000,1,100000000),number('reach','Reachable audience',800,0,100000000),range('base','First guess (%)',10),range('rate','Second guess (%)',15)],
   validate:v=>v.reach>v.people?'Reach cannot exceed the total audience.':null,
   render(v,h){
     const project=n=>Math.round(v.reach*n/100),diff=project(v.rate)-project(v.base);
-    return title(h,v.segment)+h.metric('Projected trials',fmt(project(v.rate)))+axis(h,[project(v.base),project(v.rate)],['Baseline','Projection'])+
-      h.rows([['Reach',fmt(100*v.reach/v.people)+'%'],['Change in trials',(diff>0?'+':'')+fmt(diff)]])+
-      h.note('Assumptions only. Trials equal '+fmt(v.reach)+' reachable people × '+v.rate+'%, rounded to whole people.');
+    return title(h,v.segment)+h.metric('Possible first orders',fmt(project(v.rate)))+axis(h,[project(v.base),project(v.rate)],['First guess','Second guess'])+
+      h.rows([['Reach',fmt(100*v.reach/v.people)+'%'],['Difference in orders',(diff>0?'+':'')+fmt(diff)]])+
+      h.note('Estimate only. First orders equal '+fmt(v.reach)+' reachable people × '+v.rate+'%, rounded to whole people.');
   },test:test('rate',20,'160')
  },
  '03': {

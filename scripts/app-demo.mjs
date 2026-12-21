@@ -30,7 +30,7 @@ export function appDemo(c, app, icon) {
   return `<section class="sd" id="demo" aria-labelledby="demo-name" data-app="${c.id}" data-phase="2">
     <div class="sd-host">
       <div class="sd-kicker">${symbol('play')} Interactive demo</div>
-      <div class="sd-profile">${guide}<div><strong>Power Chords</strong><span>Workflow agent</span></div></div>
+      <div class="sd-profile">${guide}<div><strong>Power Chords</strong><span>Sample conversation</span></div></div>
       <div class="sd-script" aria-live="polite" aria-atomic="true">
         ${[task, work, ...results].map((text, i) => `<div data-line="${i}" ${i === 2 || i === 0 ? '' : 'hidden'}><span>${labels[Math.min(2, i)]}</span><p>${escape(text)}</p></div>`).join('')}
       </div>

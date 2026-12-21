@@ -7,7 +7,7 @@ export const samples = {
     'Timing · P2 late shift, P4 night shift',
     'Pace · P5 too fast',
   ],
-  '02': ['Lunch survey', 'Nearby workers', '2,000', 'In range', '800', 'Trial assumption', '10%'],
+  '02': ['Lunch survey', 'Nearby workers', '2,000', 'In range', '800', 'Might order', '10%'],
   '03': [
     'Booking screens',
     'Pine Inn',

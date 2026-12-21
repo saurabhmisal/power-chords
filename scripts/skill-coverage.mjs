@@ -50,7 +50,7 @@ const coverage = {
     'Compare the ranking with the original observations. The runtime does not count how many customers reported each problem.'),
   '02': draft(
     'Codex uses the supplied estimates and sources to draft market scenarios and list assumptions.',
-    'Recalculate each market size and check the source date. There is no separate market sizing calculator.'),
+    'Check the date and source of each number. A first order does not tell you how often someone will order again.'),
   '03': draft(
     'Codex compares the available product evidence and drafts a feature matrix with supporting observations.',
     'Verify prices and feature availability against dated evidence for the same plan and region.'),
