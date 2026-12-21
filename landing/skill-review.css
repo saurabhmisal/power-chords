@@ -41,7 +41,6 @@
 #pc-site .skill-manual ul,#pc-site .skill-companion ul {padding:0 0 0 19px;margin:0 0 18px;line-height:1.65}
 #pc-site :is(.skill-manual,.skill-companion) li {margin:8px 0}
 #pc-site :is(.skill-manual,.skill-companion) li::marker {color:var(--orange-text)}
-#pc-site .skill-manual p {border-left:3px solid var(--orange);padding-left:15px}
 #pc-site .skill-evals {margin:34px 0 0;scroll-margin-top:25px}
 #pc-site .skill-evals .skill-columns {gap:22px;margin-bottom:0}
 #pc-site .skill-evals article {display:flex;flex-direction:column;align-items:start;background:#fffaf2;border:1px solid var(--rule);border-radius:8px;padding:clamp(18px,2.5vw,28px)}
@@ -65,23 +64,6 @@
 #pc-site .skill-evals [data-eval-input] {flex:1}
 #pc-site .skill-offline {color:#514c46;font-size:14px}
 
-/* Live evidence is distinct from the two unscored manual examples. */
-#pc-site .skill-live {
-  --result-ink:#83410b;--result-tint:#ffe4b5;
-  padding:clamp(18px,3vw,30px);margin:24px 0 36px;border:1px solid var(--rule);border-radius:8px;
-  background:#fffaf2;scroll-margin-top:24px
-}
-#pc-site .skill-live[data-outcome="passed"] {--result-ink:#175737;--result-tint:#dbeede}
-#pc-site .skill-live[data-outcome="failed"] {--result-ink:#872918;--result-tint:#ffe0d7}
-#pc-site .skill-live-header {display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
-#pc-site .skill-live-header h3 {margin:0;font-size:20px}
-#pc-site .skill-live-header strong {
-  color:var(--result-ink);background:var(--result-tint);font-size:14px;
-  font-weight:700;border-radius:4px;padding:3px 10px
-}
-#pc-site .skill-live p {margin:6px 0;max-width:88ch}
-#pc-site .skill-live p.skill-live-detail {color:var(--result-ink)}
-#pc-site .skill-live-run {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:10px;font-size:14px}
 #pc-site .skill-report-link {
   display:inline-flex;align-items:center;gap:8px;min-height:44px;
   font-size:14px;font-weight:600
@@ -105,3 +87,49 @@
 #pc-site .skill-report .pc-update-copy a {text-decoration:underline 2px var(--orange);text-underline-offset:4px}
 #pc-site [data-reference] .report-heading h3 {margin:0}
 #pc-site [data-reference] button[hidden] {display:none}
+
+/* Readers can mark their own checks without an account or a server request. */
+body#pc-site .guided .guide-items {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,212px),1fr));gap:14px;margin:16px 0 32px
+}
+body#pc-site .guided .guide-items li {
+  display:flex;align-items:center;gap:12px;padding:20px 14px;
+  border-radius:10px;background:#ffead9;font:500 17px/24px var(--brand-font);overflow-wrap:anywhere
+}
+body#pc-site .guided .output-art {width:clamp(66px,7vw,92px);height:auto;flex:none}
+body#pc-site .guided .skill-review>.skill-columns {
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;
+  border-top:1px solid var(--brand-line);padding-top:28px;gap:clamp(20px,4vw,44px)
+}
+body#pc-site .wf-page .review-heading {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+body#pc-site .wf-page :is(.review-heading,.review-note) h3 {display:flex;align-items:center;gap:10px;font:var(--subheading);margin:0}
+body#pc-site .wf-page :is(.review-heading,.review-note) h3 .wf-symbol {width:22px;height:22px;color:var(--orange-text)}
+body#pc-site .wf-page [data-review-count] {font:var(--secondary);color:var(--orange-text)}
+body#pc-site .wf-page .skill-manual ul {list-style:none;margin:12px 0 0;padding:0}
+body#pc-site .wf-page .skill-manual li {margin:0}
+body#pc-site .wf-page .skill-manual li+li {border-top:1px solid #e4d9ca}
+body#pc-site .wf-page .skill-manual label {
+  display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:13px 8px;
+  border-radius:6px;font:var(--reading);color:var(--ink);text-wrap:pretty
+}
+body#pc-site .wf-page .skill-manual input {
+  flex:none;width:20px;height:20px;min-height:0;margin:3px 0 0;cursor:pointer;accent-color:var(--orange-text)
+}
+body#pc-site .wf-page .skill-manual label:hover {background:#ffead96b}
+body#pc-site .wf-page .skill-manual label:has(:checked) {background:var(--brand-tint)}
+body#pc-site .wf-page .review-note {
+  padding:22px 24px 12px;background:#fcf4e9;border:1px solid var(--brand-line);
+  border-top:3px solid var(--orange);border-radius:8px
+}
+body#pc-site .wf-page .review-note p {margin:14px 0 12px;padding:0 0 16px;border-bottom:1px solid var(--brand-line)}
+body#pc-site .wf-page .review-note a {font:var(--control);color:var(--orange-text)}
+body#pc-site .wf-page:not(.guided) .review-note {margin-top:24px}
+@media(max-width:800px) {
+  body#pc-site .guided .skill-review>.skill-columns {grid-template-columns:minmax(0,1fr)}
+  body#pc-site .guided .guide-items li {padding:12px;font-size:16px}
+  body#pc-site .guided .guide-items {gap:10px;margin-bottom:20px}
+  body#pc-site .wf-page .review-note {padding:16px 16px 8px}
+}
+body#pc-site .skill-report .skill-evals article h4 {display:flex;align-items:center;gap:9px;font:var(--subheading);text-transform:none;letter-spacing:normal}
+body#pc-site .skill-report .skill-evals article p {font:var(--reading)}
+body#pc-site .skill-report .skill-evals .skill-expected {background:var(--brand-tint);border:0;border-radius:6px;padding:14px 16px}

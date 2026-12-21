@@ -1,5 +1,4 @@
-import {stages,outcomeDetail} from './live-results.mjs';
-import {shortcutArt,evidenceArt,illustration} from './skill-art.mjs';
+import {shortcutArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
 
 export const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -44,69 +43,42 @@ export function commandList(c,{name}) {
   </section>`.replace(/^[ \t]+$/gm,'');
 }
 
-const liveDate=new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
-export function liveResult(live,criterion,fullRun) {
-  const [status]=stages[live.stage];
-  const date=liveDate.format(new Date(live.completed))+' · '+live.completed.slice(11,16);
-  const score=fullRun?`<div class="skill-live-run" data-run-start="${fullRun.started}" data-run-end="${fullRun.finished}">
-      <strong>${fullRun.passed}/${fullRun.total} passed in the full run</strong>
-    </div>`:'';
-  const prior=live.original;
-  const note=outcomeDetail(live);
-  const explain=note!==stages.complete[1]?`<p class="skill-live-detail">${escape(note)}</p>`:'';
-  return `<section id="live-eval" class="skill-live" data-outcome="${status.toLowerCase()}" aria-labelledby="live-title">
-    <div class="skill-live-header">${evidenceArt}<h3 id="live-title">${prior?'Live follow-up':'Live evaluation'}</h3><strong>${status}</strong></div>
-    ${score}
-    <time datetime="${live.completed}">${date} UTC</time>
-    <p class="guide-evidence">The test ${escape(criterion)}.</p>
-    ${explain}
-    ${prior?`<p>Earlier full run · ${stages[prior.stage][0]} · ${prior.completed.slice(11,16)} UTC. ${escape(outcomeDetail(prior))}</p>`:''}
-    ${reportLink}
-  </section>`;
-}
+const reportLink=`<a class="skill-report-link" href="#evals">${symbol('book-open')} Try two examples ${symbol('arrow-right')}</a>`;
 
-const reportLink=`<a class="skill-report-link" href="#evals">Test details and examples ${symbol('arrow-right')}</a>`;
-
-export function runEvidence(live,fullRun) {
-  const start=fullRun?`<p>Full run started ${liveDate.format(new Date(fullRun.started))} at ${fullRun.started.slice(11,16)} UTC.</p>`:'';
-  const counts=live.files?` · ${live.files} files verified · ${live.modelCalls} Codex ${live.modelCalls===1?'call':'calls'}${live.toolCalls?` · ${live.toolCalls} tool ${live.toolCalls===1?'step':'steps'}`:''}`:'';
-  return `${start}<p>1 synthetic case${counts}</p>`;
-}
-
-export function reviewSection(c,{checks,cases,coverage,live,fullRun}) {
+export function reviewSection(c,{checks,cases,coverage}) {
   const {route,automated,limit}=coverage;
   const rule=c.validation.replace('; ','. ').replace(/\. ([a-z])/,(_,x)=>'. '+x.toUpperCase());
+  const pointers=[rule.replace(/[.]?$/,'.'),...checks];
   const manual=`<div class="skill-manual">
-    <h3>What to check yourself</h3>
-    <ul>${list([rule.replace(/[.]?$/,'.'),...checks])}</ul>
-    <p>${escape(limit)}</p>
+    <div class="review-heading">
+      <h3>${symbol('list-checks')} What to check yourself</h3>
+      <output data-review-count hidden></output>
+    </div>
+    <ul>${pointers.map(text=>`<li><label><input type="checkbox" autocomplete="off"><span>${escape(text)}</span></label></li>`).join('')}</ul>
   </div>`;
-  const runtime=`<div>
-    <h3>${c.id?'Power Chords runtime':'Execution'}</h3><p>${escape(route)}</p>
+  const reminder=`<aside class="review-note">
+    <h3>${symbol('circle-help')} Keep in mind</h3>
+    <p>${escape(limit)}</p>
+    ${reportLink}
+  </aside>`;
+  const runtime=c.id?'':`<div>
+    <h3>Execution</h3><p>${escape(route)}</p>
     <h3>Automated checks</h3><p>${escape(automated)}</p>
-    ${c.id?`<p class="skill-offline">${escape(coverage.offline)}</p>`:''}
   </div>`;
   return `${c.id?`<div class="skill-section skill-review">
-    <div class="skill-columns">${manual}${liveResult(live,coverage.liveCheck,fullRun)}</div>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
+    <div class="skill-columns">${manual}${reminder}</div>`:`<section class="skill-section skill-review" id="checks" aria-labelledby="checks-title">
     <p class="pc-eyebrow">${symbol('clipboard-check')} Quality checks</p>
     <h2 id="checks-title">How this skill works</h2>
-    <div class="skill-columns">${runtime}${manual}</div>
-    ${reportLink}`}
+    <div class="skill-columns">${runtime}<div>${manual}${reminder}</div></div>`}
     <section id="evals" data-reference class="skill-evals" aria-labelledby="evals-title">
       <header class="report-heading">
-        <h3 id="evals-title">Test details and examples</h3>
+        <h3 id="evals-title">Try these examples</h3>
         <button type="button" data-close-report hidden>Close</button>
       </header>
-      ${c.id?`${runtime}
-      <p>Other apps use their own tools to run this skill.</p>
-      <h3>Live evaluation</h3>
-      ${runEvidence(live,fullRun)}
-      <p>The evaluator checks the Codex completion receipt, output headings, file sizes and hashes. It then applies the skill-specific test to this example. Counts cover the main job.</p>`:''}
-      <h3>Try these examples</h3>
       <p>Run each task separately with the requested files. Compare your output with the expected result.</p>
       <div class="skill-columns">
         ${cases.map(({input,expected},i)=>`<article data-eval="${i?'boundary':'standard'}">
-          <h4>${i?'02 / Edge case':'01 / Typical task'}</h4>
+          <h4>${symbol(i?'compass':'file-text')} ${i?'Edge case':'Typical task'}</h4>
           <p data-eval-input>${escape(input)}</p>
           <button type="button" data-case-copy aria-label="Copy ${i?'edge case':'typical task'} input" aria-live="polite">Copy input</button>
           <p class="skill-expected"><strong>Expected result</strong>${escape(expected)}</p>
@@ -139,5 +111,5 @@ export function companionIntro(c) {
 }
 
 export function pageLinks(demo=true) {
-  return `<div class="skill-links">${demo?`<a class="wf-example-link" href="#demo">Try the demo ${symbol('arrow-right')}</a>`:''}<a href="#commands">Slash commands</a><a href="#checks">Checks &amp; evals</a></div>`;
+  return `<div class="skill-links">${demo?`<a class="wf-example-link" href="#demo">Try the demo ${symbol('arrow-right')}</a>`:''}<a href="#commands">Slash commands</a><a href="#checks">Checks &amp; examples</a></div>`;
 }

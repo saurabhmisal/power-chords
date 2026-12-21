@@ -644,7 +644,7 @@ body#pc-site .guided .guide-help {border-top:1px solid var(--brand-line);padding
 body#pc-site .guided .guide-help span {font:var(--secondary)}
 body#pc-site .guided .guide-inputs dl {gap:12px}
 body#pc-site .guided .guide-inputs dl>div+div {border-top:1px solid #e4d9ca;padding-top:12px}
-body#pc-site .guided .guide-privacy,body#pc-site .wf-page .skill-manual>p {
+body#pc-site .guided .guide-privacy {
   padding:14px 16px;background:var(--brand-tint);border-left:3px solid var(--orange);
   border-radius:0 6px 6px 0;color:var(--ink);font:var(--secondary);gap:10px;
 }
@@ -662,34 +662,21 @@ body#pc-site .wf-page .wf-method li>span:first-child {
   background:var(--brand-tint);color:var(--orange-text);border-radius:50%;font:600 14px/1 var(--brand-font);
 }
 body#pc-site .wf-page .wf-method li .wf-symbol {color:var(--orange-text);margin-top:3px}
-body#pc-site .guided .guide-items {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 28px;
-}
-body#pc-site .guided .guide-items li {
-  padding:16px;gap:12px;align-items:center;border-radius:6px;background:var(--brand-tint);
-  font-weight:500;overflow-wrap:anywhere;
-}
-body#pc-site .guided .guide-items .wf-symbol {width:23px;height:23px;margin:0}
-body#pc-site .wf-page .skill-manual ul {list-style:none;padding:0}
-body#pc-site .wf-page .skill-manual li {position:relative;padding-left:30px;margin-block:14px;font:var(--reading)}
-body#pc-site .wf-page .skill-live {background:#fcf4e9;border-color:var(--brand-line)}
 body#pc-site .wf-page .skill-rows>li {padding-inline:14px}
 body#pc-site .wf-page .skill-rows>li:nth-child(odd) {background:#ffead957}
 body#pc-site .wf-page .skill-rows>li p {font:var(--secondary)}
 
 /* Decorative marks use the same local Lucide assets as the workflow links. */
 body#pc-site .pc-get .get-notes p::before,
-body#pc-site .wf-page .skill-manual li::before,
 body#pc-site :is(#pc-library-title,#inputs-heading,#prompt-heading,#workflow-heading,#outputs-heading,.prism-shell h2,[data-workflow=prism] #use-it>h2)::before {
   content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:10px;vertical-align:-4px;
   background:var(--orange-text);mask:var(--mark) center/contain no-repeat;
 }
-body#pc-site .pc-get .get-notes p::before,body#pc-site .wf-page .skill-manual li::before {
+body#pc-site .pc-get .get-notes p::before {
   position:absolute;top:3px;left:0;width:20px;height:20px;margin:0;
 }
 #pc-site .get-notes [data-guide],#pc-site .prism-form h2 {--mark:url(assets/workflow-icons/messages-square.svg)}
 #pc-site .get-notes [data-save] {--mark:url(assets/workflow-icons/folder-open.svg)}
-#pc-site .wf-page .skill-manual li {--mark:url(assets/workflow-icons/circle-check.svg)}
 #pc-site #pc-library-title {--mark:url(assets/workflow-icons/blocks.svg)}
 #pc-site #inputs-heading {--mark:url(assets/workflow-icons/files.svg)}
 #pc-site #prompt-heading {--mark:url(assets/workflow-icons/notebook-pen.svg)}

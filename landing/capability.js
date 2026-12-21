@@ -1,6 +1,8 @@
 (()=>{
  const demo=document.querySelector('[data-demo-image]');
  const play=document.querySelector('[data-demo-toggle]');
+ const mobile=document.querySelector('[data-mobile-demo]');
+ const mobilePoster=document.querySelector('[data-mobile-poster]');
  const reducedPoster=document.querySelector('[data-reduced-poster]');
  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
  let playing=!preference.matches;
@@ -8,6 +10,8 @@
  function setPlaying(value){
    playing=value;
    demo.src=value?demo.dataset.gif:demo.dataset.poster;
+   if(mobile)mobile.srcset=value?mobile.dataset.gif:mobile.dataset.poster;
+   if(mobilePoster)mobilePoster.media=value?'not all':'(max-width:600px) and (prefers-reduced-motion: reduce)';
    if(reducedPoster)reducedPoster.media=value?'not all':'(prefers-reduced-motion: reduce)';
    play.textContent=value?'Pause animation':'Resume animation';
    play.setAttribute('aria-pressed',String(value));
@@ -180,7 +184,7 @@
   const hints = {
     'use-it': 'Download and setup',
     example: 'Inputs, starter prompt and commands',
-    checks: 'Outputs, checklist and test results'
+    checks: 'Outputs, checklist and examples'
   };
   const initialTarget = document.getElementById(location.hash.slice(1));
   const controls = steps.map(step => {
@@ -229,3 +233,17 @@
     if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(anchor.hash);
   });
 })();
+
+// Checks belong to this reading session. Nothing is sent or stored.
+for (const list of document.querySelectorAll('.skill-manual')) {
+  const count = list.querySelector('[data-review-count]');
+  const boxes = [...list.querySelectorAll('input[type=checkbox]')];
+  const update = () => {
+    const checked = boxes.filter(box => box.checked).length;
+    count.textContent = checked + ' of ' + boxes.length + ' checked';
+  };
+  list.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  update();
+  count.hidden = false;
+}

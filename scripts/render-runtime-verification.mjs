@@ -15,7 +15,7 @@ for(const {id,slug,name} of guides.capabilities) {
   const r=results.get(id);
   const [status]=stages[r.stage];
   totals[status]++;
-  const page=`[${name}](../site/capabilities/${slug}/index.html#live-eval)`;
+  const page=`[${name}](../site/capabilities/${slug}/index.html#checks)`;
   const check=liveChecks.get(id);
   const current=latest.get(id);
   if(current.original){
@@ -40,14 +40,14 @@ ${changes.join('\n')||'All skills retained their previous verdicts.'}
 const latestCount=[...latest.values()].filter(r=>r.stage==='complete').length;
 const followup=rechecks.length ? `## Live follow-ups
 
-[Separate follow-up runs](../data/skill-live-followup.json) used fresh Codex responses for the same examples. Each skill page shows its most recent outcome. The table below preserves the full run.
+[Separate follow-up runs](../data/skill-live-followup.json) used fresh Codex responses for the same examples. The table below preserves the full run.
 
 ${rechecks.join('\n')}
 
 ` : '';
 const markdown=`# Live skill evaluation
 
-**${totals.Passed}/${results.size} skills passed in one full run.**${rechecks.length?` Including ${rechecks.length} separate follow-ups, ${latestCount}/${latest.size} skills passed their latest check.`:' Every result on the individual skill pages comes from this run.'}
+**${totals.Passed}/${results.size} skills passed in one full run.**${rechecks.length?` Including ${rechecks.length} separate follow-ups, ${latestCount}/${latest.size} skills passed their latest check.`:''}
 
 ## Full run
 
@@ -61,7 +61,7 @@ ${review.join('\n')||'No outstanding cases remain after the latest checks.'}
 
 ## Full-run results by skill
 
-Follow a skill link to see the pipeline, commands, result and manual review cases. Counts cover the main job. Nested jobs can produce additional outputs. Only files that passed the shared checks count here.
+Follow a skill link to see the pipeline, commands and manual review cases. Counts cover the main job. Nested jobs can produce additional outputs. Only files that passed the shared checks count here.
 
 | ID | Skill | Result | Skill-specific requirement | Files | Codex calls | Tool steps |
 |---|---|---|---|---:|---:|---:|
@@ -75,7 +75,7 @@ A pass covers the listed example. Text checks can miss alternate wording or acce
 
 1. Follow [local runtime setup](CODEX_RUNTIME.md) and start the private preview. Run \`npm run verify:runtime\` in another terminal. This uses the signed-in Codex plan. The runner skips no skills and returns a nonzero exit status for failures.
 2. Inspect the private verification page and receipts. A targeted command such as \`npm run verify:runtime -- 10 12\` creates its own report and leaves the full sweep intact.
-3. Run \`npm run record:live\` after the complete sweep to update the [public-safe results](../data/skill-live-results.json), this report and the individual pages. The importer checks the fixture and verifier version and excludes job identifiers, prompts, raw errors and generated outputs.
+3. Run \`npm run record:live\` after the complete sweep to update the [public-safe results](../data/skill-live-results.json) and this report. The importer checks the fixture and verifier version and excludes job identifiers, prompts, raw errors and generated outputs.
 4. To record a follow-up, rerun all IDs missed in the full run together. Pass the resulting private report filename to \`node scripts/live-results.mjs --follow-up <filename>\`.\n5. Use \`npm run render:live\` to rebuild from a saved snapshot without a model call. Run \`npm test\` and review the changes locally. Keep the private runtime directory out of the site and source control.
 
 Evaluation suite SHA-256 fingerprint \`${snapshot.suite}\`.

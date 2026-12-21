@@ -1,11 +1,14 @@
-"""Build the self-contained workflow diagrams from the same data as the pages.
-Run with Python, Pillow, fonttools and brotli. Only the website's OFL fonts are used.
+"""Build original workflow animations with the same art and labels as the guides.
+Run with Node 22 and Pillow, fonttools, brotli and resvg-py.
 """
 import hashlib
 import json
-from io import BytesIO
+import subprocess
 from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
+
+import resvg_py
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image, ImageDraw, ImageFont
@@ -13,109 +16,149 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/capability-demos"
 OUT.mkdir(parents=True, exist_ok=True)
-INK, PAPER, PANEL, ACCENT, SMALL, LINE = "#090908", "#fcf4e9", "#fffaf2", "#fd5904", "#a83600", "#b3a696"
+INK, PAPER, ORANGE, RUST = "#19150f", "#fffaf2", "#ff671c", "#a83600"
+
 
 @lru_cache(None)
-def font_bytes(display):
-    family = "oswald" if display else "jetbrains-mono"
-    font = TTFont(ROOT / f"assets/fonts/{family}-latin.woff2")
-    instantiateVariableFont(font, {"wght": 700 if display else 500}, inplace=True)
+def font_bytes(weight):
+    font = TTFont(ROOT / "assets/fonts/work-sans-latin.woff2")
+    instantiateVariableFont(font, {"wght": weight}, inplace=True)
     font.flavor = None
     buffer = BytesIO()
     font.save(buffer)
     return buffer.getvalue()
 
-@lru_cache(None)
-def face(size, display=False):
-    return ImageFont.truetype(BytesIO(font_bytes(display)), size)
 
-def layout(draw, text, w, height, size):
-    """Fit complete words, including long workflow names, without clipping."""
-    for px in range(size, 12, -1):
-        font = face(px)
+@lru_cache(None)
+def face(size, weight=500):
+    return ImageFont.truetype(BytesIO(font_bytes(weight)), size)
+
+
+def centered(draw, x, y, text, width, height, size, color=INK, weight=600):
+    """Wrap full labels and fail the build instead of clipping long words."""
+    for px in range(size, 16, -1):
+        font = face(px, weight)
         lines = []
         for word in text.split():
-            if lines and draw.textlength(lines[-1]+" "+word, font=font) <= w:
+            if lines and font.getlength(lines[-1]+" "+word) <= width:
                 lines[-1] += " "+word
             else:
                 lines.append(word)
-        leading = round(px*1.34)
-        if len(lines)*leading <= height and all(draw.textlength(line,font=font)<=w for line in lines):
-            return lines, font, leading
+        leading = round(px*1.17)
+        if len(lines)*leading <= height and all(font.getlength(line) <= width for line in lines):
+            for i, line in enumerate(lines):
+                draw.text((x, y+(i-(len(lines)-1)/2)*leading), line, font=font,
+                          anchor="mm", fill=color)
+            return
     raise ValueError(text)
 
-def frame(c, step=None):
-    image = Image.new("RGB",(1120,630),PAPER)
-    draw = ImageDraw.Draw(image)
-    def label(x,y,text,size=16,color=INK,display=False):
-        draw.text((x,y),text,fill=color,font=face(size,display),anchor="lt")
-    def paragraph(x,y,text,w,h,size=20,color=INK):
-        lines,font,leading = layout(draw,text,w,h,size)
-        for line in lines:
-            draw.text((x,y),line,font=font,anchor="lt",fill=color)
-            y += leading
-    label(38,31,"POWER CHORDS   /   "+c["family"].upper(),17,SMALL)
-    label(895,31,"WORKFLOW EXAMPLE",17)
-    draw.line((38,66,1082,66),fill=INK,width=2)
-    name = c["name"].upper()
-    px = 54
-    while draw.textlength(name,font=face(px,True)) > 1030:
-        px -= 1
-    label(38,88,name,px,display=True)
-    phases = len(c["steps"])+2
-    for i,(x,w,title) in enumerate([(38,300,"INPUT"),(372,376,"WORKFLOW"),(782,300,"OUTPUT")]):
-        active = (step==0 and i==0) or (step==phases-1 and i==2) or (i==1 and (step is None or 0<step<phases-1))
-        draw.rounded_rectangle((x,175,x+w,523),radius=9,fill=PANEL,outline=INK,width=2)
-        if active:
-            draw.rounded_rectangle((x+2,177,x+w-2,224),radius=7,fill=ACCENT)
-            draw.rectangle((x+2,211,x+w-2,225),fill=ACCENT)
-        label(x+18,192,"0"+str(i+1)+"   "+title,18)
-        draw.line((x,226,x+w,226),fill=INK,width=2)
-        if i<2:
-            r=x+w
-            draw.line((r+7,350,r+27,350),fill=INK,width=2)
-            draw.polygon([(r+27,350),(r+20,344),(r+20,356)],fill=INK)
-    paragraph(57,251,c["inputs"][0],264,81,21)
-    draw.line((57,346,319,346),fill=LINE)
-    paragraph(57,369,c["example"],264,138,17,SMALL)
+
+def render(svg, width=252):
+    svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    return Image.open(BytesIO(resvg_py.svg_to_bytes(svg_string=svg, width=width))).convert("RGBA")
+
+
+def caption_for(view, step):
+    phases = len(view["steps"])+2
     if step is None:
-        label(393,258,"THE FIRST STEP",16,SMALL)
-        msg=c["steps"][0]
-    elif step==0:
-        label(393,258,"PREPARE",16,SMALL)
-        msg="Gather the inputs and describe the result you need."
-    elif step==phases-1:
-        label(393,258,"CHECK THE RESULT",16,SMALL)
-        msg=c["validation"]
+        title, caption = "START HERE", view["steps"][0]
+    elif step == 0:
+        title, caption = "EXAMPLE TASK", view["example"]
+    elif step == phases-1:
+        title, caption = "YOUR REVIEW", view["validation"]
     else:
-        label(393,258,f"STEP {step:02} / {phases-2:02}",16,SMALL)
-        msg=c["steps"][step-1]
-    paragraph(393,313,msg,334,182,25)
-    for i,item in enumerate(c["outputs"][:3]):
-        y=246+i*89
-        draw.line([(802,y+10),(808,y+16),(819,y+3)],fill=SMALL,width=3)
-        paragraph(829,y,item,235,83,20)
+        title, caption = f"STEP {step} OF {phases-2}", view["steps"][step-1]
+    return title, caption
+
+
+def portrait(view, art, step=None):
+    # A phone-sized diagram reads vertically. Keep the labels and progress in
+    # the same order as the wide version, with one full row for each stage.
+    image = Image.new("RGB", (640, 860), PAPER)
+    draw = ImageDraw.Draw(image)
+    phases = len(view["steps"])+2
+    stage = None if step is None else (0 if step == 0 else 2 if step == phases-1 else 1)
+    for i, label in enumerate([view["inputs"][0], view["action"], view["outputs"][0]]):
+        y = 102 + i*194
+        if stage == i:
+            draw.rounded_rectangle((16, y-82, 624, y+82), radius=20, fill="#ffead9")
+        icon = art[i]
+        image.paste(icon, (26, y-icon.height//2), icon)
+        centered(draw, 407, y-52, ["INPUT", "PROCESS", "OUTPUT"][i], 380, 36, 28, RUST)
+        centered(draw, 407, y+16, label[0].upper()+label[1:], 391, 105, 36)
+    # Draw connectors above the highlight on either adjoining row.
+    for y in [102, 296]:
+        draw.line((110, y+71, 110, y+121), fill=INK, width=5)
+        draw.line([(96, y+109), (110, y+123), (124, y+109)], fill=INK, width=5)
+    title, caption = caption_for(view, step)
+    draw.rounded_rectangle((16, 596, 624, 844), radius=22, fill=INK)
+    centered(draw, 320, 632, title, 560, 38, 28, "#ffab70")
+    centered(draw, 320, 730, caption, 555, 147, 35, PAPER, 500)
     if step is not None:
-        for j in range(phases):
-            x=38+1048*j/phases
-            draw.rectangle((x,551,x+1048/phases-6,557),fill=ACCENT if j<=step else LINE)
-    else:
-        draw.line((38,552,1082,552),fill=LINE)
-    label(38,582,"Illustrative walkthrough",16)
-    label(838,582,"Review before use",16,SMALL)
+        for i in range(phases):
+            left = 54 + 540*i/phases
+            draw.rounded_rectangle((left, 817, left+540/phases-8, 823), radius=3,
+                                   fill=ORANGE if i <= step else "#655f57")
     return image
 
-apps=json.loads((ROOT/"data/app-demos.json").read_text())
-manifest={}
-for c in json.loads((ROOT/"data/capability-guides.json").read_text())["capabilities"]:
-    name=c["slug"]
-    c["example"]=apps[c["id"]]["task"]
-    frame(c).save(OUT/(name+".png"),optimize=True)
-    frames=[frame(c,i) for i in range(len(c["steps"])+2)]
-    palette=frames[1].quantize(colors=128)
-    frames=[im.quantize(palette=palette,dither=Image.Dither.NONE) for im in frames]
-    frames[0].save(OUT/(name+".gif"),save_all=True,append_images=frames[1:],duration=9000,loop=0,disposal=1,optimize=True)
-    payload=[c["name"],c["family"],c["inputs"],c["steps"],c["outputs"],c["example"]]
-    manifest[name]=hashlib.sha256(json.dumps(payload,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
-(OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+
+def frame(view, art, step=None):
+    image = Image.new("RGB", (1120, 630), PAPER)
+    draw = ImageDraw.Draw(image)
+    centered(draw, 560, 49, view["name"], 1060, 60, 43)
+    phases = len(view["steps"])+2
+    stage = None if step is None else (0 if step == 0 else 2 if step == phases-1 else 1)
+    labels = [view["inputs"][0], view["action"], view["outputs"][0]]
+    for i, x in enumerate([194, 560, 926]):
+        active = stage == i
+        if active:
+            draw.rounded_rectangle((x-166, 96, x+166, 415), radius=28, fill="#ffead9")
+        centered(draw, x, 127, ["INPUT", "PROCESS", "OUTPUT"][i], 270, 32, 24, RUST)
+        spot = art[i]
+        image.paste(spot, (x-spot.width//2, 242-spot.height//2), spot)
+        label = labels[i]
+        centered(draw, x, 365, label[0].upper()+label[1:], 306, 86, 30)
+        if i < 2:
+            mid = x+183
+            draw.line((mid-45, 242, mid+40, 242), fill=INK, width=5)
+            draw.line([(mid+25, 226), (mid+42, 242), (mid+25, 258)], fill=INK, width=5)
+    draw.rounded_rectangle((28, 438, 1092, 606), radius=23, fill=INK)
+    title, caption = caption_for(view, step)
+    centered(draw, 560, 470, title, 980, 34, 24, "#ffab70")
+    centered(draw, 560, 538, caption, 1000, 94, 34, PAPER, 500)
+    if step is not None:
+        span = 960/phases
+        for j in range(phases):
+            left = 80+j*span
+            draw.rounded_rectangle((left, 590, left+span-8, 595), radius=2,
+                                   fill=ORANGE if j <= step else "#655f57")
+    return image
+
+
+# Load all illustrations once. Each stage uses the guide's own hand-drawn SVG.
+views = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", """
+import {guideView} from './scripts/capability-pages.mjs';
+import {workflowStory} from './scripts/skill-art.mjs';
+import data from './data/capability-guides.json' with {type:'json'};
+console.log(JSON.stringify(data.capabilities.map(c=>({...guideView(c),...workflowStory(c.id)}))));
+"""], cwd=ROOT))
+apps = json.loads((ROOT/"data/app-demos.json").read_text())
+manifest = {}
+guides = json.loads((ROOT/"data/capability-guides.json").read_text())["capabilities"]
+by_slug = {view["slug"]: view for view in views}
+for c in guides:
+    name = c["slug"]
+    view = by_slug[name]
+    view["example"] = apps[c["id"]]["task"]
+    art = [render(svg) for svg in view["art"]]
+    for filename, draw_frame, icons in [(name, frame, art), (name+"-mobile", portrait, [render(svg, 168) for svg in view["art"]])]:
+        draw_frame(view, icons).save(OUT/(filename+".png"), optimize=True)
+        frames = [draw_frame(view, icons, i) for i in range(len(view["steps"])+2)]
+        palette = frames[1].quantize(colors=128)
+        frames = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in frames]
+        frames[0].save(OUT/(filename+".gif"), save_all=True, append_images=frames[1:],
+                       duration=[6000]+[4500]*len(view["steps"])+[7000], loop=0, disposal=1, optimize=True)
+    payload = [c["name"], c["family"], c["inputs"], c["steps"], c["outputs"], view["example"], c["validation"], view["action"], view["art"]]
+    manifest[name] = hashlib.sha256(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+(OUT/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
 print(f"Built {len(manifest)} walkthroughs and their static diagrams.")

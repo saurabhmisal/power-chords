@@ -9,7 +9,7 @@ import {appDemo} from './app-demo.mjs';
 import {readdir,rm,writeFile,mkdir,copyFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import {illustration,subjectIcon,actionIcon,workflowStory} from './skill-art.mjs';
+import {illustration,subjectIcon,actionIcon,workflowStory,outputArt,reviewArt} from './skill-art.mjs';
 import {setupArt} from './setup-art.mjs';
 import {capabilityUpdates,validateCapabilityUpdates} from './capability-updates.mjs';
 import {symbol,experiences} from './workflow-experience.mjs';
@@ -88,9 +88,13 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
  for(const c of capabilities){
   const review=bySlug.get(c.slug);
   const app=apps[c.id];
-  const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task])).digest('hex');
+  const {action,art}=workflowStory(c.id);
+  const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task,c.validation,action,art])).digest('hex');
   if(demos[c.slug]!==signature)throw Error(`Outdated or missing workflow GIF for ${c.name}; regenerate the original demo assets before building.`);
-  for(const ext of ['gif','png'])await copyFile(join(root,'assets/capability-demos',c.slug+'.'+ext),join(directory,'assets/capability-demos',c.slug+'.'+ext));
+  for(const suffix of ['.gif','.png','-mobile.gif','-mobile.png']){
+   const path=join('assets/capability-demos',c.slug+suffix);
+   await copyFile(join(root,path),join(directory,path));
+  }
   const view=guideView(c);
   const prefix='../../';const path=join(directory,'capabilities',c.slug);await mkdir(path,{recursive:true});
   const demo=`${prefix}assets/capability-demos/${c.slug}`;
@@ -101,7 +105,6 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
     :`Use Power Chords ${c.name}. ${app.task}\n\nFictional sample · ${source}\n${sample.join('\n')}\n\nReturn ${view.outputs.join(', ')}. Show evidence, assumptions, checks and next steps. Ask before making external changes or publishing.`;
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
   const meta=experience[c.slug];
-  const {action,art}=workflowStory(c.id);
   const stages=[
     ['inputs-heading',view.inputs.length,'input',view.inputs[0]],
     ['workflow',view.steps.length,'step',action],
@@ -109,8 +112,8 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   ];
   if(c.id==='45')stages[1][3]='Write both messages';
   const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a></li>`).join('');
-  const step=(number,scene,title,id)=>`<div class="guide-heading">${setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
-  const items=(labels,fallback)=>`<ul class="guide-items">${labels.map(text=>`<li>${symbol(subjectIcon(text,fallback))}${escape(text.charAt(0).toUpperCase()+text.slice(1))}</li>`).join('')}</ul>`;
+  const step=(number,scene,title,id)=>`<div class="guide-heading">${scene==='review'?reviewArt:setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
+  const items=labels=>`<ul class="guide-items">${labels.map((text,i)=>`<li>${outputArt(text,i)}<span>${escape(text.charAt(0).toUpperCase()+text.slice(1))}</span></li>`).join('')}</ul>`;
   const template=templateFor(c.slug);
   const pageHead=head(c.name,view.outcome+'.',prefix,`capabilities/${c.slug}/`,styles);
   const assets=template?`<link rel="stylesheet" href="${prefix}${templateAssets.css}"><script type="module" src="${prefix}${templateAssets.js}"></script>`:'';
@@ -124,7 +127,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get skill</a>
        <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
-     <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and evaluations">${symbol('shield-check')} Checks</a></div>
+     <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
    </section>
    <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
@@ -152,17 +155,20 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        </div>
        <div class="guide-example guide-walkthrough">
          ${pipeline(view,meta.icon)}
-         <div class="wf-example"><figure class="pc-demo"><picture><source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure></div>
+         <div class="wf-example"><figure class="pc-demo"><picture>
+           <source data-mobile-poster media="(max-width:600px) and (prefers-reduced-motion: reduce)" srcset="${demo}-mobile.png">
+           <source data-mobile-demo media="(max-width:600px)" srcset="${demo}-mobile.gif" data-gif="${demo}-mobile.gif" data-poster="${demo}-mobile.png">
+           <source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure></div>
        </div>
        ${commandList(c,review)}
      </div>
    </section>
-   <dialog class="workflow-viewer" aria-label="Workflow diagram"><div class="diagram-tools"><button type="button" data-diagram-zoom aria-pressed="false">Zoom in</button><button type="button" autofocus data-diagram-close>Close ×</button></div><div class="diagram-viewport"><img alt="${escape(c.name)} diagram" width="1120" height="630"></div></dialog>
+   <dialog class="workflow-viewer" aria-label="Workflow diagram"><div class="diagram-tools"><button type="button" data-diagram-zoom aria-pressed="false">Zoom in</button><button type="button" autofocus data-diagram-close>Close ×</button></div><div class="diagram-viewport"><picture><source media="(max-width:600px)" srcset="${demo}-mobile.png"><img alt="${escape(c.name)} diagram" width="1120" height="630"></picture></div></dialog>
    <section class="guide-step" id="checks" aria-labelledby="checks-title">
-     ${step(3,'notes','Review your result','checks-title')}
+     ${step(3,'review','Review your result','checks-title')}
      <div>
        <h3 id="outputs-heading">What you’ll get</h3>
-       ${items(view.outputs,'file-check')}
+       ${items(view.outputs)}
        ${reviewSection(c,review)}
      </div>
    </section>

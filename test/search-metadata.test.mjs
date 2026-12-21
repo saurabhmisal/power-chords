@@ -11,7 +11,7 @@ test('sitemap and crawl rules agree with canonical URLs and utility exclusions',
  assert.equal(await get('robots.txt'),'User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');
  const urls=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
  const expected=[],titles=new Set(),snippets=new Set();
- const utilities=['404.html','workspace.html','verification.html','third-party-notices.html'];
+ const utilities=['404.html','workspace.html','third-party-notices.html'];
  for(const file of (await readdir(root,{recursive:true})).filter(f=>f.endsWith('.html'))){
    const head=(await get(file)).split('</head>')[0];
    if(utilities.includes(file)){

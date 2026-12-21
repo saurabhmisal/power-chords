@@ -211,14 +211,6 @@
 #pc-site .guided .skill-rows li[hidden] {display:none}
 #pc-site .guided .skill-review {border:0;padding:0}
 #pc-site .guided .skill-review>.skill-columns {align-items:start;gap:24px;margin:22px 0 0}
-#pc-site .guided .skill-manual p {font-size:14px;margin:0}
-#pc-site .guided .skill-live {margin:0;padding:16px 20px 8px}
-#pc-site .guided .skill-live-header .guide-art {width:48px}
-#pc-site .guided .skill-live-header {margin-bottom:8px;gap:6px 10px}
-#pc-site .guided .skill-live-header strong {margin-left:auto}
-#pc-site .guided .skill-live-run {font-size:15px}
-#pc-site .guided .skill-live time {color:#514c46;font-size:13px}
-#pc-site .guided .guide-evidence {border-top:1px solid var(--brand-line);margin:12px 0 0;padding-top:12px}
 #pc-site .guided .skill-more {margin:0;border-bottom:0;padding:4px 0}
 #pc-site .guided .sd {margin:36px 0}
 #pc-site .guided .wf-related {padding-top:24px}
@@ -269,8 +261,41 @@
   #pc-site .guided .wf-journey strong {hyphens:auto}
 }
 @media(max-width:400px) {
-  #pc-site .guided .skill-live-header .guide-art {display:none}
-  #pc-site .guided .skill-live-header h3 {font-size:16px}
-  #pc-site .guided .skill-live {padding-inline:14px}
-  #pc-site .guided .skill-live-run {font-size:14px}
+}
+
+/* Give the illustrated walkthrough room for its captions. */
+body#pc-site .wf-page .guide-example.guide-walkthrough {
+  grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);align-items:start
+}
+body#pc-site .guided .wf-method ol {gap:0;margin-top:4px}
+body#pc-site .guided .wf-method li {position:relative;padding-bottom:20px;gap:10px}
+body#pc-site .guided .wf-method li:not(:last-child)::after {
+  content:"";position:absolute;left:12px;top:30px;bottom:4px;border-left:1px dashed var(--brand-line)
+}
+body#pc-site .guided .wf-example .pc-demo {border-color:var(--brand-line);border-radius:10px}
+body#pc-site .guided .wf-example .pc-demo figcaption {
+  padding:2px 14px;background:#ffead9;border-top:1px solid var(--brand-line)
+}
+body#pc-site .guided .wf-example .pc-demo figcaption :is(a,button) {
+  font:var(--control);min-height:44px;display:inline-flex;align-items:center;gap:8px
+}
+body#pc-site .guided .wf-example .pc-demo figcaption button::before {
+  content:"";width:16px;height:16px;background:currentColor;mask:url(assets/workflow-icons/pause.svg) center/contain no-repeat
+}
+body#pc-site .guided .wf-example .pc-demo figcaption button[aria-pressed=false]::before {
+  mask-image:url(assets/workflow-icons/play.svg)
+}
+@media(max-width:920px) {
+  body#pc-site .wf-page .guide-example.guide-walkthrough {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:500px) {
+  body#pc-site .guided .wf-example .pc-demo figcaption {gap:0;justify-content:center;padding-inline:8px}
+  body#pc-site .guided .wf-example .pc-demo figcaption :is(a,button) {font-size:14px}
+}
+@media(max-width:600px) {
+  body#pc-site .guided .wf-example .pc-demo img {aspect-ratio:640/860}
+  body#pc-site .guided .wf-example .pc-demo figcaption {
+    justify-content:space-around;column-gap:16px;row-gap:0;padding-block:4px
+  }
+  body#pc-site .guided .guide-heading .guide-art {width:48px}
 }

@@ -7,11 +7,12 @@ function page(reduced=false){
  const attributes={},events={},mediaEvents={};
  const demo={dataset:{gif:'workflow.gif',poster:'workflow.png'},src:'workflow.gif'};
  const button={setAttribute:(key,value)=>attributes[key]=value,addEventListener:(name,fn)=>events[name]=fn};
+ const mobile={dataset:{gif:'portrait.gif',poster:'portrait.png'}};
  const source={media:'(prefers-reduced-motion: reduce)'};
  const preference={matches:reduced,addEventListener:(name,fn)=>mediaEvents[name]=fn};
- const context=createContext({URL,URLSearchParams,location:{search:''},window:{matchMedia:()=>preference},document:{querySelectorAll:()=>[],querySelector:selector=>({'[data-demo-image]':demo,'[data-demo-toggle]':button,'[data-reduced-poster]':source}[selector]||null)}});
+ const context=createContext({URL,URLSearchParams,location:{search:''},window:{matchMedia:()=>preference},document:{querySelectorAll:()=>[],querySelector:selector=>({'[data-demo-image]':demo,'[data-mobile-demo]':mobile,'[data-demo-toggle]':button,'[data-reduced-poster]':source}[selector]||null)}});
  runInContext(script,context);
- return {demo,button,attributes,click:()=>events.click(),motion:reduced=>{preference.matches=reduced;mediaEvents.change({matches:reduced});}};
+ return {demo,mobile,button,attributes,click:()=>events.click(),motion:reduced=>{preference.matches=reduced;mediaEvents.change({matches:reduced});}};
 }
 test('workflow GIF starts automatically without a visitor click and can be paused',()=>{
  const p=page();
@@ -153,4 +154,39 @@ test('the agent picker follows setup and can show every shortcut or Gemini CLI s
  assert(!custom.hidden);
  control.value='';control.change();
  assert.equal(visible().length,rows.length);
+});
+
+test('portrait and wide animations honor the same motion controls',()=>{
+ const p=page(true);
+ assert.equal(p.mobile.srcset,'portrait.png');
+ p.click();
+ assert.equal(p.mobile.srcset,'portrait.gif');
+ p.click();
+ assert.equal(p.mobile.srcset,'portrait.png');
+ p.motion(false);
+ assert.equal(p.mobile.srcset,'portrait.png');
+});
+
+test('manual review counts only the boxes the reader checks',()=>{
+ const boxes=[{checked:false},{checked:false},{checked:false}];
+ const count={hidden:true};
+ const list={
+   querySelector:selector=>selector==='[data-review-count]'?count:null,
+   querySelectorAll:()=>boxes,
+   addEventListener(type,listener){this[type]=listener;}
+ };
+ const context=createContext({
+   location:{search:''},URLSearchParams,
+   window:{matchMedia:()=>({matches:false}),addEventListener(){}},
+   document:{querySelector:()=>null,querySelectorAll:s=>s==='.skill-manual'?[list]:[]}
+ });
+ runInContext(script,context);
+ assert.equal(count.hidden,false);
+ assert.equal(count.textContent,'0 of 3 checked');
+ for(const box of boxes)box.checked=true;
+ list.change();
+ assert.equal(count.textContent,'3 of 3 checked');
+ boxes[1].checked=false;
+ list.change();
+ assert.equal(count.textContent,'2 of 3 checked');
 });

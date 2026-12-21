@@ -1,0 +1,704 @@
+/* Shared Lazo design standard. See docs/DESIGN_PRINCIPLES.md. */
+:root {
+ color-scheme:light; --brand-navy:#090908; --brand-ivory:#fcf4e9; --brand-green:#ac3804; --brand-green-hover:#842b06; --brand-ink:#090908; --brand-mint:#ffb591;
+ --brand-bg:var(--brand-ivory); --brand-panel:#fffaf2; --brand-text:var(--brand-navy); --brand-muted:#514c46; --brand-accent:var(--brand-green); --brand-action-text:#fffaf2; --brand-light:#ac3804; --brand-line:#a29b90; --brand-tint:#ffead9; --brand-focus:#ac3804;
+ --bg:var(--brand-bg); --panel:var(--brand-panel); --text:var(--brand-text); --paper:var(--brand-bg); --ink:var(--brand-text); --muted:var(--brand-muted); --line:var(--brand-line); --accent:var(--brand-light); --purple:var(--brand-light);
+}
+*,*::before,*::after { box-sizing:border-box; }
+body { margin:0; background:var(--brand-bg); color:var(--brand-text); }
+body img,body video,body canvas { max-width:100%; }
+body img { height:auto; }
+body a { color:inherit; text-underline-offset:.2em; }
+body :is(p,li,h1,h2,h3,label) { overflow-wrap:break-word; }
+body :is(button,.button,.pc-button,.header-cta) { min-height:44px; }
+body :is(.button,.pc-primary,button.full):not(.secondary):not(.replay):not(.motion-toggle):not(.text-link):not(.icon-button) { background:var(--brand-accent); color:var(--brand-action-text); }
+body .button:hover,body .pc-primary:hover { background:var(--brand-green-hover); color:#fffaf2; }
+body :is(.secondary,.button-secondary,.text-link,.replay,.motion-toggle) { background:transparent; color:var(--brand-text); border-color:var(--brand-line); }
+body :is(.intro,.hero-detail,.quiet,.muted,.eyebrow,.local-note,.demo-caption,.art-caption,.art-foot,.release-note) { color:var(--brand-muted); }
+body :is(.paper,.step,.demo-section,.closing,.workspace,.demo-sidebar,.answer,.source-detail,.memory-result,.input-note,.focus-block) { background:var(--brand-panel); color:var(--brand-text); border-color:var(--brand-line); }
+body :is(input,select,textarea) { max-width:100%; background:var(--brand-panel); color:var(--brand-text); border-color:#82786a; }
+body :is(header,footer,.header,.section,.rules li,th,td) { border-color:var(--brand-line); }
+body :is(a,button,input,select,textarea,summary):focus-visible { outline:3px solid var(--brand-focus); outline-offset:4px; }
+body :is(.demo-heading p,.principles p,.closing p,.answer>p,.demo-top,.demo-bottom,.answer-footer,.source-list,.focus-block small,.brand span) { color:var(--brand-muted); }
+body :is(.memory-result strong,.step-heading svg,.task-label,.result .step-heading svg,.focus-block>span,.hero h1 em,.spark) { color:var(--brand-light); }
+body .step.active { border-color:var(--brand-light); box-shadow:0 8px 24px #0909080c; }
+body .note { color:var(--brand-navy); }
+body .note p,body .source-detail blockquote { font-family:var(--brand-font); font-style:normal; }
+body .note small { color:#514c46; }
+body .note-two,body .input-note:nth-child(3),body .source-button { background:var(--brand-tint); color:var(--brand-text); }
+body .source-list .source-item { color:var(--brand-text); background:var(--brand-tint); }
+body .input-note>span,body .step-number { color:var(--brand-muted); }
+body :is(.header nav,.section-kicker,.demo-sidebar,.demo-top,.answer-footer,.principles p,.privacy,.closing small,footer) { font-size:14px; line-height:1.6; }
+body :is(.hero-detail,.demo-heading p,.demo-caption,.answer>p) { font-size:16px; }
+/* Lazo: ink on cream, one restrained action colour. */
+.simple-site { --pearl:var(--brand-text); --charcoal:var(--brand-bg); --muted:var(--brand-muted); --faint:var(--brand-muted); --emerald-light:var(--brand-green); --emerald-deep:var(--brand-green); --line:var(--brand-line); background:var(--brand-bg); color:var(--brand-text); }
+.simple-site :is(.site-header,.release-section,.site-footer,.dialog,.dialog-header) { background:var(--brand-bg); color:var(--brand-text); border-color:var(--brand-line); }
+.simple-site .nav-brand,.simple-site .nav-brand svg { color:var(--brand-navy); }
+.simple-site .hero .hero-subtitle { font-size:clamp(44px,6.2vw,80px); line-height:1.08; }
+.simple-site .hero .hero-subtitle em { color:var(--brand-navy); }
+.simple-site :is(.hero-promise,.mission-ambition,.story-output,.tool-description) { color:var(--brand-text); }
+.simple-site .hero-description { font-size:18px; max-width:60ch; }
+.simple-site :is(.mission-intro p,.capability-list p,.capability-example,.home-tools-intro) { font-size:17px; line-height:1.7; }
+.simple-site :is(.simple-launch,.hero-assurances,.story-caption,.tool-status,.home-tool-link p) { font-size:14px; line-height:1.6; }
+.simple-site .home-tool-link { background:var(--brand-panel); border-color:var(--brand-line); }
+.simple-site .home-tool-link h3 { color:var(--brand-navy); }
+.simple-site .hero { padding-block:clamp(40px,5vw,72px) 16px; }
+.simple-site .hero-intro { gap:20px; padding-bottom:24px; }
+/* Product library and capability pages use the same ink and paper system. */
+#pc-site { --pc-bg:var(--brand-bg); --pc-panel:var(--brand-panel); --pc-text:var(--brand-text); --pc-muted:var(--brand-muted); --pc-accent:var(--brand-green); --pc-line:var(--brand-line); --pc-green:var(--brand-green); color-scheme:light; background:var(--pc-bg); color:var(--pc-text); font:17px/1.65 var(--brand-font); }
+#pc-site .pc-brand { font-size:21px; gap:12px; }
+#pc-site .pc-brand img { width:48px; height:48px; object-fit:contain; }
+#pc-site .pc-nav nav { font-size:16px; color:var(--brand-navy); }
+#pc-site .pc-button.pc-primary { background:var(--brand-green); color:#fffaf2; border-color:var(--brand-green); }
+#pc-site .pc-button.pc-primary:hover { background:var(--brand-green-hover); }
+#pc-site :is(.capability-card,.pc-io-card,.pc-flow li,.pc-library-filters input,.pc-library-filters select) { background:var(--brand-panel); color:var(--brand-text); border-color:var(--brand-line); }
+#pc-site :is(.pc-flow-input,.pc-flow-output,.pc-review-gate,.pc-badge,.pc-badge-tool) { background:var(--brand-tint); color:var(--brand-green); border-color:var(--brand-line); }
+#pc-site :is(.pc-terminal,.pc-prompt) { background:var(--brand-navy); color:var(--brand-ivory); }
+#pc-site :is(pre,.pc-terminal code) { font-size:14px; color:var(--brand-ivory); }
+#pc-site .pc-how-grid p,#pc-site .capability-card>p,#pc-site .pc-library-status { font-size:16px; }
+#pc-site .pc-pause { color:var(--brand-ivory); background:#090908e8; font-size:14px; }
+#pc-site .pc-cover img { animation-duration:24s; }
+/* Analytics is optional, visibly separate and never a blocking overlay. */
+.analytics-preferences { width:100%; margin:0; padding:24px max(24px,calc((100vw - 1240px)/2)); border-top:1px solid var(--brand-line); background:var(--brand-bg); color:var(--brand-text); font:400 16px/1.65 var(--brand-font); }
+.analytics-preferences p { margin:0 0 16px; max-width:75ch; font:inherit; color:inherit; }
+.analytics-preferences>div { display:flex; flex-wrap:wrap; gap:12px; }
+body .analytics-preferences button,body .analytics-preferences .button { display:inline-flex; align-items:center; background:transparent; color:var(--brand-text); border:1px solid #82786a; border-radius:8px; padding:12px 18px; min-height:44px; font:600 16px/1.4 var(--brand-font); cursor:pointer; }
+body .analytics-preferences button:hover { background:var(--brand-tint); }
+.analytics-preferences>a { display:inline-block; margin:12px 0 0 16px; color:var(--brand-light); text-decoration:underline; }
+body .prose { max-width:72ch; }
+body .prose p { font-size:17px; }
+body .names>* { min-width:0; }
+body .hash { overflow-wrap:anywhere; }
+@media(max-width:700px) {
+ body :is(.wrap,#pc-site .pc-wrap) { width:calc(100% - 40px); }
+ .simple-site .hero-description { font-size:17px; }
+ .simple-site .site-header { padding-inline:20px; gap:12px; }
+ .simple-site .simple-nav { gap:12px; }
+ #pc-site .pc-nav { gap:12px; flex-wrap:wrap; padding-block:16px; }
+ #pc-site .pc-nav nav { order:3; width:100%; justify-content:space-between; margin:0; font-size:15px; }
+ #pc-site .pc-nav nav a:last-child { display:initial; }
+ #pc-site .pc-setup-cta { margin-left:auto; }
+ #pc-site .pc-grid { grid-template-columns:1fr; }
+ #pc-site .pc-library-filters { grid-template-columns:1fr; }
+ #pc-site :is(h1,.pc-title) { font-size:clamp(38px,8vw,56px); }
+ .analytics-preferences { padding:24px 20px; }
+ .analytics-preferences>a { margin-left:0; display:block; }
+ body header>a:last-child { font-size:14px; max-width:160px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+#pc-site .pc-notices { color:var(--brand-text); background:var(--brand-panel); }
+body .rules li { font-size:16px; }
+body .status:not(.error) { background:var(--brand-tint); color:var(--brand-text); }
+body .error { background:#f6e9df; color:#823d31; }
+
+.simple-site .hero-description { color:var(--brand-muted); }
+.simple-site .tools-menu-panel { background:var(--brand-panel); color:var(--brand-text); border-color:var(--brand-line); }
+.simple-site .story-clock .story-direction,.simple-site .story-resolution p { font-size:24px; color:var(--brand-green); }
+
+/* Supporting labels must stay readable after switching a surface theme. */
+body :is(.note-type,.section-kicker,.sidebar-label,.answer .eyebrow,.closing .eyebrow,.closing small,.memory-result small,.principles article>span),body .principles article>span,body .memory-result small,body footer,body .demo-sidebar .source-item { color:var(--brand-muted); }
+body .brand>span,.simple-site .footer-brand { color:var(--brand-text); }
+body .result-icon,body .large-mark,body .answer-title>span { color:var(--brand-green); }
+.simple-site .hero-assurances,.simple-site .hero-assurances span { color:var(--brand-muted); }
+#pc-site .pc-terminal :is(a,span,b,strong,.pc-text-link) { color:var(--brand-mint); }
+
+body .demo-content>.eyebrow,body .answer-label,body .answer-label>span,body footer>span { color:var(--brand-muted); }
+#pc-site .pc-terminal>p { color:var(--brand-mint); }
+
+.simple-site .hero-product-note,.simple-site .hero-product-note span { color:var(--brand-muted); font-size:14px; }
+#pc-site .pc-flow :is(.pc-flow-input,.pc-flow-output) { background:var(--brand-tint); color:var(--brand-text); border-color:var(--brand-line); }
+body :is(label,summary) { color:var(--brand-text); }
+body small,body .rules li span { color:var(--brand-muted); }
+.simple-site .site-header { padding-left:max(20px,env(safe-area-inset-left)); padding-right:max(20px,env(safe-area-inset-right)); }
+@media(min-width:701px) { .simple-site .site-header { padding-inline:max(32px,calc((100% - 1216px)/2)); } }
+
+body .private { color:var(--brand-muted); font-size:14px; }
+
+/* A quiet footer preference, never a consent banner or blocking prompt. */
+.analytics-preferences { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; width:100%; padding:16px max(20px,calc((100vw - 1216px)/2)); border-top:1px solid var(--brand-line); font-size:14px; }
+body .analytics-preferences button { min-height:44px; padding:8px 0; border:0; border-radius:0; text-decoration:underline; text-underline-offset:4px; background:transparent; font-size:14px; }
+.analytics-preferences>a { margin:0; color:var(--brand-muted); }
+footer .analytics-preferences { padding:8px 0 0; flex-basis:100%; border:0; }
+.legal-page { width:min(100% - 40px,760px); margin:56px auto 80px; }
+.legal-page h1 { margin:20px 0; font-size:clamp(36px,6vw,58px); line-height:1.12; }
+.legal-page h2 { margin:32px 0 10px; font-size:23px; }
+.legal-page p { font-size:17px; line-height:1.7; }
+.legal-summary { padding:20px 0; border-block:1px solid var(--brand-line); }
+.legal-page a { text-decoration:underline; text-underline-offset:4px; }
+.simple-footer nav { flex-wrap:wrap; }
+
+.lazo-mark{display:inline-block;flex-shrink:0;vertical-align:middle;object-fit:contain;}
+
+/* Family page rhythm. Product layout rules stay in their own stylesheets. */
+:root { --brand-content:1200px; --brand-radius:12px; --brand-section:clamp(48px,7vw,88px); }
+body :is(.prose,.rules) { line-height:1.7; }
+#pc-site .pc-cover { max-height:none; aspect-ratio:1600/572; }
+#pc-site .pc-cover img,#pc-site .pc-cover canvas { object-fit:contain; }
+#pc-site .pc-intro { padding-block:52px 40px; gap:64px; align-items:center; }
+#pc-site h1 { font-size:clamp(42px,4.7vw,64px); line-height:1.08; letter-spacing:-.04em; font-weight:550; }
+#pc-site h2 { font-weight:550; letter-spacing:-.03em; }
+#pc-site .pc-nav { min-height:88px; }
+#pc-site .pc-brand { font-weight:600; }
+#pc-site .pc-wrap { max-width:1200px; }
+#pc-site .capability-card { box-shadow:none; border-radius:12px; padding:26px; }
+#pc-site .capability-card h3 { font-size:21px; font-weight:550; line-height:1.3; }
+#pc-site .pc-lead { font-size:21px; line-height:1.5; }
+@media(max-width:700px) {
+ #pc-site .pc-intro { padding-block:36px 28px; gap:24px; }
+ #pc-site .pc-cover { aspect-ratio:1600/572; border-radius:10px; }
+ #pc-site h1 { font-size:clamp(37px,9.5vw,52px); }
+ #pc-site .pc-lead { font-size:19px; }
+}
+
+/* Align the family marks and navigation frame without changing their artwork. */
+.simple-site .site-header { min-height:88px; }
+.simple-site .site-header .lazo-mark,body>.header .brand img,body>header .brand img,#pc-site .pc-nav .pc-brand img { width:36px; height:36px; object-fit:contain; }
+body>header .brand,.simple-site .nav-brand { font-size:24px; font-weight:600; }
+@media(max-width:700px) { .simple-site .site-header { min-height:76px; } body>header .brand,.simple-site .nav-brand { font-size:23px; } }
+
+/* Shared website typography, paper and print accents. */
+:root {
+  --paper:#fcf4e9;
+  --ink:#090908;
+  --orange:#fd5904;
+  --print-orange:var(--orange);
+  --orange-text:#a83600;
+  --rule:#302d28;
+  --brand-bg:var(--paper);
+  --brand-text:var(--ink);
+  --brand-accent:var(--ink);
+  --brand-radius:8px;
+  --brand-focus:var(--orange-text);
+}
+html,html body,#pc-site,.simple-site.simple-site {
+  background:var(--paper); color:var(--ink);
+  font-family:var(--brand-mono); font-size:16px; line-height:1.6;
+}
+.simple-site.simple-site {
+  --emerald:var(--orange-text); --emerald-hover:var(--ink); --emerald-light:var(--orange-text);
+  --emerald-deep:var(--ink); --control-border:var(--brand-line);
+}
+body :is(a,button,select,input,textarea,summary):focus-visible {outline:3px solid var(--orange-text);outline-offset:4px}
+body ::selection {background:#ffbf94;color:#090908}
+html body :is(button,select,input,textarea,.button,.pc-button,.header-cta,.text-link,.eyebrow,.mono) {
+  font-family:var(--brand-mono);
+}
+html body :is(h1,h2),.simple-site.simple-site :is(h1,h2),#pc-site :is(h1,h2),#pc-site .wf-page :is(h1,h2) {
+  font-family:var(--brand-display); font-weight:700; line-height:1.08;
+  letter-spacing:-.022em; text-transform:uppercase; color:var(--ink);
+}
+html body :is(h3,h4),#pc-site h3,.simple-site h3 {
+  font-family:var(--brand-mono); font-weight:700; letter-spacing:-.035em;
+}
+html body :is(.eyebrow,.simple-launch),#pc-site .pc-eyebrow,#pc-site .wf-page .pc-eyebrow {
+  color:var(--orange-text); font:650 13px/1.5 var(--brand-mono);
+  letter-spacing:.05em; text-transform:uppercase;
+}
+.simple-site.simple-site .site-header,html body>.header.wrap,#pc-site .pc-nav,html[data-brand=account] body>header {
+  min-height:80px; padding-block:14px; border-bottom:1px solid var(--rule);
+  background:var(--paper); box-shadow:none; color:var(--ink);
+}
+.simple-site.simple-site .nav-brand,html body>header .brand,#pc-site .pc-nav .pc-brand,
+html[data-brand=zero] .brand,.simple-site .simple-footer .footer-brand {
+  display:inline-flex; align-items:center; gap:11px; color:var(--ink);
+  font:700 26px/1.08 var(--brand-display); text-transform:uppercase; letter-spacing:-.025em;
+}
+html body>header .brand>span {color:inherit}
+.simple-site .simple-nav a,html .header nav a,#pc-site .pc-nav nav a,#pc-site .pc-nav .pc-setup-cta,
+html[data-brand=account] body>header>a:last-child {
+  color:var(--ink); font:550 14px/1.45 var(--brand-mono); text-decoration:none;
+}
+html body header nav a:hover,.simple-site .simple-nav a:not(.button):hover,#pc-site .pc-nav nav a:hover,
+html body a.text-link:hover,#pc-site a.pc-text-link:hover,.simple-site .home-tool-link h2 a:hover {color:var(--orange-text);text-decoration:underline}
+body .button.button-primary,html .simple-site .simple-nav .button,html .simple-site .hero-actions a.button,
+html[data-brand=pencil] body :is(.header-cta,.button),#pc-site a.pc-button.pc-primary,
+html[data-brand=account] body :is(.button,button.full),html[data-brand=zero] button:not(.quiet) {
+  background:var(--ink); color:var(--brand-panel); border:1px solid var(--ink);
+  border-radius:6px; box-shadow:none; font:600 14px/1.35 var(--brand-mono);
+  min-height:46px; padding:12px 20px; text-decoration:none; gap:12px;
+  transition:background .14s,color .14s,border-color .14s;
+}
+html body :is(.button.button-primary,.header-cta,.button,button.full):hover,
+html .simple-site :is(.simple-nav,.hero-actions) .button:hover,html[data-brand=pencil] body :is(.header-cta,.button):hover,
+#pc-site a.pc-button.pc-primary:hover,html[data-brand=account] body :is(.button,button.full):hover,
+html[data-brand=zero] button:not(.quiet):hover {
+  color:var(--ink); background:var(--orange); border-color:var(--orange); text-decoration:none;
+}
+html body .button svg {color:inherit}
+html[data-brand=pencil] .text-link,#pc-site .pc-text-link,.simple-site.simple-site .hero-actions a.text-link,
+.simple-site .home-tool-copy .tool-action,.simple-site button.preview-example {
+  display:inline-flex; gap:8px; align-items:center; min-height:44px;
+  color:var(--ink); font:600 14px/1.4 var(--brand-mono);
+  text-decoration:underline; text-decoration-color:var(--orange);
+  text-underline-offset:5px; text-decoration-thickness:2px;
+}
+.simple-site button.preview-example {margin:12px 0 0; padding:0}
+.simple-site .home-tool-copy .tool-action svg {color:var(--orange-text)}
+/* The heading is selectable text. The angled ink underneath never clips the glyphs. */
+.simple-site.simple-site .hero,html[data-brand=pencil] .hero.wrap,#pc-site .pc-intro.pc-wrap {
+  position:relative; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-start; text-align:center; gap:0;
+  margin-inline:auto; padding:clamp(44px,4.5vw,70px) 0 0;
+  width:min(1200px,100% - 64px); max-width:none;
+}
+.simple-site.simple-site .hero .hero-intro,.simple-site.simple-site .hero-heading,
+html[data-brand=pencil] .hero.wrap>div,#pc-site .pc-intro>div {
+  display:block; width:100%; min-width:0; text-align:center; max-width:none; margin:0 auto; padding:0;
+}
+.simple-site.simple-site .hero .simple-launch,html[data-brand=pencil] .hero.wrap .eyebrow,#pc-site .pc-intro .pc-eyebrow {
+  display:flex; justify-content:center; align-items:center; gap:12px;
+  font:600 13px/1.4 var(--brand-mono); letter-spacing:.055em;
+  text-transform:uppercase; color:var(--ink); margin:0 0 20px;
+}
+.simple-site .simple-launch .tiny-dot {display:none}
+:is(.simple-launch,.hero.wrap .eyebrow,.pc-intro .pc-eyebrow)::before,
+:is(.simple-launch,.hero.wrap .eyebrow,.pc-intro .pc-eyebrow)::after {
+  content:""; width:29px; height:12px; flex-shrink:0; transform:skew(-34deg);
+  background:repeating-linear-gradient(to right,var(--orange) 0 2px,transparent 2px 9px);
+}
+.simple-site.simple-site .hero h1.hero-subtitle,html[data-brand=pencil] .hero.wrap h1,#pc-site .pc-intro #pc-title {
+  font:700 clamp(44px,7.7vw,108px)/1.06 var(--brand-display);
+  text-transform:uppercase; text-wrap:initial; color:var(--ink); letter-spacing:-.035em;
+  -webkit-text-stroke:.009em; margin:0 auto; max-width:none; padding:0;
+}
+.simple-site.simple-site .hero h1.hero-subtitle {font-size:clamp(54px,8.8vw,122px)}
+#pc-site .pc-intro #pc-title {font-size:clamp(36px,7vw,99px)}
+html[data-brand=pencil] .hero.wrap h1 br,#pc-site .pc-intro h1 br {display:none}
+.simple-site.simple-site .hero h1.hero-subtitle em,html[data-brand=pencil] .hero.wrap h1 em,
+#pc-site .pc-intro #pc-title em,html[data-brand=zero] .auth h1 em {
+  display:block; position:relative; isolation:isolate; width:max-content; max-width:96%;
+  margin:.1em auto 0; padding:.01em .21em .085em; color:#ffffff;
+  font:inherit; letter-spacing:inherit; transform:skewX(-12deg);
+  background:var(--print-orange); white-space:nowrap;
+}
+.simple-site.simple-site .hero .hero-description,html[data-brand=pencil] .hero.wrap .intro,#pc-site .pc-intro .pc-lead {
+  color:var(--ink); font:500 clamp(16px,1.38vw,19px)/1.55 var(--brand-mono); text-wrap:balance;
+  letter-spacing:-.03em; max-width:58ch; margin:28px auto 0;
+}
+.simple-site.simple-site .hero .hero-how,#pc-site .pc-intro .pc-description {
+  max-width:58ch; margin:10px auto 0; text-wrap:balance;
+  color:var(--brand-muted); font:400 15px/1.55 var(--brand-mono); letter-spacing:-.01em;
+}
+.simple-site.simple-site .hero .hero-actions,html[data-brand=pencil] .hero.wrap .hero-actions,#pc-site .pc-intro .pc-actions {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; margin:26px auto 0; gap:10px 26px;
+}
+.simple-site.simple-site .hero .hero-product-note,html[data-brand=pencil] .hero.wrap .release-note {
+  justify-content:center; color:var(--brand-muted); font:450 13px/1.5 var(--brand-mono); margin:18px auto 0;
+}
+.simple-site .hero .hero-product-note svg {color:var(--orange-text)}
+/* Small registration marks echo the print reference without adding controls. */
+:is(.simple-site .hero,.hero.wrap,.pc-intro)::before,:is(.simple-site .hero,.hero.wrap,.pc-intro)::after {
+  content:""; position:absolute; pointer-events:none; top:60px; width:38px; height:38px;
+  background:linear-gradient(var(--orange) 0 0) center / 100% 1.5px no-repeat,
+    linear-gradient(var(--orange) 0 0) center / 1.5px 100% no-repeat,
+    radial-gradient(circle,var(--orange) 0 2px,transparent 2.5px 10px,var(--orange) 10.5px 11.5px,transparent 12px);
+}
+:is(.simple-site .hero,.hero.wrap,.pc-intro)::before {left:0}
+:is(.simple-site .hero,.hero.wrap,.pc-intro)::after {right:0}
+/* Product choice, example and release. */
+.simple-site.simple-site .hero .home-tools-links {
+  width:100%; margin:clamp(36px,4vw,60px) 0 0; padding:0;
+  border-block:1px solid var(--rule); text-align:left; gap:0;
+}
+.simple-site.simple-site .home-tools-links .home-tool-link {
+  position:relative; display:flex; padding:32px clamp(24px,3vw,48px);
+  gap:20px; min-width:0; background:transparent; border-radius:0; box-shadow:none;
+}
+.simple-site .home-tools-links .home-tool-link+.home-tool-link {border-left:1px solid var(--rule)}
+.simple-site .home-tool-link .home-tool-logo {width:48px; height:48px;flex-basis:48px; margin:3px 0 0}
+.simple-site.simple-site .home-tool-link h2 {font:700 32px/1.15 var(--brand-display); letter-spacing:-.02em; margin:0 0 10px}
+.simple-site.simple-site .home-tool-link p {font:400 15px/1.55 var(--brand-mono);margin:0;max-width:39ch;min-height:0}
+.simple-site .home-tool-copy .tool-action {margin-top:7px}
+.simple-site .work-example.page-section {width:min(1200px,100% - 64px); margin:0 auto; max-width:none; padding:64px 0}
+.simple-site .example-source,.simple-site .dialog,.simple-site .tools-menu-panel {border:1px solid var(--rule);border-radius:8px;box-shadow:none}
+.simple-site.simple-site .example-heading h2,.simple-site.simple-site .release-layout h2,html[data-brand=pencil] h2,
+#pc-site :is(.pc-library,.pc-example,.pc-how) h2 {font:700 clamp(34px,4vw,54px)/1.1 var(--brand-display);letter-spacing:-.03em}
+.simple-site .release-section.page-section {padding:56px max(32px,calc((100% - 1200px)/2));border-color:var(--rule)}
+.simple-site .example-source h3,.simple-site .example-results strong {color:var(--ink)}
+.simple-site .dialog :is(p,li),.simple-site .simple-footer :is(a,button),.simple-site .legal-page p {font-family:var(--brand-mono)}
+.simple-site .legal-page {max-width:820px;margin-inline:auto}
+.simple-site.simple-site .legal-page h1,html[data-brand=account] h1,#pc-site .pc-library h1,
+html[data-brand=zero] .auth h1 {font:700 clamp(44px,5.8vw,78px)/1.1 var(--brand-display);max-width:none;letter-spacing:-.03em}
+.simple-site .legal-page h2 {margin-top:1.5em}
+.simple-site .legal-page p {font-size:16px;line-height:1.75}
+/* Pencil */
+html[data-brand=pencil] .hero-workspace {
+  width:min(100%,1050px); padding:10px; margin:48px auto 56px;
+  border-radius:10px; border:1px solid var(--rule); background:var(--brand-panel); box-shadow:none;
+}
+html[data-brand=pencil] .hero-workspace img,html[data-brand=pencil] #screen-image {border-radius:4px;box-shadow:none}
+html[data-brand=pencil] .screen-tabs button {border-radius:6px; color:var(--orange-text);font-size:13px}
+html[data-brand=pencil] .screen-tabs button[aria-selected=true] {border-color:var(--rule);background:var(--ink);color:var(--orange)}
+html[data-brand=pencil] .screen-tabs button[aria-selected=true] span {color:var(--paper)}
+html[data-brand=pencil] .feature-grid>div {border-color:var(--brand-line);box-shadow:none;border-radius:6px}
+html[data-brand=pencil] :is(.feature-index,.hero-workspace>span) {color:var(--orange-text)}
+html[data-brand=pencil] .feature-grid dt {font-size:18px;letter-spacing:-.03em}
+html[data-brand=pencil] :is(.feature-grid dd,.development-status,.section-heading p,.preview-bottom p) {font-size:15px}
+/* Power Chords and generated workflows */
+#pc-site .pc-intro.pc-wrap {padding-bottom:clamp(44px,5vw,72px); border-bottom:1px solid var(--rule)}
+#pc-site .pc-nav .pc-setup-cta {font-weight:600;background:transparent;padding:10px 16px;border:1px solid var(--rule);border-radius:6px}
+#pc-site .pc-nav .pc-setup-cta:hover {background:var(--ink);color:var(--paper)}
+#pc-site .pc-grid .capability-card {border:1px solid var(--rule);border-radius:8px;box-shadow:none;background:transparent;padding:24px}
+#pc-site .pc-grid .capability-card h3,#pc-site .pc-how-grid h3 {font:650 20px/1.3 var(--brand-mono);letter-spacing:-.04em}
+#pc-site .pc-grid .capability-card p {font-size:15px}
+#pc-site .pc-grid .capability-card:hover {border-color:var(--orange-text);background:var(--brand-panel);transform:none}
+#pc-site .pc-icon,#pc-site :is(.wf-family-mark,.wf-file-icon,.wf-input-icon) {background:var(--brand-tint);border-radius:6px;color:var(--orange-text)}
+#pc-site .pc-card-actions {gap:10px;flex-wrap:wrap}
+#pc-site .pc-card-actions a,.simple-site .nav-brand {color:var(--ink)}
+#pc-site :is(.pc-library-filters input,.pc-library-filters select,.pc-setup,.wf-download-card,.wf-results,.wf-example,.wf-flow,.wf-guide,.wf-progress,.wf-review,.wf-steps,.wf-prompt,.wf-io,.wf-example-group) {border-radius:8px;box-shadow:none;border-color:var(--rule)}
+#pc-site .wf-page h1 {font-size:clamp(38px,5.3vw,76px);max-width:20ch}
+#pc-site .wf-page h1 em {font-weight:inherit;color:var(--orange-text)}
+#pc-site .wf-page h2 {font-size:clamp(28px,2.7vw,38px)}
+#pc-site .wf-page .wf-start h2 {font-size:22px}
+#pc-site .wf-page .wf-results {background:var(--brand-tint)}
+#pc-site .wf-page .wf-download-card {background:var(--brand-panel);border:1px solid var(--rule)}
+#pc-site .pc-how-grid>div,#pc-site .pc-example-flow p {background:transparent;border-color:var(--brand-line);box-shadow:none;border-radius:8px}
+#pc-site .pc-field :is(select,input),html[data-brand=account] body :is(input,select),html[data-brand=zero] body :is(input,select) {font:400 16px/1.4 var(--brand-mono);border-color:#82786a;background:var(--brand-panel);border-radius:5px;color:var(--ink)}
+/* Accounts and Zero */
+html[data-brand=account] body :is(.intro,.muted,.rules,.chosen-tool p,.paper p,.private,.back,footer) {font-family:var(--brand-mono);color:var(--brand-muted)}
+html[data-brand=account] body :is(.rules li,.chosen-tool p,.intro,.paper p,.prose p) {font-size:15px;line-height:1.65}
+html[data-brand=account] .rules li span {color:var(--orange-text)}
+html[data-brand=account] .paper {border:1px solid var(--rule);border-radius:8px;box-shadow:none}
+html[data-brand=account] input {accent-color:var(--orange-text)}
+html[data-brand=account] .chosen-tool {background:none}
+html[data-brand=account] h1 {max-width:16ch}
+html[data-brand=zero] :is(aside,.auth,.panel,.stats>*,.version-grid>*) {background:var(--brand-panel);border-color:var(--brand-line);border-radius:8px;box-shadow:none}
+html[data-brand=zero] .layout aside {background:var(--paper);border-right:1px solid var(--rule);border-radius:0}
+html[data-brand=zero] :is(.auth,.panel) {border:1px solid var(--rule)}
+html[data-brand=zero] :is(.aside-note,.aside-note p,.auth p,.security-note,.eyebrow,p,th,td) {color:var(--brand-muted)}
+html[data-brand=zero] .badge {color:var(--orange-text);background:var(--brand-tint);border:1px solid var(--orange)}
+html[data-brand=zero] .dot {background:var(--orange)}
+html[data-brand=zero] .brand .mark {border-color:var(--ink);background:var(--ink);color:var(--paper);border-radius:7px;transform:none}
+html[data-brand=zero] .brand-sub {font:500 11px/1.45 var(--brand-mono);color:var(--orange-text);margin-top:2px;letter-spacing:.05em}
+html[data-brand=zero] .auth h1 em {margin-left:.1em}
+html[data-brand=zero] aside a:hover {background:var(--brand-tint)}
+@media(max-width:900px) {
+  .simple-site.simple-site .hero,html[data-brand=pencil] .hero.wrap,#pc-site .pc-intro.pc-wrap {width:calc(100% - 40px)}
+  #pc-site .pc-nav {gap:15px}
+  #pc-site .pc-nav nav {gap:14px}
+  #pc-site .pc-nav nav a {font-size:13px}
+  .simple-site.simple-site .home-tools-links .home-tool-link {padding:24px;gap:16px}
+  .simple-site .home-tool-link .home-tool-logo {width:36px;height:36px;flex-basis:36px}
+  html[data-brand=pencil] .screen-tabs button span {overflow-wrap:anywhere}
+}
+@media(max-width:740px) {
+  html[data-brand=pencil] .header nav {display:none}
+  html[data-brand=pencil] .header .header-cta {margin-left:auto}
+  .simple-site.simple-site .site-header,html body>.header.wrap,#pc-site .pc-nav,html[data-brand=account] body>header {min-height:68px;padding-block:12px}
+  .simple-site.simple-site .hero,html[data-brand=pencil] .hero.wrap,#pc-site .pc-intro.pc-wrap {padding-top:38px}
+  :is(.simple-site .hero,.hero.wrap,.pc-intro)::before,:is(.simple-site .hero,.hero.wrap,.pc-intro)::after {display:none}
+  .simple-site.simple-site .hero .simple-launch,html[data-brand=pencil] .hero.wrap .eyebrow,#pc-site .pc-intro .pc-eyebrow {font-size:11px;letter-spacing:0;gap:8px}
+  .simple-site.simple-site .hero h1.hero-subtitle {font-size:clamp(44px,15vw,86px)}
+  html[data-brand=pencil] .hero.wrap h1 {font-size:clamp(25px,9.5vw,63px)}
+  #pc-site .pc-intro #pc-title {font-size:clamp(25px,8.4vw,60px)}
+  .simple-site.simple-site .hero .hero-description,html[data-brand=pencil] .hero.wrap .intro,#pc-site .pc-intro .pc-lead {margin-top:23px;font-size:16px;line-height:1.5}
+  .simple-site.simple-site .hero .hero-how,#pc-site .pc-intro .pc-description {font-size:14px}
+  .simple-site.simple-site .hero .hero-actions,html[data-brand=pencil] .hero.wrap .hero-actions,#pc-site .pc-intro .pc-actions {gap:6px 20px;margin-top:21px}
+  .simple-site.simple-site .hero .hero-product-note,html[data-brand=pencil] .hero.wrap .release-note {font-size:12px;gap:8px 14px;margin-top:13px}
+  .simple-site.simple-site .home-tools-links .home-tool-link {padding:24px 0}
+  .simple-site .home-tools-links .home-tool-link+.home-tool-link {border-left:0;border-top:1px solid var(--brand-line)}
+  .simple-site .work-example.page-section {width:calc(100% - 40px);padding:40px 0}
+  .simple-site .release-section.page-section {padding:40px 20px}
+  .simple-site.simple-site .nav-brand,html body>header .brand,#pc-site .pc-nav .pc-brand {font-size:22px;gap:8px}
+  #pc-site .pc-nav {flex-wrap:wrap;gap:8px 16px}
+  #pc-site .pc-nav nav {display:flex;order:3;gap:8px;width:100%;justify-content:space-between;margin-left:0}
+  #pc-site .pc-nav .pc-setup-cta {margin-left:auto;font-size:13px;padding:9px 13px}
+  html .simple-site .simple-nav .button,html[data-brand=pencil] body .header-cta {padding:10px 14px;min-height:42px;font-size:13px}
+  html[data-brand=pencil] .hero-workspace {margin:32px auto 38px;padding:6px}
+  #pc-site .pc-intro.pc-wrap {padding-bottom:36px}
+  #pc-site .pc-grid .capability-card {padding:20px}
+  html[data-brand=zero] .auth h1 {font-size:clamp(32px,8.9vw,52px)}
+}
+@media(max-width:480px) {
+  .simple-site .simple-nav .tools-menu-button span,.simple-site .simple-nav .tools-menu-chevron {display:none}
+  .simple-site .simple-nav .tools-menu-button {padding:7px;min-width:36px;border:0;background:transparent;color:var(--ink)}
+  .simple-site .simple-nav .tools-menu-panel {right:-60px}
+  .simple-site .simple-nav .button svg {display:none}
+  .simple-site.simple-site .site-header {padding-inline:16px}
+  html[data-brand=pencil] .screen-tabs button {flex-direction:column;align-items:start;gap:3px}
+  html[data-brand=pencil] .screen-tabs button span {font-size:13px}
+  .simple-site .home-tool-link .home-tool-copy .tool-action {font-size:13px}
+  html[data-brand=account] .names {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {html body * {transition:none!important}}
+/* Use the original product marks in one ink on the web. */
+html body img[src*="power-chords-loop-pc"] {filter:grayscale(1) contrast(1.23)}
+.simple-site .hero-actions .text-link,.simple-site button.preview-example {border-bottom:0}
+html[data-brand=power-chords] body:not(#pc-site) :is(.eyebrow,.private,.intro p,.label,.meta,.sub) {color:var(--brand-muted)}
+html[data-brand=power-chords] body:not(#pc-site) :is(.panel,.card,.box,.block) {background:var(--brand-panel);border-color:var(--brand-line);color:var(--ink)}
+@media(max-width:740px) {
+  body#pc-site header.pc-nav.pc-wrap {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:10px 0 4px}
+  body#pc-site header.pc-nav .pc-brand {grid-column:1;grid-row:1;justify-self:start}
+  body#pc-site header.pc-nav .pc-setup-cta {grid-column:2;grid-row:1;min-height:40px;padding:8px 12px}
+  body#pc-site header.pc-nav nav {grid-column:1/-1;grid-row:2;display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap}
+  body#pc-site header.pc-nav nav a {white-space:nowrap;min-height:42px}
+  .simple-site.simple-site .hero .home-tools-links {grid-template-columns:1fr}
+}
+@media(max-width:390px) {
+  body#pc-site header.pc-nav nav a {font-size:12px}
+  body#pc-site header.pc-nav .pc-brand {font-size:19px;gap:6px}
+  body#pc-site header.pc-nav .pc-setup-cta {font-size:12px;padding-inline:9px}
+  .simple-site.simple-site .hero .hero-product-note {font-size:11.5px;column-gap:10px}
+  .simple-site.simple-site .hero .simple-launch {letter-spacing:-.025em}
+  .simple-site .simple-launch::before,.simple-site .simple-launch::after {width:20px}
+  #pc-site .wf-page .wf-download-meta {flex-wrap:wrap;gap:6px 12px}
+}
+.simple-site .legal-links {margin-block:24px;border-block:1px solid var(--brand-line);padding-block:16px}
+.simple-site .legal-links summary {font-weight:700;cursor:pointer}
+.simple-site .legal-links nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px 28px;padding-block:18px 4px}
+.simple-site .legal-links a {font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.simple-site .legal-page section {scroll-margin-top:24px}
+.simple-site .legal-page section:target h2 {color:var(--orange-text)}
+#pc-site [hidden] {display:none!important}
+#pc-site #pc-setup {scroll-margin-top:24px}
+#pc-site .pc-setup summary {cursor:pointer}
+#pc-site .pc-setup .pc-field select {max-width:100%;text-overflow:ellipsis}
+#pc-site .pc-card-actions {margin-top:auto}
+#pc-site #pc-library-empty {border:1px dashed var(--rule);padding:28px 20px;text-align:center}
+#pc-site .pc-terminal {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+#pc-site #copy-install {font:600 14px var(--brand-mono);cursor:pointer;padding:10px 14px;min-height:44px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:5px}
+#pc-site #copy-install:hover {background:var(--orange)}
+/* Keep the existing marks recognizable in the two-colour web identity. */
+.simple-site .home-tool-logo, #pc-site :is(.pc-brand-icon,.pc-footer-icon), html[data-brand=account] .chosen-tool img {filter:grayscale(1) contrast(1.28)}
+#pc-site:has(.workflow-viewer[open]) {overflow:hidden}
+#pc-site .workflow-viewer {width:min(95vw,1120px);max-width:95vw;max-height:95dvh;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:0;margin:auto;color:var(--ink)}
+#pc-site .workflow-viewer::backdrop {background:rgba(9,9,8,.84)}
+#pc-site .diagram-tools {display:flex;justify-content:flex-end;gap:8px;padding:10px;border-bottom:1px solid var(--brand-line)}
+#pc-site .diagram-tools button {font:500 14px var(--brand-mono);padding:10px 13px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:5px;cursor:pointer;min-height:42px}
+#pc-site .diagram-tools button:hover {background:var(--orange)}
+#pc-site .diagram-viewport {overflow:auto;max-height:calc(95dvh - 66px);overscroll-behavior:contain}
+#pc-site .workflow-viewer img {width:100%;height:auto;max-height:calc(95dvh - 66px);object-fit:contain;cursor:zoom-in;display:block}
+#pc-site .workflow-viewer img.actual-size {width:max(150%,1120px);max-width:none;max-height:none;cursor:zoom-out}
+html[data-brand=pencil] body .hero.wrap {padding-bottom:clamp(34px,4.4vw,66px)}
+#pc-site .pc-library-filters label.pc-field {margin:0;display:grid;gap:9px;color:var(--ink);font:500 14px/1.3 var(--brand-mono);min-width:0}
+#pc-site .pc-library-filters :is(input,select,button) {margin:0;height:48px;min-width:0}
+#pc-site .pc-library-filters button {cursor:pointer}
+#pc-site .capability-card .pc-icon {width:40px;height:40px;display:grid;place-items:center;margin-bottom:17px}
+#pc-site .capability-card .pc-summary-count {margin-top:auto;font:500 12px/1.45 var(--brand-mono);color:var(--brand-muted)}
+#pc-site .capability-card .pc-card-actions {margin-top:16px;padding-top:12px;border-top:1px solid var(--brand-line);align-items:center}
+#pc-site .capability-card .pc-card-actions a {display:inline-flex;align-items:center;min-height:40px;font-size:13px;font-weight:600;text-underline-offset:4px}
+#pc-site .capability-card .pc-card-actions a:is(:hover,:focus-visible) {text-decoration:underline;color:var(--orange-text)}
+#pc-site .capability-card .pc-card-actions a:first-child {color:var(--orange-text)}
+#pc-site .pc-setup.pc-wrap {border-radius:0}
+#pc-site .pc-setup-link {display:flex;justify-content:center;padding-block:4px 28px}
+#pc-site .pc-setup-link .pc-button {min-width:min(100%,236px);justify-content:center}
+html[data-brand=account] body :is(.selected-workflow-note,.selected-workflow,.dev-banner,.status:not(.error)) {background:var(--brand-tint);color:var(--ink);border-color:var(--orange-text)}
+html[data-brand=account] .selected-workflow-note {overflow-wrap:anywhere}
+html[data-brand=account] .selected-workflow>img {filter:grayscale(1) contrast(1.28)}
+html[data-brand=account] .dev-banner {font:500 13px/1.6 var(--brand-mono);border-radius:5px}
+
+/* Use the same charcoal and orange mark as the favicon. */
+#pc-site .pc-brand-icon, .simple-site .home-tool-link img[src*="power-chords-loop-pc"] {filter:none}
+
+/* Website typography and reading rhythm. Preserve the existing theme and demo art. */
+html[data-brand=power-chords] body {font:var(--reading)}
+html body#pc-site {font:var(--reading);letter-spacing:normal}
+html body#pc-site .pc-wrap,body#pc-site .foot-inner {width:var(--measure);max-width:none;margin-inline:auto;padding-inline:0}
+body#pc-site .pc-nav {min-height:72px;padding-block:10px}
+body#pc-site .pc-nav .pc-brand {font:var(--subheading);text-transform:none;letter-spacing:normal}
+body#pc-site .pc-nav .pc-brand-icon {width:36px;height:36px}
+body#pc-site .pc-nav nav a {font:400 15px/20px var(--brand-font);min-height:44px;display:flex;align-items:center}
+html[data-brand=power-chords] body :is(h1,h2,h3,h4),
+body#pc-site :is(h1,h2,h3,h4,.pc-button,.pc-nav a,.pc-setup-cta,.catalog-actions a) {
+  text-transform:none;letter-spacing:normal;-webkit-text-stroke:0;
+}
+html[data-brand=power-chords] body h1,body#pc-site .pc-wrap h1,
+body#pc-site .wf-page .wf-hero h1,body#pc-site .wf-page .prism-hero h1 {
+  font:var(--page-title);max-width:none;text-wrap:balance;overflow-wrap:anywhere;
+}
+body#pc-site .catalog-hero h1 {font-size:clamp(40px,5vw,52px);line-height:1.12}
+body#pc-site .pc-wrap h1 em {font:inherit;letter-spacing:normal}
+html[data-brand=power-chords] body h2,body#pc-site .pc-wrap h2,
+body#pc-site .guided .guide-heading h2,body#pc-site .wf-page .skill-section h2 {font:var(--section-title)}
+html[data-brand=power-chords] body h3,body#pc-site .pc-wrap h3,
+body#pc-site .catalog-grid .capability-card h3,body#pc-site .wf-page .guide-step h3 {font:var(--subheading)}
+body#pc-site :is(.pc-nav .pc-setup-cta,.pc-wrap .pc-button,.get-apps button,.catalog-actions a,.catalog-heading a) {
+  font:var(--control);min-height:44px;letter-spacing:normal;
+}
+body#pc-site .pc-wrap :is(input:not([type=checkbox],[type=radio]),select,textarea) {font:400 16px/24px var(--brand-font)}
+body#pc-site :is(.catalog-hero,.catalog-featured,.catalog-library) {padding-block:var(--section-space)}
+body#pc-site .catalog-hero h1 + p,body#pc-site .catalog-head p,
+body#pc-site .wf-page .wf-outcome,body#pc-site .prism-hero p:not(.pc-eyebrow) {font:var(--lead);max-width:52ch;text-wrap:pretty}
+body#pc-site .catalog-grid .capability-card p:not(.catalog-family),
+body#pc-site .catalog-steps p,body#pc-site .pc-setup-body,body#pc-site .wf-page .guide-step,
+body#pc-site .wf-page .guide-items,body#pc-site .wf-page .skill-section p,
+body#pc-site .wf-page .wf-method li,body#pc-site .wf-page .get-notes p {
+  font:var(--reading);text-wrap:pretty;letter-spacing:normal;
+}
+body#pc-site :is(.catalog-apps,.catalog-count,.catalog-paging,.pc-breadcrumb,.foot-links a,.foot-links p,.guide-help),
+body#pc-site .wf-page :is(.guide-inputs dd,.guide-privacy,.prompt-hint,.get-actions small,.get-notes [data-save],.skill-links a) {
+  font:var(--secondary);letter-spacing:normal;
+}
+body#pc-site .catalog-grid .capability-card .catalog-family {font:600 13px/18px var(--brand-font);letter-spacing:.5px}
+body#pc-site .catalog-grid .capability-card h3 {margin-block:8px}
+body#pc-site .catalog-steps h2 {font:var(--subheading)}
+body#pc-site .wf-page .wf-hero {gap:16px 36px;padding:24px 0 40px}
+body#pc-site .wf-page.guided .wf-journey {padding:24px 12px}
+body#pc-site .wf-page.guided .wf-journey strong {font:500 17px/24px var(--brand-font);letter-spacing:normal;text-transform:none}
+body#pc-site .wf-page.guided .wf-journey span {font:var(--secondary)}
+body#pc-site .wf-page .guide-inputs dt {font:600 16px/24px var(--brand-font)}
+body#pc-site .wf-page .guide-inputs dl {gap:16px}
+body#pc-site .wf-page .guide-prompt .wf-starter {font:var(--reading)}
+body#pc-site .wf-page .guide-example {gap:32px}
+body#pc-site .wf-page .guide-walkthrough {margin-block:32px}
+body#pc-site .wf-page :is(.skill-section,.wf-related,.sd) {scroll-margin-top:20px}
+body#pc-site .wf-page :is(code,kbd) {font-family:"JetBrains Mono",monospace}
+body#pc-site .guide-controls {display:flex;justify-content:flex-end;margin:20px 0 12px}
+body#pc-site .guide-controls button {
+  cursor:pointer;color:var(--orange-text);background:none;border:0;padding:0;min-height:44px;font:var(--control);
+}
+body#pc-site .guide-controls button:hover {text-decoration:underline}
+body#pc-site .guided .guide-step {
+  display:block;min-width:0;margin-bottom:12px;padding:0;border:1px solid var(--brand-line);
+  border-radius:6px;scroll-margin-top:16px;
+}
+body#pc-site .guided .guide-step .guide-heading,
+body#pc-site .guided #example .guide-heading {
+  position:relative;top:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;
+  background:var(--brand-panel);border-radius:6px;
+}
+body#pc-site .guided .guide-heading img {width:60px;margin:0;flex:none}
+body#pc-site .guided .guide-heading h2 {max-width:none;margin:0;flex:1}
+body#pc-site .guided .guide-heading .guide-toggle {
+  text-align:left;background:none;border:0;cursor:pointer;display:flex;align-items:center;
+  width:100%;padding:0;min-height:44px;color:var(--ink);font:inherit;gap:16px;
+}
+body#pc-site .guided .guide-toggle::before {content:"";position:absolute;inset:0}
+body#pc-site .guided .guide-toggle::after {
+  content:"";width:8px;height:8px;flex:none;border:solid currentColor;border-width:0 2px 2px 0;
+  transform:rotate(-45deg);margin-left:auto;
+}
+body#pc-site .guided .guide-toggle[aria-expanded=true]::after {transform:rotate(45deg);color:var(--orange-text)}
+body#pc-site .guided .guide-heading:has(.guide-toggle:hover) {background:var(--brand-tint)}
+body#pc-site .guided .guide-heading span {margin:0;font:600 14px/20px var(--brand-font);letter-spacing:normal;white-space:nowrap}
+body#pc-site .guided .guide-heading + * {border-top:1px solid var(--brand-line);padding:clamp(16px,3vw,32px);margin:0}
+body#pc-site .guided .guide-heading + [hidden] {display:none}
+body#pc-site .pc-setup,body#pc-site .pc-get details {border:1px solid var(--brand-line);border-radius:6px;background:var(--brand-panel);padding:0}
+body#pc-site :is(.pc-wrap details,details.pc-wrap)>summary {font:500 17px/24px var(--brand-font);padding:14px 16px;cursor:pointer;letter-spacing:normal}
+body#pc-site :is(.pc-wrap details,details.pc-wrap)>summary:hover {background:var(--brand-tint)}
+body#pc-site .pc-setup summary strong {font:inherit}
+body#pc-site .pc-setup .get-apps {display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+body#pc-site .catalog-grid .catalog-tools {font:var(--control);flex-wrap:wrap}
+body#pc-site .catalog-hero .catalog-actions .pc-button {font:var(--control);min-height:48px}
+body#pc-site .catalog-hero .catalog-download {font:var(--control);margin:0;letter-spacing:normal}
+body#pc-site .catalog-hero .catalog-actions + p {margin:16px 0 0}
+body#pc-site .pc-nav nav a {letter-spacing:normal}
+@media(max-width:720px) {
+  body#pc-site .pc-setup .get-apps {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:400px) {
+  body#pc-site .catalog-hero .catalog-actions .pc-button {width:100%;justify-content:center}
+}
+@media(max-width:540px) {
+  body#pc-site .wf-page.guided .wf-journey {grid-template-columns:minmax(0,1fr)}
+  body#pc-site .wf-page.guided .wf-journey a {display:grid;grid-template-columns:60px 1fr;justify-items:start;text-align:left;gap:2px 12px}
+  body#pc-site .wf-page.guided .wf-journey li::after {display:none}
+}
+body#pc-site .pc-setup .pc-setup-body {padding:20px;border-top:1px solid var(--brand-line)}
+body#pc-site .pc-get details>:not(summary) {margin-inline:16px;margin-bottom:16px}
+@media (max-width:800px) {
+  body#pc-site .pc-nav {min-height:64px;gap:8px 16px}
+  body#pc-site .wf-page.guided .wf-journey {padding:16px 8px;gap:12px}
+  body#pc-site .wf-page.guided .wf-journey strong {font-size:15px;line-height:20px}
+  body#pc-site .wf-page.guided .wf-journey span {font-size:14px}
+  body#pc-site .wf-page .guide-example {grid-template-columns:minmax(0,1fr);gap:24px}
+  body#pc-site .wf-page .guide-heading {gap:10px;padding:12px}
+  body#pc-site .guided .guide-heading img {width:44px}
+  body#pc-site .guided .guide-heading h2 {font:var(--subheading)}
+  body#pc-site .guided .guide-heading .guide-toggle {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+  body#pc-site .guided .guide-toggle span {grid-column:1;grid-row:1}
+  body#pc-site .guided .guide-toggle::after {grid-column:2;grid-row:1/3}
+}
+@media(max-width:600px) {
+  body#pc-site .wf-page .wf-hero {grid-template-columns:minmax(0,1fr);gap:16px;padding-block:12px 28px}
+  body#pc-site .wf-page .wf-hero .skill-art {grid-area:auto;width:100%;max-width:240px;margin:auto}
+  body#pc-site .wf-page .wf-hero h1,body#pc-site .catalog-head h1 {font-size:clamp(30px,8.8vw,40px);line-height:1.16}
+  body#pc-site :is(.pc-wrap details,details.pc-wrap)>summary {font-size:16px;padding:12px}
+  body#pc-site .pc-setup .pc-setup-body {padding:14px}
+  body#pc-site .wf-page .guide-step .get-apps {grid-template-columns:1fr 1fr}
+  body#pc-site .wf-page .guide-step .get-main {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Separate the workflow stages from their instructions. */
+body#pc-site .guided .guide-step {margin-bottom:16px;background:var(--brand-panel)}
+body#pc-site .guided .guide-step .guide-heading:has([aria-expanded=true]) {
+  background:var(--brand-tint);border-radius:6px 6px 0 0;
+}
+body#pc-site .guided .guide-heading .guide-toggle {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:4px 0;
+}
+body#pc-site .guided .guide-toggle span {
+  grid-area:1/1;color:var(--orange-text);font:600 13px/18px var(--brand-font);
+  text-transform:uppercase;letter-spacing:.06em;
+}
+body#pc-site .guided .guide-toggle small {grid-area:3/1;color:var(--brand-muted);font:var(--secondary)}
+body#pc-site .guided .guide-toggle[aria-expanded=true] small {display:none}
+body#pc-site .guided .guide-toggle::after {grid-area:1/2/4/3;margin-right:6px}
+body#pc-site .guided .guide-toggle[aria-expanded=true]::after {grid-row:1/3}
+body#pc-site .guided .guide-heading img {width:74px}
+body#pc-site .pc-get .get-notes {padding:16px 18px;background:var(--brand-paper,#fcf4e9);border-radius:6px}
+body#pc-site .pc-get .get-notes p {padding-left:30px;position:relative}
+body#pc-site .pc-get .get-notes p:last-child {margin-bottom:0}
+body#pc-site .guided .guide-help {border-top:1px solid var(--brand-line);padding-top:14px}
+body#pc-site .guided .guide-help span {font:var(--secondary)}
+body#pc-site .guided .guide-inputs dl {gap:12px}
+body#pc-site .guided .guide-inputs dl>div+div {border-top:1px solid #e4d9ca;padding-top:12px}
+body#pc-site .guided .guide-privacy {
+  padding:14px 16px;background:var(--brand-tint);border-left:3px solid var(--orange);
+  border-radius:0 6px 6px 0;color:var(--ink);font:var(--secondary);gap:10px;
+}
+body#pc-site .guided .guide-privacy .wf-symbol {width:19px;height:19px;margin-top:3px;color:var(--orange-text)}
+body#pc-site .guided .guide-prompt {background:#fcf4e9}
+body#pc-site .guided .prompt-sample {
+  display:inline-block;vertical-align:top;box-sizing:border-box;width:100%;padding:12px 16px;
+  border-left:3px solid var(--orange);background:var(--brand-panel);font:var(--secondary);
+}
+body#pc-site .guided .prompt-sample strong {color:var(--orange-text);font-weight:600}
+body#pc-site .guided .guide-walkthrough {border-top:1px solid var(--brand-line);padding-top:28px}
+body#pc-site .wf-page .wf-method li {align-items:flex-start;gap:12px}
+body#pc-site .wf-page .wf-method li>span:first-child {
+  flex:none;display:grid;place-items:center;width:26px;height:26px;padding:0;
+  background:var(--brand-tint);color:var(--orange-text);border-radius:50%;font:600 14px/1 var(--brand-font);
+}
+body#pc-site .wf-page .wf-method li .wf-symbol {color:var(--orange-text);margin-top:3px}
+body#pc-site .wf-page .skill-rows>li {padding-inline:14px}
+body#pc-site .wf-page .skill-rows>li:nth-child(odd) {background:#ffead957}
+body#pc-site .wf-page .skill-rows>li p {font:var(--secondary)}
+
+/* Decorative marks use the same local Lucide assets as the workflow links. */
+body#pc-site .pc-get .get-notes p::before,
+body#pc-site :is(#pc-library-title,#inputs-heading,#prompt-heading,#workflow-heading,#outputs-heading,.prism-shell h2,[data-workflow=prism] #use-it>h2)::before {
+  content:"";display:inline-block;flex:none;width:22px;height:22px;margin-right:10px;vertical-align:-4px;
+  background:var(--orange-text);mask:var(--mark) center/contain no-repeat;
+}
+body#pc-site .pc-get .get-notes p::before {
+  position:absolute;top:3px;left:0;width:20px;height:20px;margin:0;
+}
+#pc-site .get-notes [data-guide],#pc-site .prism-form h2 {--mark:url(assets/workflow-icons/messages-square.svg)}
+#pc-site .get-notes [data-save] {--mark:url(assets/workflow-icons/folder-open.svg)}
+#pc-site #pc-library-title {--mark:url(assets/workflow-icons/blocks.svg)}
+#pc-site #inputs-heading {--mark:url(assets/workflow-icons/files.svg)}
+#pc-site #prompt-heading {--mark:url(assets/workflow-icons/notebook-pen.svg)}
+#pc-site #workflow-heading {--mark:url(assets/workflow-icons/workflow.svg)}
+#pc-site #outputs-heading {--mark:url(assets/workflow-icons/package.svg)}
+#pc-site .prism-results h2 {--mark:url(assets/workflow-icons/scan-search.svg)}
+#pc-site [data-workflow=prism] #use-it>h2 {--mark:url(assets/workflow-icons/download.svg)}
+body#pc-site .prism-shell .prism-results article+article {margin-top:24px}
+body#pc-site .prism-shell .prism-results article p {max-width:54ch;line-height:1.65}
+body#pc-site .prism-shell .prism-results article p:last-child {padding:12px 16px;background:var(--brand-tint);border-radius:6px}
+body#pc-site .catalog-steps h2 span {padding:4px 8px;border-radius:5px;background:var(--brand-tint)}
+body#pc-site .catalog-grid .catalog-tools {
+  margin-inline:-20px;padding-inline:20px;background:#ffead947;border-radius:0 0 7px 7px;
+}
+body#pc-site .catalog-grid .capability-card {padding-bottom:0}
+@media(max-width:680px) {
+  body#pc-site .catalog-grid .catalog-tools {margin-inline:-14px;padding-inline:14px}
+}
+@media(max-width:800px) {
+  body#pc-site .guided .guide-step .guide-heading,body#pc-site .guided #example .guide-heading {gap:8px;padding:12px 10px}
+  body#pc-site .guided .guide-heading img {width:48px}
+  body#pc-site .guided .guide-heading .guide-toggle {gap:4px 10px}
+  body#pc-site .guided .guide-toggle small {font-size:14px;line-height:20px}
+  body#pc-site .wf-page .skill-rows>li {padding-inline:10px}
+}

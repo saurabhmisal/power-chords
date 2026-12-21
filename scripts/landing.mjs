@@ -109,20 +109,18 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'library.html'),library);
   for(const filename of ['brand-theme.css','brand-type.css','landing.css','theme.css','capabilities.css','landing.js','analytics.js'])await copyFile(join(root,'landing',filename),join(directory,filename));
   let workspace=await readFile(join(root,'landing/workspace.html'),'utf8');
-  const workspaceAssets={};
   for(const filename of ['workspace.css','workspace.js']){
     const content=await readFile(join(root,'landing',filename),'utf8');
     const versioned=filename.replace(/\.(css|js)$/,(_,ext)=>`-${createHash('sha256').update(content).digest('hex').slice(0,12)}.${ext}`);
     await writeFile(join(directory,versioned),content);
-    workspaceAssets[filename]=versioned;
     workspace=workspace.replace(filename,versioned);
   }
   await writeFile(join(directory,'workspace.html'),workspace);
-  const verificationScript=await readFile(join(root,'landing/verification.js'),'utf8');
-  const verificationName=`verification-${createHash('sha256').update(verificationScript).digest('hex').slice(0,12)}.js`;
-  await writeFile(join(directory,verificationName),verificationScript);
-  const verification=await readFile(join(root,'landing/verification.html'),'utf8');
-  await writeFile(join(directory,'verification.html'),verification.replace('workspace.css',workspaceAssets['workspace.css']).replace('verification.js',verificationName));
+  // Verification belongs only to the private runtime preview.
+  await rm(join(directory,'verification.html'),{force:true});
+  for(const file of await readdir(directory)){
+    if(/^workspace-[a-f0-9]{12}\.js$/.test(file)&&!workspace.includes(file))await rm(join(directory,file));
+  }
   for(const filename of ['lazo-mark.svg','discord-symbol-white.svg','power-chords-loop-pc-icon.png','power-chords-loop-pc-logo.png','power-chords-favicon-32.png','power-chords-favicon-16.png','power-chords-apple-touch-icon.png'])await copyFile(join(root,'assets',filename),join(directory,'assets',filename));
   for(const filename of await readdir(join(directory,'downloads')))if(filename.endsWith('.md')&&filename!=='power-chords-agent-guide.md')await rm(join(directory,'downloads',filename));
   const agentGuide=await readFile(join(root,'docs/PORTABLE_AGENT_GUIDE.md'),'utf8');

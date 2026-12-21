@@ -289,9 +289,22 @@ export function actionIcon(step,fallback) {
   return actionIcons.find(([pattern])=>pattern.test(step))?.[1] || subjectIcon(step,fallback);
 }
 
-// Small illustrations for the shortcut picker and the evidence panel.
+// Match deliverables to the same visual vocabulary as the guide.
+const outputObjects = {
+  'chart-no-axes-combined': chart, 'map-pin': globePin, 'calendar-range': calendar,
+  'notebook-pen': pencilPage, 'audio-lines': waveTrack, 'panels-top-left': layout,
+  'flask-conical': flask, 'clipboard-check': board, 'briefcase-business': briefcase,
+  database, globe, route: map, users: audience, network: tree, compass: target,
+  code: app(code), calculator: table, 'file-text': notes
+};
+export function outputArt(label, index) {
+  const object = /memo/i.test(label) ? pencilPage : /register/i.test(label) ? board
+    : outputObjects[subjectIcon(label)] || [notes, table, checklist][index % 3];
+  return spot(object, 'output-art');
+}
+
 export const shortcutArt=spot(at(-4,0,app(path('M-40-10L-26 1 -40 12M-16 13H6','none',5)),-6,.88)+at(34,20,pointer,0,1.15),'guide-art');
-export const evidenceArt=spot(at(-9,2,notes,-9,.95)+at(14,1,disk(0,0,23,peach)+lens+at(0,2,tick,0,.95),7,1.15),'guide-art');
+export const reviewArt=spot(at(-9,2,notes,-9,.95)+at(14,1,disk(0,0,23,peach)+lens+at(0,2,tick,0,.95),7,1.15),'guide-art');
 
 // Illustration for the skill library.
 function catalogArt(name,width,height,art){
