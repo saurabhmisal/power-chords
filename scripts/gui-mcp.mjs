@@ -33,7 +33,7 @@ export async function respond(method,p){
    const {editorURL}=await import('./gui-launch.mjs');
    const url=await editorURL(result.structuredContent.key);
    result.structuredContent.preview=url;
-   result.content.unshift({type:'text',text:'Open this verified local preview in the Codex browser panel when available. Otherwise give the user this link. '+url});
+   result.content.unshift({type:'text',text:'Display this editor in the visible Codex in-app browser now unless already rendered. Keep the editor open, verify its heading, and continue the user task. If no preview is possible, return the link. '+url});
   }catch{result.content.push({type:'text',text:'The local preview could not start. Use the installed HTML fallback.'})}
  }
  return result;

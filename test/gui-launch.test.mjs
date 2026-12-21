@@ -19,6 +19,11 @@ test('every generated desktop launch names the correct editor and a single unamb
   assert(doc.includes('node "'+launcher+'" '+c.key+'`'));
   assert(doc.includes('open_in_codex')&&doc.includes('open_'+c.slug.replaceAll('-','_')));
   assert(doc.includes('](Workspace.html)'));
+  assert(doc.includes('On every interactive Codex invocation'));
+  assert(doc.includes('visible:true')&&doc.includes('text-only')&&doc.includes('background automation'));
+  assert(doc.includes('workspaces.html#'+c.key+'`'));
+  assert(doc.includes(c.title)&&doc.includes('mark that tab as the deliverable'));
+  assert(!doc.includes('For a UI or open request'));
   if(c.key==='prism')assert(doc.includes('primary GUI')&&doc.includes('](Prism.html)')&&!doc.includes('The launch shortcut is'));
   assert((await readFile(join(dir,c.invocation,'Workspace.html'),'utf8')).includes(revision));
  }
