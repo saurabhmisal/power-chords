@@ -2,7 +2,7 @@
   "id": "product-sense",
   "name": "Prism",
   "role": "Product Sense agent",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "commands": ["/prism", "/product-sense"],
   "operations": ["decide", "critique", "practice", "sources", "gaps", "refresh", "study", "build"],
   "knowledge_pack": "product_judgement",

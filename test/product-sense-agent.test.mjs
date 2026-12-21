@@ -53,9 +53,10 @@ test('local sources, gaps and refresh run without a model or a fabricated ingest
 
 test('coverage distinguishes reviewed passages, author pointers and missing requested families',()=>{
  const c=productSenseCoverage({now:new Date('2026-12-20T00:00:00Z')});
- assert.deepEqual(c.counts,{cards:22,competencies:26,leaders:120});assert(c.refresh_due);assert.equal(c.age_days,57);
+ assert.deepEqual(c.counts,{cards:23,competencies:26,leaders:120});assert.equal(c.refresh_due,false);assert.equal(c.age_days,1);
+ assert(productSenseCoverage({now:new Date('2026-12-27T00:00:00Z')}).refresh_due);
  for(const name of ['Harvard Business Review','MIT Sloan','Stanford','INSEAD'])assert.equal(c.families.find(f=>f.name===name).reviewed_cards,0);
- assert.equal(c.families.find(f=>f.name==="Lenny's").status,'pointer_only');
+ assert.equal(c.families.find(f=>f.name==="Lenny's").status,'reviewed_passages');
  assert.equal(c.families.find(f=>f.name==='Swiggy engineering').status,'reviewed_passages');
 });
 

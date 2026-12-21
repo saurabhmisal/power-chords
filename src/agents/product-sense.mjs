@@ -63,7 +63,7 @@ export function parseProductSenseRequest(input={}){
 export function productSenseCoverage({now=new Date()}={}){
  const pack=judgement.catalogue(),metadata=judgement.metadata();
  const families=requestedFamilies.map(([name,pattern])=>{
-  const cards=pack.cards.filter(card=>pattern.test(card.source_url));
+  const cards=pack.cards.filter(card=>pattern.test(card.source_url)||card.annotations?.some(note=>pattern.test(note.source_url)));
   const pointers=pack.leaders.filter(person=>pattern.test(person.source_url));
   return {name,reviewed_cards:cards.length,research_pointers:pointers.length,
    status:cards.length?'reviewed_passages':pointers.length?'pointer_only':'coverage_gap'};
@@ -89,7 +89,7 @@ export function productSenseSchema(operation){
 }
 
 function sourceLedger(knowledge){
- const cards=knowledge.cards.map(card=>`### ${card.id}: ${card.title}\n\nSource: [${card.author}](${card.source_url})\n\nLocator: ${card.locator}\n\nRead scope: ${card.read_scope}\n\nEvidence: ${card.evidence}\n\nApplicability limits: ${card.limits}`).join('\n\n');
+ const cards=knowledge.cards.map(card=>`### ${card.id}${card.annotation_version?'@'+card.annotation_version:''}: ${card.title}\n\nSource: [${card.author}](${card.source_url})\n\nLocator: ${card.locator}\n\nRead scope: ${card.read_scope}\n\nLesson: ${card.lesson}\n\nEvidence: ${card.evidence}\n\nApplicability limits: ${card.limits}`).join('\n\n');
  const pointers=knowledge.research_pointers.map(person=>`- Research pointer: [${person.name}](${person.source_url}). ${judgement.catalogue().read_scope_legend[person.read_scope]}`).join('\n');
  return cards||pointers||'No reviewed evidence card matched. Any recommendation needs further evidence.';
 }
@@ -170,7 +170,7 @@ export class ProductSenseAgent {
   if(Object.keys(result).some(key=>!packet.schema.required.includes(key)))throw Error('Unexpected Prism output field.');
   const allowed=new Set([...packet.knowledge.citations,...packet.study_notes].map(c=>c.id));
   if(!Array.isArray(result.citation_ids)||result.citation_ids.length>Math.min(5,allowed.size)||new Set(result.citation_ids).size!==result.citation_ids.length||result.citation_ids.some(id=>typeof id!=='string'||!allowed.has(id)))throw Error('Prism requires unique citation IDs from the supplied evidence cards.');
-  const inlineIds=JSON.stringify(result).match(/PCJ:[A-Z]\d+/g)||[];
+  const inlineIds=JSON.stringify(result).match(/PCJ:[A-Z]\d+(?:@[\w-]+(?:\.[\w-]+)*)?/g)||[];
   if(inlineIds.some(id=>!result.citation_ids.includes(id)))throw Error('Prism used an undeclared citation ID.');
   if(response.receipt?.completed!==true)throw Error('Prism has no completed model receipt.');
   const content=`# ${md(result.title)}\n\n${md(result.summary)}\n\n`+

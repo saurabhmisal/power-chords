@@ -16,7 +16,7 @@ const { createJudgementEngine } = require('../knowledge/product-judgement/core.c
 
 test('canonical pack retains all research entries and explicit limits', () => {
   const data = judgement.catalogue(), meta = judgement.metadata();
-  assert.deepEqual(meta.counts, { leaders: 120, competencies: 26, cards: 22 });
+  assert.deepEqual(meta.counts, { leaders: 120, competencies: 26, cards: 23 });
   assert.match(meta.content_hash, /^[a-f0-9]{64}$/);
   assert(data.cards.every(item => !item.lazo_validated && !item.independent_validation));
   assert(data.cards.every(item => item.read_scope && item.locator && item.evidence && item.limits));

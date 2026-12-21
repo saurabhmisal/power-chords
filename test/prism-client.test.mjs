@@ -26,7 +26,7 @@ test('Prism client renders actual evidence packets and prevents disconnected ana
   return {ok:true,json:async()=>result};
  }});
  runInContext(script,context);await tick();await tick();
- assert.equal(node('#card-count').textContent,22);assert.equal(node('#run').disabled,true);
+ assert.equal(node('#card-count').textContent,23);assert.equal(node('#run').disabled,true);
  assert.equal(node('#coverage-body').children.length,productSenseCoverage().families.length);
  node('#question').value='/prism decide How should we evaluate an AI product?';
  await node('#prepare').handlers.click();await tick();await tick();

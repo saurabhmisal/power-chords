@@ -140,7 +140,7 @@ function evidence(parent,topic){
 }
 function decide(){
  const k=state.tool;
- const tips={decide:'Describe who is affected, what they do now and the choice you face.',critique:'Paste a proposal. Separate observed facts from assumptions and identify what could disprove the claim.',sources:'Search 22 evidence summaries and related study notes locally.',gaps:'Check which claims still need a primary source or customer observation.',refresh:'Prepare a research backlog in your AI app. This does not update the pack or schedule a review.'};
+ const tips={decide:'Describe who is affected, what they do now and the choice you face.',critique:'Paste a proposal. Separate observed facts from assumptions and identify what could disprove the claim.',sources:'Search '+engine.pack.cards.length+' evidence summaries and related study notes locally.',gaps:'Check which claims still need a primary source or customer observation.',refresh:'Prepare a research backlog in your AI app. This does not update the pack or schedule a review.'};
  hero('Decision tools',modes[k],tips[k]);
  if(k==='refresh'){
   add(stage,'p','What should the next research review resolve?','lead');

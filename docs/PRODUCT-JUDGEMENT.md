@@ -2,7 +2,7 @@
 
 Power Chords uses this graph when resolving an intent or drafting a Workroom artifact. A relevant question can lead through a decision pattern or a named contributor to a card and its source. Each citation carries the card's reading scope and locator. Roster links point to further reading. A request for a recognized work with no matching card returns a coverage gap.
 
-The [canonical pack](../knowledge/product-judgement/pack.json) at version `2026.10.26.2` contains 22 research cards, 26 competencies and 120 roster entries. The [route definitions](../knowledge/product-judgement/decision-routes.json) cover 13 decision patterns. Every card has research-candidate status. Applicability, limitations and any reported outcomes travel with the evidence. Validation for a production decision requires a separate review.
+The [canonical pack](../knowledge/product-judgement/pack.json) at version `2026.12.19.1` contains 23 research cards with three separately attributed annotations, 26 competencies and 120 roster entries. The [route definitions](../knowledge/product-judgement/decision-routes.json) cover 17 decision patterns. Every card has research-candidate status. Applicability, limitations and any reported outcomes travel with the evidence. Validation for a production decision requires a separate review.
 
 ## Try a question
 
