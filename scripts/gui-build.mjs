@@ -47,7 +47,8 @@ for(const [name,items] of Object.entries(groups)){
  parts[name]={keys:Object.keys(items),js:'...(()=>{'+js.replace(/^export default /m,'return ')+'\n})()',css:name==='prism'?'':await read('gui/'+name+'.css')};
 }
 const bridge=await read('gui/bridge.js');
-const coreFiles=['src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
+const agentGuidance=await json('data/gui-agent-guidance.json');
+const coreFiles=['scripts/gui-launch.mjs','data/gui-agent-guidance.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
 export const revision=digest([template,app,bridge,style,functions,prismHTML,JSON.stringify(parts),JSON.stringify(catalog),...await Promise.all(coreFiles.map(read))].join('\n')).slice(0,12);
 const jsValue=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 export function bundle(key=null,embedded=false){
@@ -68,14 +69,19 @@ export async function buildGui(dir,{privateRuntime=false}={}){
  await writeFile(join(dir,'gui.css'),css);await writeFile(join(dir,'gui.js'),js);
  await writeFile(join(dir,'Prism.html'),prismHTML);
 }
-export async function packs(dir){
+export async function packs(dir,{codexLauncher}={}){
  await mkdir(dir,{recursive:true});
  for(const c of catalog){
   const dest=join(dir,c.invocation);
   const from=c.id?'capabilities/'+c.slug:c.key==='prism'?'skills/prism':'workflows/'+c.slug;
   await cp(join(root,from),dest,{recursive:true,filter:f=>!f.endsWith('test.mjs')});
-  const instructions=await read(from+'/SKILL.md');
-  const note='## Graphical workspace\n\nWhen invoked, offer [Open '+c.name+'](Workspace.html) beside this file. For a direct UI request, show the workspace in the host preview if supported. With a configured Power Chords MCP app, call `open_'+c.slug.replaceAll('-','_')+'`. Otherwise provide the local file as a link or attachment. If no visual surface is available, use the chat workflow and make the limitation clear. Never claim a window opened without confirmation. Never send field contents to a tool without user intent. The browser editor and local checks are separate from model execution.\n\n';
+  let instructions=await read(from+'/SKILL.md');
+  if(c.key==='prism'){
+   instructions=instructions.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.');
+  }
+  const openTool='open_'+c.slug.replaceAll('-','_');
+  const desktop=codexLauncher?' In Codex Desktop, if a URL is needed, run `node "'+codexLauncher+'" '+c.key+'` using the local shell. It returns a checked, loopback-only editor URL. Use that exact URL with open_in_codex (target type browser) or the in-app browser. Never navigate the in-app browser to a file URL. If the browser is unavailable, return the verified URL as a Markdown link.':'';
+  const note='## Graphical workspace\n\nWhen invoked, offer [Open '+c.name+'](Workspace.html). For a UI or open request, show the editor in the host preview when supported. If the Power Chords MCP app is available, call `'+openTool+'` with no arguments. Use the returned preview link if supplied.'+desktop+' If neither the app nor preview is available, link to the installed Workspace.html beside this file. A preview link alone cannot verify inline rendering. Never claim an editor opened without confirmation. Keep form data local. Opening the editor does not start jobs or authorize actions.\n\n'+(agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'');
   await writeFile(join(dest,'SKILL.md'),instructions.replace(/^(---[\s\S]*?\n---\n)/,(_,front)=>front+'\n'+note));
   await writeFile(join(dest,'Workspace.html'),bundle(c.key).html);
  }
@@ -83,6 +89,6 @@ export async function packs(dir){
 if(process.argv[1]===import.meta.filename){
  const dir=resolve(root,'.local/gui');
  await buildGui(dir);
- if(process.argv.includes('--packs'))await packs(join(root,'.local/gui-packs'));
+ if(process.argv.includes('--packs'))await packs(join(root,'.local/gui-packs'),process.argv.includes('--codex')?{codexLauncher:join(root,'scripts/gui-launch.mjs')}:{});
  console.log('Built '+catalog.length+' workspaces · '+revision);
 }

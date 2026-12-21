@@ -26,6 +26,18 @@ export function dispatch(method,p={}){
  default:throw Object.assign(Error('Method not found'),{code:-32601});
  }
 }
+export async function respond(method,p){
+ const result=dispatch(method,p);
+ if(method==='tools/call'&&process.env.POWER_CHORDS_EDITOR_LINKS==='1'){
+  try{
+   const {editorURL}=await import('./gui-launch.mjs');
+   const url=await editorURL(result.structuredContent.key);
+   result.structuredContent.preview=url;
+   result.content.unshift({type:'text',text:'Open this verified local preview in the Codex browser panel when available. Otherwise give the user this link. '+url});
+  }catch{result.content.push({type:'text',text:'The local preview could not start. Use the installed HTML fallback.'})}
+ }
+ return result;
+}
 if(process.argv[1]===import.meta.filename){
  const lines=createInterface({input:process.stdin,crlfDelay:Infinity});
  for await(const line of lines){
@@ -33,7 +45,7 @@ if(process.argv[1]===import.meta.filename){
   try{
    if(line.length>65536)throw Error('Request too large');
    const request=JSON.parse(line);if(request.id===undefined)continue;
-   id=request.id;reply={result:dispatch(request.method,request.params)};
+   id=request.id;reply={result:await respond(request.method,request.params)};
   }catch(error){reply={error:{code:error instanceof SyntaxError?-32700:error.code||-32602,message:error instanceof SyntaxError?'Invalid JSON':'Unsupported request'}}}
   process.stdout.write(JSON.stringify({jsonrpc:'2.0',id,...reply})+'\n');
  }
