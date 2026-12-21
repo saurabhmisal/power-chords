@@ -19,7 +19,11 @@ test('every generated desktop launch names the correct editor and a single unamb
   assert(doc.includes('node "'+launcher+'" '+c.key+'`'));
   assert(doc.includes('open_in_codex')&&doc.includes('open_'+c.slug.replaceAll('-','_')));
   assert(doc.includes('](Workspace.html)'));
+  const description=JSON.parse(doc.match(/^description: (.+)$/m)[1]);
+  assert(description.includes('launch the local editor with open_'+c.slug.replaceAll('-','_')+' before answering'));
+  assert(description.length<=1024);
   assert(doc.includes('On every interactive Codex invocation'));
+  assert(doc.includes('explicit opt-out')&&doc.includes('short copy')&&doc.includes('Before replying'));
   assert(doc.includes('quick answers')&&doc.includes('First call the Power Chords MCP tool `open_'+c.slug.replaceAll('-','_')+'`'));
   assert(doc.includes('visible:true')&&doc.includes('text-only')&&doc.includes('background automation'));
   assert(doc.includes('workspaces.html#'+c.key+'`'));
