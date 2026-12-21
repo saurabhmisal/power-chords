@@ -47,7 +47,8 @@ for(const [name,items] of Object.entries(groups)){
  parts[name]={keys:Object.keys(items),js:'...(()=>{'+js.replace(/^export default /m,'return ')+'\n})()',css:name==='prism'?'':await read('gui/'+name+'.css')};
 }
 const bridge=await read('gui/bridge.js');
-const coreFiles=['src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
+const agentGuidance=await json('data/gui-agent-guidance.json');
+const coreFiles=['scripts/gui-launch.mjs','data/gui-agent-guidance.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
 export const revision=digest([template,app,bridge,style,functions,prismHTML,JSON.stringify(parts),JSON.stringify(catalog),...await Promise.all(coreFiles.map(read))].join('\n')).slice(0,12);
 const jsValue=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 export function bundle(key=null,embedded=false){
@@ -68,14 +69,25 @@ export async function buildGui(dir,{privateRuntime=false}={}){
  await writeFile(join(dir,'gui.css'),css);await writeFile(join(dir,'gui.js'),js);
  await writeFile(join(dir,'Prism.html'),prismHTML);
 }
-export async function packs(dir){
+export async function packs(dir,{codexLauncher}={}){
  await mkdir(dir,{recursive:true});
  for(const c of catalog){
   const dest=join(dir,c.invocation);
   const from=c.id?'capabilities/'+c.slug:c.key==='prism'?'skills/prism':'workflows/'+c.slug;
   await cp(join(root,from),dest,{recursive:true,filter:f=>!f.endsWith('test.mjs')});
-  const instructions=await read(from+'/SKILL.md');
-  const note='## Graphical workspace\n\nWhen invoked, offer [Open '+c.name+'](Workspace.html) beside this file. For a direct UI request, show the workspace in the host preview if supported. With a configured Power Chords MCP app, call `open_'+c.slug.replaceAll('-','_')+'`. Otherwise provide the local file as a link or attachment. If no visual surface is available, use the chat workflow and make the limitation clear. Never claim a window opened without confirmation. Never send field contents to a tool without user intent. The browser editor and local checks are separate from model execution.\n\n';
+  let instructions=await read(from+'/SKILL.md');
+  if(c.key==='prism'){
+   instructions=instructions.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.');
+  }
+  const openTool='open_'+c.slug.replaceAll('-','_');
+  const desktop=codexLauncher?[
+   '## Graphical workspace',
+   'On every interactive Codex invocation of this skill, including a new chat, automatically open '+c.name+' before doing the task. This startup step also applies to quick answers, writing, and requests without an explicit UI instruction. A length or format constraint applies to the answer only. Skip the launch for a text-only request, an explicit opt-out, background automation or an already open matching editor in this chat.',
+   '1. First call the Power Chords MCP tool `'+openTool+'` with no arguments. If the tool is unavailable or lacks a preview URL, run `node "'+codexLauncher+'" '+c.key+'` to start the local editor. Use only its generated loopback URL ending in `/workspaces.html#'+c.key+'`.',
+   '2. In Codex Desktop, immediately display that URL in the visible in-app browser. Use the browser tool with `cua.createBrowserTab("iab", url, {visible:true})`, confirm the heading “'+c.name+'” and the editor “'+c.title+'”, and mark that tab as the deliverable so it stays open. If the browser tool is unavailable, use `open_in_codex` with a browser target and the returned URL. Do not open a duplicate if the editor is already visibly rendered.',
+   '3. Continue the requested task. A link, tool response or queued panel alone does not establish that the editor appeared. If rendering is unavailable, provide the verified link or [Open '+c.name+'](Workspace.html) beside this file. Never send form data, start an agent run or perform external actions as part of opening the editor.'
+  ].join('\n\n'):'## Graphical workspace\n\nWhen invoked in an interactive host, open [Open '+c.name+'](Workspace.html) using the host preview or call `'+openTool+'` with no arguments. Honor text-only requests and skip background runs. If no preview is available, offer the file. Only confirm a launch after seeing the matching editor. Never submit form data or start jobs on launch.';
+  const note=desktop+'\n\n'+(agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'');
   await writeFile(join(dest,'SKILL.md'),instructions.replace(/^(---[\s\S]*?\n---\n)/,(_,front)=>front+'\n'+note));
   await writeFile(join(dest,'Workspace.html'),bundle(c.key).html);
  }
@@ -83,6 +95,6 @@ export async function packs(dir){
 if(process.argv[1]===import.meta.filename){
  const dir=resolve(root,'.local/gui');
  await buildGui(dir);
- if(process.argv.includes('--packs'))await packs(join(root,'.local/gui-packs'));
+ if(process.argv.includes('--packs'))await packs(join(root,'.local/gui-packs'),process.argv.includes('--codex')?{codexLauncher:join(root,'scripts/gui-launch.mjs')}:{});
  console.log('Built '+catalog.length+' workspaces · '+revision);
 }

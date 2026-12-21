@@ -11,6 +11,10 @@ Pick a skill at [Power Chords](https://powerchords.lazo.tools/library.html) and 
 
 If file upload is unavailable, paste the Markdown instructions in your chat. Give the app your task and the source material you are allowed to share. Review its answer before taking action. Some skills need extra tools or a connected service.
 
+## Open a workspace in Codex Desktop
+
+With a [local Codex GUI pack](https://github.com/saurabhmisal/power-chords/blob/main/docs/GUI_WORKSPACES.md#codex-desktop-preview-and-live-verification) installed, select the skill from the **$** menu in a new chat and describe the task. The skill asks Codex to open its editor automatically. Use “text only” to skip it. If the browser is unavailable, use the local preview link or open the accompanying Workspace.html. Opening the editor does not submit a job. The Markdown download alone does not include the editor.
+
 ## Use the terminal
 
 Download and unzip the portable skill bundle. Inside Power-Chords, run the command for your project using Node.js 24. Replace ../my-project with the path to your project.

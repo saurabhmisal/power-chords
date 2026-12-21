@@ -1,9 +1,14 @@
 from pathlib import Path
+import sys,tempfile
 from PIL import Image,ImageDraw,ImageFont
 from docx import Document
 from reportlab.pdfgen import canvas
 import shutil,wave,math,struct,subprocess
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'.local/runtime/examples';OUT.mkdir(parents=True,exist_ok=True)
+target=OUT
+if '--missing-only' in sys.argv:
+ tmp=tempfile.TemporaryDirectory()
+ OUT=Path(tmp.name)
 font='/System/Library/Fonts/Supplemental/Arial.ttf'
 if not Path(font).exists():font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 im=Image.new('RGB',(1200,760),'white');d=ImageDraw.Draw(im)
@@ -24,4 +29,10 @@ with wave.open(str(OUT/'audio-mix.wav'),'wb') as out:
  for i in range(len(samples)//channels):
   speech=samples[i*channels]/32768;music=.11*math.sin(2*math.pi*220*i/rate)+.06*math.sin(2*math.pi*330*i/rate);value=max(-.95,min(.95,.7*speech+music));mix.extend([int(value*32767),int((.7*speech+.85*music)*32767)])
  out.writeframes(struct.pack('<'+'h'*len(mix),*mix))
+if target!=OUT:
+ for sample in OUT.iterdir():
+  try:
+   with (target/sample.name).open('xb') as dest:dest.write(sample.read_bytes())
+  except FileExistsError:pass
+ tmp.cleanup()
 print('Created synthetic document, OCR and audio fixtures; no customer data used.')

@@ -1,6 +1,6 @@
 # Power Chords graphical workspaces
 
-This is a local review build for the 52 numbered skills, No AI Slop, ReverseReel and Prism. The draft uses the website's type, colors, illustrations and naming. The editors are first-party implementations. Source references identify design and workflow inputs. A listed repository or a working preview does not establish that the corresponding external integration works.
+The graphical workspaces cover the 52 numbered skills, No AI Slop, ReverseReel and Prism. Each editor uses the website's type, colors, illustrations and naming. The editors are first-party implementations. Source references identify design and workflow inputs. A listed repository or a working preview does not establish that the corresponding external integration works.
 
 ## Start here
 
@@ -14,9 +14,9 @@ Each workspace also has three tabs.
 
 ## Invocation in LLM apps
 
-The ZIP contains 55 folders. Each includes a SKILL.md with launch instructions and a self-contained Workspace.html. For a file-capable host the skill offers the matching file. A text-only host continues in chat. Existing installed skills have not changed.
+The ZIP contains 55 folders. Each includes a SKILL.md with launch instructions and a self-contained Workspace.html. For a file-capable host the skill offers the matching file. A text-only host continues in chat. Building the ZIP leaves installed skills unchanged.
 
-The optional read-only MCP Apps server runs with `node scripts/gui-mcp.mjs` from the source draft. Point a compatible local stdio client's command at Node and its argument at the absolute path of that script. Do not include npm banners in a stdio connection. No endpoint is exposed to the internet. The bridge lists one open tool per workspace, gives the host an HTML resource and includes a text fallback. Opening a tool never submits a private job. The container can restrict downloads or clipboard access. Use the standalone HTML file if needed. Actual rendering and activation depend on the client and its configuration. Only the protocol and a simulated sandbox were tested here.
+The optional read-only MCP Apps server runs with `node scripts/gui-mcp.mjs` from the source draft. Point a compatible local stdio client's command at Node and its argument at the absolute path of that script. Do not include npm banners in a stdio connection. No endpoint is exposed to the internet. The bridge lists one open tool per workspace, gives the host an HTML resource and includes a text fallback. Opening a tool never submits a private job. The container can restrict downloads or clipboard access. Use the standalone HTML file if needed. Actual rendering and activation depend on the client and its configuration.
 
 No AI Slop and ReverseReel hand off to their installed workflows. Prism includes the full offline workbook and a decision editor. Its local agent requires the separate application started by `npm start`. The draft does not install these integrations.
 
@@ -52,3 +52,31 @@ Start with the last approved release and preserve pending drafts. Work in a fres
 2. In `data/gui-source-review.json`, retain the last reviewed and confirmed adopted revisions separately. A null adopted revision means unverified. Keep unresolved enhancements in pending with revision, decision, benefit and reason. Include links and the affected components in the review. Revisit pending items even when the pin has stayed fixed. Never advance adopted based on a fetch, a passing test or an unapproved draft.
 3. Reproduce the behavior with a failing test, implement suitable changes in the editor and connected execution path, update the dated journal and rerun all available checks. Report before and after behavior, failures, blocked work and the exact local changes. Preserve the logs for that review. Distinguish synthetic checks, live host observations and release evidence.
 4. Keep publication, deployment and installation separate. The proposed next step after local review is a limited host trial with the matching generated packs and read-only tool server. Test real invocation and fallback on each target client before a wider rollout. Keep any previously approved version intact. To abandon this proposal stop the private server and leave the existing installation unchanged.
+
+## Codex Desktop preview and live verification
+
+The Codex packs ask the agent to open the matching editor on every interactive invocation, including the first message in a new chat. Select the installed skill from the **$** menu and provide a task. A separate UI request is unnecessary. The instructions skip a duplicate editor in that chat, an explicit opt-out, a text-only request or background automation.
+
+### Set up a local checkout
+
+From a stable checkout with Node.js 24, build the machine-specific packs. Register the local read-only MCP server once if you want Codex to resolve the preview through its tools.
+
+```sh
+node scripts/gui-build.mjs --packs --codex
+codex mcp add power_chords --env POWER_CHORDS_EDITOR_LINKS=1 -- "$(command -v node)" "$PWD/scripts/gui-mcp.mjs"
+codex mcp get power_chords
+```
+
+Install the desired folders from `.local/gui-packs/` with their associated files. Preserve any custom instructions and runtime resources when updating an installation. Registration alone does not install the skills. Keep this checkout in place because the server and the generated launch instructions use absolute paths. Use `npm run gui:build` for portable packs without those paths. The static website and a Markdown download alone cannot configure a desktop client.
+
+The agent calls the skill's own open tool with no arguments. Without a preview link it can run the local launcher, for example `node scripts/gui-launch.mjs 08`. Both paths return a loopback URL. The preview serves only compiled assets and a revision check, exits after two idle hours and has no job submission route. Opening a window leaves user data and external services untouched. Prism starts with the decision brief and offers the workbook inside it.
+
+### Verify the result
+
+1. Start a new foreground Desktop chat. Select one installed skill and supply a fictional task without mentioning the GUI. For Knowledge Graph, try “D1 and D2 both say team T2 owns project P7.”
+2. Confirm the workspace heading and editor title in the visible browser, then change an example field and check the output. The editor should stay open after the answer. A tool call, link or queued panel alone is insufficient. In a client without a browser the agent can offer the local link or the installed Workspace.html.
+3. Run `npm run test:gui:browser -- --preview` after building the packs to exercise all 55 loopback pages in Chromium. This checks the bridge, editing, downloads, review controls and layout separately from the Desktop chat check. The default browser test checks the standalone build.
+
+This behavior depends on the agent following the skill instructions and the host providing a visible browser. Background sessions and plain text prompts that never select a skill cannot guarantee a panel. Without `POWER_CHORDS_EDITOR_LINKS=1` the MCP server returns a resource and text fallback only.
+
+For private runtime verification use the project's synthetic fixtures. On a clean checkout, the verifier prepares missing examples with the existing local Python environment and preserves previously generated examples. The audio fixtures use the macOS system voice. Generated map outputs can include validated GeoJSON for the four spatial skills. Keep the raw failures and retries separate when comparing runs.

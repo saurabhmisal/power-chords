@@ -39,7 +39,7 @@ function warnsAboutSample(body) {
   // is a description of the map, not a warning about inference.
   return body.split(/[.!?;]/).some(clause=>
     /\b(?:three|3)\s+(?:(?:site|field)[ -])?observations\b/i.test(clause) &&
-    /\bevidence limits?\b|\binsufficient\b|\btoo sparse\b|\bnot representative\b/i.test(clause));
+    /\bevidence limits?\b|\binsufficient\b|\btoo sparse\b|\bnot representative\b|\bobservations (?:alone )?(?:cannot|can['’]t|do not) (?:establish|prove|demonstrate|support|justify) (?:an? |the )?(?:spatial (?:cluster|pattern)|geographic (?:cause|pattern)|causal (?:link|relationship)|trend|causation|generalization)\b/i.test(clause));
 }
 
 export const checks = {

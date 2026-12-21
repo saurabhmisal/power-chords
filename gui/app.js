@@ -117,7 +117,7 @@ function checks(){
  $('#checks').innerHTML='<div class="headline"><h2>Evaluations &amp; agent checks</h2><button id="again">Run checks again</button></div>'+
  h.note('These checks run locally on synthetic examples. They do not call an AI model.')+
  '<div class="work"><div class="sheet">'+h.metric('Local checks passed',n+' / '+results.length)+h.rows(results.map(x=>[x.name,x.pass?'Pass':'Fail']))+
- '<h3>Regression case</h3>'+h.note(t.test.key+' → '+String(t.test.value)+' · Expected output contains “'+t.test.includes+'”.')+'</div>'+
+ '<h3>Regression case</h3>'+'<p class="note regression">'+esc(t.test.key)+' → '+esc(t.test.value===''?'[empty field]':String(t.test.value))+' · Expected output contains “'+esc(t.test.includes)+'”.</p>'+'</div>'+
  '<div class="sheet"><h3>Agent acceptance criteria</h3><ul>'+c.checks.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+h.note(c.live?'Historical · 19 Dec 2026 · One private runtime case completed, '+c.live.files+' files.':'No historical core runtime sweep for this workflow.')+
  h.note('Current live model and installed host checks are unverified. Review actual run receipts separately.')+'</div></div>';
  reviewPanel();

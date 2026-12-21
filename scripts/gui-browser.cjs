@@ -6,19 +6,35 @@ const {writeFile,readFile}=require('node:fs/promises');
 const assert=require('node:assert/strict');
 (async()=>{
  const {catalog,gui,root,revision}=await import('./gui-build.mjs');
+ const preview=process.argv.includes('--preview');
+ const {respond}=await import('./gui-mcp.mjs');
+ if(preview)process.env.POWER_CHORDS_EDITOR_LINKS='1';
  const browser=await chromium.launch({executablePath:process.env.GUI_CHROMIUM||undefined});
  const failures=[],external=[],records=[];
  try{
   const page=await browser.newPage({viewport:{width:1360,height:900},reducedMotion:'reduce'});
   page.setDefaultTimeout(4000);
   page.on('pageerror',e=>failures.push(['browser',e.message.slice(0,160)]));
-  await page.route(/^https?:/,r=>{external.push('unexpected outbound request');return r.abort()});
+  let allowed=new Set();
+  await page.route(/^https?:/,r=>{
+   if(allowed.has(r.request().url().split('#')[0])&&r.request().method()==='GET')return r.continue();
+   external.push('unexpected outbound request');return r.abort();
+  });
   const base=pathToFileURL(join(root,'.local/gui/Power Chords.html')).href;
   await page.goto(base);
   for(const c of catalog){
    const checks=[],t=gui[c.key];
    try{
-    await page.goto(base+'#'+c.key);
+    if(preview){
+     const {structuredContent:result}=await respond('tools/call',{name:'open_'+c.slug.replaceAll('-','_'),arguments:{}});
+     const url=new URL(result.preview);
+     assert.equal(url.hostname,'127.0.0.1');
+     assert.equal(url.href,url.origin+'/power-chords/'+revision+'/workspaces.html#'+c.key);
+     allowed=new Set(['workspaces.html','gui.js','gui.css'].map(file=>new URL(file,url).href));
+     await page.goto(url.href);
+     await page.getByRole('heading',{name:c.name,exact:true}).waitFor({state:'visible'});
+     checks.push('MCP preview in a fresh document');
+    }else await page.goto(base+'#'+c.key);
     await page.waitForFunction(name=>document.title.startsWith(name+' ·'),c.name);
     assert.equal(await page.locator('#task-title').textContent(),t.title);
     const out=page.locator('#output');
@@ -78,7 +94,7 @@ const assert=require('node:assert/strict');
   assert.equal(await readFile(await book.path(),'utf8'),await readFile(join(root,'skills/prism/Prism.html'),'utf8'));
   if(external.length)failures.push(['network',external.length]);
   console.log(JSON.stringify({revision,workflows:records.length,failures}));
-  await writeFile(join(root,'.local/gui-browser.json'),JSON.stringify({revision,records,failures},null,2));
+  await writeFile(join(root,preview?'.local/gui-preview-browser.json':'.local/gui-browser.json'),JSON.stringify({revision,records,failures},null,2));
   if(failures.length)process.exitCode=1;
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
