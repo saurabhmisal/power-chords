@@ -44,6 +44,12 @@ async function render(url,c){
  }finally{await context.close()}
 }
 const config=['--disable','shell_tool','--disable','unified_exec','--disable','apps','--disable','plugins','--disable','multi_agent','-c','web_search="disabled"','-c','features.memories=false'];
+// Exercise an unpublished checkout without modifying the user's registered server.
+if(process.env.POWER_CHORDS_TEST_DRAFT==='1')config.push(
+ '-c','mcp_servers.power_chords.command='+JSON.stringify(process.execPath),
+ '-c','mcp_servers.power_chords.args='+JSON.stringify([join(root,'scripts/gui-mcp.mjs')]),
+ '-c','mcp_servers.power_chords.env.POWER_CHORDS_EDITOR_LINKS="1"'
+);
 const cli=spawn('codex',['--no-daemon','app-server','--stdio',...config],{cwd,stdio:['pipe','pipe','ignore']});
 const send=message=>cli.stdin.write(JSON.stringify({jsonrpc:'2.0',...message})+'\n');
 const waiting=new Map(),live=new Map(),threads=new Set();

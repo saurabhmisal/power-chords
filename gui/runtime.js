@@ -88,6 +88,6 @@ async function runView(){
   const recent=previous.find(active)||jobs.get(owner);if(recent)load(recent.id);
  }catch(e){if(ticket===epoch){$('#connection').textContent='Local service unavailable. Your editable brief is still available.';failure(e)}}
 }
-if(!local)$('[data-tab="run"]').textContent='AI brief';
+if(!local)$('[data-tab="run"]').textContent='Use in a chat';
 $('#edition').textContent=local?'Private workspace':'Portable workspace';
 window.addEventListener('hashchange',route);route();

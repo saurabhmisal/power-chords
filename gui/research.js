@@ -276,9 +276,12 @@ const tools = {
       const vocab=new Set(words(doc)),matches=terms.filter(t=>vocab.has(t));
       return {doc,i,matches};
     }).filter(x=>x.matches.length).sort((a,b)=>b.matches.length-a.matches.length).slice(0,v.limit);
-    return title(h,ranked.length+' matching passages')+stack(ranked.map(({doc,i,matches})=>card(h,'D'+(i+1)+' · '+matches.length+'/'+terms.length+' terms',doc)).join(''))+
-      h.note(ranked.length?'Check the source date before relying on a passage.':'No exact word matches. Try another term or add evidence.');
-  },test:test('query','returns','D3 · 1/1 terms')
+    return title(h,ranked.length+(ranked.length===1?' matching line':' matching lines'))+ranked.map(({doc,i,matches})=>{
+      const marked=doc.split(/([\p{L}\p{N}]+)/gu).map(part=>matches.includes(lower(part))?'<mark>'+h.esc(part)+'</mark>':h.esc(part)).join('');
+      return '<div class="proof-line"><small>Line '+(i+1)+' · '+matches.length+' of '+terms.length+' search words</small><p data-passage>'+marked+'</p><button type="button" data-copy-line>Copy this line</button> <span class="proof-copy" role="status"></span></div>';
+    }).join('')+
+      h.note(ranked.length?'Check the source date before relying on a passage.':'No matching words. Try a word that appears in the original notice.');
+  },test:test('query','returns','Line 3 · 1 of 1 search words')
  },
  '10': {
   title:'PRD outline',action:'Review requirements',

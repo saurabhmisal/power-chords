@@ -5,8 +5,9 @@ const inlineActivity=guide&&window.parent!==window&&new URLSearchParams(location
 if(inlineActivity)document.documentElement.classList.add('inline-activity');
 function selectActivity(){
  exercise=activityFor(c.key,defaults(t));
- $('#activity-title').textContent=exercise.title;
- $('#activity-task').textContent=exercise.task;
+ $('#activity-title').textContent=c.lesson.title;
+ selectLesson();
+ $('#activity-task').textContent=c.lesson.tryIt;
  $('#activity').classList.remove('has-changes');
  $('#activity-controls').innerHTML=exercise.controls.map(({key,label,min,max,step,choices,write},i)=>{
   const id='practice-field-'+key;
@@ -25,6 +26,7 @@ function selectActivity(){
  });
 }
 function updateActivity(){
+ if(c.key==='48')$('#output').querySelectorAll('.mx-star b').forEach((label,i)=>{label.textContent=interviewHeadings[i]});
  if(!practicing)return;
  for(const field of exercise.controls){
   const el=$('#practice-field-'+field.key);
@@ -64,7 +66,7 @@ function enterMode(active){
  $('#fields').hidden=active;
  const hasDraft=drafts.has(c.key)&&JSON.stringify(drafts.get(c.key))!==JSON.stringify(defaults(t));
  $('#return-draft').hidden=!drafts.has(c.key);
- $('#carry').textContent=hasDraft?'Replace draft with this example':'Edit these inputs →';
+ $('#carry').textContent=hasDraft?'Replace my draft':'Try my own example →';
  if(active){
   v=exercises.get(c.key)||{...exercise.start};
  }else v=drafts.get(c.key)||defaults(t);
@@ -79,9 +81,12 @@ function changeMode(active,transfer=false){
  target.scrollIntoView({block:'nearest'});
 }
 $('#practice').onclick=()=>changeMode(true);
-$('#carry').onclick=()=>changeMode(false,true);
+$('#carry').onclick=()=>{
+ if($('#carry').textContent==='Replace my draft'&&!window.confirm('Replace your edited draft with these practice values?'))return;
+ changeMode(false,true);
+};
 $('#return-draft').onclick=()=>changeMode(false);
-$('#restart').onclick=()=>{v={...exercise.start};fill()};
+$('#restart').onclick=()=>{selectLesson();v={...exercise.start};fill()};
 $('#jump-result').onclick=()=>{
  $('#output').focus({preventScroll:true});
  $('#output').scrollIntoView({block:'start'});

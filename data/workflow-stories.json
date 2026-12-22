@@ -238,12 +238,12 @@
   },
   "39": {
     "title": "A meeting turns into one clear commitment",
-    "start": "The club agrees on Saturday. At 00:14 Maya offers to book the hall by Friday.",
+    "start": "The club agrees on Saturday. At 00:04 Maya offers to book the hall by Friday.",
     "turn": "Link the action to Maya’s words. Keep Ari’s suggestion of noon separate from the day everyone agreed on.",
     "result": "The follow-up list has a named owner and deadline. Check the proposed time against the recording before announcing it.",
     "brief": "Use authorized audio or a supplied transcript. Keep speaker uncertainty and timestamps attached to each decision.",
-    "check": "Read the 00:14 line. The task should name Maya and Friday, while noon remains a suggestion.",
-    "context": "The lines begin at 00:05, 00:14 and 00:21 respectively."
+    "check": "Read the 00:04 line. The task should name Maya and Friday, while noon remains a suggestion.",
+    "context": "The lines begin at 00:00, 00:04 and 00:09 respectively."
   },
   "40": {
     "title": "A longer pause in a bedtime story",

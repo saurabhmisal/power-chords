@@ -11,13 +11,22 @@
    const results = root.querySelector('#pc-library-results');
    const empty = root.querySelector('#pc-library-empty');
    const batch = 12;
+   let goal='';
+   const goals=root.querySelector('#goal-list');
+   if(goals)for(const name of ['',...new Set(cards.map(card=>card.dataset.goal))]){
+     const button=document.createElement('button');
+     button.type='button';button.textContent=name||'All tasks';button.dataset.group=name;
+     button.addEventListener('click',()=>{goal=name;family.value='all';restart()});
+     goals.append(button);
+   }
    const pager = root.querySelector('.catalog-paging');
    const more = root.querySelector('[data-more]');
    const expand = root.querySelector('[data-expand]');
    let limit = batch;
    function filter() {
      const terms = normalize(search.value).split(' ').filter(Boolean);
-     const matches = cards.filter((card,i)=>
+     for(const b of goals?.children||[])b.setAttribute('aria-pressed',String(b.dataset.group===goal));
+     const matches = cards.filter((card,i)=>(!goal||card.dataset.goal===goal)&&
        (family.value === 'all' || family.value === card.dataset.family)
        && terms.every(word => data[i].includes(word)));
      const visible = new Set(matches.slice(0,limit));
@@ -35,11 +44,12 @@
    function saveFilters() {
      filter();
      // Restore the same set on Back without including search terms in the URL.
-     try { history.replaceState({...history.state,filters:{query:search.value,family:family.value,limit}},''); } catch {}
+     try { history.replaceState({...history.state,filters:{goal,query:search.value,family:family.value,limit}},''); } catch {}
    }
    function restoreFilters() {
      const saved = history.state?.filters;
      if (saved) {
+       goal=saved.goal||'';
        search.value = saved.query;
        family.value = [...family.options].some(item => item.value === saved.family) ? saved.family : 'all';
        limit = saved.limit || batch;
@@ -50,7 +60,7 @@
    search.addEventListener('input',restart);
    family.addEventListener('change',restart);
    root.querySelector('#pc-library-reset').addEventListener('click',() => {
-     search.value = '';
+     search.value = '';goal='';
      family.value = 'all';
      restart();
      search.focus();

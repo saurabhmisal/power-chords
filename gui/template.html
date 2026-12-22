@@ -5,26 +5,32 @@
 <!--STYLE--></head><body>
 <header class="mast"><button id="browse" aria-expanded="false" aria-controls="rail">☰ Browse</button><a href="#41" id="logo"><img alt="" width="36" height="36" src="ICON_URI">Power Chords</a><span id="edition"></span><button id="restore">Open draft</button><input type="file" id="import" accept=".json" hidden></header>
 <div class="shell">
-<aside id="rail"><div class="searchbox"><label for="search">Workspaces <b id="count"></b></label><input type="search" id="search" autocomplete="off" placeholder="Find a skill or agent"><select aria-label="Filter by family" id="family"></select></div><nav id="library" aria-label="Choose a workspace"></nav></aside>
+<aside id="rail"><div class="searchbox"><label for="search">Find a task <b id="count"></b></label><input type="search" id="search" autocomplete="off" placeholder="Try “interview” or “pizza”"><select aria-label="Filter by family" id="family"></select></div><nav id="library" aria-label="Choose a workspace"></nav></aside>
 <main id="main" tabindex="-1">
 <section class="hero"><div><div id="family-name" class="kicker"></div><h1></h1><p id="purpose"></p></div><div id="art" aria-hidden="true"></div></section>
-<nav class="tabs" aria-label="Workspace sections"><button data-tab="edit" aria-pressed="true">Workspace</button><button data-tab="run">Run with agent</button><!--REVIEW--><button data-tab="checks">Evaluations</button><button data-tab="updates">What changed</button><!--/REVIEW--></nav>
+<nav class="tabs" aria-label="Workspace sections"><button data-tab="edit" aria-pressed="true">Try it</button><button data-tab="run">Run with agent</button><!--REVIEW--><button data-tab="checks">Check quality</button><button data-tab="updates">What changed</button><!--/REVIEW--></nav>
 <div id="message" role="status"></div>
 <section id="edit">
 <div class="headline"><h2 tabindex="-1" id="task-title"></h2><div class="controls"><button id="practice">Try activity</button><button id="reset">Reset example</button><button id="save">Save draft</button><button class="primary" id="export">Export ↓</button></div></div>
 <p id="help"></p>
-<div class="work"><section id="activity" aria-labelledby="activity-title" hidden>
- <div class="activity-head"><span>Try it with sample data</span><button type="button" id="restart">↺ Start over</button></div>
- <h2 id="activity-title" tabindex="-1"></h2><p id="activity-task"></p>
+<p class="local-help">Edit the example here. To keep your changes, save a draft before closing this page.</p><div class="work"><section id="activity" aria-labelledby="activity-title" hidden>
+ <div class="activity-head"><span>Practice example</span><button type="button" id="restart">↺ Start over</button></div>
+ <h2 id="activity-title" tabindex="-1"></h2><p id="lesson-story"></p><p id="activity-task"></p>
  <div id="activity-controls"></div>
- <div class="insight"><strong>What this means</strong><p role="status" id="insight"></p></div>
- <div class="activity-end"><button id="carry" class="primary"></button><button id="return-draft">Return to my draft</button><button id="jump-result">See result ↓</button></div>
-</section><form id="fields" autocomplete="off"></form><section class="stage"><div class="bar"><b id="preview-label">Local preview</b><span id="dirty"></span></div><div id="output" tabindex="-1"></div></section></div>
+ <button id="jump-result">See result ↓</button>
+ <div class="insight"><strong>What changed</strong><p role="status" id="insight"></p></div>
+ <details id="test-yourself"><summary>Try a new situation</summary>
+  <p id="challenge"></p><div class="options" id="answer-choices"></div><p id="explain" role="status"></p>
+ </details>
+ <p id="own-guide"></p>
+ <div class="activity-end"><button id="carry" class="primary"></button><button id="return-draft">Return to my draft</button></div>
+</section><form id="fields" autocomplete="off"></form><section class="stage"><div class="bar"><b id="preview-label">Local preview</b><span id="dirty"></span></div><div id="output" tabindex="-1"></div>
+ <div class="keep-bar"><button type="button" id="keep-result">Copy result</button><span id="copy-state" role="status"></span><button type="button" id="back-controls">Back to choices ↑</button></div></section></div>
 <p class="tip">Edits stay in this tab. Save a draft to reopen the fields. Media files are never included in drafts.</p>
 </section>
 <section id="run" hidden><div class="headline"><h2>Agent handoff</h2><button id="copy">Copy brief</button></div>
 <p id="mode-note"></p><div id="connection"></div>
-<div class="work"><div class="sheet"><label for="prompt">Review the brief</label><textarea id="prompt" rows="11" readonly></textarea><div id="native"></div></div>
+<p class="local-help">Edit the example here. To keep your changes, save a draft before closing this page.</p><div class="work"><div class="sheet"><label for="prompt">Review the brief</label><textarea id="prompt" rows="11" readonly></textarea><div id="native"></div></div>
 <section class="stage"><div id="job" aria-live="polite"></div><div id="artifacts"></div></section></div></section>
 <!--REVIEW--><section id="checks" hidden></section><section id="updates" hidden></section><!--/REVIEW-->
 <footer>Power Chords · Local review draft <span id="version"></span></footer></main></div>

@@ -98,3 +98,68 @@ h2{font-size:24px}
  .activity-head button{font-size:13px}
 }
 @media(max-width:430px){#logo{font-size:0}.tabs{gap:5px 12px}}
+
+/* One familiar task and one live result. Show the full name for installed skill searches. */
+#main .hero{grid-template-columns:minmax(0,1fr) minmax(85px,17%);gap:12px}
+#main .hero h1{font-size:clamp(16px,1.5vw,21px);font-weight:560;letter-spacing:-.025em;margin:4px 0 0}
+#main .hero h1 em{color:inherit}
+#main .hero #purpose{font-size:clamp(17px,1.45vw,20px);line-height:1.45;margin-top:10px;max-width:64ch}
+#main .kicker{font-size:12px;font-weight:650;letter-spacing:.065em}
+#main .tabs{margin-block:14px 22px}
+#activity{border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2vw,30px);background:#fffdf8;box-shadow:0 3px 0 #ecdfce}
+#main #activity-title{font-size:clamp(27px,2.7vw,42px);line-height:1.06;letter-spacing:-.048em}
+#lesson-story,.practicing>.local-help{display:none}
+.inline-activity #lesson-story{display:block;line-height:1.52}
+#activity-task{font-size:17px;color:#473f36}
+.local-help,#own-guide{font-size:15px;line-height:1.55;color:#564a3e}
+.local-help{margin-bottom:15px}
+#activity .activity-head span{text-transform:none;font-size:14px;letter-spacing:0}
+#activity .activity-head{margin-top:-5px;padding-bottom:6px}
+#activity .activity-head button{min-height:44px;font-size:14px}
+#activity .options button{border-radius:10px;font-size:15px;min-height:44px}
+#activity #carry,.keep-bar #keep-result{background:#ff792f;color:#231406;border:1.5px solid #231406;box-shadow:0 2px 0 #231406;border-radius:10px;font-weight:660;padding:11px 16px}
+#activity #carry:hover,.keep-bar #keep-result:hover{background:#ff944d}
+#activity .insight strong{letter-spacing:0;text-transform:none;font-size:14px}
+#test-yourself{border-block:1px solid var(--line)}
+#test-yourself summary{min-height:46px;padding:12px 0;color:var(--accent);font-weight:600}
+#challenge{margin:5px 0 12px}
+#explain{margin-block:12px;line-height:1.55}
+#explain[data-correct=true]{color:#176144}
+#explain[data-correct=false]{color:#863700}
+.keep-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 16px}
+.keep-bar button,[data-copy-line]{font-size:15px}
+#copy-state,.proof-copy{font-size:14px;color:#18583e}
+#back-controls{margin-left:auto;border:0;color:var(--accent)}
+#main .stage{border-radius:16px;overflow:clip}
+#main .stage .bar{padding:16px 18px}
+#output mark{background:#ffdda0;color:#241708;border-radius:3px}
+.proof-line{padding:15px 0;border-top:1px solid var(--line);font-size:17px;line-height:1.5}
+.proof-line button{margin:10px 8px 0 0}
+#main .stage .bar h2{font-size:18px}
+@media(min-width:741px){#back-controls{display:none}}
+@media(max-width:740px){
+ #main .hero{grid-template-columns:1fr 80px}
+ #main .hero>div:first-child{display:contents}
+ #main .hero .kicker,#main .hero h1{grid-column:1}
+ #main .hero #purpose{grid-column:1/-1;margin:0}
+ #main #art{grid-column:2;grid-row:1/3;display:block}
+ #main .hero{gap:4px 10px}
+ #main .tabs{margin:8px 0 16px}
+ #activity{gap:13px}
+ #activity .activity-end{gap:10px}
+ #main #jump-result{display:block;min-height:44px}
+ #main .keep-bar{padding-inline:12px}
+ #main .practicing .work{gap:18px}
+ #main #activity legend{font-size:16px}
+ #activity #restart{padding-inline:0}
+}
+.entry-list{display:grid;gap:12px;margin-bottom:10px}
+.entry-list fieldset{padding:14px;border-radius:12px;background:var(--paper);border:1px solid var(--line);margin:0}
+.entry-list legend{padding-inline:7px;font-weight:650}
+.entry-list label{display:block;margin:0 0 8px}
+.entry-list input{display:block;width:100%;margin-top:4px}
+.entry-list fieldset button{border:0;color:var(--accent);padding-left:0;font-size:14px}
+.entry-list+details summary{font-weight:500;min-height:44px;padding:12px 0;color:var(--accent)}
+/* The four interview prompts make sense without knowing the STAR method. */
+#output .mx-star>div{grid-template-columns:minmax(0,1fr);gap:4px;font-size:16px}
+#output .mx-star b{background:transparent;height:auto;line-height:1.25;text-align:left;color:var(--accent);font-size:15px;font-weight:650}

@@ -4,16 +4,18 @@ The graphical workspaces cover the 52 numbered skills, No AI Slop, ReverseReel a
 
 ## Start here
 
-Open **Power-Chords.html** in a browser. Start with Studio, search for a skill or agent, or choose a family. The first visit to a skill opens its activity. Change a numbered control and check the result beside it. On a narrow screen, choose **See result** to jump to the preview.
+On the website, open the library and choose a task like **Find a deadline in a notice**. Offline, open **Power-Chords.html** in a browser and search for the task, or open a single activity file. The first visit to a skill opens its activity. Change a numbered control and check the result beside it. On a narrow screen, choose **See result** to jump to the preview.
 
-Choose **Edit these inputs** to carry the example into the full editor. **Try activity** opens a separate practice copy. **Start over** resets only that copy. Choose **Return to my draft** to get back to the editor without replacing your work.
+Open **Try a new situation** to check what you learned. Choose an answer to see why it works or what to try next. Use **Copy result** to take away the text. This copies a summary for visual or media activities. In the notice example, you can also copy one matching line. The browser searches for words in the notice. It can miss different wording, and it cannot supply a time the notice leaves out.
+
+Choose **Try my own example** to carry the example into the full editor. **Try activity** opens a separate practice copy. **Start over** resets only that copy. Choose **Return to my draft** to get back to the editor without replacing your work.
 
 Save draft downloads a JSON file containing the editable fields. Open draft restores those fields. Choose media files again after reopening. Export downloads a text summary. Use the editor's own downloads for specialized artifacts. Changing Studio playback levels does not render a new mix. Its separation engine is a separate private run.
 
-Each workspace also has three tabs.
+The website includes **Use in a chat**. It prepares a message to copy. Nothing goes to an AI service when you practise. The offline and private workspaces include two extra tabs for review.
 
-- **AI brief** (called **Run with agent** on the private server) prepares a brief for review. Copying the brief does not submit it. On the private server a separate start button is available for the numbered skills when the runtime reports readiness. A start sends the task and relevant evidence to the signed-in Codex connection. The URL tools can request public pages. Use synthetic test data. Jobs and uploads are retained locally under `.local/gui-jobs`. An approval or schedule is a separate action.
-- **Evaluations** runs seven local checks on an example. The two manual cases per workspace need actual results. Mark the criteria and record observed evidence, then export the review. The exported JSON includes the entered evidence. The review is held in memory until the page closes. A manual confirmation is a human judgment. A historical runtime success applies only to that earlier version.
+- **Use in a chat** (called **Run with agent** on the private server) prepares a brief for review. Copying the brief does not submit it. On the private server a separate start button is available for the numbered skills when the runtime reports readiness. A start sends the task and relevant evidence to the signed-in Codex connection. The URL tools can request public pages. Use synthetic test data. Jobs and uploads are retained locally under `.local/gui-jobs`. An approval or schedule is a separate action.
+- **Check quality** runs seven local checks on an example. The two manual cases per workspace need actual results. Mark the criteria and record observed evidence, then export the review. The exported JSON includes the entered evidence. The review is held in memory until the page closes. A manual confirmation is a human judgment. A historical runtime success applies only to that earlier version.
 - **What changed** shows the editor, review history and recorded references. The weekly refresh prepares proposed changes for review. This draft has no publication or installation step.
 
 ## Invocation in LLM apps
@@ -36,6 +38,8 @@ npm run gui:build
 npm run gui:enhancements
 npm run gui:regression
 npm run test:gui:browser
+npm run test:gui:activities
+npm run test:gui:beginners
 npm run gui:serve
 ```
 
@@ -47,6 +51,12 @@ npm run gui:report
 ```
 
 Open http://127.0.0.1:4385/workspaces.html or follow Open workspace from any of the 55 local detail pages. Only this private preview adds the launch links. The hosted build has no private controls. The GUI server checks an active local session. The transport test reads the real catalog and intercepts job requests with synthetic responses. It does not submit jobs. The standard browser test blocks outbound HTTP and tests five widths from 320 to 1920 pixels. The report is written to `.local/Review.html` with structured evidence in `.local/gui-review.json`. Rebuild and retest after changes.
+
+The beginner checks exercise all 55 library links, the task filters, answers and explanations, copying to a simulated clipboard, mobile navigation and editing. These checks cannot measure comprehension. Observe a first-time visitor trying a different example without help before drawing conclusions about usability.
+
+### First invocation
+
+With Codex signed in and the launchers installed, run `POWER_CHORDS_TEST_DRAFT=1 node scripts/gui-first-turn.mjs` to test this checkout. Add IDs such as `09 33 48` for a smaller run. This uses live model calls, one ephemeral thread per skill and a separate Chromium context for the returned link. It leaves the registered server unchanged. Check automatic tab opening and retention separately in Codex Desktop.
 
 ### Private live checks
 

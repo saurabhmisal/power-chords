@@ -116,6 +116,6 @@ test('hosted Workroom and the legacy Prism URL open the hosted editor',async t=>
   assert(html.includes('editor.html#prism'));
   assert(!html.includes('/agents/prism/workspace'));
  }
- assert((await hosted('editor.html')).includes('AI brief'));
+ assert((await hosted('editor.html')).includes('Use in a chat'));
  assert(!(await hosted('sitemap.xml')).includes('/agents/prism.html'));
 });

@@ -143,3 +143,9 @@ body#pc-site .catalog-hero .prism-links a {display:flex;min-height:44px;align-it
 body#pc-site .catalog-hero .catalog-more summary {display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
 body#pc-site .catalog-hero .catalog-more summary::after {content:'+';font-size:22px}
 body#pc-site .catalog-hero .catalog-more[open] summary::after {content:'−'}
+#pc-site .everyday,#pc-site #goal-list{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+#pc-site .everyday a,#pc-site #goal-list button{display:inline-flex;align-items:center;min-height:44px;font:560 16px/1.3 'Work Sans',sans-serif;text-decoration:none;color:#261d15;background:#fffaf2;border:1px solid #bba996;border-radius:11px;padding:10px 14px;cursor:pointer}
+#pc-site .everyday a:hover,#pc-site #goal-list button:hover{background:#ffdfc2}
+#pc-site #goal-list button[aria-pressed=true]{background:#1b1511;color:#fffaf2}
+#pc-site .task-name{font-size:14px;display:block;color:#685b4b;margin-top:10px}
+#pc-site .catalog-grid .capability-card h3{font:660 22px/1.18 'Work Sans',sans-serif;letter-spacing:-.03em}

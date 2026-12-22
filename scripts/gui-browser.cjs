@@ -50,6 +50,7 @@ const assert=require('node:assert/strict');
      if(el.type==='checkbox')el.checked=val;else el.value=val;
      el.dispatchEvent(new Event('input',{bubbles:true}));
     },t.test.value);
+    if(c.key==='41')await out.locator('[data-mix]').waitFor({state:'visible'});
     const changed=await out.innerText();
     assert(changed!==start&&changed.includes(String(t.test.includes)),'Edited preview mismatch '+c.key);
     checks.push('edited result');
@@ -60,6 +61,7 @@ const assert=require('node:assert/strict');
     }
     await page.locator('#restart').press('Enter');
     await page.locator('#return-draft').press('Enter');
+    if(c.key==='41')await out.locator('[data-mix]').waitFor({state:'visible'});
     assert.equal(await out.innerText(),changed,'Activity reset altered the editor draft '+c.key);
     checks.push('return to activity and recover edited draft');
     await page.locator('#save').focus();

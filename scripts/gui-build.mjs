@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {skillCatalog} from './skill-catalog.mjs';
 import {skillReviews} from './skill-reviews.mjs';
 import {illustration} from './skill-art.mjs';
+import {lessons} from '../gui/lessons.js';
 import {activityFor} from '../gui/activities.js';
 import research from '../gui/research.js';
 import tools from '../gui/tools.js';
@@ -24,8 +25,8 @@ const introductions=await json('data/skill-intros.json');
 const historical=(await json('data/skill-live-results.json')).results;
 export const catalog=sources.skills.map(c=>{
  const key=c.id||c.slug,review=bySlug.get(c.slug);
- if(!gui[key])throw Error('Missing workspace '+key);
- return {key,id:c.id,slug:c.slug,aliases:c.aliases,invocation:review.name,name:c.name,title:gui[key].title,family:c.family,outcome:c.outcome,summary:introductions[key].lead,
+ if(!gui[key]||!lessons[key])throw Error('Missing workspace '+key);
+ return {key,lesson:lessons[key],id:c.id,slug:c.slug,aliases:c.aliases,invocation:review.name,name:c.name,title:gui[key].title,family:c.family,outcome:c.outcome,summary:introductions[key].lead,
  outputs:c.outputs,checks:review.checks,cases:review.cases,art:illustration(c),
  live:historical.find(x=>x.id===c.id&&x.stage==='complete'),
  history:journal.flatMap(w=>w.capabilities.filter(note=>note.id===c.id).map(note=>({date:w.date,summary:note.summary}))).sort((a,b)=>b.date.localeCompare(a.date)),
@@ -44,7 +45,7 @@ const baseStyles=await read('gui/style.css')+await read('gui/activity.css');
 const style=fonts+licenses+baseStyles;
 const prismHTML=await read('skills/prism/Prism.html');
 const functions=(await read('gui/helpers.js')).replace(/^export function /gm,'function ');
-const sharedApp=activityFor.toString()+'\n'+await read('gui/app.js')+'\n'+await read('gui/activity-view.js');
+const sharedApp='const lessons=Object.fromEntries(catalog.map(x=>[x.key,x.lesson]));\n'+activityFor.toString()+'\n'+await read('gui/app.js')+'\n'+await read('gui/activity-view.js')+'\n'+await read('gui/lesson-view.js');
 const app=sharedApp+'\n'+await read('gui/review.js')+'\n'+await read('gui/runtime.js');
 const parts={};
 for(const [name,items] of Object.entries(groups)){
@@ -133,8 +134,8 @@ export async function buildSiteEditors(dir,intros,guideOutputs){
   const tool=gui[key], exercise=activityFor(key,defaults(tool));
   if(exercise.controls.length<2||validate(tool,exercise.start))throw Error('Invalid activity for '+key);
  }
- const records=catalog.map(({key,id,slug,name,title,aliases,invocation,family,checks,art})=>({
-  key,id,slug,name,title,aliases,invocation,family,outputs:guideOutputs.get(slug),art,outcome:intros[key].lead,
+ const records=catalog.map(({key,lesson,id,slug,name,title,aliases,invocation,family,checks,art})=>({
+  key,lesson,id,slug,name,title,aliases,invocation,family,outputs:guideOutputs.get(slug),art,outcome:intros[key].lead,
   checks:key==='02'?['Use the reachable group for both guesses.','Separate possible first orders from confirmed orders.']:checks
  }));
  const chunks=Object.values(parts);
@@ -151,13 +152,13 @@ ${await read('gui/site.js')}
  const html=template.replace(/<!--REVIEW-->[\s\S]*?<!--\/REVIEW-->/g,'')
   .replace('<!--STYLE-->',`<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'"><!--STYLE-->`)
   .replace('href="#41" id="logo"','href="index.html" id="logo" aria-label="Power Chords home"')
-  .replace('Run with agent</button>','AI brief</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
+  .replace('Run with agent</button>','Use in a chat</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
   .replace('Agent handoff','Take your example to an AI chat')
   .replace('Copy brief','Copy message')
   .replace('Review the brief','Your message')
   .replace('<p id="help"></p>',`<details class="editor-help"><summary>How to use this editor</summary><p id="help"></p>
     <p>Change a field and the preview updates here. Choose Reset example to start over. Save draft downloads a file you can reopen. Export saves a text copy of your result.</p>
-    <p>AI stands for artificial intelligence. In an AI chat, you type a request and the app writes a reply. The AI brief tab prepares a request you can copy. Nothing is sent to an AI app here.</p></details>`)
+    <p>AI stands for artificial intelligence. In an AI chat, you type a request and the app writes a reply. The Use in a chat tab prepares a request you can copy. Nothing is sent to an AI app here.</p></details>`)
   .replace('Local preview','Your result')
   .replace('Local review draft','Browser editor')
   .replace('<!--STYLE-->',`<link rel="stylesheet" href="brand-type.css"><link rel="stylesheet" href="${styles}">`)

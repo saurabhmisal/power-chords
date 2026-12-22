@@ -1,3 +1,4 @@
+import {lessons} from '../gui/lessons.js';
 import {buildSiteEditors} from './gui-build.mjs';
 import {editorHref} from './editor-links.mjs';
 import {searchMetadata} from './search-metadata.mjs';
@@ -54,16 +55,17 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     const name=escape(item.name);
     const path=guidePath(item);
     const setup=item.id?'#pc-setup':path+'#use-it';
-    const keywords=[...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
+    const lesson=lessons[item.id||item.slug];
+    const keywords=[item.name,intro.lead,lesson.group,lesson.title,lesson.story,...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
     const preview=item.id
       ?`<a href="${path}#demo" aria-label="Read the ${name} guide">${symbol('book-open')} Guide</a>`
       :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
-    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
+    return `<article class="capability-card" data-goal="${escape(lesson.group)}" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
       ${illustration(item)}
       <div class="catalog-info">
         <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
-        <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(intro.lead)}</p>
+        <h3><a href="${path}">${escape(lesson.title)} ${symbol('arrow-right')}</a></h3>
+        <p>${escape(lesson.story)}</p><small class="task-name">${name}</small>
       </div>
       <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Try ${name} activity">${symbol('play')} Try activity</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;

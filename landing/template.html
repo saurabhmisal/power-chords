@@ -40,32 +40,38 @@
 <main id="main">
 <section class="catalog-hero pc-wrap" aria-labelledby="pc-title">
     <div>
-      <h1 id="pc-title">Learn by trying <em>one task</em></h1>
-      <p>A Power Chords skill gives your AI app step-by-step instructions for a task. Try planning lunch for a group. Change how many people might order and see how many meals to prepare.</p>
+      <h1 id="pc-title">What would you like <em>to do today?</em></h1>
+      <p>Start with a free example. Try a change, see what happens and take a copy of your result.</p>
       <div class="catalog-actions">
         <a class="pc-button pc-primary" href="editor.html#market-landscape-analysis">{{PLAY}} Plan 150 lunches</a>
         <a class="pc-button" href="library.html">{{SEARCH}} Browse {{COUNT}} skills</a>
       </div>
-      <p class="catalog-apps">No account or download needed to try an example.</p>
+      <p class="catalog-apps">No account, download or experience with AI needed.</p>
       <details class="catalog-more">
         <summary>Use a skill in your AI app</summary>
         <p>In an AI chat, type a request and the app writes a reply. Choose one skill or get {{PORTABLE_COUNT}} sets of instructions together in a ZIP file. The remaining skills have separate setup guides.</p>
         <a class="catalog-download" href="#pc-setup" data-open-setup>{{PLUG}} ChatGPT, Claude, Codex &amp; Gemini</a>
         <a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a>
       </details>
+      <nav class="everyday" aria-label="Popular tasks">
+        <a href="editor.html#semantic-and-context-aware-retrieval">Find a deadline ↗</a>
+        <a href="editor.html#interview-preparation-and-learning-plans">Practise an interview ↗</a>
+        <a href="editor.html#llm-and-agent-evaluation">Check an answer ↗</a>
+        <a href="editor.html#campaigns-and-content-production">Write an offer ↗</a>
+      </nav>
       <div class="prism-links"><a href="workflows/prism/index.html">Compare ideas with Prism</a><a href="editor.html#prism">Open Prism editor</a></div>
     </div>
     <img class="catalog-art" src="{{HOME_ART}}" width="1536" height="1024" fetchpriority="high" alt="A builder in an orange sweater raises the rock hand sign at a desk with three monitors.">
   </section>
   <section id="pc-how" class="catalog-steps pc-wrap" aria-label="How it works">
     <ol>
-      <li>{{HOW_PICK}}<div><h2><span>01</span> Pick a skill</h2><p>Select Try activity. Change a decision and see the result. No sign-in or download needed.</p></div></li>
-      <li>{{HOW_CHAT}}<div><h2><span>02</span> Start a chat</h2><p>Want to use AI? Get the skill for your app. Copy the example message into a new chat and press Send.</p></div></li>
-      <li>{{HOW_REVIEW}}<div><h2><span>03</span> Check the result</h2><p>AI can make mistakes. Compare the answer with the example before trying your own notes.</p></div></li>
+      <li>{{HOW_PICK}}<div><h2><span>01</span> Choose a task</h2><p>Select Try activity. Change a decision and see the result. No sign-in or download needed.</p></div></li>
+      <li>{{HOW_CHAT}}<div><h2><span>02</span> Make it yours</h2><p>Choose Try my own example. Replace the sample details with your own. Extra steps in a chat app are optional.</p></div></li>
+      <li>{{HOW_REVIEW}}<div><h2><span>03</span> Check the result</h2><p>Compare the result with your original information. Use Copy result to keep what you need.</p></div></li>
     </ol>
   </section>
   <section class="catalog-featured pc-wrap" id="pc-capabilities" aria-labelledby="pc-library-title">
-    <div class="catalog-heading"><h2 id="pc-library-title">Featured skills</h2><a href="library.html">View all {{COUNT}} {{NEXT}}</a></div>
+    <div class="catalog-heading"><h2 id="pc-library-title">More tasks to try</h2><a href="library.html">View all {{COUNT}} {{NEXT}}</a></div>
     <div class="pc-grid catalog-grid">{{FEATURED_CARDS}}</div>
   </section>
   <details class="pc-setup pc-wrap" id="pc-setup">

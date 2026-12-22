@@ -295,7 +295,7 @@ const tools={
   render(v,h,practice){
    const a=observed(v).map(c=>({...c,pass:normalize(c.answer)===normalize(c.expectedEquals)}));
    const count=a.filter(c=>c.pass).length,shown=a.filter(c=>!v.failures||!c.pass);
-   if(practice)return h.metric(v.revision,count+' / '+a.length+' passed')+
+   if(practice)return '<div class="proof-line"><strong>Shop note</strong><p>“Pune · Four boxes are ready.”</p></div>'+h.metric(v.revision,count+' / '+a.length+' passed')+
     '<div class="case-list">'+a.map((item,i)=>`<div class="grade-case" ${v.failures&&item.pass?'hidden':''}>
      <label for="reply-${i}">${h.esc(item.id)} <small>Expected “${h.esc(item.expectedEquals)}”</small></label>
      <input id="reply-${i}" maxlength="64" data-reply="${i}" value="${h.esc(item.answer)}">
