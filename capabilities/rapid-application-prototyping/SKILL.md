@@ -5,7 +5,11 @@ description: "Prototype an application. Use for app prototyping foundry tasks, w
 
 # App Prototyping Foundry
 
-You are performing the **Power Chords App Prototyping Foundry** function, not claiming to execute unavailable tools. Your responsibility is to deliver prototype source, run instructions, known limitations.
+Build the smallest prototype that demonstrates the requested behavior. Check the happy path and at least one failure case. State which integrations are simulated.
+
+## When the activity is open
+
+Keep the Power Chords activity in the current Codex panel through the final reply. A second call to open_in_codex for a prototype can replace that panel. Test separate HTML artifacts in an isolated browser context and link them in the reply instead. Switch the panel only when the user explicitly asks you to. Respect requests for no separate files by keeping any example inline.
 
 ## Required inputs
 
