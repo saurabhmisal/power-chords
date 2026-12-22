@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {readFile,rm,mkdtemp} from 'node:fs/promises';
 import {catalog,gui,packs,root,bundle,revision} from '../scripts/gui-build.mjs';
-import {dispatch} from '../scripts/gui-mcp.mjs';
+import {dispatch,respond} from '../scripts/gui-mcp.mjs';
 import {editorURL} from '../scripts/gui-launch.mjs';
 test('desktop preview rejects unknown keys and MCP requests reject arguments',async()=>{
  await assert.rejects(editorURL('../fake'),/Unknown workspace/);
@@ -22,14 +22,20 @@ test('every generated desktop launch names the correct editor and a single unamb
   const description=JSON.parse(doc.match(/^description: (.+)$/m)[1]);
   assert(description.includes('launch the local editor with open_'+c.slug.replaceAll('-','_')+' before answering'));
   assert(description.length<=1024);
-  assert(doc.includes('On every interactive Codex invocation'));
-  assert(doc.includes('explicit opt-out')&&doc.includes('short copy')&&doc.includes('Before replying'));
-  assert(doc.includes('quick answers')&&doc.includes('First call the Power Chords MCP tool `open_'+c.slug.replaceAll('-','_')+'`'));
+  const tool='open_'+c.slug.replaceAll('-','_');
+  assert(doc.includes('1. Call `mcp__power_chords__'+tool+'` with {}'));
+  assert(doc.includes('explicit opt-out')&&doc.includes('one-line answers'));
   assert(doc.includes('visible:true')&&doc.includes('text-only')&&doc.includes('background automation'));
   assert(doc.includes('workspaces.html#'+c.key+'`'));
-  assert(doc.includes(c.title)&&doc.includes('mark that tab as the deliverable'));
-  assert(!doc.includes('For a UI or open request'));
-  if(c.key==='prism')assert(doc.includes('primary GUI')&&doc.includes('](Prism.html)')&&!doc.includes('The launch shortcut is'));
+  assert(doc.includes(c.name)&&doc.includes(c.title)&&doc.includes('markDeliverable()'));
+  const fallback=await readFile(join(dir,c.invocation,'WORKFLOW.md'),'utf8');
+  assert(doc.includes('](WORKFLOW.md)')&&!doc.includes('## Output contract'));
+  const result=await respond('tools/call',{name:tool,arguments:{}});
+  assert.equal(result.structuredContent.key,c.key);
+  const procedure=result.content.at(-1).text;
+  assert(procedure.includes(fallback.split('## Reviewed upstream references')[0].trim()));
+  for(const check of c.checks)assert(procedure.includes(check));
+  if(c.key==='prism')assert(fallback.includes('primary GUI')&&fallback.includes('](Prism.html)')&&!fallback.includes('The launch shortcut is'));
   assert((await readFile(join(dir,c.invocation,'Workspace.html'),'utf8')).includes(revision));
  }
 });

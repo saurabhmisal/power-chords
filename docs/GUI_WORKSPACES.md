@@ -69,13 +69,21 @@ codex mcp get power_chords
 
 Install the desired folders from `.local/gui-packs/` with their associated files. Preserve any custom instructions and runtime resources when updating an installation. Registration alone does not install the skills. Keep this checkout in place because the server and the generated launch instructions use absolute paths. Use `npm run gui:build` for portable packs without those paths. The static website and a Markdown download alone cannot configure a desktop client.
 
-The agent calls the skill's own open tool with no arguments. Without a preview link it can run the local launcher, for example `node scripts/gui-launch.mjs 08`. Both paths return a loopback URL. The preview serves only compiled assets and a revision check, exits after two idle hours and has no job submission route. Opening a window leaves user data and external services untouched. Prism starts with the decision brief and offers the workbook inside it.
+In a Codex pack, SKILL.md starts the matching open tool with an empty argument object. The response includes the skill procedure and acceptance checks. WORKFLOW.md preserves the local procedure and references for offline use, opt-outs and automation. Keep that file with the installed pack. The portable packs still include the procedure in SKILL.md. Without a preview link it can run the local launcher, for example `node scripts/gui-launch.mjs 08`. Both paths return a loopback URL. The preview serves only compiled assets and a revision check, exits after two idle hours and has no job submission route. Opening a window leaves user data and external services untouched. Prism starts with the decision brief and offers the workbook inside it.
 
 ### Verify the result
 
 1. Start a new foreground Desktop chat. Select one installed skill and supply a fictional task without mentioning the GUI. For Knowledge Graph, try “D1 and D2 both say team T2 owns project P7.”
 2. Confirm the workspace heading and editor title in the visible browser, then change an example field and check the output. The editor should stay open after the answer. A tool call, link or queued panel alone is insufficient. In a client without a browser the agent can offer the local link or the installed Workspace.html.
 3. Run `npm run test:gui:browser -- --preview` after building the packs to exercise all 55 loopback pages in Chromium. This checks the bridge, editing, downloads, review controls and layout separately from the Desktop chat check. The default browser test checks the standalone build.
+
+### Live first-turn test
+
+Run `node scripts/gui-first-turn.mjs` with the signed-in Codex CLI, installed Codex packs, the local MCP server registered as `power_chords` and the browser test dependencies. This opt-in run uses 55 model turns. Each opens a new ephemeral Codex thread and sends a single explicit skill selection plus the first synthetic case. The fixture instructions restrict external work and ask for a brief finding. They contain no launch reminder.
+
+The test requires the selected skill path, exactly one successful matching tool call with no arguments, the correct revision and resource, and a matching local URL. Only that event can start the Chromium test renderer. It checks the visible workspace heading, editor title and output in a new browser context. Each run has a separate `.local/first-turn-*` directory. Inspect missing records as failures and keep earlier attempts separate. No answer, form content or source document is written to the results.
+
+Desktop uses its own browser. Check the first turn in a new foreground chat separately and distinguish opening a visible tab from keeping it open after the reply.
 
 This behavior depends on the agent following the skill instructions and the host providing a visible browser. Background sessions and plain text prompts that never select a skill cannot guarantee a panel. Without `POWER_CHORDS_EDITOR_LINKS=1` the MCP server returns a resource and text fallback only.
 

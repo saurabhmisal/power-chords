@@ -1,6 +1,6 @@
 // Local, read-only MCP Apps bridge. No file, job or write API is exposed to the model.
 import {createInterface} from 'node:readline';
-import {catalog,bundle,revision} from './gui-build.mjs';
+import {catalog,bundle,revision,workflow} from './gui-build.mjs';
 const uri=c=>'ui://power-chords/'+c.slug+'.html';
 const type='text/html;profile=mcp-app';
 const info=c=>({name:c.name,uri:uri(c),mimeType:type,description:c.outcome});
@@ -10,7 +10,7 @@ export function dispatch(method,p={}){
  switch(method){
  case 'initialize':return {protocolVersion:['2025-11-25','2025-06-18','2025-03-26','2024-11-05'].includes(p.protocolVersion)?p.protocolVersion:'2025-11-25',capabilities:{tools:{},resources:{}},serverInfo:{name:'power-chords',version:revision}};
  case 'ping':return {};
- case 'tools/list':return {tools:catalog.map(c=>({name:open(c),title:c.name,description:'Open the interactive '+c.name+' workspace. '+c.outcome+'. Local editing only. No job is submitted.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:meta(c)}))};
+ case 'tools/list':return {tools:catalog.map(c=>({name:open(c),title:c.name,description:'Start '+c.name+' and load its procedure, acceptance checks and interactive editor. '+c.outcome+'. Local editing only. No job is submitted.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:meta(c)}))};
  case 'resources/list':return {resources:catalog.map(info)};
  case 'resources/templates/list':return {resourceTemplates:[]};
  case 'resources/read':{
@@ -28,7 +28,12 @@ export function dispatch(method,p={}){
 }
 export async function respond(method,p){
  const result=dispatch(method,p);
- if(method==='tools/call'&&process.env.POWER_CHORDS_EDITOR_LINKS==='1'){
+ if(method==='tools/call'){
+  const c=catalog.find(item=>item.key===result.structuredContent.key);
+  const procedure=await workflow(c);
+  const steps=procedure.split('## Reviewed upstream references')[0].trim();
+  result.content.push({type:'text',text:steps+'\n\nAcceptance checks\n'+c.checks.join('\n')});
+  if(process.env.POWER_CHORDS_EDITOR_LINKS!=='1')return result;
   try{
    const {editorURL}=await import('./gui-launch.mjs');
    const url=await editorURL(result.structuredContent.key);

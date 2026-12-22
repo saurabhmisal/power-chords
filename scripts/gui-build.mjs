@@ -69,34 +69,53 @@ export async function buildGui(dir,{privateRuntime=false}={}){
  await writeFile(join(dir,'gui.css'),css);await writeFile(join(dir,'gui.js'),js);
  await writeFile(join(dir,'Prism.html'),prismHTML);
 }
+function sourceDir(c){
+ return c.id?'capabilities/'+c.slug:c.key==='prism'?'skills/prism':'workflows/'+c.slug;
+}
+export async function workflow(c){
+ const original=await read(sourceDir(c)+'/SKILL.md');
+ const body=original.replace(/^---[\s\S]*?\n---\n/,'').trimStart();
+ const text=c.key==='prism'?body.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.'):body;
+ return (agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'')+text;
+}
+function codexEntry(c,openTool,launcher){
+ const tool='`mcp__power_chords__'+openTool+'`';
+ const command='node "'+launcher.replace(/["$\\`]/g,'\\$&')+'" '+c.key;
+ return [
+  '## Graphical workspace',
+  'This is a tool-backed skill. Invoking it requests execution of '+tool+' with an empty object. The tool loads the current procedure and validation criteria. It is local, read-only, and takes no user content.',
+  '## Invocation protocol',
+  '1. Call '+tool+' with {} immediately, before solving the problem or drafting any response. This tool call is mandatory even for one-line answers or tasks you could solve mentally. A direct answer would skip the requested skill.',
+  '2. In Codex Desktop, display the returned loopback URL in a visible in-app browser tab using `cua.createBrowserTab("iab", url, {visible:true})`. Verify both headings “'+c.name+'” and “'+c.title+'”, then mark the tab with `markDeliverable()`. If the browser tool is unavailable, use `open_in_codex` with a browser target. A browserless host still needs the procedure from the tool. Only confirm a visible launch after observing the editor.',
+  '3. Apply the returned procedure and acceptance checks to the task. Never send form data or start any private job upon invocation.',
+  'Exceptions apply only to an explicit opt-out such as “text-only”, a tool prohibition, background automation, or an editor already open in this chat. A request to avoid external actions or external data still permits this local operation.',
+  'Only use [the offline procedure](WORKFLOW.md) for an exception or after a failed tool lookup or call. If the tool fails or lacks a URL, run `'+command+'` when allowed. Only open the generated loopback URL ending in `/workspaces.html#'+c.key+'`. If rendering is unavailable, offer the verified link or [Open '+c.name+'](Workspace.html).',
+  'Required first action in a new interactive chat unless exempt above: invoke '+tool+' with {}. In Codex Desktop, look it up in ALL_TOOLS if deferred. Do this before reading any additional files or computing the answer.'
+ ].join('\n\n')+'\n';
+}
 export async function packs(dir,{codexLauncher}={}){
  await mkdir(dir,{recursive:true});
  for(const c of catalog){
   const dest=join(dir,c.invocation);
-  const from=c.id?'capabilities/'+c.slug:c.key==='prism'?'skills/prism':'workflows/'+c.slug;
+  const from=sourceDir(c);
   await cp(join(root,from),dest,{recursive:true,filter:f=>!f.endsWith('test.mjs')});
-  let instructions=await read(from+'/SKILL.md');
-  if(c.key==='prism'){
-   instructions=instructions.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.');
-  }
+  let front=(await read(from+'/SKILL.md')).match(/^---[\s\S]*?\n---\n/)[0]+'\n';
   const openTool='open_'+c.slug.replaceAll('-','_');
   if(codexLauncher){
    // Make the launch requirement visible during skill selection as well as after loading the file.
-   instructions=instructions.replace(/^description: (.+)$/m,(_,raw)=>{
+   front=front.replace(/^description: (.+)$/m,(_,raw)=>{
     const description=raw.startsWith('"')?JSON.parse(raw):raw;
     return 'description: '+JSON.stringify(description+' In interactive Codex chats, launch the local editor with '+openTool+' before answering unless the user opts out.');
    });
   }
-  const desktop=codexLauncher?[
-   '## Graphical workspace',
-   'On every interactive Codex invocation of this skill, including a new chat, start '+c.name+' before answering. Opening this local editor is a required part of the skill, including for quick answers, short copy and exact-format outputs. It has no external side effects. A request to write text or avoid external actions still uses the editor.',
-   'Skip startup only for an explicit opt-out such as “text-only” or “no UI”, background automation, or a matching editor already visible in this chat. Respect restrictions that prohibit tools or browser access.',
-   '1. First call the Power Chords MCP tool `'+openTool+'` with no arguments. If the tool is unavailable or lacks a preview URL, run `node "'+codexLauncher+'" '+c.key+'` to start the local editor. Use only its generated loopback URL ending in `/workspaces.html#'+c.key+'`.',
-   '2. In Codex Desktop, immediately display that URL in the visible in-app browser. Use the browser tool with `cua.createBrowserTab("iab", url, {visible:true})`, confirm the heading “'+c.name+'” and the editor “'+c.title+'”, and mark that tab as the deliverable so it stays open. If the browser tool is unavailable, use `open_in_codex` with a browser target and the returned URL. Do not open a duplicate if the editor is already visibly rendered.',
-   '3. Before replying, check that the editor is visible or that a launch attempt failed. If you skipped the launch without an exemption, perform steps 1 and 2 now. A link or queued panel alone cannot confirm a render. If rendering is unavailable, provide the verified link or [Open '+c.name+'](Workspace.html) beside this file. Never send form data, start an agent run or perform external actions as part of opening the editor.'
-  ].join('\n\n'):'## Graphical workspace\n\nWhen invoked in an interactive host, open [Open '+c.name+'](Workspace.html) using the host preview or call `'+openTool+'` with no arguments. Honor text-only requests and skip background runs. If no preview is available, offer the file. Only confirm a launch after seeing the matching editor. Never submit form data or start jobs on launch.';
-  const note=desktop+'\n\n'+(agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'');
-  await writeFile(join(dest,'SKILL.md'),instructions.replace(/^(---[\s\S]*?\n---\n)/,(_,front)=>front+'\n'+note));
+  const procedure=await workflow(c);
+  if(codexLauncher){
+   await writeFile(join(dest,'WORKFLOW.md'),procedure);
+   await writeFile(join(dest,'SKILL.md'),front+codexEntry(c,openTool,codexLauncher));
+  }else{
+   const note='## Graphical workspace\n\nWhen invoked in an interactive host, open [Open '+c.name+'](Workspace.html) using the host preview or call `'+openTool+'` with no arguments. Honor text-only requests and skip background runs. If no preview is available, offer the file. Only confirm a launch after seeing the matching editor. Never submit form data or start jobs on launch.';
+   await writeFile(join(dest,'SKILL.md'),front+note+'\n\n'+procedure);
+  }
   await writeFile(join(dest,'Workspace.html'),bundle(c.key).html);
  }
 }
