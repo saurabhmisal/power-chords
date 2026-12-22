@@ -1,5 +1,7 @@
 # Task Orchestration Tempo
 
+[Open editor](https://powerchords.lazo.tools/editor.html#task-and-routine-orchestration) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 26** · Agentic Automation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Orchestrate scheduled tasks. This guide is a standalone, function-named skill with a repeatable operating procedure.

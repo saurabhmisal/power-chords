@@ -21,12 +21,12 @@
     "task": "Estimate trial orders for LunchLoop from 800 reachable workers.",
     "work": "I’m counting only the workers in delivery range.",
     "choices": [
-      "10% uptake",
-      "15% uptake"
+      "10 in 100",
+      "15 in 100"
     ],
     "results": [
-      "At 10% uptake, 800 reachable workers could place 80 trial orders.",
-      "At 15% uptake, the estimate rises to 120 trial orders. Check preorders before planning for the extra 40."
+      "If 10 out of every 100 workers order, the kitchen needs 80 lunches.",
+      "If 15 out of every 100 order, the kitchen needs 120 lunches. Check orders before making the extra 40."
     ]
   },
   "03": {

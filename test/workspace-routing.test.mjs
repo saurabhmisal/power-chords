@@ -34,7 +34,7 @@ test('the private local workspace still initializes its runtime rather than redi
  const context=createContext({URL,URLSearchParams,
   location:{hostname:'127.0.0.1',href:'http://127.0.0.1:4333/workspace.html',search:'',replace:()=>{redirected=true;}},
   document:{querySelector:selector=>{
-   if(!nodes.has(selector))nodes.set(selector,{value:'',options:[],addEventListener(){}});
+   if(!nodes.has(selector))nodes.set(selector,{value:'',options:[],addEventListener(){},removeAttribute(name){delete this[name]}});
    return nodes.get(selector);
   }},
   fetch:async path=>{calls.push(path);return {ok:true,json:async()=>({capabilities:[],runs:[],connection:{connected:false}})};}
@@ -42,6 +42,7 @@ test('the private local workspace still initializes its runtime rather than redi
  runInContext(script,context);
  await new Promise(resolve=>setImmediate(resolve));
  assert.equal(redirected,false);
+ assert.equal(nodes.get('#selected-editor').hidden,true);
  assert(calls.includes('/api/runtime/catalog'));
  assert.equal(nodes.get('#connection-state').textContent,'Codex sign-in required');
 });

@@ -5,7 +5,7 @@ import {illustration} from './skill-art.mjs';
 import {buildPrismAssets} from './prism-assets.mjs';
 import {geminiCommand} from './install-prism.mjs';
 import {symbol} from './workflow-experience.mjs';
-import {escape,companionStory,useCases} from './skill-sections.mjs';
+import {escape,companionStory,editorButton,firstVisit,useCases} from './skill-sections.mjs';
 
 export async function prismPage(root,dir,c,intro){
   const {engine,archive}=await buildPrismAssets(root,dir);
@@ -45,7 +45,9 @@ export async function prismPage(root,dir,c,intro){
       <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
         <h1 id="workflow-title">Prism</h1>
         <p class="wf-outcome">${escape(intro.lead)}</p>
-        <div class="skill-links"><a href="Prism.html">Open Prism ↗</a><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
+    ${firstVisit()}
+        <div class="guide-actions">${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
+        <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
     </header>

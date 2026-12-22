@@ -40,23 +40,28 @@
 <main id="main">
 <section class="catalog-hero pc-wrap" aria-labelledby="pc-title">
     <div>
-      <h1 id="pc-title">Reusable skills for <em>your AI app</em></h1>
-      <p>A Power Chords skill gives your AI app step-by-step instructions for a task. Try turning interview notes into a list of customer problems, then use the same steps with your own notes.</p>
+      <h1 id="pc-title">Learn by trying <em>one task</em></h1>
+      <p>A Power Chords skill gives your AI app step-by-step instructions for a task. Try planning lunch for a group. Change how many people might order and see how many meals to prepare.</p>
       <div class="catalog-actions">
-        <a class="pc-button pc-primary" href="library.html">{{SEARCH}} Browse {{COUNT}} skills</a>
-        <a class="pc-button" href="capabilities/customer-problem-discovery/index.html#demo">{{PLAY}} Try a demo</a>
+        <a class="pc-button pc-primary" href="editor.html#market-landscape-analysis">{{PLAY}} Try the lunch example</a>
+        <a class="pc-button" href="library.html">{{SEARCH}} Browse {{COUNT}} skills</a>
       </div>
-      <p><a class="catalog-download" href="workflows/prism/index.html">{{NEXT}} Compare product decisions with Prism</a></p>
-      <a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a>
-      <p class="catalog-apps">{{PLUG}} ChatGPT, Claude, Codex &amp; Gemini</p>
+      <p class="catalog-apps">No account or download needed to try an example.</p>
+      <details class="catalog-more">
+        <summary>Use a skill in your AI app</summary>
+        <p>In an AI chat, type a request and the app writes a reply. Choose one skill or get {{PORTABLE_COUNT}} sets of instructions together in a ZIP file. The remaining skills have separate setup guides.</p>
+        <a class="catalog-download" href="#pc-setup" data-open-setup>{{PLUG}} ChatGPT, Claude, Codex &amp; Gemini</a>
+        <a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a>
+      </details>
+      <div class="prism-links"><a href="workflows/prism/index.html">Compare ideas with Prism</a><a href="editor.html#prism">Open Prism editor</a></div>
     </div>
     <img class="catalog-art" src="{{HOME_ART}}" width="1536" height="1024" fetchpriority="high" alt="A builder in an orange sweater raises the rock hand sign at a desk with three monitors.">
   </section>
   <section id="pc-how" class="catalog-steps pc-wrap" aria-label="How it works">
     <ol>
-      <li>{{HOW_PICK}}<div><h2><span>01</span> Pick a skill</h2><p>Find a task you need to do. Try an example before you download.</p></div></li>
-      <li>{{HOW_CHAT}}<div><h2><span>02</span> Start a chat</h2><p>Get the skill for your app and paste the sample prompt into a new chat.</p></div></li>
-      <li>{{HOW_REVIEW}}<div><h2><span>03</span> Check the result</h2><p>Compare the answer with the example. Then replace the sample with your own material.</p></div></li>
+      <li>{{HOW_PICK}}<div><h2><span>01</span> Pick a skill</h2><p>Choose Open editor. Change a sample and see the result. No sign-in or download needed.</p></div></li>
+      <li>{{HOW_CHAT}}<div><h2><span>02</span> Start a chat</h2><p>Want to use AI? Get the skill for your app. Copy the example message into a new chat and press Send.</p></div></li>
+      <li>{{HOW_REVIEW}}<div><h2><span>03</span> Check the result</h2><p>AI can make mistakes. Compare the answer with the example before trying your own notes.</p></div></li>
     </ol>
   </section>
   <section class="catalog-featured pc-wrap" id="pc-capabilities" aria-labelledby="pc-library-title">
@@ -67,6 +72,7 @@
     <summary>{{PLUG}} <strong>Set up a skill</strong><span class="pc-sign" aria-hidden="true">+</span></summary>
     <div class="pc-setup-body" data-account-origin="{{ACCOUNT_ORIGIN}}">
       <label class="pc-field">Choose a skill<select id="pc-capability" aria-label="Choose a skill">{{INSTALL_OPTIONS}}</select></label>
+      <a class="catalog-download" data-selected-editor href="editor.html#prd-and-specification-writing">Open editor {{NEXT}}</a>
       <div data-portable-setup>
         <h3>Choose your app</h3>
         {{GET_SKILL}}

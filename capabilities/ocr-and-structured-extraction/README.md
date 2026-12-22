@@ -1,5 +1,7 @@
 # OCR Extraction Lens
 
+[Open editor](https://powerchords.lazo.tools/editor.html#ocr-and-structured-extraction) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 07** · Document Intelligence · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Extract structured data from scans. This guide is a standalone, function-named skill with a repeatable operating procedure.

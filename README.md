@@ -376,6 +376,8 @@ A native-assistive capability is not a standalone implementation of every activi
 
 ### Browse and inspect
 
+[Open the skill library](https://powerchords.lazo.tools/library.html) and choose **Open editor** on any skill. Each editor has editable examples, a local preview, draft files and a brief you can copy into your AI app. The CLI lists the same editor links. Running an AI agent or processing files with external tools requires separate setup.
+
 ```bash
 npm run capabilities:list
 node scripts/capabilities-cli.mjs show 10

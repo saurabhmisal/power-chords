@@ -1,5 +1,7 @@
 # Technical Illustration Sculpt
 
+[Open editor](https://powerchords.lazo.tools/editor.html#technical-illustrations-and-cad-assets) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 24** · Design & Creation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Create technical illustrations. This guide is a standalone, function-named skill with a repeatable operating procedure.

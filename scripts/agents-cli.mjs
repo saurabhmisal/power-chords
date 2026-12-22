@@ -1,3 +1,4 @@
+import {publishedEditor} from './editor-links.mjs';
 import {ProductSenseAgent,productSenseDefinition,productSenseCoverage} from '../src/agents/product-sense.mjs';
 import {CodexConnection} from '../src/runtime/codex.mjs';
 import {resolve} from 'node:path';
@@ -5,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 const [action='list',...args]=process.argv.slice(2);
 try{
  let result;
- if(action==='list')result={agents:[productSenseDefinition()],coverage:productSenseCoverage()};
+ if(action==='list')result={agents:[{...productSenseDefinition(),editor:publishedEditor('prism')}],coverage:productSenseCoverage()};
  else if(['prepare','run'].includes(action)){
   const question=args.join(' ');
   const agent=new ProductSenseAgent({connection:action==='run'?new CodexConnection():null});

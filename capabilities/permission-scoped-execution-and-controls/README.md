@@ -1,5 +1,7 @@
 # Permission Controls Vault
 
+[Open editor](https://powerchords.lazo.tools/editor.html#permission-scoped-execution-and-controls) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 29** · Agentic Automation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Enforce access and approvals. This guide is a standalone, function-named skill with a repeatable operating procedure.

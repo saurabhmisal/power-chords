@@ -1,5 +1,7 @@
 # Architecture Diagrams Schematic
 
+[Open editor](https://powerchords.lazo.tools/editor.html#architecture-and-sequence-diagrams) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 23** · Design & Creation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Visualize architecture and sequences. This guide is a standalone, function-named skill with a repeatable operating procedure.

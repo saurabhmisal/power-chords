@@ -1,5 +1,7 @@
 # Resource Planning Cadence
 
+[Open editor](https://powerchords.lazo.tools/editor.html#time-and-resource-planning) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 38** · Business & Operations · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Allocate people and capacity. This guide is a standalone, function-named skill with a repeatable operating procedure.

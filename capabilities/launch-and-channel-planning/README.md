@@ -1,5 +1,7 @@
 # Launch Planning Launchpad
 
+[Open editor](https://powerchords.lazo.tools/editor.html#launch-and-channel-planning) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 44** · Marketing & Go-to-Market · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Plan a measurable product launch. This guide is a standalone, function-named skill with a repeatable operating procedure.

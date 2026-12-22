@@ -1,5 +1,7 @@
 # System Architecture Keystone
 
+[Open editor](https://powerchords.lazo.tools/editor.html#system-architecture-and-data-flow-mapping) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 18** · Engineering & Integration · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Design system architecture. This guide is a standalone, function-named skill with a repeatable operating procedure.

@@ -1,5 +1,7 @@
 # Field Insights Meridian
 
+[Open editor](https://powerchords.lazo.tools/editor.html#location-driven-field-insights) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 52** · Spatial & Field Intelligence · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Turn location signals into action. This guide is a standalone, function-named skill with a repeatable operating procedure.

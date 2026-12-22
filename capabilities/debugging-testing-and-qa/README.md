@@ -1,5 +1,7 @@
 # Debugging & QA Sentinel
 
+[Open editor](https://powerchords.lazo.tools/editor.html#debugging-testing-and-qa) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 19** · Engineering & Integration · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Investigate defects systematically. This guide is a standalone, function-named skill with a repeatable operating procedure.

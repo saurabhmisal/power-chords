@@ -52,7 +52,12 @@ test('159 reproducible downloads and all offline installer operations',async t=>
  const cwd=join(root,'Power-Chords');
  const run=(...args)=>spawnSync(process.execPath,['install.mjs',...args],{cwd,env:{HOME:root},encoding:'utf8'});
  const ok=(...args)=>{const p=run(...args);assert.equal(p.status,0,p.stderr);return p.stdout};
- assert.equal(ok('list').trim().split('\n').length,52);
+ const listing=ok('list').trim().split('\n');
+ assert.equal(listing.length,52);
+ for(const line of listing){
+  const [,slug,url]=line.split(' ');
+  assert.equal(url,'https://powerchords.lazo.tools/editor.html#'+slug);
+ }
  for(const [agent,folder] of Object.entries({codex:'.agents',antigravity:'.agents',claude:'.claude',gemini:'.gemini',cursor:'.cursor'})){
   const project=join(root,agent+' project'),base=join(project,folder,'skills');
   await mkdir(project);

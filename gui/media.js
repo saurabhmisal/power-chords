@@ -95,7 +95,7 @@ function transcript(video){
   return {
     title:video?'Clip notebook':'Transcript review',
     action:video?'Index captions':'Review transcript',
-    help:video?'Paste timed captions from a clip up to three minutes. Search this note and check the wording against the clip.':'Review timed text here. For a fresh English transcript, attach audio to the private run.',
+    help:video?'Paste timed captions from a clip up to three minutes. Search this note and check the wording against the clip.':'Paste a timed transcript. Search for a phrase and check the matching lines against your audio.',
     fields:[
       field('title',video?'Clip title':'Session',video?'Tomato toast':'Club planning'),
       area('captions','Timed lines or SRT / VTT cues',video?'00:00 Chop the tomatoes.\n00:08 Toast the bread.\n00:14 Finish with fresh herbs.':'00:00 Ari · Saturday works for us.\n00:04 Maya · I’ll book the hall by Friday.\n00:09 Ari · Let’s meet at noon.',5,{optional:!video}),
@@ -111,7 +111,7 @@ function transcript(video){
     render(v,h){
       const cues=parseCues(v.captions), matches=cues.filter(c=>c.text.toLowerCase().includes(v.query.trim().toLowerCase()));
       return h.metric(v.title,matches.length+' of '+cues.length+' cues')+player(video)+cueList(matches,h)+
-        (!matches.length?h.note(cues.length?'No matching cues. Clear the phrase to see every line.':'Add timed lines or use the private run for transcription.'):'')+
+        (!matches.length?h.note(cues.length?'No matching cues. Clear the phrase to see every line.':'Add timed lines to start reviewing the transcript.'):'')+
         (v.notes.trim()?box(h,video?'Takeaways':'Follow-ups',v.notes):'');
     },
     mount:(root,v)=>editablePlayer(root,v,video),
@@ -137,7 +137,7 @@ function voicePreview(root,v){
   function available(){
     const voices=synth?.getVoices().filter(voice=>voice.localService===true)||[];
     speak.disabled=!voices.length;
-    status.textContent=voices.length?'Local preview only. The private renderer uses its system voice.':'No offline voice available in this browser.';
+    status.textContent=voices.length?'Preview uses a voice available on this device.':'No offline voice available in this browser.';
     return voices;
   }
   available();
@@ -362,7 +362,7 @@ const media={
  '39':transcript(false),
  '40':{
    title:'Narration booth',action:'Time narration',
-   help:'Plan a reading in the browser. The private run creates a WAV at 170 words per minute.',
+   help:'Enter your script and adjust the pace to see how long it takes to read aloud.',
    fields:[area('text','Script','Mira paused, then followed the tiny light home. The lantern was waiting on the porch.',5),
      slider('pace','Rehearsal speed in words per minute',170,90,240)],
    validate:v=>v.text.trim().length>6000?'Keep the script within 6,000 characters.':'',
@@ -377,13 +377,13 @@ const media={
  },
  '41':{
    title:'Stem mixer',action:'Prepare session',
-   help:'Use the private run with one mix for separation. Use the mixer below for existing stems. Playback levels leave original files unchanged.',
+   help:'Try the sample tracks or load separate audio tracks. Adjust each level and listen to the mix. Your original files stay unchanged.',
    fields:[field('session','Session name','Rehearsal'),field('focus','Listening notes','Check the vocal level in the chorus.',{optional:true})],
    render:(v,h)=>box(h,v.session,v.focus||'Listen to each part on its own.')+mixerHTML(),
    mount:sessionMixer,result:stemResult,test:test('session','Bridge take','Bridge take')
  },
  '42':{
-   title:'Storyboard timeline',action:'Time scenes',help:'Enter two to six captions, one per line. The private renderer uses the same duration for every scene.',
+   title:'Storyboard timeline',action:'Time scenes',help:'Enter two to six captions, one per line. Each scene gets the same amount of time.',
    fields:[area('scenes','Scene captions','Chop tomatoes and mix with herbs.\nToast the bread.\nPlate and serve.',5),slider('seconds','Seconds per scene',3,1,8)],
    validate(v){const n=lines(v.scenes).length;return n<2||n>6?'Enter two to six scenes.':'';},
    inputs:v=>({seconds_per_scene:v.seconds,scenes:lines(v.scenes).map((text,i)=>({title:'Scene '+(i+1),text}))}),
@@ -430,7 +430,7 @@ function countdown(root,v){
 const outreach={
  '43':{
    title:'Search snippet editor',action:'Check snippet',
-   help:'Edit the preview here. Only a private audit reads the public URL. Search engines may show different text.',
+   help:'Edit the title and description to preview a search result. This preview does not visit the URL. Search engines may show different text.',
    fields:[field('url','Public page URL','https://example.org/trails/meadow-loop'),
      field('keyword','Target phrase','Meadow Loop'),field('headline','Page title','Meadow Loop | Orchard walks'),
      area('description','Description','Follow the 2 km Meadow Loop through the orchard. Start at the trailhead by the station.',3)],

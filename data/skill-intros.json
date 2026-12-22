@@ -7,7 +7,7 @@
     ]
   },
   "02": {
-    "lead": "Estimate how many people you can reach and how many might buy. See which assumptions change the estimate most.",
+    "lead": "How many people might buy what you offer? Start with the people you can reach. Try two guesses and compare the results.",
     "uses": [
       "Plan how many lunches to prepare for a trial.",
       "Decide whether to expand your delivery area."
@@ -84,7 +84,7 @@
     ]
   },
   "13": {
-    "lead": "Rank ideas by the value they could bring and the effort they take. Change the weights to see what moves up.",
+    "lead": "Rank ideas by the value they could bring and the effort they take. Choose what matters most and see how the order changes.",
     "uses": [
       "Choose the next feature for a small team.",
       "Explain why a faster project could take priority."
@@ -105,7 +105,7 @@
     ]
   },
   "16": {
-    "lead": "Turn one feature idea into a small working prototype in a coding app. Try the main task and see how errors are handled.",
+    "lead": "Build a small working example of one idea in a coding app. Try the main task and check what happens if you make a mistake.",
     "uses": [
       "Test a checkout that switches between pickup and delivery.",
       "Show a teammate how a booking form should work."

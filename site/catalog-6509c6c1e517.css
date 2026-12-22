@@ -119,3 +119,27 @@
 }
 #pc-site .catalog-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #pc-site #pc-setup .pc-sign {display:grid;place-items:center;width:26px;height:26px;line-height:1;margin-right:7px}
+
+/* Keep the workspace action prominent even when the card is very narrow. */
+body#pc-site .catalog-grid .catalog-tools {
+  display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:12px 0 0
+}
+body#pc-site .catalog-tools .catalog-editor {
+  grid-column:1/-1;justify-content:center;background:var(--brand-tint);border-radius:6px;color:var(--brand-light)
+}
+body#pc-site .catalog-tools .catalog-editor:hover {color:var(--brand-panel);background:var(--brand-light)}
+body#pc-site .catalog-tools .catalog-editor .wf-symbol {color:inherit}
+body#pc-site .pc-setup [data-selected-editor] {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--brand-light);font:var(--control)}
+
+body#pc-site .catalog-hero .catalog-apps {margin:12px 0;font-size:16px}
+body#pc-site .catalog-hero .catalog-more {max-width:52ch;border-block:1px solid var(--brand-line);margin-top:20px}
+body#pc-site .catalog-hero .catalog-more summary {cursor:pointer;font-size:17px;line-height:1.5;padding:13px 0;font-weight:550}
+body#pc-site .catalog-hero .catalog-more p {margin:0 0 6px;font-size:16px}
+body#pc-site .catalog-hero .catalog-more a {display:flex;min-height:44px;align-items:center;margin:6px 0;font-size:16px}
+body#pc-site .catalog-hero .prism-links {display:flex;gap:0 22px;flex-wrap:wrap;margin-top:10px}
+body#pc-site .catalog-hero .prism-links a {display:flex;min-height:44px;align-items:center;font-weight:500;color:var(--brand-light);text-underline-offset:4px}
+@media(max-width:600px){body#pc-site .catalog-hero .catalog-actions a.pc-button {font-size:16px;width:100%;min-height:48px}}
+
+body#pc-site .catalog-hero .catalog-more summary {display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+body#pc-site .catalog-hero .catalog-more summary::after {content:'+';font-size:22px}
+body#pc-site .catalog-hero .catalog-more[open] summary::after {content:'−'}

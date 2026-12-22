@@ -1,0 +1,103 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,readdirSync} from 'node:fs';
+import {mkdtemp,rm,cp,readFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import {Script} from 'node:vm';
+import {join} from 'node:path';
+import {root,catalog} from '../scripts/gui-build.mjs';
+import {defaults,helpers,validate,evaluate} from '../gui/helpers.js';
+
+const read=path=>readFileSync(join(root,path),'utf8');
+const page=path=>read('site/'+path);
+const href=slug=>'editor.html#'+slug;
+
+test('every published skill has a working editor with a distinct interactive example',()=>{
+ const html=page('editor.html');
+ assert.match(html,/connect-src 'none'/);
+ assert.match(html,/id="skill-guide"/);
+ const source=page(html.match(/<script defer src="(editor-[a-f0-9]+\.js)"/)[1]);
+ new Script(source);
+ assert.doesNotMatch(html+source,/Live evaluation|Run with agent|reviewPanel\(|api\/runtime\/actions|manual-review|data-tab="checks"/i);
+ // Exercise the actual shipped registry without starting the DOM host.
+ const boundary=source.indexOf(read('gui/app.js'));
+ assert(boundary>0);
+ const packed=new Script(source.slice(0,boundary)+'return {catalog,tools,resolveSkill,brief};})();').runInNewContext({URL});
+ assert.equal(packed.catalog.length,catalog.length);
+ assert.equal(Object.keys(packed.tools).length,catalog.length);
+ for(const {slug,key} of catalog){
+  const record=packed.resolveSkill(packed.catalog,slug);
+  assert.equal(record.key,key,slug);
+  assert(!('live' in record||'cases' in record||'history' in record));
+  const tool=packed.tools[key];
+  assert(tool.fields.length>0,slug);
+  const [field,value,action,lesson]=record.first;
+  const sample=defaults(tool),next={...sample,[field]:value};
+  assert(Object.hasOwn(sample,field)&&action&&lesson,slug);
+  assert.notEqual(sample[field],value,slug);
+  assert(!validate(tool,next),slug);
+  const message=packed.brief(record,tool,next);
+  assert(message.includes(record.invocation)&&message.includes('Do not take external actions.'),slug);
+  for(const field of tool.fields)assert(message.includes(field.label+'\n> '),slug);
+  assert(record.outputs.every(item=>message.includes(item)),slug);
+  assert.notEqual(tool.render(next,helpers()),tool.render(sample,helpers()),slug);
+  if(key==='02'){
+   assert.match(tool.render(sample,helpers()),/120/);
+   assert.match(tool.render(next,helpers()),/160/);
+   assert.match(lesson,/160 lunches/);
+  }
+  for(const check of evaluate(record,tool,packed.catalog))assert(check.pass,slug+' / '+check.name);
+ }
+});
+
+test('all cards, selectors, guides, related skills and technical notes point to their own editor',()=>{
+ const home=page('index.html'),library=page('library.html'),notes=page('third-party-notices.html');
+ for(const html of [home,library]){
+  const cards=[...html.matchAll(/<article class="capability-card"[\s\S]*?<\/article>/g)];
+  if(html===library)assert.equal(cards.length,catalog.length);
+  assert(cards.length);
+  for(const [card] of cards){
+   const slug=card.match(/<h3><a href="(?:capabilities|workflows)\/([^/]+)\//)[1];
+   assert(card.includes('class="catalog-editor" href="'+href(slug)+'"'),slug);
+  }
+ }
+ for(const {slug,id} of catalog){
+  assert(library.includes('href="'+href(slug)+'"'),slug);
+  assert(home.includes('data-editor="'+href(slug)+'" value="'+slug+'"'),slug);
+  const guide=page((id?'capabilities/':'workflows/')+slug+'/index.html');
+  assert(guide.includes('href="../../'+href(slug)+'"'),slug);
+  assert(guide.includes('No AI app, account or download needed.'),slug);
+  if(!id)continue;
+  assert(notes.includes('href="'+href(slug)+'"'),slug);
+  const related=[...guide.matchAll(/<article><a href="\.\.\/([^/]+)\/(?:index\.html)?"[\s\S]*?<\/article>/g)];
+  assert(related.length,slug);
+  for(const [card,other] of related)assert(card.includes('href="../../'+href(other)+'"'),slug+' to '+other);
+ }
+});
+
+test('release lists link each historical skill to a registered editor',()=>{
+ for(const file of readdirSync(join(root,'data/releases')).filter(f=>f.endsWith('.json'))){
+  const release=JSON.parse(read('data/releases/'+file));
+  const html=page('updates/'+release.date+'/index.html');
+  for(const {slug} of release.skills){
+   assert(catalog.some(c=>c.slug===slug),slug);
+   assert(html.includes('href="../../'+href(slug)+'"'),slug);
+  }
+ }
+});
+
+test('hosted Workroom and the legacy Prism URL open the hosted editor',async t=>{
+ const cwd=await mkdtemp(join(tmpdir(),'pc-hosted-editor-'));
+ t.after(()=>rm(cwd,{recursive:true,force:true}));
+ for(const dir of ['public','landing'])await cp(join(root,dir),join(cwd,dir),{recursive:true});
+ execFileSync(process.execPath,[join(root,'scripts/build-hosted.mjs')],{cwd});
+ const hosted=file=>readFile(join(cwd,'dist',file),'utf8');
+ for(const file of ['workroom.html','agents/prism.html']){
+  const html=await hosted(file);
+  assert(html.includes('editor.html#prism'));
+  assert(!html.includes('/agents/prism/workspace'));
+ }
+ assert((await hosted('editor.html')).includes('AI brief'));
+ assert(!(await hosted('sitemap.xml')).includes('/agents/prism.html'));
+});

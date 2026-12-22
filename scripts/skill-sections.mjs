@@ -1,3 +1,4 @@
+import {editorHref} from './editor-links.mjs';
 import {shortcutArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
 
@@ -24,7 +25,7 @@ export function commandList(c,{name}) {
       <h2 id="commands-title">${c.id?shortcutArt:symbol('square-terminal')} Slash commands and mentions</h2>
       ${c.id?'<label hidden data-command-filter>Agent <select aria-controls="agent-shortcuts"><option value="">All agents</option></select></label>':''}
     </div>
-    <p>${c.id?'In a new chat, add your task after the shortcut. Commands require installation.':'Install the complete workflow folder first. Open a new session and add your task after the shortcut. Chat apps need access to the workflow files and any required tools.'}</p>
+    <p>${c.id?'These shortcuts work after installation. Start a new chat, enter the shortcut and type your request after it.':'Install the complete workflow folder first. Open a new session and add your task after the shortcut. Chat apps need access to the workflow files and any required tools.'}</p>
     <ul class="skill-rows" id="agent-shortcuts">
       ${direct.map(([agent,note])=>row(agent,note,project,agent.replace(/<[^>]*>/g,'')+' command')).join('')}
       ${c.id?row('Claude Code plugin','Only for the Power Chords plugin',plugin,'Claude Code plugin command'):''}
@@ -48,7 +49,11 @@ const reportLink=`<a class="skill-report-link" href="#evals">${symbol('book-open
 export function reviewSection(c,{checks,cases,coverage}) {
   const {route,automated,limit}=coverage;
   const rule=c.validation.replace('; ','. ').replace(/\. ([a-z])/,(_,x)=>'. '+x.toUpperCase());
-  const pointers=[rule.replace(/[.]?$/,'.'),...checks];
+  const pointers=c.id==='02'?[
+   'Did you count only the 800 people the kitchen can reach?',
+   'Check the maths. Ten orders per 100 people gives 80 lunches. Fifteen per 100 gives 120.',
+   'Ask how many people have actually ordered. The extra 40 lunches are only a guess.'
+  ]:[rule.replace(/[.]?$/,'.'),...checks];
   const manual=`<div class="skill-manual">
     <div class="review-heading">
       <h3>${symbol('list-checks')} What to check yourself</h3>
@@ -75,7 +80,7 @@ export function reviewSection(c,{checks,cases,coverage}) {
         <h3 id="evals-title">Try these examples</h3>
         <button type="button" data-close-report hidden>Close</button>
       </header>
-      <p>Run each task separately with the requested files. Compare your output with the expected result.</p>
+      <p>Try one example at a time. Copy the request into your chat, add the files it asks for, then compare the reply with the expected result.</p>
       <div class="skill-columns">
         ${cases.map(({input,expected},i)=>`<article data-eval="${i?'boundary':'standard'}">
           <h4>${symbol(i?'compass':'file-text')} ${i?'Edge case':'Typical task'}</h4>
@@ -86,6 +91,14 @@ export function reviewSection(c,{checks,cases,coverage}) {
       </div>
     </section>
   ${c.id?'</div>':'</section>'}`.replace(/^[ \t]+$/gm,'');
+}
+
+export function firstVisit(){
+  return '<span class="first-visit">Open the editor to try an example. No AI app, account or download needed.</span>';
+}
+
+export function editorButton(c){
+  return `<a class="pc-button pc-primary" href="${editorHref(c.slug,'../../')}" aria-label="Open ${escape(c.name)} editor">${symbol('panels-top-left')} Open editor</a>`;
 }
 
 export function useCases({uses}){
@@ -102,8 +115,10 @@ export function companionIntro(c,intro) {
     ${illustration(c)}
     <h1 id="workflow-title">${escape(c.name)}</h1>
     <p class="wf-outcome">${escape(intro.lead)}</p>
+    ${firstVisit()}
     <div class="guide-actions">
-      <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
+      ${editorButton(c)}
+      <a class="pc-button" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
       <a class="pc-button" href="#story-title">${symbol('play')} Try an example</a>
     </div>
     ${pageLinks(false)}

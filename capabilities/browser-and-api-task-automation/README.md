@@ -1,5 +1,7 @@
 # Browser Automation Pilot
 
+[Open editor](https://powerchords.lazo.tools/editor.html#browser-and-api-task-automation) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 27** · Agentic Automation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Automate browser and API tasks. This guide is a standalone, function-named skill with a repeatable operating procedure.

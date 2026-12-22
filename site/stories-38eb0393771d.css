@@ -249,14 +249,14 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
 #pc-site .wf-related a strong {display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.45}
 #pc-site .wf-related-icon {flex:none;line-height:1;margin:2px 0 0}
 #pc-site .wf-related a>span:not(.wf-symbol) {font-size:15px;line-height:1.6}
-#pc-site .wf-related>div:last-child>a {border-radius:5px;padding:18px 22px 22px;gap:12px}
+#pc-site .wf-related>div:last-child>article {border-radius:5px;padding:18px 22px 22px;gap:12px}
 #pc-site .wf-method li {gap:12px;align-items:flex-start}
 #pc-site .wf-method li .wf-symbol {width:18px;height:18px;margin-top:3px;color:var(--orange-text)}
 #pc-site .wf-page .wf-input-icon {flex:none}
 #pc-site .wf-results li .wf-symbol {flex:none}
 @media(max-width:680px) {
  #pc-site .wf-related a .skill-art, #pc-site .skill-art {height:112px}
- #pc-site .wf-related>div:last-child>a {gap:10px}
+ #pc-site .wf-related>div:last-child>article {gap:10px}
 }
 @media(prefers-reduced-motion:no-preference) {
  #pc-site .skill-art.in-view {animation:showSkill .45s ease-out backwards}

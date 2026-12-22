@@ -36,7 +36,7 @@ async function run() {
  const {skills,sourceRevision}=JSON.parse(await file(join(root,'catalog.json')));
  if(!skills.length || new Set(skills.map(s=>s.slug)).size!==skills.length ||
     skills.some(s=>!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.slug)))throw Error('Invalid skill catalog.');
- if(command==='list'){for(const s of skills)console.log(s.id,s.slug);return}
+ if(command==='list'){for(const s of skills)console.log(s.id,s.slug,'https://powerchords.lazo.tools/editor.html#'+s.slug);return}
  if(!['install','remove','verify'].includes(command)||extra.length||Boolean(all)===Boolean(identifier)||
     !Object.hasOwn(agents,agent)||!project)throw Error(help);
  const selected=all?skills:skills.filter(s=>s.slug===identifier||'power-chords-'+s.slug===identifier||s.id===identifier.padStart(2,'0'));

@@ -1,5 +1,7 @@
 # Forecast Modeling Outlook
 
+[Open editor](https://powerchords.lazo.tools/editor.html#forecasting-and-scenario-modeling) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 34** · Data & Evaluation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Model uncertain futures. This guide is a standalone, function-named skill with a repeatable operating procedure.

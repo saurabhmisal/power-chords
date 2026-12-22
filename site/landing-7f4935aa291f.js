@@ -78,6 +78,11 @@
  function update(){
    const option=capability.selectedOptions[0];
    const path=option.dataset.setup;
+   const editor=root.querySelector('[data-selected-editor]');
+   if(editor){
+     editor.href=option.dataset.editor;
+     editor.setAttribute('aria-label','Open '+option.textContent+' editor');
+   }
    portable.hidden=Boolean(path);
    workflow.hidden=!path;
    if(path){

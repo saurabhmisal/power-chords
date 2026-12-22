@@ -1,5 +1,7 @@
 # Sales Research Beacon
 
+[Open editor](https://powerchords.lazo.tools/editor.html#account-and-stakeholder-intelligence) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 04** · Research & Discovery · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Build an account context map. This guide is a standalone, function-named skill with a repeatable operating procedure.

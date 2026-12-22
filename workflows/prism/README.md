@@ -1,5 +1,7 @@
 # Prism
 
+[Open editor](https://powerchords.lazo.tools/editor.html#prism) · Try the example and edit the inputs in your browser.
+
 [Try Prism on Power Chords](https://powerchords.lazo.tools/workflows/prism/) to search the bundled evidence and prepare a command for your AI app.
 
 From the Power Chords checkout, run `node scripts/capabilities-cli.mjs install prism --agent claude --project ../my-project`. Replace the project path with an existing folder. Choose `claude`, `cursor`, `codex` or `gemini`. The Gemini CLI installer includes the command definition.

@@ -1,5 +1,7 @@
 # Workflow Chaining Relay
 
+[Open editor](https://powerchords.lazo.tools/editor.html#composable-tool-and-workflow-chains) · Try the example and edit the inputs in your browser.
+
 > **Power Chords 28** · Agentic Automation · **Codex workspace** — first-party local input-to-artifact execution with Codex reasoning and specialist processing where needed. Portable instructions require the host agent’s own tools.
 
 Compose a cross-tool workflow. This guide is a standalone, function-named skill with a repeatable operating procedure.

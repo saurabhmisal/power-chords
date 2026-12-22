@@ -1,8 +1,9 @@
+import {editorHref} from './editor-links.mjs';
 import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
-import {commandList,reviewSection,companionIntro,useCases,escape} from './skill-sections.mjs';
+import {commandList,reviewSection,companionIntro,editorButton,firstVisit,useCases,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -16,6 +17,7 @@ import {symbol,experiences} from './workflow-experience.mjs';
 // Keep specialist terms searchable in the library, but explain them in the guide.
 const readerLabels=new Map([
   ['Target customer segment','Customers you want to reach'],
+  ['Market sizing memo','A short summary of likely demand'],
   ['TAM/SAM/SOM scenarios','Total market, reachable customers and likely buyers'],
   ['assumption register','List of assumptions to verify'],
   ['Define a precise addressable customer segment','Describe exactly who could buy the product'],
@@ -67,6 +69,10 @@ export {escape};
 
 export function guideView(c){
   const view={...c,inputs:c.inputs.map(plainLabel),steps:c.steps.map(plainLabel),outputs:c.outputs.map(plainLabel)};
+  if(c.id==='02'){
+    view.inputs=[plainLabel(c.inputs[0]),'Area you can deliver to','Other lunch options','What you might charge'];
+    view.outputs=[plainLabel(c.outputs[0]),'How many people are nearby, within reach and likely to buy','A list of guesses to check before you cook'];
+  }
   if(c.id==='45'){
     view.inputs=['Your offer','How you usually write','Customer feedback','Your audience'];
     view.outputs=['Campaign outline','Drafts for each channel','Ideas for images and other assets'];
@@ -110,7 +116,7 @@ function methodNotes(capabilities,lessons){
   });
   return `<details><summary>${escape(c.name)}</summary>
    <div id="guide-${c.id}"><ul>${rows.join('')}</ul>
-   <a href="capabilities/${c.slug}/#story-title">Back to the example ${symbol('arrow-right')}</a></div>
+   <a href="capabilities/${c.slug}/#story-title">Back to the example ${symbol('arrow-right')}</a> · <a href="${editorHref(c.slug)}">Open editor</a></div>
   </details>`;
  });
  return `<section class="method-notes" aria-labelledby="methods-title">
@@ -188,8 +194,10 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
      ${illustration(c)}
      <p class="wf-outcome">${escape(intro.lead)}</p>
+    ${firstVisit()}
      <div class="guide-actions">
-       <a class="pc-button pc-primary" href="#use-it">${symbol('download')} Get free skill</a>
+       ${editorButton(c)}
+       <a class="pc-button" href="#use-it">${symbol('download')} Get free skill</a>
        <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
      <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
@@ -205,8 +213,9 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    ${appDemo(c,app,meta.icon)}
    <div class="guide-start">
      <h2>Try it in your AI app</h2>
-     <p>Download the instructions for ${escape(c.name)}. Start with the ${escape(app.name)} example or use your own material.</p>
-     <a href="#prompt-heading">${symbol('messages-square')} Preview starter prompt ${symbol('arrow-right')}</a>
+     <p>A skill is a set of instructions for a task. To use it in a chat app like ChatGPT, follow the steps below. You can practise with the ${escape(app.name)} example first.</p>
+     <div class="next-actions"><a href="${editorHref(c.slug,'../../')}">${symbol('panels-top-left')} Edit your own example</a>
+       <a href="#prompt-heading">${symbol('messages-square')} Preview starter prompt</a></div>
    </div>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
      ${step(1,'download','Get the skill','use-heading')}
@@ -217,7 +226,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <div>
        <div class="guide-example">
          <div class="guide-inputs">
-           <h3 id="inputs-heading">What to bring</h3>
+           <h3 id="inputs-heading">What to bring</h3><p class="review-intro">Using the sample? The message already includes the details. For your own task, gather these first.</p>
            <dl>${view.inputs.map((label,i)=>`<div><dt>${symbol(subjectIcon(label,'files'))}${escape(label.charAt(0).toUpperCase()+label.slice(1))}</dt><dd>${escape(meta.sources[i])}</dd></div>`).join('')}</dl>
            <p class="guide-privacy">${symbol('lock-keyhole')} Share only material your app is allowed to use.</p>
          </div>
@@ -227,7 +236,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
              <button class="pc-button pc-primary" type="button" data-copy-prompt aria-label="Copy starter prompt">${symbol('copy')}<span>Copy</span></button>
            </div>
            <pre class="wf-starter" id="pc-example-prompt">${escape(prompt)}</pre>
-           <p class="prompt-hint">Try the ${escape(app.name)} example in a new chat, or replace the sample and comparison with your own details.</p>
+           <p class="prompt-hint">A prompt is the message you send to an AI app. Copy this one, paste it into your chat and send it. Check the reply against the example below.</p>
            <p data-copy-status role="status" class="wf-copy-status"></p>
          </section>
        </div>
@@ -246,6 +255,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      ${step(3,'review','Review your result','checks-title')}
      <div>
        <h3 id="outputs-heading">What you’ll get</h3>
+       <p class="review-intro">Read the answer next to your original notes. If the app guessed a detail, check it before you use or share the result.</p>
        ${items(view.outputs)}
        <aside class="example-check">
          ${symbol('scan-search')}
@@ -257,7 +267,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    </section>
    ${template?renderTemplate(template,c.name)+'\n   ':''}<div class="skill-links guide-updates"><a href="#weekly-update">${symbol('calendar-clock')} Workflow updates ${symbol('arrow-right')}</a></div>
    ${capabilityUpdates(c,updates)}
-   <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(intros[item.id].lead)}</span>${symbol('arrow-right')}</a>`).join('')}</div></section>
+   <section class="wf-related" aria-labelledby="related-heading"><div class="wf-section-heading"><h2 id="related-heading">${symbol('route')} Related workflows</h2><a href="../../library.html">All workflows ${symbol('arrow-right')}</a></div><div>${related.map(item=>`<article><a href="../${item.slug}/index.html">${illustration(item)}<strong><span class="wf-related-icon">${symbol(experience[item.slug].icon)}</span>${escape(item.name)}</strong><span>${escape(intros[item.id].lead)}</span></a><a class="related-editor" href="${editorHref(item.slug,'../../')}" aria-label="Open ${escape(item.name)} editor">${symbol('panels-top-left')} Open editor</a></article>`).join('')}</div></section>
    </main>`+footer(prefix)+`<script src="../../${scriptName}" defer></script></body></html>`;
   await writeFile(join(path,'index.html'),html);
  }

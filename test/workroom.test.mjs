@@ -9,6 +9,8 @@ import {Workroom,CAPABILITIES,WORKFLOWS} from '../src/workroom.mjs';
 const notes='Customers manually reconcile records from three partner APIs. Operations reports delays of fifteen minutes, and engineering is concerned about duplicate retries. Users cannot identify who owns a failed request.';
 
 test('52 capabilities expose accurate local support and missing adapters',()=>{
+  assert.equal(new Set(CAPABILITIES.map(c=>c.slug)).size,52);
+  for(const c of CAPABILITIES)assert.match(c.slug,/^[a-z0-9-]+$/);
   assert.equal(CAPABILITIES.length,52);assert.equal(WORKFLOWS.length,4);
   assert.equal(CAPABILITIES.filter(c=>c.status==='adapter_required').length,29);
   assert.equal(CAPABILITIES.find(c=>c.id==='07').status,'adapter_required');

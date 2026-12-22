@@ -15,7 +15,7 @@ const capNames=capabilityGuides.capabilities.map(capability=>capability.name);
 const supportedIds=new Set([1,4,5,10,11,12,13,14,15,18,19,20,25,26,28,29,32,34,36,37,38,44,46]);
 export const CAPABILITIES=capNames.map((name,index)=>{
   const number=index+1;const family=capabilityGuides.capabilities[index].family;
-  return {id:String(number).padStart(2,'0'),number,name,family,
+  return {id:String(number).padStart(2,'0'),number,name,family,slug:capabilityGuides.capabilities[index].slug,
     status:supportedIds.has(number)?'native_assistive':'adapter_required',
     detail:supportedIds.has(number)?'Evidence-grounded planning, drafting or analysis support; not a fully autonomous implementation.':'An adapter or specialized runtime is needed for execution.'};
 });

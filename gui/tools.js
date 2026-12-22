@@ -228,7 +228,7 @@ const tools={
   },test:check('restricted',true,'Read · Blocked')
  },
  '30':{
-  title:'Query builder',action:'Group rows',help:'Build a read-only query for two columns. The preview computes the grouping locally. SQLite runs through the private service.',
+  title:'Query builder',action:'Group rows',help:'Build a read-only query for two columns. The preview computes the grouping locally.',
   fields:[area('rows','Category | units','Kitchen | 4\nHome | 9\nKitchen | 7\nOffice | 3\nHome | 2',6),pick('operation','Aggregate',aggregate),num('minimum','Minimum units per row',0,0,1e9,.01)],
   validate:v=>numbersValid(v.rows,1,100),
   inputs:v=>({rows:dataRows(v),query:sql(v)}),
