@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {readFile,rm,mkdtemp} from 'node:fs/promises';
-import {catalog,gui,packs,root,bundle,revision} from '../scripts/gui-build.mjs';
-import {dispatch} from '../scripts/gui-mcp.mjs';
+import {catalog,gui,packs,root,bundle,revision,codexPreviewSteps} from '../scripts/gui-build.mjs';
+import {dispatch,respond} from '../scripts/gui-mcp.mjs';
 import {editorURL} from '../scripts/gui-launch.mjs';
 test('desktop preview rejects unknown keys and MCP requests reject arguments',async()=>{
  await assert.rejects(editorURL('../fake'),/Unknown workspace/);
@@ -22,14 +22,20 @@ test('every generated desktop launch names the correct editor and a single unamb
   const description=JSON.parse(doc.match(/^description: (.+)$/m)[1]);
   assert(description.includes('launch the local editor with open_'+c.slug.replaceAll('-','_')+' before answering'));
   assert(description.length<=1024);
-  assert(doc.includes('On every interactive Codex invocation'));
-  assert(doc.includes('explicit opt-out')&&doc.includes('short copy')&&doc.includes('Before replying'));
-  assert(doc.includes('quick answers')&&doc.includes('First call the Power Chords MCP tool `open_'+c.slug.replaceAll('-','_')+'`'));
+  const tool='open_'+c.slug.replaceAll('-','_');
+  assert(doc.includes('1. Call `mcp__power_chords__'+tool+'` with {}'));
+  assert(doc.includes('explicit opt-out')&&doc.includes('one-line answers'));
   assert(doc.includes('visible:true')&&doc.includes('text-only')&&doc.includes('background automation'));
   assert(doc.includes('workspaces.html#'+c.key+'`'));
-  assert(doc.includes(c.title)&&doc.includes('mark that tab as the deliverable'));
-  assert(!doc.includes('For a UI or open request'));
-  if(c.key==='prism')assert(doc.includes('primary GUI')&&doc.includes('](Prism.html)')&&!doc.includes('The launch shortcut is'));
+  assert(doc.includes(codexPreviewSteps(c)));
+  const fallback=await readFile(join(dir,c.invocation,'WORKFLOW.md'),'utf8');
+  assert(doc.includes('](WORKFLOW.md)')&&!doc.includes('## Output contract'));
+  const result=await respond('tools/call',{name:tool,arguments:{}});
+  assert.equal(result.structuredContent.key,c.key);
+  const procedure=result.content.at(-1).text;
+  assert(procedure.includes(fallback.split('## Reviewed upstream references')[0].trim()));
+  for(const check of c.checks)assert(procedure.includes(check));
+  if(c.key==='prism')assert(fallback.includes('primary GUI')&&fallback.includes('](Prism.html)')&&!fallback.includes('The launch shortcut is'));
   assert((await readFile(join(dir,c.invocation,'Workspace.html'),'utf8')).includes(revision));
  }
 });
@@ -39,4 +45,37 @@ test('regression examples keep newlines and explicitly label empty values',()=>{
  assert.match(js,/\[empty field\]/);
  assert(gui['19'].test.value.includes('\n')&&gui['27'].test.value.includes('\n'));
  assert.equal(gui.prism.test.value,'');
+});
+
+test('Desktop checks the two visible headings and retains the same tab before responding',async()=>{
+ const {Script,createContext}=await import('node:vm');
+ for(const c of catalog){
+  const steps=codexPreviewSteps(c);
+  const blocks=[...steps.matchAll(/```js\n([\s\S]*?)\n```/g)].map(m=>m[1]);
+  assert.equal(blocks.length,2);
+  for(const fail of [null,c.name,c.title]){
+   const actions=[];
+   const tab={
+    playwright:{getByRole(role,{name,exact}){
+     assert.equal(role,'heading');assert.equal(exact,true);
+     return {async waitFor({state}){
+      assert.equal(state,'visible');actions.push(name);
+      if(name===fail)throw Error('Wrong editor');
+     }};
+    }},
+    async markDeliverable(){actions.push('kept')}
+   };
+   const ctx=createContext({url:'test-preview',cua:{async createBrowserTab(browser,url,opts){
+    assert.equal(browser,'iab');assert.equal(url,'test-preview');assert.equal(opts.visible,true);
+    actions.push('opened');return tab;
+   }}});
+   for(const [i,code] of blocks.entries()){
+    // The browser REPL preserves its first binding between calls.
+    const run=()=>new Script('(async()=>{'+code.replace(/^let /,'')+'})()').runInContext(ctx);
+    if(i===1&&fail)await assert.rejects(run,/Wrong editor/);
+    else await run();
+   }
+   assert.deepEqual(actions,fail===c.name?['opened',c.name]:['opened',c.name,c.title,...(fail?[]:['kept'])]);
+  }
+ }
 });
