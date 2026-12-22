@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {skillCatalog} from './skill-catalog.mjs';
 import {skillReviews} from './skill-reviews.mjs';
 import {illustration} from './skill-art.mjs';
+import practice from '../gui/practice.js';
 import firstSteps from '../gui/first-steps.js';
 import research from '../gui/research.js';
 import tools from '../gui/tools.js';
@@ -75,10 +76,12 @@ export async function buildGui(dir,{privateRuntime=false}={}){
 export async function buildSiteEditors(dir,intros,guideOutputs){
  for(const {key} of catalog){
   const step=firstSteps[key], tool=gui[key];
-  if(!step || !tool.fields.some(f=>f.key===step[0]) || validate(tool,{...defaults(tool),[step[0]]:step[1]}))throw Error('Missing or invalid first step for '+key);
+  const exercise=practice[key];
+  if(!exercise?.[0]||!exercise[1]||!step||validate(tool,{...defaults(tool),[step[0]]:exercise[2]}))throw Error('Invalid practice task for '+key);
+  if(!tool.fields.some(f=>f.key===step[0]) || validate(tool,{...defaults(tool),[step[0]]:step[1]}))throw Error('Missing or invalid first step for '+key);
  }
  const records=catalog.map(({key,id,slug,name,title,aliases,invocation,family,checks,art})=>({
-  key,id,slug,name,title,aliases,invocation,family,outputs:guideOutputs.get(slug),art,outcome:intros[key].lead,first:firstSteps[key],
+  key,id,slug,name,title,aliases,invocation,family,outputs:guideOutputs.get(slug),art,outcome:intros[key].lead,first:firstSteps[key],practice:practice[key].slice(0,2),
   checks:key==='02'?['Use the reachable group for both guesses.','Separate possible first orders from confirmed orders.']:checks
  }));
  const chunks=Object.values(parts);
@@ -95,16 +98,25 @@ ${await read('gui/site.js')}
  const html=template.replace(/<!--REVIEW-->[\s\S]*?<!--\/REVIEW-->/g,'')
   .replace('<!--STYLE-->',`<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'"><!--STYLE-->`)
   .replace('href="#41" id="logo"','href="index.html" id="logo" aria-label="Power Chords home"')
-  .replace('Run with agent</button>','AI brief</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
-  .replace('Agent handoff','Take your example to an AI chat')
+  .replace('Run with agent</button>','AI message</button><a id="skill-guide" href="library.html">Skill guide ↗</a>')
+  .replace('Agent handoff','Try it in an AI chat')
+  .replace('id="run" hidden','id="run" tabindex="-1" hidden')
+  .replace('<div id="connection"></div>', `<button id="back-edit">Back to the example</button>
+    <label class="tick" id="installed-label"><input type="checkbox" id="installed">I already installed this skill in my AI app</label><div id="connection"></div>`)
+  .replace('>Export ↓','>Save result ↓')
   .replace('Copy brief','Copy message')
   .replace('Review the brief','Your message')
   .replace('<p id="help"></p>',`<div class="first-try"><div><strong id="try-title">Try the example</strong>
     <p id="try-hint" role="status"></p></div><button type="button" id="try-it"></button><button type="button" id="see-result" aria-controls="output">See result ↓</button></div>
-    <details class="editor-help"><summary>How to use this editor</summary><p id="help"></p>
-    <p>Change a field and the preview updates here. Choose Reset example to start over. Save draft downloads a file you can reopen. Export saves a text copy of your result.</p>
-    <p>AI stands for artificial intelligence. In an AI chat, you type a request and the app writes a reply. The AI brief tab prepares a request you can copy. Nothing is sent to an AI app here.</p></details>`)
-  .replace('id="output"','id="output" tabindex="-1"')
+    <details class="editor-help"><summary>How to use this editor</summary>
+    <p>Start with the sample button. Choose See result to check what changed. Then try editing the suggested field yourself.</p>
+    <p id="help"></p>
+    <p>Save draft downloads a file you can reopen with Open draft. Save result downloads a text copy of the result and message. Reset example clears your changes for this skill.</p>
+    <p>AI means artificial intelligence. You can finish here without it. If you want another opinion, AI message prepares a question for a chat app. Nothing is sent here.</p></details>`)
+  .replace('<div id="output"></div>',`<div id="insight" hidden><strong>What changed</strong><p id="meaning"></p></div>
+    <div id="output" tabindex="-1" aria-label="Your result" role="region"></div>
+    <div class="next-step"><strong id="next-title">Your turn</strong><p id="next-text"></p>
+    <div class="row"><button id="edit-one" type="button"></button><button id="to-chat" type="button">Make an AI message</button></div></div>`)
   .replace('Local preview','Your result')
   .replace('Local review draft','Browser editor')
   .replace('<!--STYLE-->',`<link rel="stylesheet" href="brand-type.css"><link rel="stylesheet" href="${styles}">`)
