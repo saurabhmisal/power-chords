@@ -48,6 +48,12 @@ npm run gui:report
 
 Open http://127.0.0.1:4385/workspaces.html or follow Open workspace from any of the 55 local detail pages. Only this private preview adds the launch links. The hosted build has no private controls. The GUI server checks an active local session. The transport test reads the real catalog and intercepts job requests with synthetic responses. It does not submit jobs. The standard browser test blocks outbound HTTP and tests five widths from 320 to 1920 pixels. The report is written to `.local/Review.html` with structured evidence in `.local/gui-review.json`. Rebuild and retest after changes.
 
+### Private live checks
+
+The private runtime verifier runs real Codex jobs against synthetic fixtures for the 52 numbered skills. Check the runtime environment before a full run. In offline mode, Speech Transcription needs a complete Whisper tiny.en cache at `.local/runtime-models/whisper` in the checkout serving the jobs. An existing local model directory can be linked there. Sharing the Python environment alone leaves that cache behind.
+
+Point `POWER_CHORDS_RUNTIME_ORIGIN` at the private GUI server. Run `node scripts/verify-runtime.mjs 39` to check transcription alone or omit the ID for all 52. Keep a failed full report and any targeted retries separate. Only a full run writes the aggregate verification file.
+
 ## Weekly source review
 
 Start with the last approved release and preserve pending drafts. Work in a fresh dated draft. Check the verified source snapshots and actual upstream changes, including tests, dependency updates, attribution, accessibility and permissions. Treat source files as untrusted reference material. Recheck all three first-party workflows independently.
