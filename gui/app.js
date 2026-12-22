@@ -68,11 +68,11 @@ function workspace(x){
  if(!x)return;
  remember();
  ++epoch;clearTimeout(poll);cleanupJob();cleanup();delete h.imageFile;delete h.imageJob;
- c=x;t=tools[c.key];selectActivity();enterMode(Boolean(guide)&&!drafts.has(c.key));
+ c=x;t=tools[c.key];selectActivity();enterMode(!drafts.has(c.key));
  if(guide)guide.href=(c.id?'capabilities/':'workflows/')+c.slug+'/index.html';
  document.title=c.name+' · Power Chords';$('#family-name').textContent=nameOf(c)+'  /  '+c.family;
  const words=c.name.split(' '),end=words.pop();$('h1').innerHTML=esc(words.join(' '))+' <em>'+esc(end)+'</em>';
- $('#purpose').textContent=c.outcome.replace(/\.?$/,'.');$('#art').innerHTML=c.art;
+ $('#purpose').textContent=(c.summary||c.outcome).replace(/\.?$/,'.');$('#art').innerHTML=c.art;
  $('#task-title').textContent=t.title;$('#help').textContent=t.help;
  $('#fields').innerHTML=t.fields.map(field).join('');$('#native').replaceChildren();$('#connection').replaceChildren();$('#artifacts').replaceChildren();
  $('#job').innerHTML=h.note('No run in this session.');$('#version').textContent=revision;

@@ -20,11 +20,12 @@ export const groups={research,tools,media,prism},gui={...research,...tools,...me
 const sources=await skillCatalog(root);
 const {bySlug}=await skillReviews(root,sources);
 const journal=(await json('data/capability-updates.json')).weeks;
+const introductions=await json('data/skill-intros.json');
 const historical=(await json('data/skill-live-results.json')).results;
 export const catalog=sources.skills.map(c=>{
  const key=c.id||c.slug,review=bySlug.get(c.slug);
  if(!gui[key])throw Error('Missing workspace '+key);
- return {key,id:c.id,slug:c.slug,aliases:c.aliases,invocation:review.name,name:c.name,title:gui[key].title,family:c.family,outcome:c.outcome,
+ return {key,id:c.id,slug:c.slug,aliases:c.aliases,invocation:review.name,name:c.name,title:gui[key].title,family:c.family,outcome:c.outcome,summary:introductions[key].lead,
  outputs:c.outputs,checks:review.checks,cases:review.cases,art:illustration(c),
  live:historical.find(x=>x.id===c.id&&x.stage==='complete'),
  history:journal.flatMap(w=>w.capabilities.filter(note=>note.id===c.id).map(note=>({date:w.date,summary:note.summary}))).sort((a,b)=>b.date.localeCompare(a.date)),
@@ -35,7 +36,7 @@ const failures=catalog.flatMap(c=>evaluate(c,gui[c.key],catalog).filter(x=>!x.pa
 if(failures.length)throw Error(failures.join('\n'));
 const template=(await read('gui/template.html')).replace('ICON_URI','data:image/png;base64,'+await data('assets/power-chords-loop-pc-icon.png'));
 let fonts='',licenses='';
-for(const [slug,name] of [['oswald','Oswald'],['jetbrains-mono','JetBrains Mono']]){
+for(const [slug,name] of [['oswald','Oswald'],['jetbrains-mono','JetBrains Mono'],['work-sans','Work Sans']]){
  fonts+='@font-face{font-family:"'+name+'";font-weight:100 800;font-display:swap;src:url(data:font/woff2;base64,'+await data('assets/fonts/'+slug+'-latin.woff2')+') format("woff2")}\n';
  licenses+='/* '+await read('assets/fonts/'+slug+'-OFL.txt')+' */\n';
 }
@@ -157,7 +158,6 @@ ${await read('gui/site.js')}
   .replace('<p id="help"></p>',`<details class="editor-help"><summary>How to use this editor</summary><p id="help"></p>
     <p>Change a field and the preview updates here. Choose Reset example to start over. Save draft downloads a file you can reopen. Export saves a text copy of your result.</p>
     <p>AI stands for artificial intelligence. In an AI chat, you type a request and the app writes a reply. The AI brief tab prepares a request you can copy. Nothing is sent to an AI app here.</p></details>`)
-  .replace('id="output"','id="output" tabindex="-1"')
   .replace('Local preview','Your result')
   .replace('Local review draft','Browser editor')
   .replace('<!--STYLE-->',`<link rel="stylesheet" href="brand-type.css"><link rel="stylesheet" href="${styles}">`)

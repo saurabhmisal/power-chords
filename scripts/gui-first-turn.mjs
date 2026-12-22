@@ -32,6 +32,7 @@ async function render(url,c){
   await page.getByRole('heading',{name:c.name,exact:true}).waitFor({state:'visible'});
   const title=page.locator('#task-title');
   return page.url()===url&&await title.isVisible()&&await title.textContent()===c.title&&
+   await page.locator('#activity-title').isVisible()&&await page.locator('#activity-controls').isVisible()&&
    await page.locator('#output').isVisible()&&await page.locator('#output [role=alert]').count()===0;
  }finally{await context.close()}
 }

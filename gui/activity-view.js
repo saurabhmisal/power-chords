@@ -7,6 +7,7 @@ function selectActivity(){
  exercise=activityFor(c.key,defaults(t));
  $('#activity-title').textContent=exercise.title;
  $('#activity-task').textContent=exercise.task;
+ $('#activity').classList.remove('has-changes');
  $('#activity-controls').innerHTML=exercise.controls.map(({key,label,min,max,step,choices,write},i)=>{
   const id='practice-field-'+key;
   const field=t.fields.find(f=>f.key===key);
@@ -14,7 +15,7 @@ function selectActivity(){
    choices?'':'<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
   return '<fieldset><legend>'+esc(label)+(choices?'':'<output for="'+id+'"></output>')+'</legend>'+
    (input?'<label class="activity-input">'+input+'</label>':'')+
-   (choices?'<div class="options">'+choices.map(([name],j)=>'<button type="button" data-control="'+i+'" data-item="'+j+'">'+esc(name)+'</button>').join('')+'</div>':'')+'</fieldset>';
+   (choices?'<div class="options">'+choices.map(([name],j)=>'<button type="button" aria-label="'+esc(name)+'" data-control="'+i+'" data-item="'+j+'">'+esc(name)+'</button>').join('')+'</div>':'')+'</fieldset>';
  }).join('');
  exercise.controls.forEach(field=>{
   const el=$('#practice-field-'+field.key);
@@ -44,7 +45,8 @@ function updateActivity(){
  const hint=$('#insight');
  hint.textContent=valid?exercise.feedback(v):$('#output').textContent;
  const changed=Object.keys(v).filter(key=>v[key]!==exercise.start[key]);
- $('#dirty').textContent=changed.length?'Updated':'Sample';
+ $('#dirty').textContent=valid?(changed.length?'Updated':'Example'):'Check input';
+ $('#activity').classList.toggle('has-changes',changed.length>0);
  $('#carry').disabled=!valid;
 }
 function remember(){
@@ -52,13 +54,17 @@ function remember(){
 }
 function enterMode(active){
  practicing=active;
+ // Keep the editor heading visible for assistive technology and Desktop tab checks.
+ const heading=$('#task-title');
+ (active?$('#edit .bar'):$('#edit .headline')).prepend(heading);
+ $('#preview-label').hidden=active;
  $('#edit').classList.toggle('practicing',active);
  $('#practice').hidden=active;
  $('#activity').hidden=!active;
  $('#fields').hidden=active;
  const hasDraft=drafts.has(c.key)&&JSON.stringify(drafts.get(c.key))!==JSON.stringify(defaults(t));
  $('#return-draft').hidden=!drafts.has(c.key);
- $('#carry').textContent=hasDraft?'Replace editor inputs with this result':'Use your own inputs →';
+ $('#carry').textContent=hasDraft?'Replace draft with this example':'Edit these inputs →';
  if(active){
   v=exercises.get(c.key)||{...exercise.start};
  }else v=drafts.get(c.key)||defaults(t);

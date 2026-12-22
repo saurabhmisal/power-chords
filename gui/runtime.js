@@ -57,7 +57,7 @@ async function runView(){
    $('#job').innerHTML+='<div class="stack">'+files.map(f=>'<a download href="'+esc(f.url)+'?download=1">'+esc(f.name)+' ↓</a>').join('')+'</div>';
    const values=t.fromJob?.(j);
    if(values&&!validate(t,{...v,...values})){
-    const btn=document.createElement('button');btn.textContent='Use in workspace';btn.onclick=()=>{Object.assign(v,values);switchTab('edit');fill()};$('#job').append(btn);
+    const btn=document.createElement('button');btn.textContent='Use in workspace';btn.onclick=()=>{if(practicing)changeMode(false,true);Object.assign(v,values);switchTab('edit');fill()};$('#job').append(btn);
    }
    if(owner==='07'&&h.imageJob!==j.id)delete h.imageFile;
    if(t.result)disposeResult=t.result($('#artifacts'),{...j,files},h);
@@ -88,5 +88,6 @@ async function runView(){
   const recent=previous.find(active)||jobs.get(owner);if(recent)load(recent.id);
  }catch(e){if(ticket===epoch){$('#connection').textContent='Local service unavailable. Your editable brief is still available.';failure(e)}}
 }
+if(!local)$('[data-tab="run"]').textContent='AI brief';
 $('#edition').textContent=local?'Private workspace':'Portable workspace';
 window.addEventListener('hashchange',route);route();
