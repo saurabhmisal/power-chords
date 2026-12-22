@@ -9,7 +9,11 @@ Build the smallest prototype that demonstrates the requested behavior. Check the
 
 ## When the activity is open
 
-Keep the Power Chords activity in the current Codex panel through the final reply. A second call to open_in_codex for a prototype can replace that panel. Test separate HTML artifacts in an isolated browser context and link them in the reply instead. Switch the panel only when the user explicitly asks you to. Respect requests for no separate files by keeping any example inline.
+Leave the interactive checkout activity and its controls visible in the current Codex panel when you reply. Test a separate HTML artifact in an isolated browser and link it in your reply. A second call to open_in_codex can replace the activity. If the user asks for no separate files, keep the example inline.
+
+- Use the quantities, pickup and delivery controls in the activity to check the basket. Use the full editor only if the task needs additional fields.
+- If you use **Edit these inputs**, finish your checks and select **Try activity** before your final reply. This keeps your edited draft available through **Return to my draft**. Leave the draft intact.
+- Before finishing, check that the activity heading, controls and result are visible in the original tab. If the user requests a different view or opts out, follow their request.
 
 ## Required inputs
 
