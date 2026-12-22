@@ -53,17 +53,24 @@ test('Desktop checks the two visible headings and retains the same tab before re
   const steps=codexPreviewSteps(c);
   const blocks=[...steps.matchAll(/```js\n([\s\S]*?)\n```/g)].map(m=>m[1]);
   assert.equal(blocks.length,2);
-  for(const fail of [null,c.name,c.title]){
+  assert.match(blocks[1], /\.markDeliverable\(\);$/);
+  assert.match(steps,/before any form edits/);
+  assert.match(steps,/Never reload or open a duplicate/);
+  for(const fail of [null,c.name,c.title,'timeout']){
    const actions=[];
    const tab={
     playwright:{getByRole(role,{name,exact}){
      assert.equal(role,'heading');assert.equal(exact,true);
-     return {async waitFor({state}){
+     return {async waitFor({state,timeoutMs}){
+      assert.equal(timeoutMs,5000);
       assert.equal(state,'visible');actions.push(name);
       if(name===fail)throw Error('Wrong editor');
      }};
     }},
-    async markDeliverable(){actions.push('kept')}
+    async markDeliverable(){
+     if(fail==='timeout')throw Error('Retention timeout');
+     actions.push('kept');
+    }
    };
    const ctx=createContext({url:'test-preview',cua:{async createBrowserTab(browser,url,opts){
     assert.equal(browser,'iab');assert.equal(url,'test-preview');assert.equal(opts.visible,true);
@@ -72,7 +79,10 @@ test('Desktop checks the two visible headings and retains the same tab before re
    for(const [i,code] of blocks.entries()){
     // The browser REPL preserves its first binding between calls.
     const run=()=>new Script('(async()=>{'+code.replace(/^let /,'')+'})()').runInContext(ctx);
-    if(i===1&&fail)await assert.rejects(run,/Wrong editor/);
+    if(i===1&&fail==='timeout'){
+     await assert.rejects(run,/Retention timeout/);
+     assert.deepEqual(actions,['opened',c.name,c.title]);
+    }else if(i===1&&fail)await assert.rejects(run,/Wrong editor/);
     else await run();
    }
    assert.deepEqual(actions,fail===c.name?['opened',c.name]:['opened',c.name,c.title,...(fail?[]:['kept'])]);
