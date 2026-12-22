@@ -118,7 +118,7 @@ test('landing builds include complete standalone instructions and valid capabili
         assert.equal(page.includes(marker), hasTemplate, item.slug + ' ' + marker);
       }
       assert(page.includes('href="#demo"')&&page.includes('data-app="'+item.id+'"'));
-      const order=['class="wf-hero"','id="use-cases"','id="story-title"','id="demo"','id="use-it"','id="example"','id="commands"','id="checks"'];
+      const order=['class="wf-hero"','id="demo"','id="use-cases"','id="story-title"','id="comparison"','id="use-it"','id="example"','id="commands"','id="checks"'];
       assert(order.every((part,i)=>page.includes(part)&&(!i||page.indexOf(part)>page.indexOf(order[i-1]))));
       assert.equal((page.match(/class="guide-step"/g)||[]).length,3);
       assert.equal((page.match(/<svg class="guide-art"/g)||[]).length,2);

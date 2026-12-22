@@ -3,7 +3,7 @@ import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
 import {buildReleasePages} from './release-notes.mjs';
 import {skillReviews} from './skill-reviews.mjs';
-import {commandList,reviewSection,companionIntro,editorButton,firstVisit,useCases,escape} from './skill-sections.mjs';
+import {commandList,reviewSection,companionIntro,liveActivity,editorButton,firstVisit,useCases,escape} from './skill-sections.mjs';
 import {getSkill,support} from './get-skill.mjs';
 import {samples} from './sample-inputs.mjs';
 import {appDemo} from './app-demo.mjs';
@@ -196,12 +196,13 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
      <div class="guide-actions">
+       <a class="pc-button pc-primary" href="#demo">${symbol('play')} Try it now</a>
        ${editorButton(c)}
        <a class="pc-button" href="#use-it">${symbol('download')} Get free skill</a>
-       <a class="pc-button" href="#demo">${symbol('play')} Try the demo</a>
      </div>
      <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
    </section>
+   ${liveActivity(c)}
    ${useCases(intro)}
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
@@ -210,7 +211,8 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
      </div>
      <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
    </section>
-   ${appDemo(c,app,meta.icon)}
+   <button type="button" class="pc-button" data-walkthrough aria-expanded="false" aria-controls="walkthrough">Compare the worked examples</button>
+   <div id="walkthrough" hidden>${appDemo(c,app,meta.icon)}</div>
    <div class="guide-start">
      <h2>Try it in your AI app</h2>
      <p>A skill is a set of instructions for a task. To use it in a chat app like ChatGPT, follow the steps below. You can practise with the ${escape(app.name)} example first.</p>
@@ -260,7 +262,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        <aside class="example-check">
          ${symbol('scan-search')}
          <p><strong>Check the ${escape(app.name)} example</strong> ${escape(story.check)}</p>
-         <a href="#demo">View demo ${symbol('arrow-right')}</a>
+         <a href="#demo">Try the activity ${symbol('arrow-right')}</a>
        </aside>
        ${reviewSection(c,review)}
      </div>

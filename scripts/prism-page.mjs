@@ -5,7 +5,7 @@ import {illustration} from './skill-art.mjs';
 import {buildPrismAssets} from './prism-assets.mjs';
 import {geminiCommand} from './install-prism.mjs';
 import {symbol} from './workflow-experience.mjs';
-import {escape,companionStory,editorButton,firstVisit,useCases} from './skill-sections.mjs';
+import {escape,companionStory,liveActivity,editorButton,firstVisit,useCases} from './skill-sections.mjs';
 
 export async function prismPage(root,dir,c,intro){
   const {engine,archive}=await buildPrismAssets(root,dir);
@@ -46,11 +46,12 @@ export async function prismPage(root,dir,c,intro){
         <h1 id="workflow-title">Prism</h1>
         <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
-        <div class="guide-actions">${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
+        <div class="guide-actions"><a class="pc-button pc-primary" href="#demo">Try it now</a> ${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
         <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
     </header>
+    ${liveActivity(c)}
     ${useCases(intro)}
     <section id="composer" data-analytics-private aria-label="Prism command builder" class="prism-shell">
       <div class="prism-form">

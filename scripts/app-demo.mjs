@@ -27,7 +27,7 @@ export function appDemo(c, app, icon) {
   if (app.slug !== c.slug || choices.length !== results.length || choices.length < 2)
     throw Error('Invalid app demo for ' + c.id);
   const labels = ['The task', 'In progress', 'The result'];
-  return `<section class="sd" id="demo" aria-labelledby="demo-name" data-app="${c.id}" data-phase="2">
+  return `<section class="sd" id="comparison" aria-labelledby="demo-name" data-app="${c.id}" data-phase="2">
     <div class="sd-host">
       <div class="sd-kicker">${symbol('play')} Interactive demo</div>
       <div class="sd-profile">${guide}<div><strong>Power Chords</strong><span>Sample conversation</span></div></div>

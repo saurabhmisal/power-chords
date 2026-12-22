@@ -43,13 +43,13 @@ function draw(){
  const el=$('#output');$('#dirty').textContent=JSON.stringify(v)===JSON.stringify(defaults(t))?'Example':'Edited';
  try{
   const error=validate(t,v);if(error)throw Error(error);
-  el.innerHTML=t.render(v,h);
+  el.innerHTML=t.render(v,h,practicing);
   dispose=t.mount?.(el,v,h);
   if($('#workbook'))$('#workbook').onclick=openWorkbook;
   valid=true;
  }catch(error){el.innerHTML='<p role="alert" class="problem">'+esc(error.message)+'</p>'}
  $('#export').disabled=$('#save').disabled=!valid;
- if(guide)showFirstStep();
+ updateActivity();
  $('#prompt').value=valid?brief(c,t,v):'';$('#copy').disabled=!valid;
 }
 $('#fields').onsubmit=e=>e.preventDefault();
@@ -66,9 +66,9 @@ $('#output').addEventListener('click',e=>{
 });
 function workspace(x){
  if(!x)return;
- if(c)drafts.set(c.key,v);
+ remember();
  ++epoch;clearTimeout(poll);cleanupJob();cleanup();delete h.imageFile;delete h.imageJob;
- c=x;t=tools[c.key];v=drafts.get(c.key)||defaults(t);
+ c=x;t=tools[c.key];selectActivity();enterMode(Boolean(guide)&&!drafts.has(c.key));
  if(guide)guide.href=(c.id?'capabilities/':'workflows/')+c.slug+'/index.html';
  document.title=c.name+' · Power Chords';$('#family-name').textContent=nameOf(c)+'  /  '+c.family;
  const words=c.name.split(' '),end=words.pop();$('h1').innerHTML=esc(words.join(' '))+' <em>'+esc(end)+'</em>';
@@ -109,7 +109,7 @@ $('#import').onchange=async e=>{
   if(draft.format!=='power-chords/1'||!entry)throw Error();
   const target=tools[entry.key],fields=Object.fromEntries(target.fields.map(f=>[f.key,draft.fields[f.key]]));
   if(validate(target,fields))throw Error();
-  history.replaceState(null,'','#'+(guide?entry.slug:entry.key));workspace(entry);v=fields;fill();msg('Draft opened. Reselect any local media.');
+  history.replaceState(null,'','#'+(guide?entry.slug:entry.key));workspace(entry);enterMode(false);v=fields;fill();msg('Draft opened. Reselect any local media.');
  }catch{msg('This draft is invalid or belongs to a different version. Your current work is unchanged.')}
 };
 $('#export').onclick=()=>saveFile(c.slug+'.txt',c.name+'\n\n'+$('#output').innerText+'\n\n'+brief(c,t,v));

@@ -57,6 +57,7 @@
     "gui:mcp": "node scripts/gui-mcp.mjs",
     "test:gui": "node --test test/gui.test.mjs",
     "test:gui:browser": "node scripts/gui-browser.cjs",
+    "test:gui:activities": "node scripts/gui-activities.cjs",
     "test:gui:transport": "node scripts/gui-transport.cjs",
     "gui:report": "node scripts/gui-report.mjs",
     "gui:enhancements": "node scripts/gui-enhancements.mjs",
