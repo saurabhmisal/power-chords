@@ -71,11 +71,14 @@ Install the desired folders from `.local/gui-packs/` with their associated files
 
 In a Codex pack, SKILL.md starts the matching open tool with an empty argument object. The response includes the skill procedure and acceptance checks. WORKFLOW.md preserves the local procedure and references for offline use, opt-outs and automation. Keep that file with the installed pack. The portable packs still include the procedure in SKILL.md. Without a preview link it can run the local launcher, for example `node scripts/gui-launch.mjs 08`. Both paths return a loopback URL. The preview serves only compiled assets and a revision check, exits after two idle hours and has no job submission route. Opening a window leaves user data and external services untouched. Prism starts with the decision brief and offers the workbook inside it.
 
+Desktop opens the returned URL in the current chat’s browser panel with `open_in_codex`. A queued result means the panel still needs verification. If the native panel is unavailable, select the in-app browser first. In the next call, open the editor, check both headings and mark that same tab as a deliverable. A timeout may leave the tab open, so look it up by the exact preview URL before retrying the checks.
+
 ### Verify the result
 
 1. Start a new foreground Desktop chat. Select one installed skill and supply a fictional task without mentioning the GUI. For Knowledge Graph, try “D1 and D2 both say team T2 owns project P7.”
 2. Confirm the workspace heading and editor title in the visible browser, then change an example field and check the output. The editor should stay open after the answer. A tool call, link or queued panel alone is insufficient. In a client without a browser the agent can offer the local link or the installed Workspace.html.
-3. Run `npm run test:gui:browser -- --preview` after building the packs to exercise all 55 loopback pages in Chromium. This checks the bridge, editing, downloads, review controls and layout separately from the Desktop chat check. The default browser test checks the standalone build.
+3. After the reply, inspect the existing tab by its exact URL. Count a pass only when one matching tab remains with the expected headings and visible output. Do not reopen or reload a missing preview. Keep the original result when repeating a test in another fresh chat.
+4. Run `npm run test:gui:browser -- --preview` after building the packs to exercise all 55 loopback pages in Chromium. This checks the bridge, editing, downloads, review controls and layout separately from the Desktop chat check. The default browser test checks the standalone build.
 
 ### Live first-turn test
 

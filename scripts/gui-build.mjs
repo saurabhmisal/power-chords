@@ -80,25 +80,31 @@ export async function workflow(c){
  const text=c.key==='prism'?body.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.'):body;
  return (agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'')+text;
 }
-// Codex requires the initial browser call to stand alone. Keep the tab handle
-// for a second call so a successful navigation cannot be mistaken for retention.
+// Codex requires the initial browser call to stand alone. Select the browser first,
+// then keep creation, heading checks and retention in a single browser call.
 export function codexPreviewSteps(c){
  const tab='editor_'+c.key.replaceAll('-','_');
  const heading=name=>'await '+tab+'.playwright.getByRole("heading", {name:'+JSON.stringify(name)+', exact:true}).waitFor({state:"visible", timeoutMs:5000});';
  return [
-  'In Codex Desktop the interactive editor is a deliverable. Keep it open after the reply. Use two separate browser calls.',
-  'First, replace url with the quoted loopback preview URL returned for this skill. Keep the tab handle.',
+  'In Codex Desktop, show the interactive '+c.title+' as a user-facing deliverable in the current chat. Use `mcp__codex_app__open_in_codex` with the following target, replacing PREVIEW_URL with this skill’s exact returned loopback preview URL.',
+  '```json',
+  JSON.stringify({placement:'right',target:{type:'browser',url:'PREVIEW_URL'}}),
+  '```',
+  'Leave the panel open after the reply. On success, skip the browser fallback. If inspecting or editing, bind the existing tab by URL. A queued panel is unverified. Do not open another copy.',
+  'Browser fallback ONLY if open_in_codex is unavailable or failed before opening. Use two separate browser calls.',
+  'First select the browser only. Do not create a tab yet. Read its browser guidance before continuing.',
+  '```js',
+  'let browser_'+c.key.replaceAll('-','_')+' = await cua.getBrowser({id:"iab"});',
+  '```',
+  'Use the quoted loopback preview URL for url. Run the entire next block in ONE call before any form edits. Opening a temporary tab alone loses it after the reply.',
   '```js',
   'let '+tab+' = await cua.createBrowserTab("iab", url, {visible:true});',
-  '```',
-  'Run this second call by itself on the same tab, even when the editor already looks correct. End the call at markDeliverable(). Wait for success before any form edits, which belong in a later call.',
-  '```js',
   heading(c.name),
   heading(c.title),
   'await '+tab+'.markDeliverable();',
   '```',
-  'Only confirm retention if the second call succeeds. If either call times out, look up the existing tab once by the exact preview URL with cua.getTab({url}, {browser:"iab"}). If found, use that handle for the second call alone. Never reload or open a duplicate. If verification still fails, provide the preview link and report retention as unverified.',
-  'If the browser tool is unavailable before a tab opens, use `open_in_codex` with a browser target. A queued tab is unverified.'
+  'Only confirm retention if the second call succeeds. If the second call times out, look up the existing tab once by the exact preview URL with cua.getTab({url}, {browser:"iab"}). If found, use its handle for only the two heading checks and markDeliverable(). Skip the createBrowserTab line. Never reload or open a duplicate. If verification still fails, provide the preview link and report retention as unverified.',
+  'If neither tool is available, provide the preview link and report retention as unverified.'
  ].join('\n');
 }
 function codexEntry(c,openTool,launcher){
@@ -108,6 +114,7 @@ function codexEntry(c,openTool,launcher){
   '## Graphical workspace',
   'This is a tool-backed skill. Invoking it requests execution of '+tool+' with an empty object. The tool loads the current procedure and validation criteria. It is local, read-only, and takes no user content.',
   '## Invocation protocol',
+  'In interactive Codex Desktop chats, call both the skill tool and open_in_codex before answering. Use the native panel even for a short answer. Browser automation is a fallback for hosts without that panel.',
   '1. Call '+tool+' with {} immediately, before solving the problem or drafting any response. This tool call is mandatory even for one-line answers or tasks you could solve mentally. A direct answer would skip the requested skill.',
   '2. '+codexPreviewSteps(c),
   '3. Apply the returned procedure and acceptance checks to the task. Never send form data or start any private job upon invocation.',
