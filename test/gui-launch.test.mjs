@@ -51,8 +51,15 @@ test('Desktop checks the two visible headings and retains the same tab before re
  const {Script,createContext}=await import('node:vm');
  for(const c of catalog){
   const steps=codexPreviewSteps(c);
+  const target=JSON.parse(steps.match(/```json\n(.*?)\n```/)[1]);
+  assert.deepEqual(target,{placement:'right',target:{type:'browser',url:'PREVIEW_URL'}});
+  assert(steps.includes('On success, skip the browser fallback'));
+  assert(steps.indexOf('mcp__codex_app__open_in_codex')<steps.indexOf('cua.createBrowserTab'));
   const blocks=[...steps.matchAll(/```js\n([\s\S]*?)\n```/g)].map(m=>m[1]);
   assert.equal(blocks.length,2);
+  assert.match(blocks[0],/await cua\.getBrowser/);
+  assert.doesNotMatch(blocks[0],/createBrowserTab/);
+  assert.match(blocks[1],/await cua\.createBrowserTab/);
   assert.match(blocks[1], /\.markDeliverable\(\);$/);
   assert.match(steps,/before any form edits/);
   assert.match(steps,/Never reload or open a duplicate/);
@@ -72,7 +79,11 @@ test('Desktop checks the two visible headings and retains the same tab before re
      actions.push('kept');
     }
    };
-   const ctx=createContext({url:'test-preview',cua:{async createBrowserTab(browser,url,opts){
+   let selected=false;
+   const ctx=createContext({url:'test-preview',cua:{
+    async getBrowser({id}){assert.equal(id,'iab');selected=true;return {browserId:id}},
+    async createBrowserTab(browser,url,opts){
+    assert(selected);
     assert.equal(browser,'iab');assert.equal(url,'test-preview');assert.equal(opts.visible,true);
     actions.push('opened');return tab;
    }}});
