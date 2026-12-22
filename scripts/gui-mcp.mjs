@@ -1,6 +1,6 @@
 // Local, read-only MCP Apps bridge. No file, job or write API is exposed to the model.
 import {createInterface} from 'node:readline';
-import {catalog,bundle,revision,workflow} from './gui-build.mjs';
+import {catalog,bundle,revision,workflow,codexPreviewSteps} from './gui-build.mjs';
 const uri=c=>'ui://power-chords/'+c.slug+'.html';
 const type='text/html;profile=mcp-app';
 const info=c=>({name:c.name,uri:uri(c),mimeType:type,description:c.outcome});
@@ -38,7 +38,7 @@ export async function respond(method,p){
    const {editorURL}=await import('./gui-launch.mjs');
    const url=await editorURL(result.structuredContent.key);
    result.structuredContent.preview=url;
-   result.content.unshift({type:'text',text:'Display this editor in the visible Codex in-app browser now unless already rendered. Keep the editor open, verify its heading, and continue the user task. If no preview is possible, return the link. '+url});
+   result.content.unshift({type:'text',text:'Local preview '+url+'\n'+codexPreviewSteps(c)+'\nIf no preview is possible, return the link. Do not open a duplicate tab.'});
   }catch{result.content.push({type:'text',text:'The local preview could not start. Use the installed HTML fallback.'})}
  }
  return result;

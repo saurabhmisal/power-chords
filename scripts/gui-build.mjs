@@ -80,6 +80,26 @@ export async function workflow(c){
  const text=c.key==='prism'?body.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.'):body;
  return (agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'')+text;
 }
+// Codex requires the initial browser call to stand alone. Keep the tab handle
+// for a second call so a successful navigation cannot be mistaken for retention.
+export function codexPreviewSteps(c){
+ const tab='editor_'+c.key.replaceAll('-','_');
+ const heading=name=>'await '+tab+'.playwright.getByRole("heading", {name:'+JSON.stringify(name)+', exact:true}).waitFor({state:"visible"});';
+ return [
+  'In Codex Desktop the interactive editor is a deliverable. Keep it open after the reply. Use two separate browser calls.',
+  'First, replace url with the quoted loopback preview URL returned for this skill. Keep the tab handle.',
+  '```js',
+  'let '+tab+' = await cua.createBrowserTab("iab", url, {visible:true});',
+  '```',
+  'Next, before completing browser work or answering, run this second call on the same tab. Even if the first call already showed the correct editor, this call is required to keep it open.',
+  '```js',
+  heading(c.name),
+  heading(c.title),
+  'await '+tab+'.markDeliverable();',
+  '```',
+  'Only confirm retention if the second call succeeds. If the browser tool is unavailable, use `open_in_codex` with a browser target and report retention as unverified.'
+ ].join('\n');
+}
 function codexEntry(c,openTool,launcher){
  const tool='`mcp__power_chords__'+openTool+'`';
  const command='node "'+launcher.replace(/["$\\`]/g,'\\$&')+'" '+c.key;
@@ -88,7 +108,7 @@ function codexEntry(c,openTool,launcher){
   'This is a tool-backed skill. Invoking it requests execution of '+tool+' with an empty object. The tool loads the current procedure and validation criteria. It is local, read-only, and takes no user content.',
   '## Invocation protocol',
   '1. Call '+tool+' with {} immediately, before solving the problem or drafting any response. This tool call is mandatory even for one-line answers or tasks you could solve mentally. A direct answer would skip the requested skill.',
-  '2. In Codex Desktop, display the returned loopback URL in a visible in-app browser tab using `cua.createBrowserTab("iab", url, {visible:true})`. Verify both headings “'+c.name+'” and “'+c.title+'”, then mark the tab with `markDeliverable()`. If the browser tool is unavailable, use `open_in_codex` with a browser target. A browserless host still needs the procedure from the tool. Only confirm a visible launch after observing the editor.',
+  '2. '+codexPreviewSteps(c),
   '3. Apply the returned procedure and acceptance checks to the task. Never send form data or start any private job upon invocation.',
   'Exceptions apply only to an explicit opt-out such as “text-only”, a tool prohibition, background automation, or an editor already open in this chat. A request to avoid external actions or external data still permits this local operation.',
   'Only use [the offline procedure](WORKFLOW.md) for an exception or after a failed tool lookup or call. If the tool fails or lacks a URL, run `'+command+'` when allowed. Only open the generated loopback URL ending in `/workspaces.html#'+c.key+'`. If rendering is unavailable, offer the verified link or [Open '+c.name+'](Workspace.html).',
