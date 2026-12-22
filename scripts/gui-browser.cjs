@@ -53,6 +53,15 @@ const assert=require('node:assert/strict');
     const changed=await out.innerText();
     assert(changed!==start&&changed.includes(String(t.test.includes)),'Edited preview mismatch '+c.key);
     checks.push('edited result');
+    // Keep the activity presentable after a task without losing the user's edits.
+    await page.locator('#practice').press('Enter');
+    for(const selector of ['#activity-title','#activity-controls','#output','#return-draft']){
+     assert(await page.locator(selector).isVisible(),c.key+' missing '+selector);
+    }
+    await page.locator('#restart').press('Enter');
+    await page.locator('#return-draft').press('Enter');
+    assert.equal(await out.innerText(),changed,'Activity reset altered the editor draft '+c.key);
+    checks.push('return to activity and recover edited draft');
     await page.locator('#save').focus();
     const [download]=await Promise.all([page.waitForEvent('download'),page.keyboard.press('Enter')]);
     const file=await download.path(),saved=JSON.parse(await readFile(file,'utf8'));
