@@ -4,11 +4,15 @@ The graphical workspaces cover the 52 numbered skills, No AI Slop, ReverseReel a
 
 ## Start here
 
-Open **Power-Chords.html** in a browser. Start with Studio, search for a skill or agent, or choose a family. Edit the example and inspect the result. Save draft downloads a JSON file containing the editable fields. Open draft restores those fields. Choose media files again after reopening. Export downloads a text summary. Use the editor's own downloads for specialized artifacts. Changing Studio playback levels does not render a new mix. Its separation engine is a separate private run.
+Open **Power-Chords.html** in a browser. Start with Studio, search for a skill or agent, or choose a family. The first visit to a skill opens its activity. Change a numbered control and check the result beside it. On a narrow screen, choose **See result** to jump to the preview.
+
+Choose **Edit these inputs** to carry the example into the full editor. **Try activity** opens a separate practice copy. **Start over** resets only that copy. Choose **Return to my draft** to get back to the editor without replacing your work.
+
+Save draft downloads a JSON file containing the editable fields. Open draft restores those fields. Choose media files again after reopening. Export downloads a text summary. Use the editor's own downloads for specialized artifacts. Changing Studio playback levels does not render a new mix. Its separation engine is a separate private run.
 
 Each workspace also has three tabs.
 
-- **Run with agent** prepares a brief for review. Copying the brief does not submit it. On the private server a separate start button is available for the numbered skills when the runtime reports readiness. A start sends the task and relevant evidence to the signed-in Codex connection. The URL tools can request public pages. Use synthetic test data. Jobs and uploads are retained locally under `.local/gui-jobs`. An approval or schedule is a separate action.
+- **AI brief** (called **Run with agent** on the private server) prepares a brief for review. Copying the brief does not submit it. On the private server a separate start button is available for the numbered skills when the runtime reports readiness. A start sends the task and relevant evidence to the signed-in Codex connection. The URL tools can request public pages. Use synthetic test data. Jobs and uploads are retained locally under `.local/gui-jobs`. An approval or schedule is a separate action.
 - **Evaluations** runs seven local checks on an example. The two manual cases per workspace need actual results. Mark the criteria and record observed evidence, then export the review. The exported JSON includes the entered evidence. The review is held in memory until the page closes. A manual confirmation is a human judgment. A historical runtime success applies only to that earlier version.
 - **What changed** shows the editor, review history and recorded references. The weekly refresh prepares proposed changes for review. This draft has no publication or installation step.
 
@@ -77,14 +81,14 @@ Desktop opens the returned URL in the current chat’s browser panel with `open_
 
 1. Start a new foreground Desktop chat. Select one installed skill and supply a fictional task without mentioning the GUI. For Knowledge Graph, try “D1 and D2 both say team T2 owns project P7.”
 2. Confirm the workspace heading and editor title in the visible browser, then change an example field and check the output. The editor should stay open after the answer. A tool call, link or queued panel alone is insufficient. In a client without a browser the agent can offer the local link or the installed Workspace.html.
-3. After the reply, inspect the existing tab by its exact URL. Count a pass only when one matching tab remains with the expected headings and visible output. Do not reopen or reload a missing preview. Keep the original result when repeating a test in another fresh chat.
+3. After the reply, inspect the existing tab by its exact URL. Count a pass only when one matching tab remains with the expected skill and activity headings, visible activity controls and a visible result. Do not reopen or reload a missing preview. Keep the original result when repeating a test in another fresh chat.
 4. Run `npm run test:gui:browser -- --preview` after building the packs to exercise all 55 loopback pages in Chromium. This checks the bridge, editing, downloads, review controls and layout separately from the Desktop chat check. The default browser test checks the standalone build.
 
 ### Live first-turn test
 
 Run `node scripts/gui-first-turn.mjs` with the signed-in Codex CLI, installed Codex packs, the local MCP server registered as `power_chords` and the browser test dependencies. This opt-in run uses 55 model turns. Each opens a new ephemeral Codex thread and sends a single explicit skill selection plus the first synthetic case. The fixture instructions restrict external work and ask for a brief finding. They contain no launch reminder.
 
-The test requires the selected skill path, exactly one successful matching tool call with no arguments, the correct revision and resource, and a matching local URL. Only that event can start the Chromium test renderer. It checks the visible workspace heading, editor title and output in a new browser context. Each run has a separate `.local/first-turn-*` directory. Inspect missing records as failures and keep earlier attempts separate. No answer, form content or source document is written to the results.
+The test requires the selected skill path, exactly one successful matching tool call with no arguments, the correct revision and resource, and a matching local URL. Only that event can start the Chromium test renderer. It checks that the agent answered and that a fresh browser shows the right workspace heading, activity title, controls and result without a click. Run `node scripts/gui-first-turn.mjs 45` to check one ID. A single case cannot certify the full set. Each run has a separate `.local/first-turn-*` directory. Inspect missing records as failures and keep earlier attempts separate. No answer, form content or source document is written to the results.
 
 Desktop uses its own browser. Check the first turn in a new foreground chat separately and distinguish opening a visible tab from keeping it open after the reply.
 

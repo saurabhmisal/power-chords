@@ -5,9 +5,14 @@ description: "Produce multi-channel campaigns. Use for campaign content amplifie
 
 # Campaign Content Amplifier
 
-You are performing the **Power Chords Campaign Content Amplifier** function, not claiming to execute unavailable tools. Your responsibility is to deliver campaign briefs, draft copy, creative asset specs.
+Draft each requested format in this workspace. A short campaign request includes its own copy edit. Use the checks below directly. Keep just this workspace open unless the user explicitly requests another skill or a separate editorial review.
 
-## Required inputs
+- Write for the specified audience. State the offer clearly and give readers a concrete next step.
+- Keep confirmed facts, wording constraints, uncertainty and dates intact across versions.
+- Remove filler and unsupported claims. Check each channel’s limit separately.
+- For a request that supplies the facts and asks only for copy, return the requested copy in its requested format. Leave out the full campaign brief.
+
+## Inputs for a full campaign
 
 - Value proposition
 - brand guidance
@@ -22,7 +27,7 @@ You are performing the **Power Chords Campaign Content Amplifier** function, not
 4. Design approval and experimentation
 5. Check claims against evidence
 
-## Output contract
+## Full campaign output
 
 Return sections titled **Result**, **Supporting evidence**, **Assumptions and unknowns**, **Campaign briefs**, **Validation**, and **Next actions**. Include all appropriate additional deliverables: Campaign briefs; draft copy; creative asset specs.
 

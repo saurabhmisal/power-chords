@@ -5,8 +5,13 @@ import {createInterface} from 'node:readline';
 import {mkdir,mkdtemp,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
-import {catalog,revision,root} from './gui-build.mjs';
+import {activityFor} from '../gui/activities.js';
+import {defaults} from '../gui/helpers.js';
+import {catalog,gui,revision,root} from './gui-build.mjs';
 
+const requested=new Set(process.argv.slice(2));
+const fixtures=catalog.filter(c=>!requested.size||requested.has(c.key));
+if(requested.size&&requested.size!==fixtures.length)throw Error('Unknown activity ID');
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright');
 const dir=join(root,'.local');
@@ -30,9 +35,11 @@ async function render(url,c){
   page.setDefaultTimeout(6000);
   await page.goto(url);
   await page.getByRole('heading',{name:c.name,exact:true}).waitFor({state:'visible'});
-  const title=page.locator('#task-title');
+  const title=page.locator('#task-title'),activity=page.locator('#activity-title');
+  const expected=activityFor(c.key,defaults(gui[c.key])).title;
   return page.url()===url&&await title.isVisible()&&await title.textContent()===c.title&&
-   await page.locator('#activity-title').isVisible()&&await page.locator('#activity-controls').isVisible()&&
+   await activity.isVisible()&&await activity.textContent()===expected&&
+   await page.locator('#activity-controls fieldset').count()>=2&&await page.locator('#activity-controls').isVisible()&&
    await page.locator('#output').isVisible()&&await page.locator('#output [role=alert]').count()===0;
  }finally{await context.close()}
 }
@@ -68,9 +75,11 @@ createInterface({input:cli.stdout}).on('line',line=>{
  if(m.method!=='item/completed')return;
  const {c,r}=s,i=p.item;
  if(i.type==='userMessage')r.bound=i.content?.some(x=>x.type==='skill'&&x.name===c.invocation&&x.path===s.path);
- if(i.type==='agentMessage'&&i.phase==='final_answer')s.answered=true;
+ if(i.type==='agentMessage'&&i.phase==='final_answer')s.answered=Boolean(i.text?.trim());
  if(i.type!=='mcpToolCall')return;
  r.calls++;
+ // Only log the type of extra call. Never record tool arguments or answer text.
+ if(r.calls>1)r.additional.push(i.server!=='power_chords'?'other-server':i.tool==='open_'+c.slug.replaceAll('-','_')?'repeat':catalog.find(x=>'open_'+x.slug.replaceAll('-','_')===i.tool)?.key||'unknown');
  if(r.calls!==1||s.answered||i.server!=='power_chords'||i.status!=='completed'||
     i.tool!=='open_'+c.slug.replaceAll('-','_')||Object.keys(i.arguments||{}).length)return;
  const data=i.result?.structuredContent;
@@ -86,7 +95,7 @@ async function run(c){
  const {thread,model}=await rpc('thread/start',{cwd,ephemeral:true,approvalPolicy:'never',sandbox:'read-only',developerInstructions:policy});
  if(threads.has(thread.id))throw Error('Expected fresh thread');
  threads.add(thread.id);
- const r={key:c.key,name,revision,model,thread:thread.id,bound:false,calls:0,selected:false};
+ const r={key:c.key,name,revision,model,thread:thread.id,bound:false,calls:0,additional:[],selected:false};
  const s={c,path,r};
  let timer;
  const complete=new Promise(resolve=>{s.finish=resolve;timer=setTimeout(()=>resolve('timeout'),180000)});
@@ -96,7 +105,8 @@ async function run(c){
   await rpc('turn/start',{threadId:thread.id,input:[{type:'skill',name,path},{type:'text',text,text_elements:[]}],approvalPolicy:'never',sandboxPolicy:{type:'readOnly',networkAccess:false},effort:'low'});
   r.status=await complete;
   r.rendered=!!(await s.rendered);
-  r.pass=r.status==='completed'&&r.bound&&r.calls===1&&r.selected&&r.rendered;
+  r.answered=!!s.answered;
+  r.pass=r.answered&&r.status==='completed'&&r.bound&&r.calls===1&&r.selected&&r.rendered;
   await writeFile(join(results,c.key+'.json'),JSON.stringify(r,null,2),{mode:0o600});
   console.log(c.key,r.status,r.bound,r.calls,r.selected,r.rendered,r.pass?'pass':'fail');
   if(!r.pass)process.exitCode=1;
@@ -109,6 +119,6 @@ try{
  if(!catalog.every(c=>skills.filter(s=>s.enabled&&s.path===pathFor(c)&&s.name===c.invocation).length===1))throw Error('Missing installed skill');
  console.log(results);
  let cursor=0;
- async function worker(){while(cursor<catalog.length)await run(catalog[cursor++])}
+ async function worker(){while(cursor<fixtures.length)await run(fixtures[cursor++])}
  await Promise.all(Array.from({length:6},worker));
 }finally{cli.stdin.end();cli.kill();await browser.close()}
