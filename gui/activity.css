@@ -1,0 +1,48 @@
+/* A small set of controls drives the same preview as the full workspace. */
+#edit.practicing > :is(.headline,#help,.editor-help,.tip){display:none}
+#edit.practicing .work{align-items:start;gap:clamp(16px,2vw,32px)}
+#activity{display:grid;gap:16px;align-content:start}
+.activity-head,.activity-end,#activity .options{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.activity-head{justify-content:space-between;border-bottom:2px solid var(--ink)}
+.activity-head span,.insight strong{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.activity-head button,#jump-result{border:0;padding:6px;color:var(--accent)}
+#activity h2{font-size:clamp(25px,2.2vw,34px);line-height:1.08;text-wrap:balance;letter-spacing:-.03em}
+#activity-task{line-height:1.5;margin-top:-5px;max-width:52ch}
+#activity-controls{display:grid;gap:16px}
+#activity fieldset{border:none;padding:0;margin:0}
+#activity legend{width:100%;padding:0;margin-bottom:7px;font-weight:600;font-size:.96em}
+#activity label{font:inherit;margin:0}
+#activity textarea{margin-bottom:6px;font-size:16px;padding:9px}
+#activity fieldset button{background:var(--paper);font-size:.92em;padding:8px 12px;border-radius:8px}
+#activity fieldset button:hover{border-color:var(--ink);color:var(--ink);background:#ffdfbd}
+#activity fieldset button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+#activity output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
+#activity input[type=range]{appearance:none;margin:0;width:100%;height:28px;min-height:28px;cursor:pointer;background:linear-gradient(to right,var(--orange) var(--filled),#decebc var(--filled)) center / 100% 7px no-repeat;border:0}
+#activity input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--paper);border:6px solid var(--ink);height:23px;width:23px;border-radius:50%}
+#activity input[type=range]::-moz-range-thumb{background:var(--paper);border:6px solid var(--ink);height:11px;width:11px;border-radius:50%}
+.insight{border-left:4px solid var(--orange);padding:12px 16px;background:#ffe5cb}
+#insight{margin-top:4px;line-height:1.45;font-size:.96em}
+#jump-result{display:none}
+.practicing .stage{box-shadow:4px 4px 0 var(--ink);border:1.5px solid var(--ink);margin-right:5px;margin-bottom:5px}
+.practicing .bar{background:var(--ink);color:var(--paper);padding:12px 18px}
+.practicing #dirty{color:#ffad7c}
+.practicing .bar b::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:9px}
+#output,#task-title,#activity-title{scroll-margin-top:95px}
+.inline-activity :is(.hero,.mast,#rail,footer,#skill-guide){display:none}
+.inline-activity .shell{display:block}
+.inline-activity main{padding:0;max-width:none}
+.inline-activity main:has(.practicing:not([hidden])) .tabs{display:none}
+.inline-activity .tabs{margin:0 0 15px}
+.inline-activity #output{scroll-margin-top:18px}
+.inline-activity .work{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@media(min-width:921px) and (max-width:1100px){
+ #edit.practicing .work{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+}
+@media(max-width:740px){
+ #activity{gap:13px}
+ .inline-activity .work{grid-template-columns:minmax(0,1fr)}
+ #jump-result{display:block}
+ #activity h2{font-size:26px}
+ #activity button{font-size:14px}
+ #activity legend{font-size:15px}
+}

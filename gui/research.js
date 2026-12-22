@@ -116,12 +116,12 @@ const tools = {
   help:'Paste one observation per row. Edit the middle column to retag a quote. Select a theme to inspect its evidence.',
   fields:[memo('quotes','Speaker | theme | exact quote','P1 | Equipment | I only have a mat.\nP2 | Timing | I work the late shift.\nP3 | Equipment | No weights here.\nP1 | Pace | I need slower instructions.\nP4 | Equipment | I have no gear.',7),field('theme','Theme filter · blank shows all','',{optional:true})],
   validate:v=>check(v.quotes,3),
-  render(v,h){
+  render(v,h,practice){
     const all=records(v.quotes),themes=unique(all.map(t=>t[1]));
     const selected=all.filter(t=>!v.theme.trim()||lower(t[1])===lower(v.theme));
     const speakers=unique(selected.map(t=>t[0])).length;
     return h.metric('Distinct speakers',speakers)+h.note(selected.length+(selected.length===1?' matching quote':' matching quotes'))+
-      '<div class="rg-chips">'+h.button('All themes','theme','',!v.theme)+themes.map(t=>h.button(t+' · '+unique(all.filter(q=>q[1]===t).map(q=>q[0])).length,'theme',t,t===v.theme)).join('')+'</div>'+
+      (practice?axis(h,themes.map(theme=>unique(all.filter(r=>r[1]===theme).map(r=>r[0])).length),themes):'<div class="rg-chips">'+h.button('All themes','theme','',!v.theme)+themes.map(t=>h.button(t+' · '+unique(all.filter(q=>q[1]===t).map(q=>q[0])).length,'theme',t,t===v.theme)).join('')+'</div>')+
       (selected.length?quoteBoard(h,selected):h.note('No quotes match this tag. Choose another theme.'))+
       h.note('Each speaker counts once per theme. These notes cannot establish prevalence in the wider population.');
   },test:test('theme','Timing','1 matching quote')
@@ -131,8 +131,16 @@ const tools = {
   help:'The kitchen can deliver to 800 of the 2,000 workers nearby. Compare two guesses about how many will order. A rate of 10% means 10 orders per 100 people.',
   fields:[field('segment','Customer group','Workers near the lunch counter'),number('people','Total audience',2000,1,100000000),number('reach','Reachable audience',800,0,100000000),range('base','First guess (%)',10),range('rate','Second guess (%)',15)],
   validate:v=>v.reach>v.people?'Reach cannot exceed the total audience.':null,
-  render(v,h){
+  render(v,h,practice){
     const project=n=>Math.round(v.reach*n/100),diff=project(v.rate)-project(v.base);
+    if(practice){
+      const orders=project(v.rate);
+      return '<div class="lunch-plan"><small>Estimated demand</small><strong>'+orders+' <span>/ 150 lunches</span></strong>'+
+       '<div class="lunch-trays" aria-hidden="true">'+Array.from({length:150},(_,i)=>i<orders?'<i class="filled"></i>':'<i></i>').join('')+'</div>'+
+       '<p>'+Math.min(orders,150)+' trays filled · '+(orders>150?(orders-150)+' on the waiting list':(150-orders)+' available')+'</p></div>'+
+       h.rows([['At the original 10% rate',project(v.base)+' orders'],['At your '+v.rate+'% rate',orders+' orders']])+
+       h.note(fmt(v.reach)+' people × '+v.rate+'% gives about '+orders+' first orders. Actual demand may differ.');
+    }
     return title(h,v.segment)+h.metric('Possible first orders',fmt(project(v.rate)))+axis(h,[project(v.base),project(v.rate)],['First guess','Second guess'])+
       h.rows([['Reach',fmt(100*v.reach/v.people)+'%'],['Difference in orders',(diff>0?'+':'')+fmt(diff)]])+
       h.note('Estimate only. First orders equal '+fmt(v.reach)+' reachable people × '+v.rate+'%, rounded to whole people.');
@@ -416,7 +424,7 @@ const tools = {
   help:'List each service and its required dependency. Select an outage to trace affected consumers through the graph.',
   fields:[memo('links','Consumer | dependency','Website | API\nMobile | API\nAPI | Storage\nAPI | Search\nSearch | Index\nReports | Storage'),field('down','Unavailable service','Storage')],
   validate:v=>check(v.links,2),
-  render(v,h){
+  render(v,h,practice){
     const data=records(v.links),all=unique(data.flat()),blocked=new Set([v.down]);
     let old=0;
     while(old!==blocked.size){
@@ -424,6 +432,20 @@ const tools = {
       for(const [consumer,dependency] of data)if(blocked.has(dependency))blocked.add(consumer);
     }
     const affected=all.filter(n=>n!==v.down&&blocked.has(n));
+    if(practice){
+      const points={Website:[44,31],Mobile:[44,105],Reports:[44,179],API:[155,81],Cache:[155,24],Storage:[265,164],Search:[265,57],Index:[370,57]};
+      const paths=data.map(([a,b])=>{
+        const [x,y]=points[a],[end,row]=points[b],mid=(x+end)/2;
+        return '<path d="M'+(x+39)+' '+y+' C'+mid+' '+y+' '+mid+' '+row+' '+(end-42)+' '+row+'" stroke="'+(blocked.has(b)?'#c14406':'#696359')+'" fill="none" stroke-width="2" marker-end="url(#dep-tip)"/>';
+      });
+      const nodes=all.map(name=>{
+        const [x,y]=points[name],down=name===v.down;
+        return '<g transform="translate('+x+' '+y+')"><rect x="-38" y="-17" width="76" height="34" rx="7" fill="'+(down?'#15130f':blocked.has(name)?'#ffc598':'#fffaf2')+'" stroke="#15130f"/><text text-anchor="middle" y="5" fill="'+(down?'white':'#15130f')+'">'+h.esc(name)+'</text></g>';
+      });
+      return h.metric('Affected consumers',affected.length)+
+        '<svg viewBox="0 0 415 205" class="rg-graph" role="img" aria-label="Dependencies during the '+h.esc(v.down)+' outage"><defs><marker id="dep-tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#191713"/></marker></defs>'+paths.join('')+nodes.join('')+'</svg>'+
+        h.rows([['Offline',v.down],['Affected',affected.join(' · ')||'None'],['Still available',all.filter(n=>!blocked.has(n)).join(' · ')||'None']])+h.note('Each arrow points to a required service. Orange marks the services that depend on the outage.');
+    }
     return chips(h,'down',all,v.down)+(all.includes(v.down)?
       h.metric('Affected consumers',affected.length)+h.note(affected.length?affected.join(' · '):'No consumer depends on this service.')+stack(data.map(([a,b])=>card(h,a+' → '+b,blocked.has(b)?'Dependency unavailable':blocked.has(a)?'Consumer affected':'No impact found',blocked.has(b))).join(''))+
       h.note('Simulation assumes all links are required and there are no fallbacks. Confirm behavior with system owners.'):h.note('Choose a service in the map.'));

@@ -869,3 +869,8 @@
     transform: rotate(-65deg) scale(0.6);
   }
 }
+
+.live-activity{scroll-margin-top:96px;background:#fcf4e9;border-block:1px solid #bfb4a5;padding:clamp(14px,2.5vw,36px) 0;margin:24px 0 36px}
+.live-activity iframe{display:block;width:100%;height:680px;border:0;background:#fcf4e9}
+.live-activity>a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:600;color:#a83600;text-decoration:underline;text-underline-offset:4px}
+#walkthrough[hidden]{display:none}

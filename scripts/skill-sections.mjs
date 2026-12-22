@@ -94,11 +94,18 @@ export function reviewSection(c,{checks,cases,coverage}) {
 }
 
 export function firstVisit(){
-  return '<span class="first-visit">Open the editor to try an example. No AI app, account or download needed.</span>';
+  return '<span class="first-visit">Try the activity right here. No AI app, account or download needed.</span>';
+}
+
+export function liveActivity(c){
+  return `<section class="live-activity" id="demo" data-analytics-private aria-label="Try ${escape(c.name)}">
+    <iframe title="${escape(c.name)} activity" loading="lazy" src="../../editor.html?activity=1#${escape(c.slug)}"></iframe>
+    <a href="${editorHref(c.slug,'../../')}">Open ${escape(c.name)} in the full editor ↗</a>
+  </section>`;
 }
 
 export function editorButton(c){
-  return `<a class="pc-button pc-primary" href="${editorHref(c.slug,'../../')}" aria-label="Open ${escape(c.name)} editor">${symbol('panels-top-left')} Open editor</a>`;
+  return `<a class="pc-button" href="${editorHref(c.slug,'../../')}" aria-label="Open ${escape(c.name)} editor">${symbol('panels-top-left')} Open editor</a>`;
 }
 
 export function useCases({uses}){
@@ -117,12 +124,14 @@ export function companionIntro(c,intro) {
     <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
     <div class="guide-actions">
+      <a class="pc-button pc-primary" href="#demo">${symbol('play')} Try it now</a>
       ${editorButton(c)}
       <a class="pc-button" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
-      <a class="pc-button" href="#story-title">${symbol('play')} Try an example</a>
+
     </div>
     ${pageLinks(false)}
   </header>
+  ${liveActivity(c)}
   ${useCases(intro)}
   ${companionStory(c.slug)}
   <section class="skill-section" id="use-it">

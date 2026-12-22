@@ -292,9 +292,15 @@ const tools={
    if(new Set(ids).size!==ids.length)return 'Each example needs a unique ID.';
   },
   inputs:v=>({cases:observed(v)}),
-  render(v,h){
+  render(v,h,practice){
    const a=observed(v).map(c=>({...c,pass:normalize(c.answer)===normalize(c.expectedEquals)}));
    const count=a.filter(c=>c.pass).length,shown=a.filter(c=>!v.failures||!c.pass);
+   if(practice)return h.metric(v.revision,count+' / '+a.length+' passed')+
+    '<div class="case-list">'+a.map((item,i)=>`<div class="grade-case" ${v.failures&&item.pass?'hidden':''}>
+     <label for="reply-${i}">${h.esc(item.id)} <small>Expected “${h.esc(item.expectedEquals)}”</small></label>
+     <input id="reply-${i}" maxlength="64" data-reply="${i}" value="${h.esc(item.answer)}">
+     <b class="${item.pass?'pass':'fail'}">${item.pass?'✓ Pass':'× Mismatch'}</b></div>`).join('')+'</div>'+
+    (shown.length?h.note('Edit a reply to grade it against the expected answer. Only these three examples contribute to the score.'):h.note('No mismatches. Select All cases to edit a reply.'));
    return h.metric(v.revision,count+' / '+a.length+' passed')+
     (shown.length?h.table(['Case','Expected','Observed','Result'],shown.map(c=>[c.id,c.expectedEquals,c.answer,c.pass?'Pass':'Mismatch'])):h.note('No mismatches.'))+
     h.note('Exact text after Unicode, whitespace and case normalization. Scores cover only the supplied replies.');

@@ -85,7 +85,9 @@ test('each library entry leads to a plain introduction, two searchable uses and 
       assert(!uniqueUses.has(use),use);
       uniqueUses.add(use);
     }
-    const order=['id="workflow-title"','id="use-cases"','id="story-title"',...(id?['id="demo"','href="#prompt-heading"']:[]),'id="use-it"'];
+    assert.equal(page.match(/id="demo"/g).length,1,slug);
+    assert(page.includes('src="../../editor.html?activity=1#'+slug+'"'),slug);
+    const order=['id="workflow-title"','id="demo"','id="use-cases"','id="story-title"',...(id?['id="comparison"','href="#prompt-heading"']:[]),'id="use-it"'];
     let last=-1;
     for(const part of order){
       assert(page.indexOf(part)>last,slug+' '+part);

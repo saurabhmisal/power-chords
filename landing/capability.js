@@ -280,3 +280,19 @@ for (const choices of document.querySelectorAll('.story-options')) {
   }));
   choices.hidden = false;
 }
+
+(() => {
+ const frame=document.querySelector('.live-activity iframe');
+ if(frame)window.addEventListener('message',event=>{
+  if(event.source!==frame.contentWindow||event.origin!==location.origin)return;
+  const data=event.data;
+  if(data?.type==='pc-activity-height'&&Number.isInteger(data.height)&&data.height>0)
+   frame.style.height=Math.min(6000,data.height+2)+'px';
+ });
+ const button=document.querySelector('[data-walkthrough]');
+ if(button)button.onclick=()=>{
+  const panel=document.getElementById('walkthrough');
+  panel.hidden=!panel.hidden;
+  button.setAttribute('aria-expanded',String(!panel.hidden));
+ };
+})();

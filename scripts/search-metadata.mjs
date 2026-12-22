@@ -52,7 +52,13 @@ function decorate(head,path,skills){
 export async function searchMetadata(directory,capabilities,canonicalLinks){
  const skills=new Map(capabilities.map(c=>['/capabilities/'+c.slug+'/',c]));
  const urls=[];
- for(const file of (await readdir(directory,{recursive:true})).filter(f=>f.endsWith('.html')).sort()){
+ const pagesOnDisk=(await readdir(directory,{recursive:true})).filter(f=>f.endsWith('.html')).sort();
+ // A second private-server build shares its output folder with the previous GUI.
+ // Leave those local documents alone while still validating every public page.
+ const privateGui=pagesOnDisk.includes('workspaces.html')&&
+   (await readFile(join(directory,'workspaces.html'),'utf8')).includes('<html data-private-runtime ');
+ for(const file of pagesOnDisk){
+   if(privateGui&&(file==='workspaces.html'||file==='Prism.html'))continue;
    // Preserve the exact standalone document and omit workbook pages from search.
    if(file==='workflows/prism/Prism.html')continue;
    const path='/'+file.replace(/(^|\/)index\.html$/,'$1');

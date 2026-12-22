@@ -23,29 +23,47 @@ test('every published skill has a working editor with a distinct interactive exa
  // Exercise the actual shipped registry without starting the DOM host.
  const boundary=source.indexOf(read('gui/app.js'));
  assert(boundary>0);
- const packed=new Script(source.slice(0,boundary)+'return {catalog,tools,resolveSkill,brief};})();').runInNewContext({URL});
+ const packed=new Script(source.slice(0,boundary)+'return {catalog,tools,resolveSkill,brief,activityFor};})();').runInNewContext({URL});
  assert.equal(packed.catalog.length,catalog.length);
  assert.equal(Object.keys(packed.tools).length,catalog.length);
+ const tasks=new Set();
  for(const {slug,key} of catalog){
   const record=packed.resolveSkill(packed.catalog,slug);
   assert.equal(record.key,key,slug);
   assert(!('live' in record||'cases' in record||'history' in record));
   const tool=packed.tools[key];
   assert(tool.fields.length>0,slug);
-  const [field,value,action,lesson]=record.first;
-  const sample=defaults(tool),next={...sample,[field]:value};
-  assert(Object.hasOwn(sample,field)&&action&&lesson,slug);
-  assert.notEqual(sample[field],value,slug);
-  assert(!validate(tool,next),slug);
+  const sample=defaults(tool),activity=packed.activityFor(key,sample);
+  const {start,controls,title,task,feedback}=activity;
+  assert(title&&task&&!tasks.has(title),slug);
+  tasks.add(title);
+  assert(!validate(tool,start),slug);
+  assert(controls.length>=2,slug);
+  const observe=v=>tool.render(v,helpers())+' '+feedback(v);
+  const initial=observe(start);
+  let next;
+  for(const control of controls){
+   const field=control.key;
+   assert(Object.hasOwn(sample,field),slug);
+   const values=control.choices?.map(x=>x[1])||[control.min,control.max];
+   let changed=false;
+   for(const value of values){
+    const state={...start,[field]:value};
+    assert(!validate(tool,state),slug+' / '+field);
+    assert(feedback(state).trim()&&!/NaN|undefined/.test(feedback(state)),slug);
+    if(observe(state)!==initial){changed=true;next=state;}
+   }
+   assert(changed,slug+' / '+field+' must change the outcome or explanation');
+  }
   const message=packed.brief(record,tool,next);
   assert(message.includes(record.invocation)&&message.includes('Do not take external actions.'),slug);
   for(const field of tool.fields)assert(message.includes(field.label+'\n> '),slug);
   assert(record.outputs.every(item=>message.includes(item)),slug);
-  assert.notEqual(tool.render(next,helpers()),tool.render(sample,helpers()),slug);
   if(key==='02'){
-   assert.match(tool.render(sample,helpers()),/120/);
-   assert.match(tool.render(next,helpers()),/160/);
-   assert.match(lesson,/160 lunches/);
+   assert.match(tool.render(start,helpers()),/120/);
+   assert.match(tool.render({...start,rate:20},helpers()),/160/);
+   assert.match(feedback({...start,rate:20}),/10 orders over/);
+   assert.match(feedback({...start,reach:1000}),/Exactly 150/);
   }
   for(const check of evaluate(record,tool,packed.catalog))assert(check.pass,slug+' / '+check.name);
  }

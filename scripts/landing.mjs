@@ -56,7 +56,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     const setup=item.id?'#pc-setup':path+'#use-it';
     const keywords=[...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
     const preview=item.id
-      ?`<a href="${path}#demo" aria-label="Try the ${name} demo">${symbol('play')} Try demo</a>`
+      ?`<a href="${path}#demo" aria-label="Read the ${name} guide">${symbol('book-open')} Guide</a>`
       :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
     return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
       ${illustration(item)}
@@ -65,7 +65,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
         <h3><a href="${path}">${name} ${symbol('arrow-right')}</a></h3>
         <p>${escape(intro.lead)}</p>
       </div>
-      <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Open ${name} editor">${symbol('panels-top-left')} Open editor</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
+      <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Try ${name} activity">${symbol('play')} Try activity</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Set up ${name}">${symbol('plug')} Set up</a></div>
     </article>`;
   }
   const hero=await readFile(join(root,'assets/power-chords-builder.webp'));

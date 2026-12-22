@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,readdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {searchMetadata} from '../scripts/search-metadata.mjs';
+import {readFile,readdir,mkdtemp,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import descriptions from '../scripts/search-descriptions.json' with {type:'json'};
 const root=join(import.meta.dirname,'../site');
@@ -55,4 +57,16 @@ test('public links reach every listed page without an index alias',async()=>{
  assert.deepEqual([...reached].sort(),urls);
  const library=await get('library.html');
  assert(library.includes('href="./?capability=customer-problem-discovery#pc-setup"'));
+});
+
+test('a private preview restart keeps prior GUI files out of the public sitemap',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'pc-preview-'));
+ t.after(()=>rm(dir,{recursive:true,force:true}));
+ const pages={'Prism.html':'<html><head></head></html>','workspaces.html':'<html data-private-runtime lang="en"><head></head></html>'};
+ for(const [file,html] of Object.entries(pages))await writeFile(join(dir,file),html);
+ await searchMetadata(dir,[],false);
+ assert.doesNotMatch(await readFile(join(dir,'sitemap.xml'),'utf8'),/Prism|workspaces/);
+ for(const [file,html] of Object.entries(pages))assert.equal(await readFile(join(dir,file),'utf8'),html);
+ await rm(join(dir,'workspaces.html'));
+ await assert.rejects(searchMetadata(dir,[],false),/Check canonical/);
 });

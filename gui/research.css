@@ -35,3 +35,11 @@
 .rg-boxes.rg-original rect { fill-opacity:.14 }
 .rg-boxes.rg-original rect[stroke-width="2"] { fill-opacity:.5 }
 .rg-boxes [data-box]:hover rect { stroke:var(--accent); stroke-width:2px }
+
+.lunch-plan small{color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:700}
+.lunch-plan strong{display:block;font:600 clamp(40px,4vw,64px)/1.2 var(--display);letter-spacing:-.04em}
+.lunch-plan strong span{color:var(--muted);font-size:.42em;letter-spacing:normal}
+.lunch-trays{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(3px,.35vw,6px);margin:18px 0 10px}
+.lunch-trays i{display:block;aspect-ratio:1.65;background:#e8ded0;border-radius:3px}
+.lunch-trays .filled{background:var(--orange);box-shadow:inset 0 -2px #0002}
+.lunch-plan p{font-size:14px;font-weight:600}
