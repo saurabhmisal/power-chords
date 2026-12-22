@@ -84,20 +84,21 @@ export async function workflow(c){
 // for a second call so a successful navigation cannot be mistaken for retention.
 export function codexPreviewSteps(c){
  const tab='editor_'+c.key.replaceAll('-','_');
- const heading=name=>'await '+tab+'.playwright.getByRole("heading", {name:'+JSON.stringify(name)+', exact:true}).waitFor({state:"visible"});';
+ const heading=name=>'await '+tab+'.playwright.getByRole("heading", {name:'+JSON.stringify(name)+', exact:true}).waitFor({state:"visible", timeoutMs:5000});';
  return [
   'In Codex Desktop the interactive editor is a deliverable. Keep it open after the reply. Use two separate browser calls.',
   'First, replace url with the quoted loopback preview URL returned for this skill. Keep the tab handle.',
   '```js',
   'let '+tab+' = await cua.createBrowserTab("iab", url, {visible:true});',
   '```',
-  'Next, before completing browser work or answering, run this second call on the same tab. Even if the first call already showed the correct editor, this call is required to keep it open.',
+  'Run this second call by itself on the same tab, even when the editor already looks correct. End the call at markDeliverable(). Wait for success before any form edits, which belong in a later call.',
   '```js',
   heading(c.name),
   heading(c.title),
   'await '+tab+'.markDeliverable();',
   '```',
-  'Only confirm retention if the second call succeeds. If the browser tool is unavailable, use `open_in_codex` with a browser target and report retention as unverified.'
+  'Only confirm retention if the second call succeeds. If either call times out, look up the existing tab once by the exact preview URL with cua.getTab({url}, {browser:"iab"}). If found, use that handle for the second call alone. Never reload or open a duplicate. If verification still fails, provide the preview link and report retention as unverified.',
+  'If the browser tool is unavailable before a tab opens, use `open_in_codex` with a browser target. A queued tab is unverified.'
  ].join('\n');
 }
 function codexEntry(c,openTool,launcher){
