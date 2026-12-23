@@ -18,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Require a specific approved release
         env:
@@ -46,7 +48,8 @@ jobs:
       - uses: ./.github/actions/full-tests
       - run: npm run build:site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - id: upload
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
   deploy:
@@ -59,5 +62,51 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Use the Pages API directly. deploy-pages v5.0.1 bundles Node's deprecated punycode module.
+      - name: Publish the approved Pages artifact
+        id: deployment
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        timeout-minutes: 12
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+          APPROVED_COMMIT: ${{ inputs.approved_commit }}
+        with:
+          script: |
+            const artifact = Number(process.env.ARTIFACT_ID)
+            const version = process.env.APPROVED_COMMIT
+            if (!Number.isSafeInteger(artifact) || artifact <= 0 || !/^[0-9a-f]{40}$/.test(version)) {
+              throw new Error('Missing or invalid Pages artifact or approved commit')
+            }
+            const endpoint = '/repos/{owner}/{repo}/pages/deployments'
+            const {data} = await github.request('POST ' + endpoint, {
+              ...context.repo,
+              artifact_id: artifact,
+              pages_build_version: version,
+              oidc_token: await core.getIDToken()
+            })
+            const deployment = {...context.repo, id: data.id || version}
+            const failed = new Set(['deployment_failed', 'deployment_content_failed',
+                                    'deployment_cancelled', 'deployment_lost'])
+            const deadline = Date.now() + 600000
+            let delay = 5000
+            while (Date.now() < deadline) {
+              await new Promise(resolve => setTimeout(resolve, delay))
+              let status
+              try {
+                const result = await github.request('GET ' + endpoint + '/{id}', deployment)
+                status = result.data.status
+              } catch (error) {
+                if (error.status !== 404 && !(error.status >= 500)) throw error
+                status = 'waiting for status'
+              }
+              core.info('Pages deployment ' + deployment.id + ': ' + status)
+              if (status === 'succeed') {
+                const url = data.page_url || 'https://powerchords.lazo.tools/'
+                core.setOutput('page_url', url.startsWith('https://') ? url : 'https://' + url)
+                return
+              }
+              if (failed.has(status)) throw new Error('Pages deployment ended with ' + status)
+              delay = Math.min(30000, delay * 1.5)
+            }
+            await github.request('POST ' + endpoint + '/{id}/cancel', deployment)
+            throw new Error('Pages deployment timed out after 10 minutes')

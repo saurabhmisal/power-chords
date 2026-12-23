@@ -39,5 +39,13 @@ test('release workflows cannot publish from schedules or unapproved pushes',asyn
  assert(pages.includes('inputs.approved_commit'));
  assert(pages.includes('test "$APPROVAL" = APPROVED'));
  assert(pages.includes('git merge-base --is-ancestor'));
+ // The deploy job must consume only the approved build's artifact and use
+ // GitHub's short-lived identity, without checking out code with write access.
+ const deploy=pages.split('\n  deploy:')[1];
+ assert(pages.includes('steps.upload.outputs.artifact_id'));
+ assert(deploy.includes('needs.build.outputs.artifact_id'));
+ assert(deploy.includes('pages_build_version: version')&&deploy.includes('inputs.approved_commit'));
+ assert(deploy.includes('oidc_token: await core.getIDToken()'));
+ assert(!/actions\/checkout|contents: write|NODE_NO_WARNINGS|--no-deprecation/.test(deploy));
  assert(!/git push|gh release|actions\/deploy-pages|contents: write/.test(sync));
 });
