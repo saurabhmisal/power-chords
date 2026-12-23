@@ -66,7 +66,7 @@ export const suiteFiles=['scripts/live-checks.mjs','scripts/live-research.mjs','
     'data/capability-guides.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs',
     'src/runtime/codex.mjs','src/runtime/native.mjs','src/runtime/server.mjs','src/agents/product-sense.mjs',
     'scripts/gui-launch.mjs','data/gui-agent-guidance.json','gui/bridge.js','gui/app.js','gui/review.js','gui/helpers.js','gui/research.js','gui/tools.js','gui/media.js','gui/prism.js','gui/runtime.js',
-    'gui/style.css','gui/template.html','gui/media.css','gui/research.css','gui/tools.css','scripts/gui-build.mjs','scripts/gui-mcp.mjs'];
+    'gui/style.css','gui/template.html','gui/media.css','gui/research.css','gui/tools.css','scripts/gui-build.mjs','scripts/desktop-launch.mjs','scripts/gui-mcp.mjs'];
 export async function suiteVersion(){
   const hash=createHash('sha256');
   for(const file of suiteFiles){

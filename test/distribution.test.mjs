@@ -69,6 +69,16 @@ test('159 reproducible downloads and all offline installer operations',async t=>
   assert.match(ok('remove',slug,...args),/Removed 1\./);
   assert.match(ok('install','--all',...args),/Installed 52\./);
   assert.equal((await readdir(base)).length,52);
+  if(agent==='codex'){
+   for(const target of ['architecture-and-sequence-diagrams','dashboards-and-visual-reporting']){
+    const doc=await readFile(join(base,'power-chords-'+target,'SKILL.md'),'utf8');
+    assert(doc.includes('mcp__power_chords__open_'+target.replaceAll('-','_')));
+    assert(doc.includes('mcp__codex_app__open_in_codex'));
+    assert(doc.includes('editor.html#'+target));
+    assert(!doc.includes('127.0.0.1')&&!doc.includes('gui-launch.mjs'));
+    if(target==='dashboards-and-visual-reporting')assert(doc.includes('**Try activity** before replying'));
+   }
+  }
   const result=ok('verify','--all',...args);
   assert.equal(result.includes(project),false);
   assert.deepEqual(JSON.parse(result),{check:'project_skill_files',sourceRevision:options.sourceRevision,agent,scope:'all',checked:52,matched:52});

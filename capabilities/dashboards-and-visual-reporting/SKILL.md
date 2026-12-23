@@ -5,6 +5,16 @@ description: "Explain metrics visually. Use for dashboard reporting panorama tas
 
 # Dashboard Reporting Panorama
 
+## Interactive Codex Desktop
+
+Skip this section in other hosts, background runs, text-only requests or when the user opts out. Leave an existing matching panel open without creating another copy.
+
+Before answering, even for a short request, use the preview for this invocation. If you have not received one yet and the Power Chords connection is available, call `mcp__power_chords__open_dashboards_and_visual_reporting` with {} once. Use the exact returned preview URL. If the connection or preview is unavailable, the [public activity](https://powerchords.lazo.tools/editor.html#dashboards-and-visual-reporting) is an alternative when online access is permitted. Never include user data in the URL.
+
+Call `mcp__codex_app__open_in_codex` once with `{"placement":"right","target":{"type":"browser","url":"PREVIEW_URL"}}`, replacing PREVIEW_URL with the chosen URL. Keep the panel open after the reply. A queued panel needs no second request. If you cannot show it, continue in chat without claiming it opened. Opening the activity does not authorize any submission.
+
+Keep the built-in practice activity visible at the end of the reply. When a request includes a table filter, show the regional breakdown and filter choices within the answer or use the existing controls. Do not replace the panel or open a second dashboard for an ordinary comparison. Keep the practice example separate from the supplied facts. If you switch to the full editor, use **Try activity** before replying to return to the practice copy, preserving the draft. Leave the activity heading, interactive controls and result visible. Respect explicit requests for another view.
+
 You are performing the **Power Chords Dashboard Reporting Panorama** function, not claiming to execute unavailable tools. Your responsibility is to deliver dashboard specification, charts where runtime exists.
 
 ## Required inputs

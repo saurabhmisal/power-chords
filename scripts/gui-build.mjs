@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir,cp,readdir,rm} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {createHash} from 'node:crypto';
+import {desktopIntro,portableDesktopSection} from './desktop-launch.mjs';
 import {skillCatalog} from './skill-catalog.mjs';
 import {skillReviews} from './skill-reviews.mjs';
 import {illustration} from './skill-art.mjs';
@@ -54,7 +55,7 @@ for(const [name,items] of Object.entries(groups)){
 }
 const bridge=await read('gui/bridge.js');
 const agentGuidance=await json('data/gui-agent-guidance.json');
-const coreFiles=['scripts/gui-launch.mjs','data/gui-agent-guidance.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
+const coreFiles=['scripts/desktop-launch.mjs','scripts/gui-launch.mjs','data/gui-agent-guidance.json','src/runtime/pipeline.mjs','src/runtime/artifacts.mjs','src/runtime/evaluation.mjs','src/runtime/codex.mjs','src/runtime/native.mjs','scripts/gui-serve.mjs','src/runtime/engine.mjs','scripts/runtime/native.py','src/agents/product-sense.mjs','data/capability-source-map.json','scripts/gui-build.mjs','src/runtime/server.mjs','scripts/gui-mcp.mjs'];
 export const revision=digest([template,app,bridge,style,functions,prismHTML,JSON.stringify(parts),JSON.stringify(catalog),...await Promise.all(coreFiles.map(read))].join('\n')).slice(0,12);
 const jsValue=x=>JSON.stringify(x).replaceAll('<','\\u003c');
 export function bundle(key=null,embedded=false){
@@ -78,9 +79,11 @@ export async function buildGui(dir,{privateRuntime=false}={}){
 function sourceDir(c){
  return c.id?'capabilities/'+c.slug:c.key==='prism'?'skills/prism':'workflows/'+c.slug;
 }
-export async function workflow(c){
+export async function workflow(c,{portable=false}={}){
  const original=await read(sourceDir(c)+'/SKILL.md');
- const body=original.replace(/^---[\s\S]*?\n---\n/,'').trimStart();
+ // Dedicated launchers already supply their own local fallback. Never re-invoke a tool from its response.
+ const source=portable?original:original.replace(portableDesktopSection(c.slug),'');
+ const body=source.replace(/^---[\s\S]*?\n---\n/,'').trimStart();
  const text=c.key==='prism'?body.replace(/The launch shortcut is [^\n]+/,'The primary GUI is [Decision brief](Workspace.html). For a specific request to study, practise or open the full workbook, offer [the Prism workbook](Prism.html) instead. The GUI also includes a workbook button.'):body;
  return (agentGuidance[c.key]?'## Checks before delivery\n\n'+agentGuidance[c.key]+'\n\n':'')+text;
 }
@@ -116,6 +119,7 @@ function codexEntry(c,openTool,launcher){
  const command='node "'+launcher.replace(/["$\\`]/g,'\\$&')+'" '+c.key;
  return [
   '## Graphical workspace',
+  ...(desktopIntro(c.slug)?[desktopIntro(c.slug)]:[]),
   'This is a tool-backed skill. Invoking it requests execution of '+tool+' with an empty object. The tool loads the current procedure and validation criteria. It is local, read-only, and takes no user content.',
   '## Invocation protocol',
   'In interactive Codex Desktop chats, call both the skill tool and open_in_codex before answering. Use the native panel even for a short answer. Browser automation is a fallback for hosts without that panel.',
@@ -181,10 +185,13 @@ export async function packs(dir,{codexLauncher}={}){
    // Make the launch requirement visible during skill selection as well as after loading the file.
    front=front.replace(/^description: (.+)$/m,(_,raw)=>{
     const description=raw.startsWith('"')?JSON.parse(raw):raw;
-    return 'description: '+JSON.stringify(description+' In interactive Codex chats, launch the local editor with '+openTool+' before answering unless the user opts out.');
+    const hint=desktopIntro(c.slug)
+     ? ' In interactive Codex Desktop chats, call '+openTool+' and then open_in_codex with its returned preview before answering, unless the user opts out.'
+     : ' In interactive Codex chats, launch the local editor with '+openTool+' before answering unless the user opts out.';
+    return 'description: '+JSON.stringify(description+hint);
    });
   }
-  const procedure=await workflow(c);
+  const procedure=await workflow(c,{portable:!codexLauncher});
   if(codexLauncher){
    await writeFile(join(dest,'WORKFLOW.md'),procedure);
    await writeFile(join(dest,'SKILL.md'),front+codexEntry(c,openTool,codexLauncher));
