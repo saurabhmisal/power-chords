@@ -99,7 +99,7 @@ import {createHash} from 'node:crypto';
 const special=['07','09','27','39','40','41','42','43'];
 const needsPython=['06','19','30','31','32','34','36','37','38','49','50','51','52'];
 for(const c of catalog.filter(c=>c.id&&!special.includes(c.id))){
- test(c.key+' · GUI to private job with a simulated model and verified artifact digests',{skip:needsPython.includes(c.id)&&!existsSync(runtimePython)},async t=>{
+ test(c.key+' · GUI to private job with a simulated model and verified artifact digests',{skip:needsPython.includes(c.id)&&!existsSync(runtimePython) && 'Python runtime missing. See npm run test:full.'},async t=>{
   const directory=await mkdtemp(join(tmpdir(),'pc-gui-job-'));t.after(()=>rm(directory,{recursive:true,force:true}));
   const tool=gui[c.key],fields=defaults(tool);
   const inputs=tool.inputs?.(fields)||{};

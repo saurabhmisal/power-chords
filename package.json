@@ -17,6 +17,7 @@
     "prism:install": "node scripts/install-prism.mjs",
     "prism:bundle": "node scripts/build-prism-skill.mjs",
     "test:prism-stress": "node --test test/prism-stress.test.mjs test/prism-portability.test.mjs",
+    "test:full": "bash scripts/test-full.sh",
     "test": "node --test test/*.test.mjs workflows/reel-to-knowledge/test.mjs workflows/reel-to-knowledge/*.test.mjs",
     "test:skill-tools": "node --test test/skill-tools.mjs",
     "test:judgement": "node --test test/judgement.test.mjs",

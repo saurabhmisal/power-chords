@@ -829,7 +829,8 @@ Run these commands from the repository root.
 |---|---|---|
 | `npm start` | Start local Workroom | Creates/updates local runtime storage |
 | `npm run demo` | Generate a sample document | Writes local demo artifacts |
-| `npm test` | Run Node tests | Uses local fixtures and a local HTTP server |
+| `npm test` | Run available Node tests | Uses local fixtures and a local HTTP server. Missing optional tools can skip tests. |
+| `npm run test:full` | [Run all checks with no skips](docs/GUI_WORKSPACES.md#full-test-suite) | Downloads a pinned search model during setup unless offline mode is set. |
 | `npm run validate:catalog` | Validate source metadata and update schema | Local validation |
 | `npm run validate:capabilities` | Validate capability packages and alignment | Local validation |
 | `npm run capabilities:list` | List capability identifiers and status | Read-only |

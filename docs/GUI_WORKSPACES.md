@@ -26,6 +26,20 @@ The optional read-only MCP Apps server runs with `node scripts/gui-mcp.mjs` from
 
 No AI Slop and ReverseReel hand off to their installed workflows. Prism includes the full offline workbook and a decision editor. Its local agent requires the separate application started by `npm start`. The draft does not install these integrations.
 
+## Full test suite
+
+The checks, website publication and refresh workflows run `npm run test:full`. This command fails if any tests fail or are skipped. Run it from the repository root with Node 24, Python 3.11, Bash and FFmpeg. A small test environment is sufficient.
+
+```sh
+python3.11 -m venv .local/test-python
+.local/test-python/bin/python -m pip install -c scripts/runtime/requirements.txt quickjs numpy fastembed
+npm run test:full
+```
+
+The setup downloads a pinned MiniLM search model into `.local/test-embeddings`. The tests use it offline with synthetic documents. Run `HF_HUB_OFFLINE=1 npm run test:full` to reuse the cache without downloading anything. Set `POWER_CHORDS_RUNTIME_PYTHON` and `POWER_CHORDS_EMBEDDINGS_CACHE` to reuse an existing environment and cache.
+
+The lighter `npm test` command keeps optional integrations disabled when their prerequisites are missing. It uses `.local/runtime-python/bin/python` by default. The search tests also need the cache path and `HF_HUB_OFFLINE=1`.
+
 ## Reproduce the checks
 
 Run the following from the source draft with a project-compatible Node installation. The native checks use the project's Python environment and cached embedding model. Point POWER_CHORDS_RUNTIME_PYTHON and POWER_CHORDS_EMBEDDINGS_CACHE at those resources when they are outside the draft. Chromium and Playwright must be available to Node for browser tests. GUI_CHROMIUM overrides the browser executable. Missing native prerequisites or stale evidence must stay visible.

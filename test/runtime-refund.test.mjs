@@ -14,7 +14,7 @@ const query='How long does a refund take?', promise='Refunds arrive within 3 to 
 const current={name:'Refund policy',section:'3',valid_from:'2026-12-01',text:promise};
 const old={...current,valid_from:'2025-01-01',valid_until:'2026-11-30',text:'Refunds arrive in 7 to 10 days.'};
 const denied={...current,authorized:false,text:'Private refund data'};
-const cached={skip:!(existsSync(runtimePython)&&process.env.POWER_CHORDS_EMBEDDINGS_CACHE&&process.env.HF_HUB_OFFLINE==='1')};
+const cached={skip:!(existsSync(runtimePython)&&process.env.POWER_CHORDS_EMBEDDINGS_CACHE&&process.env.HF_HUB_OFFLINE==='1') && 'Requires Python, POWER_CHORDS_EMBEDDINGS_CACHE and HF_HUB_OFFLINE=1. See npm run test:full.'};
 async function fixture(t) {
  const dir=await mkdtemp(join(tmpdir(),'pc-refund-'));
  t.after(()=>rm(dir,{recursive:true,force:true}));

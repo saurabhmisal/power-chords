@@ -62,7 +62,7 @@ async function scratch(t) {
  return dir;
 }
 
-test('24 queued SQL-to-dashboard jobs preserve distinct data across real native children', {skip:!existsSync(runtimePython)},async t=>{
+test('24 queued SQL-to-dashboard jobs preserve distinct data across real native children', {skip:!existsSync(runtimePython) && 'Python runtime missing. See npm run test:full.'},async t=>{
  const directory=await scratch(t);
  const codex={status:async()=>({connected:true}),generate:async({schema})=>{
   const fields=schema.properties.deliverables.required;

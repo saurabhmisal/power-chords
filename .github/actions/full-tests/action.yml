@@ -1,0 +1,21 @@
+name: Full Power Chords tests
+description: Prepare native tools and the offline search model, then require a complete test run.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Install test dependencies
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y ffmpeg
+        python -m pip install -c scripts/runtime/requirements.txt quickjs numpy fastembed
+    - name: Prepare the search model and run all tests
+      shell: bash
+      env:
+        POWER_CHORDS_EMBEDDINGS_CACHE: ${{ runner.temp }}/power-chords-embeddings
+      run: |
+        export POWER_CHORDS_RUNTIME_PYTHON="$(python -c 'import sys; print(sys.executable)')"
+        npm run test:full
