@@ -36,3 +36,47 @@ h3 {font-size:20px;line-height:1.3}
 .editor-help summary{cursor:pointer;padding-block:12px;font-weight:600;color:var(--accent)}
 #practice{background:#ffe2cb}
 .practicing .metric strong{letter-spacing:-.04em;font-weight:600}
+
+.first-try {display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:18px 20px;background:#ffead7;border-inline-start:4px solid var(--accent);border-radius:8px;margin-top:16px}
+.first-try>div {flex:1 1 270px}
+.first-try strong {font-size:18px}
+.first-try p,.editor-help p {line-height:1.55;max-width:64ch}
+#try-it {background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#try-it:hover {background:var(--accent)}
+#see-result,.editor-help summary {display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--accent);width:fit-content}
+@media(max-width:540px){.first-try {padding:15px}.first-try button {width:100%}.first-try #see-result {min-height:44px}}
+
+#see-result {border:none;padding:0;background:none;text-decoration:underline;text-underline-offset:4px}
+
+/* Keep the example, its explanation and the next action close to the controls. */
+#answer-context,.next-step {background:var(--cream);padding:16px 20px}
+#answer-context {border-bottom:1px solid var(--line)}
+.next-step {border-top:1px solid var(--line)}
+#answer-context strong,.next-step strong {color:var(--accent);font-size:17px}
+#answer-context p,.next-step p {margin-top:5px;max-width:62ch}
+.next-step .row {margin-top:14px}
+#run,#answer-context {scroll-margin-top:90px}
+#fields .practice-field {background:#fff1e4;padding:12px;border-radius:6px;border-left:3px solid var(--accent)}
+#practice-note {color:var(--accent);font-weight:500;margin-bottom:-6px}
+#fields [aria-invalid=true] {border:2px solid var(--accent)}
+#entry-error {color:var(--accent);font-weight:600;margin-top:-8px}
+#fields :is(input,select,textarea):focus {outline:3px solid var(--accent);outline-offset:3px}
+#fields :is(input,select,textarea) {scroll-margin-top:100px}
+#installed-label {margin:14px 0 18px}
+#output:focus-visible {outline-offset:-3px}
+#job details summary {line-height:1.55}
+@media(max-width:540px){
+ .next-step .row button {width:100%}
+ #fields .practice-field {padding:9px}
+ .tabs {gap:2px}
+ .tabs button,#skill-guide {font-size:14px}
+ #skill-guide {margin-left:0}
+}
+
+.practicing > .first-try,.practicing .next-step {display:none}
+.practicing #answer-context {display:none}
+.inline-activity #answer-context {scroll-margin-top:18px}
+@media(max-width:740px){
+ .practicing #answer-context:not([hidden]) {display:block}
+ .practicing #activity .insight {display:none}
+}

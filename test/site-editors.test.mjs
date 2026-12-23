@@ -1,3 +1,4 @@
+import practice from '../gui/practice.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
@@ -12,6 +13,22 @@ import {defaults,helpers,validate,evaluate} from '../gui/helpers.js';
 const read=path=>readFileSync(join(root,path),'utf8');
 const page=path=>read('site/'+path);
 const href=slug=>'editor.html#'+slug;
+
+// Check the visible answer, not just that something changed in the DOM.
+const answers=[
+ '1 matching quote','160','Orchard Room','Champion Unassigned','Findings without support 1',
+ 'Pages in plan 52','North Gate Room 4A','2 links · Leela','Returns go to the help desk','1 of 1',
+ 'Shop Packed Flagged','Blocked by Sync position','1 option included','+5 percentage points','seat, requestId',
+ 'Pickup ₹0','Calls store, refresh','Affected consumers 4','0 recorded mismatches','Ready for review',
+ 'Single column','Confirm this slot','Admit guest (retry)','40 mm too wide','Review shortlist',
+ '+16 h','Missing Select item','2 steps','Read · Blocked','2 groups',
+ 'Mean across 3 69','Returned 320 · 32%','1 / 1 passed','T+6','83.60',
+ 'Contribution per unit 75.00','2 overdue','9 h short','1 of 3 cues','00:08',
+ 'Bridge take','00:15','Missing','Ready for review','WhatsApp draft',
+ 'Projected change +0','Roles shown 1 of 3','01:00','No eligible site','3 highlighted',
+ '1 of 3 highlighted','1 flagged'
+];
+const extraAnswers={'no-ai-slop':'18 stores',prism:'Evidence gap','reel-to-knowledge':'Finish with fresh herbs'};
 
 test('every published skill has a working editor with a distinct interactive example',()=>{
  const html=page('editor.html');
@@ -59,6 +76,23 @@ test('every published skill has a working editor with a distinct interactive exa
   assert(message.includes(record.invocation)&&message.includes('Do not take external actions.'),slug);
   for(const field of tool.fields)assert(message.includes(field.label+'\n> '),slug);
   assert(record.outputs.every(item=>message.includes(item)),slug);
+  const [practiceField,change,action,lesson]=record.first;
+  assert(action&&lesson);
+  const example={...sample,[practiceField]:change};
+  assert(!validate(tool,example),slug);
+  const expected=answers[Number(key)-1]||extraAnswers[key];
+  const result=tool.render(example,helpers()).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  assert(expected&&result.includes(expected),slug+' expected '+expected);
+  if(key==='32')assert.match(lesson,/32 out of every 100/);
+  const [scene,exercise,edit]=practice[key];
+  assert.deepEqual([...record.practice],[scene,exercise]);
+  const edited={...example,[practiceField]:edit};
+  assert(!validate(tool,edited),slug+' follow-up must work');
+  assert.notEqual(tool.render(edited,helpers()),tool.render(example,helpers()),slug+' follow-up result');
+  const plain=packed.brief(record,tool,edited,false);
+  assert(plain.includes(record.name)&&!plain.includes(record.invocation),slug+' without an installation');
+  assert(plain.includes('Do not take external actions.'),slug);
+  for(const f of tool.fields)assert(plain.includes(f.label+'\n> '),slug);
   if(key==='02'){
    assert.match(tool.render(start,helpers()),/120/);
    assert.match(tool.render({...start,rate:20},helpers()),/160/);

@@ -50,6 +50,7 @@ function draw(){
  }catch(error){el.innerHTML='<p role="alert" class="problem">'+esc(error.message)+'</p>'}
  $('#export').disabled=$('#save').disabled=$('#keep-result').disabled=!valid;$('#copy-state').textContent='';
  updateActivity();
+ if(guide)showFirstStep();
  $('#prompt').value=valid?brief(c,t,v):'';$('#copy').disabled=!valid;
 }
 $('#fields').onsubmit=e=>e.preventDefault();
