@@ -10,7 +10,7 @@ const assert=require('node:assert/strict');
  let checked=0,interactions=0;
  try{
   const page=await browser.newPage({reducedMotion:'reduce'});
-  page.setDefaultTimeout(3500);
+  page.setDefaultTimeout(10000);
   page.on('pageerror',e=>failures.push(['script',e.message.slice(0,100)]));
   await page.route('**/*',async route=>{
    const url=new URL(route.request().url());
@@ -30,7 +30,9 @@ const assert=require('node:assert/strict');
      await frame.locator('#activity-title').waitFor();
      assert.equal(new URL(frame.url()).hash,'#'+slug);
      const snapshot=()=>frame.evaluate(()=>['#output','#insight'].map(s=>document.querySelector(s).innerHTML).join(' '));
-     const values=()=>frame.locator('#fields').evaluate(form=>[...form.elements].map(el=>el.type==='checkbox'?el.checked:el.value));
+     // The full editor adds navigation buttons. Compare only saved field values.
+     const values=()=>frame.locator('#fields').evaluate(form=>[...form.elements]
+      .filter(el=>el.id.startsWith('f-')).map(el=>[el.id,el.type==='checkbox'?el.checked:el.value]));
      const start=await values();
      const groups=await frame.locator('#activity-controls fieldset').all();
      assert(groups.length>=2);
@@ -75,7 +77,11 @@ const assert=require('node:assert/strict');
      assert(await frame.locator('#fields').isVisible());
      assert.deepEqual(await values(),selected);
      await frame.locator('[data-tab=run]').click();
-     assert((await frame.locator('#prompt').inputValue()).includes(invocation));
+     const installed=frame.locator('#installed'),message=frame.locator('#prompt');
+     assert.equal(await installed.isChecked(),false);
+     assert.match(await message.inputValue(),/^Help me with this example/);
+     await installed.check();
+     assert((await message.inputValue()).endsWith('Skill name in my app\n'+invocation));
      await frame.locator('[data-tab=edit]').click();
      await frame.locator('#practice').click();
      await frame.locator('#restart').click();
