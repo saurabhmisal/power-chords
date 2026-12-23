@@ -59,7 +59,7 @@ test('changing app and scope updates instructions, account handoff and copied co
   const name=button.dataset.appName, url=new URL(q('[data-get-one]').href);
   assert.equal(url.searchParams.get('workflow'),root.dataset.getSkill);
   assert.equal(url.searchParams.get('analytics'),'test');
-  assert.equal(url.searchParams.get('format'),({gemini:'zip',claude:'claude'})[name]||null);
+  assert.equal(url.searchParams.get('format'),({codex:'zip',gemini:'zip',claude:'claude'})[name]||null);
   assert.equal(q('[data-plugin]').hidden,name==='gemini');
   assert.equal(q('[data-gemini-trust]').hidden,name!=='gemini');
   const prev=cli.value;

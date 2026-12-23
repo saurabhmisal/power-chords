@@ -279,12 +279,12 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    const path=join(directory,'workflows',c.slug);
    await mkdir(path,{recursive:true});
    const intro=intros[c.slug];
-   const prism=c.slug==='prism'?await prismPage(root,path,c,intro):null;
+   const prism=c.slug==='prism'?await prismPage(root,path,c,intro,accountOrigin):null;
    const html=head(c.name,intro.lead,'../../',`workflows/${c.slug}/`,styles).replace('</head>',(prism?.assets||'')+'</head>')
      +header('../../').replace('../../index.html#pc-setup','#use-it')
      +`<main class="pc-wrap wf-page" data-workflow="${escape(c.slug)}">
        <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a></nav>
-       ${prism?.content??companionIntro(c,intro)}
+       ${prism?.content??companionIntro(c,intro,accountOrigin)}
        ${commandList(c,review)}
        ${pipeline(c)}
        ${reviewSection(c,review)}

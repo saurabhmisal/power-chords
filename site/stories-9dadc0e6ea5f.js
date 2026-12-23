@@ -37,7 +37,7 @@
   chatgpt:['','Download this skill','Attach the file in a new ChatGPT chat. Paste your notes and describe the result you want.','If your workspace supports Skills, use Skills → Add → Upload from your computer.'],
   claude:['claude','Download for Claude','In Claude, open Plugins → Add → Upload plugin. Choose the ZIP and review the skill.','Enable code execution if your workspace permits it. Start a new chat and add your notes.'],
   gemini:['zip','Download for Gemini','In Gemini on the web, go to Customize → Skills → Create → Upload. Select the ZIP and confirm.','Open a new chat. Mention the skill and add your notes.'],
-  codex:['','Download for Codex','Open your project in Codex. Attach this file and ask Codex to install it as a project skill.','Review the changes. Start a new session and choose the skill.']
+  codex:['zip','Download for Codex','Unzip the file. Ask Codex to install the whole folder as a project skill.','Review the files and start a new chat. You can also open Workspace.html in your browser.']
  };
  const listings=root.querySelectorAll('[data-listing]');
  listings.forEach(link=>link.addEventListener('click',()=>track('listing_open',{app:link.dataset.listing,method:'plugin'})));

@@ -79,6 +79,7 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(html.includes('data-setup="'+link+'#use-it"'));
       const guide=await readFile(join(destination,link),'utf8');
       assert.doesNotMatch(guide,bulkDownload);
+      assert(guide.includes(`https://accounts.lazo.tools/signup?product=power-chords&amp;workflow=${item.slug}`));
       assert(guide.includes('id="use-it"')&&guide.includes('id="dots-'+item.slug+'"'));
     }
     assert.match(html,/href="library.html"/);

@@ -93,12 +93,13 @@
      editor.href=option.dataset.editor;
      editor.setAttribute('aria-label','Open '+option.textContent+' editor');
    }
-   portable.hidden=Boolean(path);
+   portable.hidden=false;
    workflow.hidden=!path;
    if(path){
      workflow.href=path;
      workflow.textContent='Set up '+option.textContent;
-   }else capability.dispatchEvent(new Event('skillchange'));
+   }
+   capability.dispatchEvent(new Event('skillchange'));
  }
  capability.addEventListener('change',update);
  window.addEventListener('pageshow',update);

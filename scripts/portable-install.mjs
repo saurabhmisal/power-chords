@@ -45,25 +45,42 @@ async function run() {
  const parent=join(projectRoot,agents[agent]),base=join(parent,'skills');
  await directory(projectRoot);await directory(parent);await directory(base);
  const sourceRoot=join(root,'skills');await directory(sourceRoot);
- // Refuse the entire operation on conflict, including during removal.
+ // Check every source and existing destination before changing any file.
  const jobs=[];
- for(const {slug,sha256} of selected){
-  const name='power-chords-'+slug;
+ for(const {slug,name,files,sha256} of selected){
+  if(name!==(slug==='prism'?'prism':'power-chords-'+slug)||!files||files['SKILL.md']!==sha256||!files['Workspace.html'])
+   throw Error('Invalid skill manifest: '+slug);
   const source=join(sourceRoot,name),target=join(base,name);
   await directory(source);
-  const bytes=await file(join(source,'SKILL.md'));
-  if(digest(bytes)!==sha256)throw Error('Damaged skill file: '+name);
   const exists=await directory(target);
+  const dirs=new Set(),payload=new Map();
+  for(const [path,hash] of Object.entries(files)){
+   const parts=path.split('/');
+   if(parts.some(p=>!/^\w[\w.-]*$/.test(p)))throw Error('Invalid file path');
+   for(let i=1;i<parts.length;i++)dirs.add(parts.slice(0,i).join('/'));
+   for(let i=1;i<parts.length;i++)await directory(join(source,...parts.slice(0,i)));
+   const bytes=await file(join(source,path));
+   if(digest(bytes)!==hash)throw Error('Damaged skill file: '+name+'/'+path);
+   payload.set(path,bytes);
+  }
   if(exists){
-   const entries=await readdir(target);
-   if(entries.length!==1||entries[0]!=='SKILL.md'||digest(await file(join(target,'SKILL.md')))!==sha256)
-    throw Error('Protecting existing changes in '+target);
+   const conflict=()=>Error('Protecting existing changes in '+target);
+   for(const dir of ['',...dirs]){
+    if(!await directory(join(target,dir)))throw conflict();
+    for(const child of await readdir(join(target,dir))){
+     const path=dir?dir+'/'+child:child;
+     if(!dirs.has(path)&&!payload.has(path))throw conflict();
+    }
+   }
+   for(const [path,bytes] of payload){
+    const dest=join(target,path);
+    if(!(await info(dest))?.isFile()||!(await file(dest)).equals(bytes))throw conflict();
+   }
   }
   if(!exists&&command==='verify')throw Error('Missing skill: '+name);
-  if(exists===(command==='remove'))jobs.push({target,bytes});
+  if(exists===(command==='remove'))jobs.push({target,dirs,payload});
  }
  if(command==='verify'){
-  // The operator can keep this result locally. No telemetry, paths, timestamps or account data.
   console.log(JSON.stringify({check:'project_skill_files',sourceRevision,agent,scope:all?'all':'one',checked:selected.length,matched:selected.length}));
   return;
  }
@@ -71,24 +88,33 @@ async function run() {
   await mkdir(base,{recursive:true});
   const created=[];
   try {
-   for(const {target,bytes} of jobs){
-    await mkdir(target);created.push(target);
-    await writeFile(join(target,'SKILL.md'),bytes,{flag:'wx'});
+   for(const {target,dirs,payload} of jobs){
+    for(const dir of ['',...dirs]){
+     const path=join(target,dir);
+     await mkdir(path);created.push({path});
+    }
+    for(const [name,bytes] of payload){
+     const path=join(target,name);
+     await writeFile(path,bytes,{flag:'wx'});created.push({path,bytes});
+    }
    }
-  }catch(e){
-   for(const dir of created.reverse()){
-    const path=join(dir,'SKILL.md');
-    if((await info(path))?.isFile()&&(await readFile(path)).equals(jobs.find(j=>j.target===dir).bytes))await unlink(path);
-    await rmdir(dir).catch(()=>{});
+  }catch(error){
+   for(const {path,bytes} of created.reverse()){
+    if(!bytes)await rmdir(path).catch(()=>{});
+    else if((await info(path))?.isFile()&&(await readFile(path)).equals(bytes))await unlink(path);
    }
-   throw e;
+   throw error;
   }
  }else if(command==='remove'){
-  for(const {target,bytes} of jobs){
+  for(const {target,dirs,payload} of jobs){
    await directory(target);
-   const path=join(target,'SKILL.md');
-   if(!(await file(path)).equals(bytes))throw Error('File changed during removal: '+path);
-   await unlink(path);await rmdir(target);
+   for(const [name,bytes] of payload){
+    const path=join(target,name);
+    if(!(await file(path)).equals(bytes))throw Error('File changed during removal: '+path);
+    await unlink(path);
+   }
+   for(const dir of [...dirs].reverse())await rmdir(join(target,dir));
+   await rmdir(target);
   }
  }
  console.log(`${command==='install'?'Installed':'Removed'} ${jobs.length}. Unchanged ${selected.length-jobs.length}. Folder: ${base}`);

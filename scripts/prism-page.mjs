@@ -1,3 +1,4 @@
+import {getSkill} from './get-skill.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,readdir,rm} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -7,7 +8,7 @@ import {geminiCommand} from './install-prism.mjs';
 import {symbol} from './workflow-experience.mjs';
 import {escape,companionStory,liveActivity,editorButton,firstVisit,useCases} from './skill-sections.mjs';
 
-export async function prismPage(root,dir,c,intro){
+export async function prismPage(root,dir,c,intro,accountOrigin){
   const {engine,archive}=await buildPrismAssets(root,dir);
   await writeFile(join(dir,'prism.toml'),geminiCommand);
   const assets={};
@@ -96,6 +97,7 @@ export async function prismPage(root,dir,c,intro){
     </section>
     <section id="use-it" class="skill-section">
       <h2>Install Prism</h2>
+      ${getSkill(accountOrigin,c.slug,{guided:true})}
       <p><a href="Prism.html" download>Save the offline workspace</a> or open <code>Prism.html</code> inside the extracted skill. Learn, write, check sources and log field tests locally. Paste a prepared command into your AI app for feedback.</p>
       <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>
       <ul class="skill-rows">${apps.map(([id,label,folder])=>`<li><h3>${label}</h3><div><code>${folder}/skills/prism/</code>${id==='gemini'?'<p>Also <a href="prism.toml" download>download prism.toml</a> to <code>.gemini/commands/prism.toml</code> and run <code>/commands reload</code>.</p>':''}</div></li>`).join('')}</ul>

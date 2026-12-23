@@ -16,8 +16,8 @@ export function desktopIntro(slug) {
 }
 
 // Source copies and downloadable instructions may be installed without the local bridge.
-export function portableDesktopSection(slug) {
-  if (!shortRequests.has(slug)) return '';
+export function portableDesktopSection(slug, {download = false} = {}) {
+  if (!download && !shortRequests.has(slug)) return '';
   const tool = 'mcp__power_chords__open_' + slug.replaceAll('-', '_');
   const lines = [
     '## Interactive Codex Desktop',

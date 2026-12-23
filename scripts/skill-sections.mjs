@@ -1,3 +1,4 @@
+import {getSkill} from './get-skill.mjs';
 import {editorHref} from './editor-links.mjs';
 import {shortcutArt,illustration} from './skill-art.mjs';
 import {symbol} from './workflow-experience.mjs';
@@ -115,7 +116,7 @@ export function useCases({uses}){
   </section>`;
 }
 
-export function companionIntro(c,intro) {
+export function companionIntro(c,intro,accountOrigin) {
   const command=agent=>`node workflows/${c.slug}/install.mjs --agent ${agent} --project ../my-project`;
   return `<header class="skill-companion">
     <p class="pc-eyebrow">${symbol(c.icon)} ${escape(c.family)}</p>
@@ -136,6 +137,7 @@ export function companionIntro(c,intro) {
   ${companionStory(c.slug)}
   <section class="skill-section" id="use-it">
     <h2>Use ${escape(c.name)} in your project</h2>
+      ${getSkill(accountOrigin,c.slug,{guided:true})}
     <div class="skill-columns">
       <div><h2>What to bring</h2><ul>${list(c.inputs)}</ul></div>
       <div><h2>What you’ll get</h2><ul>${list(c.outputs)}</ul></div>
