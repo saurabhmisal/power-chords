@@ -9,7 +9,7 @@ The user requires a concrete preview and explicit approval before publication.
 - Keep third-party attribution and licenses in technical notices. Power Chords branding does not transfer ownership of third-party code.
 - Exclude sources without a coherent input-to-output delivery path under `data/source-policy.json`. Never infer that a source reference is an installed or tested adapter.
 - Capability GIFs are illustrative walkthroughs unless they are recordings of real verified execution. Respect reduced motion and include a static workflow diagram.
-- Capability GIFs play automatically by default. Keep an optional pause control and a reduced-motion poster; do not show a GIF download link or require a visitor to press Play before normal playback.
+- Decorative animation must never have visible Play, Pause or Replay controls. Use static workflow diagrams by default. Any decorative motion must be brief, settle automatically and honor reduced motion. Do not reintroduce automatic looping GIFs or playback buttons. This is the owner’s standing interface rule.
 
 ## Writing quality
 

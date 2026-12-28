@@ -137,10 +137,10 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.equal((page.match(/data-sample hidden/g)||[]).length,1);
       assert(page.includes('data-restart') && page.includes('data-toggle'));
       assert(page.includes('Illustrated workflow'));
-      assert(page.includes('data-demo-toggle'));
+      assert(!page.includes('data-demo-toggle'));
       assert(!page.includes('Download GIF'));
       assert(!page.includes('Play workflow GIF'));
-      assert(page.includes(`src="../../assets/capability-demos/${item.slug}.gif"`));
+      assert(page.includes(`src="../../assets/capability-demos/${item.slug}.png"`));
       assert(page.includes('data-reduced-poster'));
       assert.match(page, /src="\.\.\/\.\.\/analytics-[a-f0-9]{12}\.js"/);
       assert.match(page, /href="\.\.\/\.\.\/brand-theme-[a-f0-9]{12}\.css"/);
@@ -178,7 +178,7 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(page.includes('What you’ll get'));
       const masks=await readFile(join(root,'landing/workflow-icons.css'),'utf8');
       for(const match of page.matchAll(/wf-icon-([a-z0-9-]+)/g)){assert(masks.includes('.wf-icon-'+match[1]+'{mask-image:'),`Missing icon ${match[1]}`);await stat(join(destination,'assets/workflow-icons',match[1]+'.svg'));}
-      for(const suffix of ['.gif','.png','-mobile.gif','-mobile.png']){
+      for(const suffix of ['.png','-mobile.png']){
         assert(page.includes(item.slug+suffix),item.slug+suffix);
         assert((await stat(join(destination,'assets/capability-demos',item.slug+suffix))).size>1000);
       }

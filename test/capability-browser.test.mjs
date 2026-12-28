@@ -14,21 +14,17 @@ function page(reduced=false){
  runInContext(script,context);
  return {demo,mobile,button,attributes,click:()=>events.click(),motion:reduced=>{preference.matches=reduced;mediaEvents.change({matches:reduced});}};
 }
-test('workflow GIF starts automatically without a visitor click and can be paused',()=>{
+test('workflow illustrations are static with no playback controls',()=>{
  const p=page();
- assert.equal(p.demo.src,'workflow.gif');assert.equal(p.button.textContent,'Pause animation');
- assert.equal(p.attributes['aria-pressed'],'true');
- p.click();assert.equal(p.demo.src,'workflow.png');
- p.click();assert.equal(p.demo.src,'workflow.gif');
-});
-test('reduced motion uses a static poster and honors changes without a required play step',()=>{
- const p=page(true);assert.equal(p.demo.src,'workflow.png');
- p.motion(false);assert.equal(p.demo.src,'workflow.gif');
- p.motion(true);assert.equal(p.demo.src,'workflow.png');
-});
-test('changing motion preferences does not override an explicit pause',()=>{
- const p=page();p.click();p.motion(true);p.motion(false);
  assert.equal(p.demo.src,'workflow.png');
+ assert.equal(p.mobile.srcset,'portrait.png');
+ assert.deepEqual(p.attributes,{});
+ assert.doesNotMatch(script,/data-demo-toggle|Pause animation|Resume animation/);
+});
+test('reduced-motion visitors receive the same readable static diagram',()=>{
+ const p=page(true);
+ assert.equal(p.demo.src,'workflow.png');
+ assert.equal(p.mobile.srcset,'portrait.png');
 });
 
 test('the starter prompt clipboard matches the text on the page',async()=>{
@@ -156,15 +152,11 @@ test('the agent picker follows setup and can show every shortcut or Gemini CLI s
  assert.equal(visible().length,rows.length);
 });
 
-test('portrait and wide animations honor the same motion controls',()=>{
+test('portrait and wide diagrams remain static without interaction',()=>{
  const p=page(true);
+ assert.equal(p.demo.src,'workflow.png');
  assert.equal(p.mobile.srcset,'portrait.png');
- p.click();
- assert.equal(p.mobile.srcset,'portrait.gif');
- p.click();
- assert.equal(p.mobile.srcset,'portrait.png');
- p.motion(false);
- assert.equal(p.mobile.srcset,'portrait.png');
+ assert.deepEqual(p.attributes,{});
 });
 
 test('manual review counts only the boxes the reader checks',()=>{

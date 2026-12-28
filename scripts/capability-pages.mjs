@@ -246,8 +246,8 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
          ${pipeline(view,meta.icon)}
          <div class="wf-example"><figure class="pc-demo"><picture>
            <source data-mobile-poster media="(max-width:600px) and (prefers-reduced-motion: reduce)" srcset="${demo}-mobile.png">
-           <source data-mobile-demo media="(max-width:600px)" srcset="${demo}-mobile.gif" data-gif="${demo}-mobile.gif" data-poster="${demo}-mobile.png">
-           <source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-gif="${demo}.gif" data-poster="${demo}.png" src="${demo}.gif" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span><button class="wf-motion" type="button" data-demo-toggle aria-pressed="true">Pause animation</button></figcaption></figure></div>
+           <source data-mobile-demo media="(max-width:600px)" srcset="${demo}-mobile.png" data-poster="${demo}-mobile.png">
+           <source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-poster="${demo}.png" src="${demo}.png" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span></figcaption></figure></div>
        </div>
        ${commandList(c,review)}
      </div>

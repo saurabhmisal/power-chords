@@ -1,25 +1,10 @@
 (()=>{
  const demo=document.querySelector('[data-demo-image]');
- const play=document.querySelector('[data-demo-toggle]');
- const mobile=document.querySelector('[data-mobile-demo]');
- const mobilePoster=document.querySelector('[data-mobile-poster]');
- const reducedPoster=document.querySelector('[data-reduced-poster]');
- const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
- let playing=!preference.matches;
- let pausedByUser=false;
- function setPlaying(value){
-   playing=value;
-   demo.src=value?demo.dataset.gif:demo.dataset.poster;
-   if(mobile)mobile.srcset=value?mobile.dataset.gif:mobile.dataset.poster;
-   if(mobilePoster)mobilePoster.media=value?'not all':'(max-width:600px) and (prefers-reduced-motion: reduce)';
-   if(reducedPoster)reducedPoster.media=value?'not all':'(prefers-reduced-motion: reduce)';
-   play.textContent=value?'Pause animation':'Resume animation';
-   play.setAttribute('aria-pressed',String(value));
- }
- if(demo&&play){
-   setPlaying(playing);
-   play.addEventListener('click',()=>{pausedByUser=playing;setPlaying(!playing);});
-   preference.addEventListener('change',event=>{if(event.matches)setPlaying(false);else if(!pausedByUser)setPlaying(true);});
+ // Workflow diagrams are static, with no decorative playback controls.
+ if(demo){
+   demo.src=demo.dataset.poster;
+   const mobile=document.querySelector('[data-mobile-demo]');
+   if(mobile)mobile.srcset=mobile.dataset.poster;
  }
  const viewer = document.querySelector('.workflow-viewer');
  if (viewer?.showModal && demo) {
