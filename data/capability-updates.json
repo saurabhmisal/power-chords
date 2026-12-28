@@ -1869,7 +1869,7 @@
     },
     {
       "date": "2026-12-28",
-      "comparison": "Shared page presentation reviewed against the previous main build; this entry is an unpublished local draft.",
+      "comparison": "Shared page presentation reviewed against the previous main build; static diagrams replace playback controls.",
       "capabilities": [
         {
           "id": "01",
