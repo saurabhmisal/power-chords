@@ -11,6 +11,7 @@ import {escape,companionStory,liveActivity,editorButton,firstVisit,useCases} fro
 export async function prismPage(root,dir,c,intro,accountOrigin){
   const {engine,archive}=await buildPrismAssets(root,dir);
   await writeFile(join(dir,'prism.toml'),geminiCommand);
+  await writeFile(join(dir,'learn.html'),await readFile(join(root,'landing/prism-learn.html')));
   const assets={};
   for(const ext of ['css','js']){
     const content=await readFile(join(root,'landing','prism.'+ext));
@@ -47,7 +48,7 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
         <h1 id="workflow-title">Prism</h1>
         <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
-        <div class="guide-actions"><a class="pc-button pc-primary" href="#demo">Try it now</a> ${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
+        <div class="guide-actions"><a class="pc-button pc-primary" href="learn.html">Learn, practice or get unstuck ↗</a> <a class="pc-button" href="#composer">Try Product Sense</a> ${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
         <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
       </div>
       ${illustration(c)}
