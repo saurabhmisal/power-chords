@@ -1,0 +1,122 @@
+/* A plain-language introduction, retaining Power Chords' paper/orange theme. */
+body#pc-site .pc-home{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:54px;align-items:center;padding-block:54px 44px}
+body#pc-site .pc-home-eyebrow{font:600 12px/1.5 var(--brand-font,'Work Sans',sans-serif);color:var(--pc-link);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+body#pc-site .pc-home h1{font:600 clamp(42px,5vw,64px)/1.06 var(--brand-font,'Work Sans',sans-serif);letter-spacing:-.055em;margin:0 0 22px;max-width:18ch}
+body#pc-site .pc-home h1 em{display:block;color:var(--pc-link);font:inherit;letter-spacing:inherit}
+body#pc-site .pc-home-lead{font-size:20px;line-height:1.55;max-width:48ch;margin:0 0 14px}
+body#pc-site .pc-home-definition{font-size:16px;line-height:1.6;max-width:45ch;margin:0;color:var(--ui-muted)}
+body#pc-site .pc-home-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+body#pc-site .pc-home-actions .pc-button{min-height:49px;font-size:15px;gap:12px;padding:12px 17px}
+body#pc-site .pc-home .pc-primary,body#pc-site .pc-recommendation .pc-primary{background:var(--pc-action);border-color:var(--pc-action);color:var(--pc-action-text)}
+body#pc-site .pc-home-browse{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:14px;font-weight:500;margin-top:10px;color:var(--pc-link)}
+body#pc-site :is(.pc-home-actions,.pc-home-browse,.pc-entry,.pc-example-bottom,.pc-recommendation-actions,.pc-prism) .wf-symbol{width:18px;height:18px;flex-shrink:0}
+body#pc-site .pc-task-visual{background:var(--pc-surface);border:1px solid var(--ui-line);border-radius:16px;padding:25px;margin:0}
+body#pc-site .pc-visual-stage{display:grid;grid-template-columns:40px minmax(0,1fr);gap:13px;align-items:center}
+body#pc-site .pc-visual-icon{width:40px;height:40px;border-radius:10px;background:var(--pc-tint);color:var(--pc-link);display:grid;place-items:center}
+body#pc-site .pc-visual-icon .wf-symbol{width:23px;height:23px}
+body#pc-site .pc-visual-stage div>span{display:block;font-size:13px;color:var(--ui-muted);line-height:1.5;margin-bottom:4px}
+body#pc-site .pc-visual-stage strong{display:block;font-size:18px;line-height:1.4;font-weight:550;letter-spacing:-.3px}
+body#pc-site .pc-visual-stage p{font-size:16px;line-height:1.5;margin:7px 0 0}
+body#pc-site .pc-visual-skill{padding-block:16px;border-block:1px solid var(--ui-line)}
+body#pc-site .pc-visual-connector{display:block;font-size:22px;line-height:1;padding:10px 0 10px 12px;color:var(--ui-muted)}
+body#pc-site .pc-task-visual figcaption{font-size:13px;line-height:1.6;color:var(--ui-muted);margin-top:20px;padding-top:16px;border-top:1px solid var(--ui-line)}
+body#pc-site .pc-section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:24px}
+body#pc-site .pc-section-intro h2,body#pc-site .pc-questions>h2{font:550 clamp(27px,3vw,36px)/1.18 var(--brand-font,'Work Sans',sans-serif);letter-spacing:-.035em}
+body#pc-site .pc-section-intro p:not(.pc-home-eyebrow){font-size:17px;line-height:1.6;color:var(--ui-muted);max-width:60ch;margin:12px 0 0}
+body#pc-site :is(.pc-start,.pc-choose,.pc-how,.pc-questions){padding-block:38px}
+body#pc-site .pc-start{border-top:1px solid var(--ui-line);padding-top:32px;padding-bottom:44px}
+body#pc-site .pc-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+body#pc-site .pc-entry{display:flex;flex-direction:column;background:var(--pc-surface);border:1px solid var(--ui-line);padding:24px;border-radius:12px;transition:border-color .16s,background .16s;color:var(--pc-ink)}
+body#pc-site .pc-entry:hover{border-color:var(--pc-link);background:var(--pc-tint-hover);color:var(--pc-ink)}
+body#pc-site .pc-entry-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--pc-tint);color:var(--pc-link);margin-bottom:18px;flex-shrink:0}
+body#pc-site .pc-entry-icon .wf-symbol{width:23px;height:23px}
+body#pc-site .pc-entry h3{font-size:21px;line-height:1.3;font-weight:550;letter-spacing:-.5px;margin:0 0 11px}
+body#pc-site .pc-entry p{font-size:16px;line-height:1.55;color:var(--ui-muted);margin:0 0 21px}
+body#pc-site .pc-entry-next{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;font-size:14px;font-weight:550;color:var(--pc-link);min-height:25px}
+body#pc-site .pc-example-band{padding-block:48px 34px;background:var(--pc-section);border-block:1px solid var(--ui-line)}
+body#pc-site .pc-example-band .pc-home-eyebrow{margin-bottom:11px}
+body#pc-site .pc-example-band .pc-section-intro h2{max-width:25ch}
+body#pc-site .pc-example-label{font-size:13px;line-height:1.6;color:var(--ui-muted);flex-shrink:0;padding-bottom:4px}
+body#pc-site .pc-example-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-top:25px;border-top:1px solid var(--ui-line)}
+body#pc-site .pc-example-steps article{min-width:0}
+body#pc-site .pc-stage-number{display:block;color:var(--pc-link);font-size:13px;font-weight:600;margin-bottom:12px;font-variant-numeric:tabular-nums}
+body#pc-site .pc-example-steps h3{font-size:19px;line-height:1.35;letter-spacing:-.4px;font-weight:550;margin:0 0 17px}
+body#pc-site .pc-example-steps ul{padding:0;margin:0;list-style:none}
+body#pc-site .pc-comment-list li{font-size:16px;line-height:1.6;padding:12px 0;border-bottom:1px solid var(--ui-line)}
+body#pc-site .pc-comment-list li:first-child{padding-top:0}
+body#pc-site .pc-comment-list li:last-child{border-bottom:0;padding-bottom:0}
+body#pc-site .pc-instruction-list li{position:relative;padding-left:20px;font-size:16px;line-height:1.6;margin-bottom:13px}
+body#pc-site .pc-instruction-list li::before{content:'✓';position:absolute;left:0;color:var(--pc-link);font-size:14px}
+body#pc-site .pc-example-result{background:var(--pc-note);border-radius:10px;padding:21px;margin-top:-21px}
+body#pc-site .pc-example-result dl{margin:0}
+body#pc-site .pc-example-result dt{font-size:17px;line-height:1.4;font-weight:550;margin-top:14px}
+body#pc-site .pc-example-result dd{font-size:13px;color:var(--pc-note-ink);line-height:1.6;margin:3px 0 0}
+body#pc-site .pc-example-result p{font-size:15px;line-height:1.6;border-top:1px solid var(--pc-note-line);padding-top:15px;margin:17px 0 0}
+body#pc-site .pc-example-result p strong{display:block;font-weight:600;margin-bottom:4px}
+body#pc-site .pc-example-bottom{border-top:1px solid var(--ui-line);margin-top:28px;padding-top:23px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+body#pc-site .pc-example-bottom p{color:var(--ui-muted);font-size:14px;line-height:1.6;max-width:44ch;margin:0}
+body#pc-site .pc-example-bottom .pc-button{font-size:14px;flex-shrink:0;gap:12px}
+body#pc-site .pc-choice-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+body#pc-site .pc-choice-list button{display:flex;align-items:center;gap:10px;text-align:left;min-height:72px;padding:15px 16px;background:var(--pc-surface);border:1px solid var(--ui-line);color:var(--pc-ink);border-radius:10px;font:500 16px/1.45 var(--brand-font,'Work Sans',sans-serif);cursor:pointer}
+body#pc-site .pc-choice-list button .wf-symbol{width:22px;height:22px;color:var(--pc-link);flex-shrink:0}
+body#pc-site .pc-choice-list button:hover{border-color:var(--pc-link)}
+body#pc-site .pc-choice-list button[aria-pressed=true]{background:var(--pc-tint);border-color:var(--pc-link);box-shadow:inset 0 0 0 1px var(--pc-link)}
+body#pc-site .pc-recommendation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;padding:25px;background:var(--pc-tint);border:1px solid var(--pc-accent-line);border-radius:12px;margin-top:18px}
+body#pc-site .pc-recommendation .pc-home-eyebrow{margin-bottom:7px;font-size:11px}
+body#pc-site .pc-recommendation h3{font-size:23px;line-height:1.25;letter-spacing:-.5px;font-weight:550;margin-bottom:10px}
+body#pc-site .pc-recommendation p{font-size:16px;line-height:1.6;max-width:63ch;margin:0}
+body#pc-site .pc-recommendation .pc-bring{margin-top:10px;color:var(--ui-muted);font-size:14px}
+body#pc-site .pc-recommendation-actions{display:grid;justify-items:start;gap:10px}
+body#pc-site .pc-recommendation-actions>a{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;color:var(--pc-link)}
+body#pc-site .pc-choose-foot{font-size:15px;color:var(--ui-muted);margin:18px 0 0}
+body#pc-site .pc-choose-foot a,body#pc-site .pc-human-help a{color:var(--pc-link);text-decoration:underline;text-underline-offset:4px}
+body#pc-site .pc-how{border-block:1px solid var(--ui-line)}
+body#pc-site .pc-how ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:0}
+body#pc-site .pc-how li{display:flex;align-items:flex-start;gap:14px}
+body#pc-site .pc-how li>span{font-size:13px;color:var(--pc-link);font-weight:600;padding-top:3px}
+body#pc-site .pc-how h3{font-size:19px;line-height:1.4;font-weight:550;letter-spacing:-.35px;margin-bottom:10px}
+body#pc-site .pc-how li p{font-size:16px;line-height:1.6;color:var(--ui-muted);margin:0}
+body#pc-site .pc-exercise-note{font-size:14px;color:var(--ui-muted);line-height:1.6;margin:25px 0 0;padding-top:20px;border-top:1px solid var(--ui-line)}
+body#pc-site .pc-prism{display:flex;align-items:center;gap:20px;padding:24px;background:var(--pc-note);border:1px solid var(--pc-note-line);border-radius:12px;margin-bottom:35px}
+body#pc-site .pc-prism .pc-entry-icon{margin:0;background:var(--pc-note-soft);color:var(--pc-note-ink)}
+body#pc-site .pc-prism h2{font-size:23px;line-height:1.3;font-weight:550;letter-spacing:-.5px;margin-bottom:6px}
+body#pc-site .pc-prism p{font-size:16px;line-height:1.6;color:var(--pc-note-ink);margin:0}
+body#pc-site .pc-prism>a{margin-left:auto;flex-shrink:0;font-size:14px;gap:12px}
+body#pc-site .pc-setup-body>p{font-size:16px;line-height:1.6;max-width:66ch;margin-bottom:24px}
+body#pc-site .pc-bulk{border-top:1px solid var(--ui-line);margin-top:25px;padding-top:10px}
+body#pc-site .pc-bulk>summary{font-size:16px!important;font-weight:500;cursor:pointer}
+body#pc-site .pc-bulk p{font-size:16px;line-height:1.6;margin:8px 0}
+body#pc-site .pc-bulk a{font-size:14px;max-width:100%;overflow-wrap:anywhere}
+body#pc-site .pc-questions>h2{margin-bottom:24px}
+body#pc-site .pc-questions>details{border-top:1px solid var(--ui-line)}
+body#pc-site .pc-questions summary{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:18px;font-weight:500;line-height:1.5;padding:20px 0;list-style:none;cursor:pointer}
+body#pc-site .pc-questions summary::-webkit-details-marker{display:none}
+body#pc-site .pc-questions summary::after{content:'+';font-size:24px;color:var(--pc-link)}
+body#pc-site .pc-questions details[open] summary::after{content:'−'}
+body#pc-site .pc-questions details p{font-size:16px;line-height:1.7;max-width:75ch;padding-bottom:20px;margin:0;color:var(--ui-muted)}
+body#pc-site .pc-human-help{font-size:16px;line-height:1.7;max-width:70ch;padding-top:24px;margin:0!important;border-top:1px solid var(--ui-line);color:var(--ui-muted)}
+body#pc-site .pc-library-explainer{display:flex;gap:20px;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--pc-tint);border:1px solid var(--pc-accent-line);border-radius:10px;margin-bottom:24px}
+body#pc-site .pc-library-explainer p{font-size:15px;line-height:1.6;margin:0}
+body#pc-site .pc-library-explainer a{font-size:14px;font-weight:550;flex-shrink:0;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--pc-link)}
+body#pc-site .catalog-grid .capability-card h3+p{font-size:16px;line-height:1.55}
+body#pc-site .catalog-grid .catalog-tools a{font-size:14px}
+body#pc-site .catalog-grid .catalog-tools .catalog-editor{background:var(--pc-tint);color:var(--pc-link)}
+body#pc-site .catalog-grid .catalog-tools .catalog-editor:hover{background:var(--pc-action);color:var(--pc-action-text)}
+body#pc-site .catalog-grid .task-name{font-size:13px;line-height:1.55}
+body#pc-site .catalog-head p{font-size:17px;line-height:1.6;max-width:62ch}
+body#pc-site :is(.pc-home,.pc-start,.pc-example-band,.pc-choose,.pc-how,#pc-setup){scroll-margin-top:25px}
+@media(max-width:1000px){body#pc-site .pc-home{gap:28px;grid-template-columns:1.2fr 1fr}body#pc-site .pc-home h1{font-size:52px}body#pc-site .pc-home-lead{font-size:18px}body#pc-site .pc-task-visual{padding:20px}body#pc-site .pc-visual-stage{grid-template-columns:32px 1fr;gap:10px}body#pc-site .pc-visual-icon{width:32px;height:35px}body#pc-site .pc-visual-stage strong{font-size:16px}body#pc-site .pc-entry{padding:20px}body#pc-site .pc-choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}body#pc-site .pc-example-steps{gap:22px}body#pc-site .pc-example-result{padding:18px;margin-top:-18px}body#pc-site .pc-example-bottom{align-items:flex-start}body#pc-site .pc-example-bottom .pc-button{flex-shrink:1}body#pc-site .pc-recommendation{grid-template-columns:1fr}body#pc-site .pc-recommendation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}}
+@media(max-width:760px){body#pc-site .pc-home{grid-template-columns:1fr;padding-block:30px 32px;gap:28px}body#pc-site .pc-home h1{font-size:clamp(37px,9.7vw,56px);max-width:19ch;margin-bottom:19px}body#pc-site .pc-home-lead{font-size:18px;line-height:1.55}body#pc-site .pc-home-definition{font-size:16px;line-height:1.6}body#pc-site .pc-home-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:23px}body#pc-site .pc-home-actions .pc-button{font-size:16px;min-height:49px}body#pc-site .pc-home-browse{margin-top:8px;font-size:15px}body#pc-site .pc-task-visual{padding:20px;border-radius:12px}body#pc-site .pc-visual-stage{grid-template-columns:36px 1fr;gap:13px}body#pc-site .pc-visual-icon{width:36px;height:36px}body#pc-site .pc-visual-stage strong{font-size:17px}body#pc-site .pc-visual-stage div>span{font-size:13px}body#pc-site .pc-visual-stage p{font-size:16px}body#pc-site .pc-task-visual figcaption{font-size:13px}body#pc-site .pc-section-intro{display:block;margin-bottom:22px}body#pc-site .pc-section-intro h2,body#pc-site .pc-questions>h2{font-size:28px;line-height:1.2}body#pc-site .pc-section-intro p:not(.pc-home-eyebrow){font-size:16px;line-height:1.6}body#pc-site :is(.pc-start,.pc-choose,.pc-how,.pc-questions){padding-block:30px}body#pc-site .pc-entry-grid{grid-template-columns:1fr;gap:12px}body#pc-site .pc-entry{display:grid;grid-template-columns:40px 1fr;gap:0 15px;padding:20px}body#pc-site .pc-entry-icon{grid-column:1;grid-row:1/4;margin:0}body#pc-site .pc-entry h3{grid-column:2;font-size:21px}body#pc-site .pc-entry p{grid-column:2;font-size:16px;margin-bottom:16px}body#pc-site .pc-entry-next{grid-column:2;font-size:14px}body#pc-site .pc-example-band{padding-block:34px 28px}body#pc-site .pc-example-label{display:block;margin-top:16px;font-size:13px}body#pc-site .pc-example-steps{grid-template-columns:1fr;gap:25px;padding-top:23px}body#pc-site .pc-example-steps article+article{padding-top:24px;border-top:1px solid var(--ui-line)}body#pc-site .pc-example-steps h3{font-size:21px}body#pc-site .pc-example-result{margin:0;padding:22px!important;border-top:0!important}body#pc-site .pc-example-result dt{font-size:19px}body#pc-site .pc-example-result p{font-size:16px}body#pc-site .pc-example-result dd{font-size:14px}body#pc-site .pc-example-bottom{flex-direction:column;gap:19px;margin-top:25px;padding-top:21px}body#pc-site .pc-example-bottom p{font-size:14px}body#pc-site .pc-example-bottom .pc-button{font-size:15px;width:100%;min-height:48px;white-space:normal;text-align:center}body#pc-site .pc-choice-list{grid-template-columns:1fr;gap:10px}body#pc-site .pc-choice-list button{min-height:58px;font-size:16px}body#pc-site .pc-recommendation{padding:20px;gap:18px}body#pc-site .pc-recommendation h3{font-size:23px}body#pc-site .pc-recommendation p{font-size:16px}body#pc-site .pc-recommendation-actions{display:grid;justify-items:stretch;gap:10px}body#pc-site .pc-recommendation-actions>a{font-size:14px;white-space:normal;justify-content:center}body#pc-site .pc-how ol{grid-template-columns:1fr;gap:24px}body#pc-site .pc-how li{gap:15px}body#pc-site .pc-how h3{font-size:20px}body#pc-site .pc-how li p{font-size:16px}body#pc-site .pc-prism{flex-wrap:wrap;gap:16px;padding:20px}body#pc-site .pc-prism>div{flex:1;min-width:0}body#pc-site .pc-prism h2{font-size:22px}body#pc-site .pc-prism p{font-size:16px}body#pc-site .pc-prism>a{width:100%;margin:0;font-size:15px}body#pc-site .pc-questions summary{font-size:17px;padding-block:18px}body#pc-site .pc-setup>summary strong{font-size:18px;line-height:1.4}body#pc-site .pc-setup-body>p{font-size:16px}body#pc-site .pc-library-explainer{display:block;padding:17px}body#pc-site .pc-library-explainer a{margin-top:8px}body#pc-site .catalog-head p{font-size:16px;line-height:1.6}body#pc-site .catalog-grid .capability-card h3+p{font-size:16px;line-height:1.55}body#pc-site .catalog-grid .capability-card .catalog-family{font-size:11px}body#pc-site .catalog-grid .capability-card .skill-art{width:100%;max-width:100%;margin:0;height:auto}body#pc-site .catalog-grid .catalog-tools a{font-size:14px}body#pc-site .catalog-grid .capability-card h3{font-size:21px;line-height:1.25}}
+@media(max-width:359px){body#pc-site .pc-home h1{font-size:37px}body#pc-site .pc-entry{padding:17px;grid-template-columns:30px 1fr;gap:0 12px}body#pc-site .pc-entry-icon{width:30px;height:34px}body#pc-site .pc-entry h3{font-size:19px}body#pc-site .pc-entry p{font-size:16px}body#pc-site .catalog-grid .capability-card{grid-template-columns:60px minmax(0,1fr)}body#pc-site .pc-home-actions .pc-button{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){body#pc-site :is(.pc-entry,.pc-choice-list button){transition:none}}
+/* Let descriptions use the full phone width, with a small illustration by the title. */
+@media(max-width:680px){
+ body#pc-site .catalog-grid .capability-card{grid-template-columns:minmax(0,1fr) 64px;gap:7px 12px;padding:19px 17px 7px}
+ body#pc-site .catalog-grid .catalog-info{display:contents}
+ body#pc-site .catalog-grid .capability-card .skill-art{grid-column:2;grid-row:1/3;align-self:start;width:64px;margin:5px 0 0}
+ body#pc-site .catalog-grid .catalog-family{grid-column:1;grid-row:1;margin-bottom:2px!important}
+ body#pc-site .catalog-grid .capability-card h3{grid-column:1;grid-row:2}
+ body#pc-site .catalog-grid .capability-card h3+p{grid-column:1/-1;grid-row:3;margin-top:6px}
+ body#pc-site .catalog-grid .task-name{grid-column:1/-1;grid-row:4;margin-top:3px}
+ body#pc-site .catalog-grid .catalog-tools{grid-column:1/-1;grid-row:5;margin-top:8px}
+}

@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fcf4e9">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Give your AI agent a playbook. Find a workflow to turn interview notes into a brief, write a spec or build a prototype.">
+  <meta name="description" content="Free, step-by-step instructions for your AI chat. See an example, find a skill for your task and use it with your own information.">
   <meta property="og:title" content="Power Chords | Lazo">
-  <meta property="og:description" content="Give your AI agent a playbook.">
+  <meta property="og:description" content="Free, step-by-step instructions for your AI chat. Understand feedback, research an idea or write a plan.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://powerchords.lazo.tools/assets/power-chords-loop-pc-icon.png">
   <meta property="og:url" content="https://powerchords.lazo.tools/">
@@ -28,64 +28,95 @@
 <link rel="stylesheet" href="stories.css">
 <link rel="stylesheet" href="catalog.css">
 <script src="stories.js" defer></script>
+<link rel="stylesheet" href="first-visit.css">
+<script src="first-visit.js" defer></script>
 </head>
 
 <body id="pc-site">
 <a class="pc-skip" href="#main">Skip to content</a>
 <header id="top" class="pc-nav pc-wrap">
   <a class="pc-brand" href="#"><img class="pc-brand-icon" src="assets/power-chords-loop-pc-icon.png" width="48" height="48" alt=""><span>Power Chords</span></a>
-  <nav aria-label="Main navigation"><a href="library.html">Workflows</a><a href="#pc-how">How it works</a></nav>
-  <a class="pc-setup-cta" href="#pc-setup" data-open-setup>Get started</a>
+  <nav aria-label="Main navigation"><a href="library.html">Skills</a><a href="#pc-how">How it works</a></nav>
+  <a class="pc-setup-cta" href="#pc-setup" data-open-setup>Use a skill</a>
 </header>
 <main id="main">
-<section class="catalog-hero pc-wrap" aria-labelledby="pc-title">
-    <div>
-      <h1 id="pc-title">What would you like <em>to do today?</em></h1>
-      <p>Start with a free example. Try a change, see what happens and take a copy of your result.</p>
-      <div class="catalog-actions">
-        <a class="pc-button pc-primary" href="editor.html#market-landscape-analysis">{{PLAY}} Plan 150 lunches</a>
-        <a class="pc-button" href="library.html">{{SEARCH}} Browse {{COUNT}} skills</a>
+<section class="pc-home pc-wrap" aria-labelledby="pc-title">
+    <div class="pc-home-copy">
+      <p class="pc-home-eyebrow">Free skills for your AI chat</p>
+      <h1 id="pc-title">Get useful work <em>from your AI chat.</em></h1>
+      <p class="pc-home-lead">Power Chords gives your AI step-by-step instructions for tasks like understanding customer feedback, researching an idea or writing a plan.</p>
+      <p class="pc-home-definition">We call each set of instructions a <strong>skill</strong>. Choose one for the job you need.</p>
+      <div class="pc-home-actions">
+        <a class="pc-button pc-primary" href="#pc-example">See an example {{NEXT}}</a>
+        <a class="pc-button" href="#pc-choose">Find my starting point</a>
       </div>
-      <p class="catalog-apps">No account, download or experience with AI needed.</p>
-      <details class="catalog-more">
-        <summary>Use a skill in your AI app</summary>
-        <p>In an AI chat, type a request and the app writes a reply. Choose one skill or get {{PORTABLE_COUNT}} sets of instructions together in a ZIP file. The remaining skills have separate setup guides.</p>
-        <a class="catalog-download" href="#pc-setup" data-open-setup>{{PLUG}} ChatGPT, Claude, Codex &amp; Gemini</a>
-        <a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a>
-      </details>
-      <nav class="everyday" aria-label="Popular tasks">
-        <a href="editor.html#semantic-and-context-aware-retrieval">Find a deadline ↗</a>
-        <a href="editor.html#interview-preparation-and-learning-plans">Practise an interview ↗</a>
-        <a href="editor.html#llm-and-agent-evaluation">Check an answer ↗</a>
-        <a href="editor.html#campaigns-and-content-production">Write an offer ↗</a>
-      </nav>
-      <div class="prism-links"><a href="workflows/prism/index.html">Compare ideas with Prism</a><a href="editor.html#prism">Open Prism editor</a></div>
+      <a class="pc-home-browse" href="library.html">Browse {{COUNT}} skills {{NEXT}}</a>
     </div>
-    <img class="catalog-art" src="{{HOME_ART}}" width="1536" height="1024" fetchpriority="high" alt="A builder in an orange sweater raises the rock hand sign at a desk with three monitors.">
+    <figure class="pc-task-visual" aria-label="Your information, a skill, and a result to review">
+      <div class="pc-visual-stage"><span class="pc-visual-icon">{{COMMENTS}}</span><div><span>Your information</span><strong>Customer comments</strong><p>“Delivery was late.”</p></div></div>
+      <span class="pc-visual-connector" aria-hidden="true">↓</span>
+      <div class="pc-visual-stage pc-visual-skill"><span class="pc-visual-icon">{{SKILL}}</span><div><span>A skill for your AI</span><strong>Find themes. Keep the evidence.</strong></div></div>
+      <span class="pc-visual-connector" aria-hidden="true">↓</span>
+      <div class="pc-visual-stage"><span class="pc-visual-icon">{{REVIEW}}</span><div><span>A result to review</span><strong>A problem brief and a next check</strong></div></div>
+      <figcaption>Worked example · Your AI app creates the response.</figcaption>
+    </figure>
   </section>
-  <section id="pc-how" class="catalog-steps pc-wrap" aria-label="How it works">
-    <ol>
-      <li>{{HOW_PICK}}<div><h2><span>01</span> Choose a task</h2><p>Select Try activity. Change a decision and see the result. No sign-in or download needed.</p></div></li>
-      <li>{{HOW_CHAT}}<div><h2><span>02</span> Make it yours</h2><p>Choose Try my own example. Replace the sample details with your own. Extra steps in a chat app are optional.</p></div></li>
-      <li>{{HOW_REVIEW}}<div><h2><span>03</span> Check the result</h2><p>Compare the result with your original information. Use Copy result to keep what you need.</p></div></li>
-    </ol>
+  <section class="pc-start pc-wrap" id="pc-start" aria-labelledby="pc-start-title">
+    <div class="pc-section-intro"><div><h2 id="pc-start-title">Where would you like to start?</h2><p>See what a skill does, find one for your task, or use one in your AI app.</p></div></div>
+    <div class="pc-entry-grid">
+      <a class="pc-entry" href="#pc-example"><span class="pc-entry-icon">{{LEARN}}</span><h3>See an example</h3><p>Follow three customer comments through to a useful question.</p><span class="pc-entry-next">See how it works {{NEXT}}</span></a>
+      <a class="pc-entry" href="#pc-choose"><span class="pc-entry-icon">{{SEARCH}}</span><h3>Find a skill</h3><p>Start with the job you need help with. We’ll suggest a first skill.</p><span class="pc-entry-next">Choose your task {{NEXT}}</span></a>
+      <a class="pc-entry" href="#pc-setup" data-open-setup><span class="pc-entry-icon">{{CHAT}}</span><h3>Use it in your AI chat</h3><p>Get the instructions and follow the steps for the app you use.</p><span class="pc-entry-next">Get a skill {{NEXT}}</span></a>
+    </div>
+  </section>
+  <section class="pc-example-band" id="pc-example" aria-labelledby="pc-example-title"><div class="pc-wrap">
+    <div class="pc-section-intro"><div><p class="pc-home-eyebrow">A familiar example</p><h2 id="pc-example-title">What are your customers telling you?</h2><p>You run an online shop. Three comments mention delivery. Here’s how a skill helps you work through them with AI.</p></div><span class="pc-example-label">Fictional shop · Prepared example</span></div>
+    <div class="pc-example-steps">
+      <article><span class="pc-stage-number">01</span><h3>You provide the comments</h3><ul class="pc-comment-list"><li>“My parcel arrived late.”</li><li>“The tracking link did not update.”</li><li>“Great product, but delivery took too long.”</li></ul></article>
+      <article><span class="pc-stage-number">02</span><h3>The skill guides your AI</h3><ul class="pc-instruction-list"><li>Group comments by theme.</li><li>Show which comments support each theme.</li><li>Separate what you know from what you need to check.</li></ul></article>
+      <article class="pc-example-result"><span class="pc-stage-number">03</span><h3>You get a brief to review</h3><dl><dt>Slow delivery</dt><dd>Comments 1 and 3</dd><dt>Tracking updates</dt><dd>Comment 2</dd></dl><p><strong>Next check</strong>Compare delivery promises with tracking records before deciding what to change.</p></article>
+    </div>
+    <div class="pc-example-bottom"><p>Three comments can suggest a question. They do not establish the cause.</p><a class="pc-button" href="capabilities/customer-problem-discovery/index.html#use-it">Use this skill with your comments {{NEXT}}</a></div>
+  </div></section>
+  <section class="pc-choose pc-wrap" id="pc-choose" aria-labelledby="pc-choose-title">
+    <div class="pc-section-intro"><div><h2 id="pc-choose-title">What do you need help with?</h2><p>Choose a task to see a suggested skill and what to bring.</p></div></div>
+    <div class="pc-choice-list" role="group" aria-label="Choose your task">
+      <button type="button" data-starter="feedback" aria-pressed="false">{{COMMENTS}} Understand customer feedback</button>
+      <button type="button" data-starter="research" aria-pressed="false">{{SEARCH}} Research an idea</button>
+      <button type="button" data-starter="planning" aria-pressed="false">{{LEARN}} Write a plan or brief</button>
+      <button type="button" data-starter="building" aria-pressed="false">{{BUILD}} Build something</button>
+    </div>
+    <div class="pc-recommendation" data-starter-result hidden role="status" aria-live="polite" aria-atomic="true">
+      <div><span class="pc-home-eyebrow">A starting point</span><h3 data-starter-title></h3><p data-starter-description></p><p class="pc-bring"><strong>Bring:</strong> <span data-starter-input></span></p></div>
+      <div class="pc-recommendation-actions"><a class="pc-button pc-primary" data-starter-example><span data-starter-example-label>Try the browser example</span> {{NEXT}}</a><a data-starter-guide>See how to use this skill {{NEXT}}</a></div>
+    </div>
+    <p class="pc-choose-foot">Have something else in mind? <a href="library.html">Browse all {{COUNT}} skills {{NEXT}}</a></p>
+  </section>
+  <section id="pc-how" class="pc-how pc-wrap" aria-labelledby="pc-how-title">
+    <div class="pc-section-intro"><div><h2 id="pc-how-title">From a skill to your own result.</h2><p>Use the instructions in an AI chat such as ChatGPT, Claude, Codex or Gemini.</p></div></div>
+    <ol><li><span>01</span><div><h3>Choose a skill</h3><p>Read what it does and what information it needs. Try its browser example to understand the approach.</p></div></li><li><span>02</span><div><h3>Give your AI the instructions</h3><p>Get the skill, follow the steps for your app and add your notes, files or question.</p></div></li><li><span>03</span><div><h3>Check the result</h3><p>Your AI app creates the response. Compare it with your original information and decide what to use.</p></div></li></ol>
+    <p class="pc-exercise-note">Browser examples are prepared exercises. Using a skill in your AI app lets you work through your own task.</p>
   </section>
   <section class="catalog-featured pc-wrap" id="pc-capabilities" aria-labelledby="pc-library-title">
-    <div class="catalog-heading"><h2 id="pc-library-title">More tasks to try</h2><a href="library.html">View all {{COUNT}} {{NEXT}}</a></div>
+    <div class="catalog-heading"><h2 id="pc-library-title">Explore a few starting points.</h2><a href="library.html">View all {{COUNT}} {{NEXT}}</a></div>
     <div class="pc-grid catalog-grid">{{FEATURED_CARDS}}</div>
   </section>
+  <aside class="pc-prism pc-wrap"><span class="pc-entry-icon">{{SKILL}}</span><div><h2>Thinking through a decision?</h2><p>Prism helps you learn a way to think, practise with a story or work through a problem.</p></div><a class="pc-button" href="workflows/prism/learn.html">Explore Prism {{NEXT}}</a></aside>
   <details class="pc-setup pc-wrap" id="pc-setup">
-    <summary>{{PLUG}} <strong>Set up a skill</strong><span class="pc-sign" aria-hidden="true">+</span></summary>
+    <summary>{{PLUG}} <strong>Use a skill in your AI app</strong><span class="pc-sign" aria-hidden="true">+</span></summary>
     <div class="pc-setup-body" data-account-origin="{{ACCOUNT_ORIGIN}}">
+      <p>Choose a skill, then the app where you want to use it. You’ll see the file to get and the steps to follow.</p>
       <label class="pc-field">Choose a skill<select id="pc-capability" aria-label="Choose a skill">{{INSTALL_OPTIONS}}</select></label>
-      <a class="catalog-download" data-selected-editor href="editor.html#prd-and-specification-writing">Try activity {{NEXT}}</a>
+      <a class="catalog-download" data-selected-editor href="editor.html#prd-and-specification-writing">Try the browser example {{NEXT}}</a>
       <div data-portable-setup>
         <h3>Choose your app</h3>
         {{GET_SKILL}}
       </div>
       <a class="pc-button pc-primary" data-workflow-setup hidden>Open setup</a>
+      <details class="pc-bulk"><summary>Get several skills together</summary><p>Get {{PORTABLE_COUNT}} portable skills in one ZIP file. Other skills have their own setup guides.</p><a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a></details>
     </div>
   </details>
+  <section class="pc-questions pc-wrap" aria-labelledby="pc-question-title"><h2 id="pc-question-title">A few things to know.</h2><details><summary>What is an AI skill?</summary><p>It is a set of instructions for a particular task. You give the instructions to your AI app along with your question or information. The instructions guide how the app works through the task.</p></details><details><summary>What happens in a browser example?</summary><p>You work with prepared information and choices to see the approach. The exercise uses prepared information and choices to demonstrate the method. To get an AI response, use the skill in your usual AI chat.</p></details><details><summary>What does it cost?</summary><p>Power Chords skills and browser examples are free. Downloads use a Lazo account with email verification. Your AI app may have its own plan or usage costs.</p></details>{{HUMAN_HELP}}</section>
 </main>
 {{STORY_FOOTER}}
 </body>

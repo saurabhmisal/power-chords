@@ -1,5 +1,9 @@
 # Lazo design principles
 
+## Power Chords direction · 30 December 2026
+
+The owner restored the white, orange and black notebook style for Power Chords. Use white pages and cards, near-black reading text and rules, and orange accents and actions. Keep the current readable Work Sans typography, simple illustrations and clear first-visit explanations. Use square paper edges and restrained borders. Remove light/dark controls and automatic system-theme selection from this website. This product-specific direction replaces the earlier experimental charcoal/sage palettes; it does not change Prism’s standalone learning document or workbook.
+
 ## Website direction for 14 December 2026
 
 These web rules replace earlier color, type and personal artwork guidance below. Retain the site structure, product logos and screenshots. Keep the original portrait outside the published files and sharing metadata.

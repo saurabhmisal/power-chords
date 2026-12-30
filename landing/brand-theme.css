@@ -690,7 +690,7 @@ body#pc-site .prism-shell .prism-results article p {max-width:54ch;line-height:1
 body#pc-site .prism-shell .prism-results article p:last-child {padding:12px 16px;background:var(--brand-tint);border-radius:6px}
 body#pc-site .catalog-steps h2 span {padding:4px 8px;border-radius:5px;background:var(--brand-tint)}
 body#pc-site .catalog-grid .catalog-tools {
-  margin-inline:-20px;padding-inline:20px;background:#ffead947;border-radius:0 0 7px 7px;
+  margin-inline:-20px;padding-inline:20px;background:var(--brand-tint);border-radius:0 0 7px 7px;
 }
 body#pc-site .catalog-grid .capability-card {padding-bottom:0}
 @media(max-width:680px) {

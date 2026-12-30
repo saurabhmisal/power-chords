@@ -1,0 +1,113 @@
+/* Power Chords: white paper, black ink, orange marks. One fixed website palette. */
+:root{
+ --pc-page:#ffffff;--pc-surface:#ffffff;--pc-soft:#f5f5f3;--pc-section:#fafaf8;
+ --pc-ink:#111111;--ui-muted:#55534f;--ui-line:#b7b5b0;--pc-link:#ac3804;
+ --pc-action:#fd5904;--pc-action-hover:#e84d00;--pc-action-text:#111111;
+ --pc-tint:#fff0e6;--pc-tint-hover:#ffe7d6;--pc-accent-line:#bc805e;
+ --pc-note:#ffffff;--pc-note-ink:#55534f;--pc-note-line:#b7b5b0;--pc-note-soft:#f5f5f3;
+ --pc-footer:#fafaf8;--pc-code:#111111;--pc-code-text:#ffffff;
+ --pc-focus:#ac3804;--pc-chart-track:#e4e3df;--pc-danger:#a12f29;
+ color-scheme:only light;
+}
+html[data-pc-appearance],html[data-pc-appearance] body#pc-site{
+ --brand-bg:var(--pc-page);--brand-panel:var(--pc-surface);--brand-text:var(--pc-ink);--brand-muted:var(--ui-muted);
+ --brand-navy:var(--pc-ink);--brand-ivory:var(--pc-page);--brand-green:var(--pc-action);--brand-green-hover:var(--pc-action-hover);
+ --brand-ink:var(--pc-ink);--brand-mint:var(--pc-tint);--brand-accent:var(--pc-action);--brand-action-text:var(--pc-action-text);
+ --brand-light:var(--pc-link);--brand-line:var(--ui-line);--brand-tint:var(--pc-tint);--brand-focus:var(--pc-focus);
+ --ink:var(--pc-ink);--cream:var(--pc-page);--paper:var(--pc-surface);--panel:var(--pc-surface);--text:var(--pc-ink);
+ --accent:var(--pc-link);--orange:var(--pc-action);--orange-text:var(--pc-link);--muted:var(--ui-muted);--line:var(--ui-line);--rule:var(--ui-line);
+ background:var(--pc-page);color:var(--pc-ink);accent-color:var(--pc-link);
+}
+html[data-pc-appearance] body{background:var(--pc-page);color:var(--pc-ink)}
+html[data-pc-appearance] body#pc-site{--pc-bg:var(--pc-page);--pc-panel:var(--pc-surface);--pc-text:var(--pc-ink);background:var(--pc-page)}
+html[data-pc-appearance] :is(a,button,summary,input,select,textarea):focus-visible{outline:3px solid var(--pc-focus);outline-offset:4px}
+html[data-pc-appearance] body#pc-site .pc-nav{border-color:var(--ui-line);background:var(--pc-page)}
+html[data-pc-appearance] body#pc-site .pc-nav :is(.pc-brand,nav a){color:var(--pc-ink)}
+html[data-pc-appearance] body#pc-site a:hover{color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site :is(.pc-button,.pc-setup-cta){background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site :is(.pc-button,.pc-setup-cta):hover{background:var(--pc-soft);color:var(--pc-ink);border-color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .pc-button.pc-primary{background:var(--pc-action);color:var(--pc-action-text);border-color:var(--pc-action)}
+html[data-pc-appearance] body#pc-site .pc-button.pc-primary:hover{background:var(--pc-action-hover);color:var(--pc-action-text)}
+html[data-pc-appearance] body#pc-site :is(.catalog-info h3+p,.catalog-count p,.task-name,.first-visit,.wf-outcome){color:var(--ui-muted)}
+html[data-pc-appearance] body#pc-site .capability-card{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .pc-grid .capability-card:is(:hover,:focus-within){background:var(--pc-tint);color:var(--pc-ink);border-color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-family{color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools{background:var(--pc-soft);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .catalog-tools :is(a,.wf-symbol){color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .catalog-tools .catalog-editor .wf-symbol{color:inherit}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor{background:var(--pc-tint);color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor:hover{background:var(--pc-action);color:var(--pc-action-text)}
+html[data-pc-appearance] body#pc-site .catalog-filters :is(input,select,button){background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site #goal-list button{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site #goal-list button:hover{background:var(--pc-soft)}
+html[data-pc-appearance] body#pc-site #goal-list button[aria-pressed=true]{background:var(--pc-tint);color:var(--pc-link);border-color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site :is(.pc-setup,.pc-setup-body,.guide-story,.guide-step,.skill-section,.skill-copy,.skill-more,.review-note,.skill-manual){border-color:var(--ui-line);color:var(--pc-ink)}
+html[data-pc-appearance] body#pc-site :is(.pc-setup-body,.skill-copy,.skill-more,.review-note){background:var(--pc-surface)}
+html[data-pc-appearance] body#pc-site :is(.guide-start,.get-skill,.get-options,.get-copy,.skill-evals article){background:var(--pc-soft);border-color:var(--ui-line);color:var(--pc-ink)}
+html[data-pc-appearance] body#pc-site .get-apps button{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .get-apps button[aria-pressed=true]{background:var(--pc-tint);color:var(--pc-link);border-color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site :is(input,select,textarea){background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] :is(input,textarea)::placeholder{color:var(--ui-muted);opacity:1}
+html[data-pc-appearance] body#pc-site .pc-get{color:var(--pc-ink);--accent:var(--pc-action)}
+html[data-pc-appearance] body#pc-site .pc-get .get-notes{background:var(--pc-soft);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .live-activity{background:var(--pc-page);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site :is(.pc-get a:not(.pc-button),.wf-download-card a:not(.pc-button)){color:var(--pc-link);text-decoration-color:var(--pc-action)}
+html[data-pc-appearance] body#pc-site :is(.get-actions small,.get-notes [data-save],.skill-rows p,.skill-offline){color:var(--ui-muted)}
+html[data-pc-appearance] body#pc-site .pc-get pre{background:var(--pc-code);color:var(--pc-code-text);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site :is(.pc-terminal,.pc-prompt,pre){background:var(--pc-code);color:var(--pc-code-text);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site :is(.pc-terminal,.pc-prompt,pre) code{color:inherit;background:transparent}
+html[data-pc-appearance] body#pc-site .story-footer{background:var(--pc-footer);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .story-footer :is(a,strong,span){color:var(--pc-ink)}
+html[data-pc-appearance] body#pc-site .story-footer :is(p,.foot-base){color:var(--ui-muted);border-color:var(--ui-line)}
+html[data-pc-appearance] body#pc-site .story-footer a:hover{color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .foot-intro img{background:#111111;border-radius:4px;padding:5px}
+/* Public editor only: do not alter the portable or private workspace. */
+html[data-pc-editor] .mast{background:var(--pc-page);border-color:var(--ui-line)}
+html[data-pc-editor] #rail{background:var(--pc-section);border-color:var(--ui-line)}
+html[data-pc-editor] #library a{color:var(--pc-ink)}
+html[data-pc-editor] #library a[aria-current]{background:var(--pc-tint);color:var(--pc-link)}
+html[data-pc-editor] :is(button,input,select,textarea){border-color:var(--ui-line)}
+html[data-pc-editor] :is(input,select,textarea){background:var(--pc-surface);color:var(--pc-ink)}
+html[data-pc-editor] button:hover:not(:disabled),html[data-pc-editor] button[aria-pressed=true]{background:var(--pc-tint);border-color:var(--pc-link);color:var(--pc-link)}
+html[data-pc-editor] :is(.activity,.activity-controls,.activity-top,.paper,.pad,.pane,.panel,#fields,#output){border-color:var(--ui-line);color:var(--pc-ink)}
+html[data-pc-editor] :is(.paper,.pad,.pane,.panel,.activity,#fields,#output){background:var(--pc-surface)}
+html[data-pc-editor] #main #activity{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line);box-shadow:none}
+html[data-pc-editor] :is(#activity-task,.local-help,#own-guide,#lesson-story){color:var(--ui-muted)}
+html[data-pc-editor] #activity :is(.insight),html[data-pc-editor] #activity.has-changes .insight{background:var(--pc-tint);color:var(--pc-ink)}
+html[data-pc-editor] #activity .insight strong{color:var(--pc-link)}
+html[data-pc-editor] #activity fieldset button{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-editor] #activity fieldset button:hover,html[data-pc-editor] #activity fieldset button[aria-pressed=true]{background:var(--pc-tint);color:var(--pc-link);border-color:var(--pc-link)}
+html[data-pc-editor] #activity-controls legend::before{background:var(--pc-soft);color:var(--pc-ink)}
+html[data-pc-editor] .practicing .stage{box-shadow:none;border:1px solid var(--ui-line)}
+html[data-pc-editor] .practicing .stage .bar{background:var(--pc-soft);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-editor] .practicing #task-title{color:var(--pc-ink)}
+html[data-pc-editor] .practicing #dirty{color:var(--pc-link)}
+html[data-pc-editor] :is(.rg-card.rg-selected,.pcT-gates .waiting,.mx-chip,.tag){background:var(--pc-tint);color:var(--pc-ink)}
+html[data-pc-editor] :is(th,.pcT-invoice){background:var(--pc-soft);color:var(--pc-ink)}
+html[data-pc-editor] .rg-code{background:var(--pc-code);color:var(--pc-code-text)}
+html[data-pc-editor] :is(.lunch-trays i:not(.filled),.pcT-load>div){background:var(--pc-chart-track)}
+html[data-pc-editor] meter::-webkit-meter-bar,html[data-pc-editor] .rg-axis meter::-webkit-meter-bar{background:var(--pc-chart-track)}
+html[data-pc-editor] :is(#copy-state,.proof-copy,#explain[data-correct=true]){color:var(--pc-note-ink)}
+html[data-pc-editor] #explain[data-correct=false]{color:var(--pc-danger)}
+html[data-pc-editor] :is(#practice,.first-try,#fields .practice-field){background:var(--pc-tint);color:var(--pc-ink)}
+html[data-pc-editor] :is(#answer-context,.next-step){background:var(--pc-soft);color:var(--pc-ink);border-color:var(--ui-line)}
+html[data-pc-editor] :is(button.primary,#try-it){background:var(--pc-action);border-color:var(--pc-action);color:var(--pc-action-text)}
+html[data-pc-editor] :is(button.primary,#try-it):hover:not(:disabled){background:var(--pc-action-hover);color:var(--pc-action-text)}
+@media(max-width:700px){
+ html[data-pc-appearance] body#pc-site header.pc-nav.pc-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:10px 0 6px}
+ html[data-pc-appearance] body#pc-site header.pc-nav .pc-brand{grid-column:1;grid-row:1;font-size:20px;gap:8px}
+ html[data-pc-appearance] body#pc-site header.pc-nav .pc-brand-icon{width:32px;height:32px}
+ html[data-pc-appearance] body#pc-site header.pc-nav nav{grid-column:1/-1;grid-row:2;display:flex;width:auto;margin:0;gap:20px;justify-content:flex-start;flex-wrap:wrap}
+ html[data-pc-appearance] body#pc-site header.pc-nav .pc-setup-cta{grid-column:2;grid-row:1;justify-self:end;min-height:44px;margin:0;font-size:13px;padding:9px 12px}
+ html[data-pc-editor] .mast{height:auto;min-height:76px;gap:8px 12px;padding:12px 16px}
+}
+@media(max-width:359px){html[data-pc-appearance] body#pc-site header.pc-nav .pc-brand{font-size:18px;gap:7px}html[data-pc-appearance] body#pc-site header.pc-nav .pc-brand-icon{width:30px;height:30px}}
+
+/* Notebook edges and rules, with orange reserved for emphasis and actions. */
+html[data-pc-appearance] body#pc-site :is(.pc-button,.pc-entry,.pc-recommendation,.pc-choice-list button,.pc-library-explainer,.pc-prism,.capability-card,.pc-example-result){border-radius:3px}
+html[data-pc-appearance] body#pc-site .pc-task-visual{border:1px solid var(--pc-ink);border-radius:3px;box-shadow:4px 4px 0 var(--pc-ink)}
+html[data-pc-appearance] body#pc-site :is(.pc-visual-icon,.pc-entry-icon){border-radius:3px;background:transparent;color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .pc-example-result{border:1px solid var(--pc-ink);border-top:3px solid var(--pc-action)}
+html[data-pc-appearance] body#pc-site .pc-prism{border-color:var(--pc-ink);border-left:3px solid var(--pc-action)}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools{background:var(--pc-surface);border-radius:0 0 3px 3px}
+html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor{border-radius:2px}
