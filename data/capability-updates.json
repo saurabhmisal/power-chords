@@ -2398,6 +2398,272 @@
           "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "comparison": "Website readability audit against the restored notebook release; skill instructions are unchanged.",
+      "capabilities": [
+        {
+          "id": "01",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "02",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "03",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "04",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "05",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "06",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "07",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "08",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "09",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "10",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "11",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "12",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "13",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "14",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "15",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "16",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "17",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "18",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "19",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "20",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "21",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "22",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "23",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "24",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "25",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "26",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "27",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "28",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "29",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "30",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "31",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "32",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "33",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "34",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "35",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "36",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "37",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "38",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "39",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "40",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "41",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "42",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "43",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "44",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "45",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "46",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "47",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "48",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "49",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "50",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "51",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        },
+        {
+          "id": "52",
+          "kind": "workflow",
+          "summary": "Website-only: improve guide contrast, reading sizes and GUI touch targets after desktop/mobile review; skill instructions unchanged."
+        }
+      ]
     }
   ]
 }

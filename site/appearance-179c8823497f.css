@@ -111,3 +111,43 @@ html[data-pc-appearance] body#pc-site .pc-example-result{border:1px solid var(--
 html[data-pc-appearance] body#pc-site .pc-prism{border-color:var(--pc-ink);border-left:3px solid var(--pc-action)}
 html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools{background:var(--pc-surface);border-radius:0 0 3px 3px}
 html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor{border-radius:2px}
+
+/* Readable guides and editors across the complete skill library. */
+html[data-pc-appearance] body#pc-site .wf-page .pc-breadcrumb{font-size:14px;line-height:1.6;gap:8px 12px}
+html[data-pc-appearance] body#pc-site .wf-page .pc-breadcrumb a{color:var(--pc-link);min-height:44px;display:inline-flex;align-items:center}
+html[data-pc-appearance] body#pc-site .wf-page .wf-related a>span:not(.wf-related-icon):not(.wf-symbol){font-size:16px;line-height:1.6}
+html[data-pc-appearance] body#pc-site .wf-page .wf-related .wf-section-heading>a{color:var(--pc-link);font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+html[data-pc-appearance] body#pc-site .wf-page :is(.guide-heading span,.skill-links a,.pc-eyebrow,.prism-fine){font-size:14px;line-height:1.5}
+html[data-pc-appearance] body#pc-site .wf-page :is(.guide-help span,.guide-inputs dd,.prompt-hint,.guide-privacy){font-size:15px;line-height:1.6}
+html[data-pc-appearance] body#pc-site .wf-page :is(button,summary){min-height:44px;font-size:16px;line-height:1.45}
+html[data-pc-appearance] body#pc-site .wf-page .skill-copy code{font-size:14px;line-height:1.6}
+html[data-pc-appearance] body#pc-site .wf-page .wf-results{background:var(--pc-surface);border-color:var(--pc-ink);border-radius:3px}
+html[data-pc-appearance] body#pc-site .wf-page :is(.guide-step,.skill-copy,.skill-evals article,.get-notes){border-radius:3px}
+html[data-pc-appearance] body#pc-site .wf-page .skill-copy{gap:12px;padding:12px;align-items:center;flex-wrap:wrap}
+html[data-pc-appearance] body#pc-site .wf-page .skill-copy code{flex:1 1 24ch}
+html[data-pc-editor] main{font-size:16px;line-height:1.6}
+html[data-pc-editor] :is(.kicker,.bar,#dirty,#preview-label,footer,#version){font-size:14px;line-height:1.5;letter-spacing:.02em}
+html[data-pc-editor] main :is(button,summary){min-height:44px;font-size:16px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+html[data-pc-editor] main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px;font-size:16px;border-color:#6b675f;border-radius:3px}
+html[data-pc-editor] #activity input[type=range]{height:44px;min-height:44px}
+html[data-pc-editor] :is(.sheet,#fields,.stage,.first-try,.next-step,.rg-card,.pcT-code,.pcT-frame:not(.phone),.pcT-invoice,.mx-sheet,.mx-track,.mx-film>div){border-radius:3px}
+html[data-pc-editor] .practicing .stage .bar{gap:8px 16px;flex-wrap:wrap}
+html[data-pc-editor] :is(#output,.editor-help,.first-try,.next-step) p{font-size:16px;line-height:1.65}
+html[data-pc-editor] #output table{font-size:16px;line-height:1.5}
+html[data-pc-editor] #output :is(td,th){padding:12px 10px;overflow-wrap:anywhere}
+html[data-pc-editor] #output .scroll{overflow-x:auto;overscroll-behavior-x:contain}
+html[data-pc-editor] #output :is(.pcT-gates span,.pcT-gates button,.mx-sheet b,.mx-mixer output,.mx-clock output,.mx-track-name a,.mx-cues button span,.mx-plan time,.mx-film b,.mx-film small,.mx-plan span,.mx-chip,.grade-case small){font-size:14px;line-height:1.6}
+html[data-pc-editor] #output .grade-case .pass{background:var(--pc-soft);color:var(--pc-ink)}
+html[data-pc-editor] #output .grade-case .fail{background:var(--pc-tint);color:var(--pc-link)}
+@media(max-width:740px){
+ html[data-pc-editor] #activity-controls{gap:20px}
+ html[data-pc-editor] #activity .options{gap:10px}
+ html[data-pc-editor] .work{gap:24px}
+ html[data-pc-editor] #fields{gap:20px}
+ html[data-pc-editor] .controls{gap:10px;flex-wrap:wrap}
+ html[data-pc-editor] #output :is(.mx-transport,.mx-switches){gap:10px}
+}
+
+html[data-pc-appearance] body#pc-site .wf-page.guided .prompt-bar [data-copy-prompt]{min-height:44px;font-size:16px}
+html[data-pc-appearance] body#pc-site :is(#prism-kind,#prism-scope){font-size:14px;line-height:1.6}
+html[data-pc-editor] #output .pcT-svg text{font-size:16px}
