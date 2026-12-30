@@ -2132,6 +2132,272 @@
           "summary": "Static workflow diagrams replace looping illustrations and playback buttons; skill instructions are unchanged."
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "comparison": "Unpublished website clarity and light/dark theme review against main bdd160a. Skill instructions and execution paths are unchanged.",
+      "capabilities": [
+        {
+          "id": "01",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "02",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "03",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "04",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "05",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "06",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "07",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "08",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "09",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "10",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "11",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "12",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "13",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "14",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "15",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "16",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "17",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "18",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "19",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "20",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "21",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "22",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "23",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "24",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "25",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "26",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "27",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "28",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "29",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "30",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "31",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "32",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "33",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "34",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "35",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "36",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "37",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "38",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "39",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "40",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "41",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "42",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "43",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "44",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "45",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "46",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "47",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "48",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "49",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "50",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "51",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        },
+        {
+          "id": "52",
+          "kind": "fix",
+          "summary": "Website-only draft: clearer skill guidance and a white, orange and black notebook style; skill instructions unchanged."
+        }
+      ]
     }
   ]
 }

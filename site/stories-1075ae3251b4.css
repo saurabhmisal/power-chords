@@ -235,8 +235,8 @@ body:is(#top,#pc-site) .story-art li p {font:400 16px/1.6 var(--brand-mono);marg
  display:block;width:100%;height:clamp(112px,10vw,138px);object-fit:contain;
  margin:0 auto 20px;flex:none;
 }
-#pc-site .pc-grid .capability-card {padding-top:16px;background:#fff9f0}
-#pc-site .pc-grid .capability-card:is(:hover,:focus-within) {border-color:var(--orange-text);background:#fffaf4}
+#pc-site .pc-grid .capability-card {padding-top:16px;background:var(--brand-panel)}
+#pc-site .pc-grid .capability-card:is(:hover,:focus-within) {border-color:var(--orange-text);background:var(--brand-tint)}
 #pc-site .pc-grid .capability-card .pc-core {margin-bottom:12px}
 #pc-site .pc-grid .pc-card-actions a:first-child::before {
  content:"";position:absolute;inset:0 0 auto;height:calc(36px + clamp(112px,10vw,138px));cursor:pointer

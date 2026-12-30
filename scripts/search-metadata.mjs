@@ -5,7 +5,7 @@ import descriptions from './search-descriptions.json' with {type:'json'};
 const origin='https://powerchords.lazo.tools';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const pages=new Map([
- ['/', ['AI agent skills and workflows | Power Chords by Lazo']],
+ ['/', ['Free AI skills for everyday tasks | Power Chords by Lazo']],
  ['/library.html',['AI skill library by task | Power Chords']],
  ['/workflows/prism/learn.html',['Prism | Thinking and decision making','Learn practical thinking frameworks through illustrated lessons and real-world stories; practice decisions or work through a problem at your own pace.']],
  ['/workflows/prism/',['Prism product sense agent | Power Chords','Compare product decisions, critique proposals and practice interviews. Search evidence and prepare Prism commands for Claude Code, Codex, Cursor and Gemini CLI.']],

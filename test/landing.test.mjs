@@ -33,21 +33,21 @@ test('landing builds include complete standalone instructions and valid capabili
     assert(!/Pause motion|Resume motion|Pause cover motion|pc-pause/.test(html));
     assert.doesNotMatch(html,/data-cover-motion|cover-motion-|power-chords-cover-clean/);
     assert.match(html,/power-chords-loop-pc-icon/);
-    const hero=html.match(/<img class="catalog-art" src="(assets\/power-chords-builder-[a-f0-9]{12}\.webp)"/);
-    assert(hero,'Homepage must use the themed README illustration');
-    assert.deepEqual(await readFile(join(destination,hero[1])),await readFile(join(root,'assets/power-chords-builder.webp')));
+    assert.match(html,/class="pc-task-visual"/,'Homepage must explain the path from information to a result');
+    for(const label of ['Your information','A skill for your AI','A result to review'])assert(html.includes(label));
     for (const name of ['work-sans-latin.woff2','work-sans-latin-ext.woff2','work-sans-OFL.txt','oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
     assert.equal((html.match(/class="capability-card"/g)||[]).length,6);
     const library=await readFile(join(destination,'library.html'),'utf8');
     assert.doesNotMatch(library,bulkDownload);
-    assert(!library.includes(hero[1]));
+    assert(!library.includes('class="pc-home pc-wrap"'));
     assert.equal((library.match(/class="capability-card"/g)||[]).length,skills.length);
     assert(!/href="workspace\.html/.test(html));
     assert(!/href="workspace\.html/.test(library));
-    assert.equal((html.match(/class="setup-gif"/g)||[]).length,3);
-    for(const name of ["pick","chat","review"])assert(html.includes("assets/setup/"+name+".png"));
+    assert(!html.includes('class="setup-gif"'),'The introduction must not require decorative animation');
+    const how=html.match(/id="pc-how"[\s\S]*?<ol>([\s\S]*?)<\/ol>/)?.[1];
+    assert.equal((how?.match(/<li>/g)||[]).length,3);
     assert.doesNotMatch(html+library+await readFile(join(destination,"third-party-notices.html"),"utf8"), /github\.com/i);
     for(const scene of ['pick','download','chat','project','notes','review']){
       const path=join(destination,'assets/setup',scene);
@@ -68,7 +68,7 @@ test('landing builds include complete standalone instructions and valid capabili
     for(const card of cards){
       assert.doesNotMatch(card,/<details/);
       assert.match(card,/index\.html#(?:demo|workflow)"/);
-      assert.match(card,/> Set up<\/a>/);
+      assert.match(card,/> Get skill<\/a>/);
     }
     for(const item of workflows){
       const link='workflows/'+item.slug+'/index.html';
@@ -85,15 +85,15 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.match(html,/href="library.html"/);
     const nav=html.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
     assert.ok(nav,'Main navigation must exist');
-    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match=>match[1]),['Workflows','How it works']);
-    assert.match(html,/href="#pc-setup" data-open-setup>Get started/);
+    assert.deepEqual([...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match=>match[1]),['Skills','How it works']);
+    assert.match(html,/href="#pc-setup" data-open-setup>Use a skill/);
     assert(!nav.includes('ReverseReel'),'Individual capability names must never appear in site navigation');
     for(const item of capabilities)assert(!nav.includes(item.name),`Capability ${item.name} must not appear in navigation`);
     assert.match(html,/href="capabilities\/customer-problem-discovery\/index.html#demo"/);
     assert(html.indexOf('id="pc-how"')<html.indexOf('id="pc-capabilities"'));
     for(const page of [html,library]){
-      assert.match(page,/class="catalog-art"/);
       assert.match(page,/href="catalog-[a-f0-9]{12}\.css"/);
+      assert.match(page,/href="first-visit-[a-f0-9]{12}\.css"/);
       assert(!page.includes('{{'));
     }
     assert(library.includes('data-more')&&library.includes('data-expand'));
@@ -107,8 +107,8 @@ test('landing builds include complete standalone instructions and valid capabili
       const page=await readFile(join(destination,'capabilities',item.slug,'index.html'),'utf8');
       assert(page.includes(`https://accounts.lazo.tools/signup?product=power-chords&amp;workflow=${item.slug}`));
       assert(!page.includes('href="../../workspace.html'));
-      assert(page.includes('href="../../library.html">Workflows'));
-      assert(page.includes('href="../../library.html">All workflows'));
+      assert(page.includes('href="../../library.html">Skills'));
+      assert(page.includes('href="../../library.html">All skills'));
       assert(page.includes('data-brand="power-chords"'));
       assert(page.includes('name="color-scheme" content="light"'));
       assert(page.includes(item.name.replaceAll('&','&amp;')));

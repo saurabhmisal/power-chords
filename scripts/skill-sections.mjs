@@ -95,7 +95,7 @@ export function reviewSection(c,{checks,cases,coverage}) {
 }
 
 export function firstVisit(){
-  return '<span class="first-visit">Try the activity right here. No AI app, account or download needed.</span>';
+  return '<span class="first-visit">Try the prepared browser example to understand the approach. Then use the skill with your own information in your AI app.</span>';
 }
 
 export function liveActivity(c){
