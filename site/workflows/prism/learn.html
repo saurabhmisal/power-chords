@@ -569,6 +569,82 @@ dialog::backdrop{background:#09090867}
  .nav .help-nav{grid-column:1}
  .nav .ask-nav{grid-column:2 / 4;margin-left:0;width:100%;padding:7px 9px}
 }
+/* Find the real problem */
+.fr-intro,.fr-figure{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 16px;container-type:inline-size;overflow-wrap:anywhere}
+.fr-head,.fr-count,.fr-origin{display:flex;gap:18px;align-items:center}
+.fr-head{padding:22px 24px 17px;background:linear-gradient(110deg,#fffaf2,#ffead7)}
+.fr-head>div{flex:1}
+.fr-head .skill-art{width:36%;height:auto;max-width:245px;flex:none}
+.fr-label,.fr-strip{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.085em;color:var(--accent);line-height:1.45}
+.fr-intro h3,.fr-guide .fr-figure strong{display:block;font-size:clamp(22px,3vw,28px);line-height:1.16;letter-spacing:-.035em;font-weight:600;margin:7px 0}
+.fr-intro p,.fr-intro~.list-cards .list-card p,.fr-guide p,.fr-pick{font-size:16px;line-height:1.55;color:var(--muted);margin:0}
+.fr-count{padding:18px 24px}
+.fr-count b,.fr-count strong{color:var(--ink);font-weight:600}
+.fr-cups{display:grid;grid-template-columns:repeat(10,13px);gap:6px 5px;flex:none}
+.fr-cups i{display:block;height:15px;border:1.5px solid #59412e;border-top:3px solid #59412e;border-radius:2px 2px 5px 5px;background:#fff7eb}
+.fr-cups .fr-late{background:#ff671c;border-color:#18140f}
+.fr-answer{border-top:1px solid var(--line);padding:0 24px;background:#fff8ef}
+.fr-answer summary{cursor:pointer;color:var(--accent);padding:14px 0;font-size:16px;line-height:1.45;font-weight:570}
+.fr-answer summary:hover{text-decoration:underline}
+.fr-answer summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fr-answer[open] p{padding:0 0 18px;margin:0}
+.fr-pick{margin:18px 0 12px;font-weight:500}
+.fr-intro~.list-cards .credit-line{font-size:14px;line-height:1.45;color:var(--accent);padding-top:8px;font-weight:500}
+.fr-intro~.list-cards .list-card:last-child:nth-child(5){grid-column:1/-1}
+.fr-origin{margin:18px 0 24px;align-items:flex-start}
+.fr-origin .framework-mini{flex:none}
+.fr-origin>div{min-width:0}
+.fr-origin h3{font-size:18px;margin:0 0 4px;letter-spacing:-.015em}
+.fr-origin a{color:var(--accent);font-size:15px;display:inline-block;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+.fr-guide .fr-figure figcaption{text-align:left;color:var(--ink);padding:21px 22px 0}
+.fr-guide .fr-figure .fr-context{padding:2px 22px 16px}
+.fr-guide .fr-figure .fr-voice{padding:0 22px 16px}
+.fr-cell{font-size:16px;line-height:1.46;min-width:0;overflow-wrap:anywhere;padding:14px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.fr-cell b,.fr-try b{display:block;font-weight:600;color:var(--accent);margin-bottom:4px}
+.fr-pair,.fr-diamonds,.fr-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fr-diamonds,.fr-news,.fr-tree,.fr-sheet,.fr-timeline{margin:2px 20px 24px}
+.fr-diamonds{gap:0}
+.fr-diamonds svg{display:block;width:100%;height:auto;margin-bottom:12px}
+.fr-diamonds .fr-pair{padding:0 4px;gap:8px;grid-template-columns:1fr}
+.fr-diamonds .fr-cell{padding:12px}
+.fr-news{border-top:4px solid var(--ink);padding-top:4px}
+.fr-news>.fr-cell{border-width:1px 0 0;border-radius:0;background:none;font:23px/1.4 Georgia,serif;padding:14px 0 20px}
+.fr-news>.fr-cell b{font:600 15px/1.5 "Work Sans",sans-serif}
+.fr-timeline{border-left:2px solid var(--ink);margin-left:30px;display:grid;gap:12px}
+.fr-timeline .fr-cell{margin-left:20px;position:relative}
+.fr-timeline .fr-cell:before{content:"";position:absolute;left:-30px;top:16px;background:#ff671c;border:2px solid #18140f;width:12px;height:12px;border-radius:50%}
+.fr-tree>.fr-cell,.fr-timeline .fr-cell:last-child{background:#ffdfc1;border-color:#d18d63}
+.fr-tree>.fr-cell{text-align:center}
+.fr-branches{position:relative;grid-template-columns:1.5fr 1fr;align-items:start;margin-top:26px;gap:16px}
+.fr-branches:before,.fr-branches:after,.fr-twig:before{content:"";position:absolute}
+.fr-branches:before{left:29%;right:20%;height:13px;top:-14px;border:2px solid #563620;border-bottom:0;border-radius:5px 5px 0 0}
+.fr-branches:after{left:50%;top:-26px;height:14px;border-left:2px solid #563620}
+.fr-twig{position:relative;border-left:2px solid #563620;padding:12px 0 0 16px;margin-left:14px}
+.fr-twig:before{width:16px;left:0;top:38px;border-top:2px solid #563620}
+.fr-twig:last-child{border-color:transparent}
+.fr-twig:last-child:before{left:-2px;border-left:2px solid #563620;top:0;height:38px;border-top:0;border-bottom:2px solid #563620}
+.fr-twig .fr-cell+.fr-cell{margin:12px 0 0 12px;background:#ffead7;position:relative}
+.fr-twig .fr-cell+.fr-cell:before{content:"";position:absolute;height:13px;top:-14px;left:14px;border-left:2px solid #563620}
+.fr-sheet{border:1px solid #3d3328;border-radius:8px;overflow:hidden}
+.fr-strip{padding:12px 14px;background:#211d19;color:#ffcfac}
+.fr-sheet .fr-pair{gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.fr-sheet .fr-cell{border:0;border-radius:0;background:var(--surface)}
+.fr-sheet .fr-pair:last-child .fr-cell{background:#ffe8d1}
+.fr-try{padding:15px 20px;background:#ffebd8;border-left:4px solid var(--orange);border-radius:0 10px 10px 0;margin:20px 0}
+@container(max-width:495px){
+ .fr-head,.fr-count{align-items:flex-start;flex-direction:column;gap:11px;padding:16px}
+ .fr-head .skill-art{order:-1;width:155px;align-self:center}
+ .fr-guide .fr-figure figcaption,.fr-guide .fr-figure .fr-context,.fr-guide .fr-figure .fr-voice,.fr-answer{padding-left:15px;padding-right:15px}
+ .fr-diamonds,.fr-news,.fr-sheet,.fr-tree{margin:0 12px 18px}
+ .fr-diamonds svg{max-width:210px;margin:0 auto 8px}
+ .fr-pair,.fr-diamonds,.fr-branches{grid-template-columns:minmax(0,1fr);gap:12px}
+ .fr-branches{margin:0 0 0 8px;border-left:2px solid #563620;padding:14px 0 0 10px}
+ .fr-branches:before,.fr-branches:after{display:none}
+ .fr-twig{margin-left:7px;padding-left:12px}
+ .fr-twig:before{width:12px}
+ .fr-cell{padding:11px}
+}
+@media(max-width:520px){.fr-origin{gap:10px}}
 </style><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Power Chords","item":"https://powerchords.lazo.tools/"},{"@type":"ListItem","position":2,"name":"Skill library","item":"https://powerchords.lazo.tools/library.html"},{"@type":"ListItem","position":3,"name":"Prism","item":"https://powerchords.lazo.tools/workflows/prism/learn.html"}]}</script></head>
 <body>
 <a class="skip-link" href="#stage">Skip to content</a>
@@ -632,11 +708,150 @@ for(const r of catalogue){
  frameworks[r.route]={name:r.title,credit:r.credit,short:r.title+' · '+r.credit,source:r.url};
 }
 
+// The station café is a fictional teaching case. Attribution links describe each method's origins.
+const problemGuides = {
+ frame:{
+  credit:'Design Council · 2004',
+  origin:'Richard Eisermann asked the Design Council’s team to describe how designers work. In 2004 the team began sharing the process as two diamonds.',
+  url:'https://www.designcouncil.org.uk/resources/the-double-diamond/history-of-the-double-diamond/',
+  label:'The Design Council’s history',
+  use:'Someone has already picked a solution. How can you check which problem it would solve?',
+  title:'Where do the minutes go?',
+  idea:'Each diamond starts wide and ends with a choice. First, explore what people experience and choose a problem to tackle. Then try different ways to solve it and decide what to keep.',
+  steps:[
+   ['Discover','Time each stage, from joining the queue to collecting a cup.'],
+   ['Define','Seven of 20 people wait over five minutes after paying. Focus on pickup.'],
+   ['Develop','Try calling out order numbers and marking a separate pickup shelf.'],
+   ['Deliver','Pilot the better option for a week. Check delays and wrong orders before keeping it.']
+  ],
+  ask:'Would a second till help?',
+  answer:'It might shorten the queue to pay. It could also send orders to the same busy barista faster. Time preparation and collection separately to see where the delay starts.',
+  try:'Write the solution someone has suggested. What would you have to observe for it to make sense?'
+ },
+ backwards:{
+  credit:'Amazon · Jeff Bezos and the digital media team',
+  origin:'At Amazon, Jeff Bezos suggested describing new ideas in a press release and FAQs. Bill Carr and Steve Kessel tried the approach as they built Amazon’s digital media business.',
+  url:'https://workingbackwards.com/blog/the-origin-and-impact-of-amazons-working-backwards-pr-faq/',
+  label:'Bill Carr’s account',
+  use:'You have an idea. What would have to change for someone to care about it?',
+  title:'What could the café promise?',
+  idea:'Imagine launch day. Write a short press release (PR) in words a customer would use. Then write the frequently asked questions (FAQ) that could expose a weak promise.',
+  steps:[
+   ['Press release draft','“Catch your train with coffee in hand. Before you pay, we’ll tell you when your cup will be ready.”'],
+   ['Customer question','“My train leaves in eight minutes. Can I trust the time you give me?”'],
+   ['Team question','Can we predict pickup times when several large orders arrive together?']
+  ],
+  ask:'How could you test the promise tomorrow?',
+  answer:'For 20 orders, write down a predicted pickup time before taking payment. Compare each estimate with the actual handoff. If estimates fail during the rush, improve them before displaying them to customers.',
+  try:'Write one sentence a customer would be happy to hear. Then write the hardest question they could ask about it.'
+ },
+ 'tf-003':{
+  credit:'Clayton Christensen and Bob Moesta',
+  origin:'Clayton Christensen and Bob Moesta developed this version of Jobs to Be Done. It explains a choice by looking at the progress someone is trying to make in a particular situation.',
+  url:'https://www.christenseninstitute.org/video/what-is-jobs-to-be-done-theory/',
+  label:'Christensen Institute overview',
+  use:'People choose an unexpected alternative. What are they trying to get done?',
+  title:'Why did Mira buy a bottle of water?',
+  idea:'A “job” is the progress a person wants to make in a specific situation. Ask about the last time they chose something else. What had changed that day?',
+  steps:[
+   ['When','My train leaves in eight minutes.'],
+   ['I want','A drink I can pick up straight away.'],
+   ['So I can','Reach the platform without worrying about the queue.']
+  ],
+  ask:'Does this mean Mira prefers water?',
+  answer:'We don’t know. Mira might have wanted coffee and chosen the drink with the most predictable wait. Ask what she bought the last time she had half an hour to spare.',
+  try:'Ask someone about their last switch. What happened just before it? What else did they consider, including doing nothing?'
+ },
+ 'tf-004':{
+  credit:'Teresa Torres · 2016',
+  origin:'Teresa Torres introduced the Opportunity Solution Tree in 2016. She used it to show how a team’s ideas connect to customer needs and a measurable outcome.',
+  url:'https://www.producttalk.org/opportunity-solution-tree-origin/',
+  label:'Teresa Torres on the first tree',
+  use:'You have several ideas. Which customer need does each one address?',
+  title:'Which branch is worth testing?',
+  idea:'Start with one result you want to change. Under it, map needs you heard from customers. Pick one need, sketch several solutions and test the assumption behind one of them.',
+  steps:[
+   ['Outcome','Reduce the number of waits over five minutes from 7 in 20 to 2 or fewer in 20.'],
+   ['Need A','“I can’t tell which cup is mine.”'],
+   ['Need B','“I can’t get past the queue to reach the counter.”'],
+   ['Idea 1','Print a large order number.'],
+   ['Idea 2','Call out the name on the cup.'],
+   ['Test for idea 1','Handwrite numbers on 20 cups. Can people match them to their receipts without asking?']
+  ],
+  ask:'Why leave the other branch open?',
+  answer:'A number helps someone recognise a drink. It does little for someone stuck behind the queue. If customers recognise their cups but still can’t reach them, test a separate pickup spot.',
+  try:'Take one idea off your list. Write the customer’s words above it. If you can’t, decide whom to interview.'
+ },
+ 'tf-005':{
+  credit:'Toyota · Manager training led by Masao Nemoto',
+  origin:'Toyota developed A3 thinking over time. In the late 1970s, Masao Nemoto’s team used one-page reports to coach managers. The name comes from the A3 paper size.',
+  url:'https://www.lean.org/the-lean-post/articles/how-the-a3-came-to-be-toyotas-go-to-management-process-for-knowledge-work-intro-by-john-shook/',
+  label:'Toyota managers’ account',
+  use:'A problem keeps coming back. How will you know if your fix worked?',
+  title:'Can the next shift check the fix?',
+  idea:'Fit the problem, your best explanation and a small test on one sheet. Ask a colleague to challenge the explanation before you start. Leave space to record what actually happens.',
+  steps:[
+   ['Current situation','7 of 20 orders take over five minutes from payment to pickup.'],
+   ['Target','No more than 2 of the next 20 during a similar rush.'],
+   ['Possible cause','Ready cups sit on the counter because the labels are hard to read.'],
+   ['How to check','Record when each cup is ready and when someone collects it.'],
+   ['Change to try','If cups sit unclaimed, the shift lead will try large order numbers.'],
+   ['Follow-up','On Friday, the shift lead will compare delays and wrong pickups with the first shift.']
+  ],
+  ask:'What would make you drop the idea?',
+  answer:'If people collect cups as soon as they’re ready, the delay happens earlier. Look at drink preparation before changing labels. Record that finding on the same sheet.',
+  try:'Write down one measurable gap. Who will check the result, on what date, and what would make them change course?'
+ }
+};
+function problemIntro(){
+ return `<div class="fr-intro">
+ <div class="fr-head"><div><span class="fr-label">A fictional case · The station café</span>
+ <h3>“We need a second till.”</h3><p>The café owner sees a queue. Before buying anything, she times 20 orders during the morning rush.</p></div>
+ <svg class="skill-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="240" height="136" viewBox="40 0 240 136">
+  <defs><pattern id="dots-prism" patternUnits="userSpaceOnUse" width="6" height="6"><circle cx="2" cy="2" r="1.1" fill="#cc500e"/></pattern></defs>
+  <g transform="translate(160 68)" stroke="#18140f" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="26" cy="-2" r="55" fill="#ffca9e" stroke-width="0"/><circle cx="-39" cy="4" r="48" fill="url(#dots-prism)" stroke-width="0"/>
+    <g transform="translate(-96 -29) rotate(0) scale(0.78)"><path d="M0-12Q1-2 10 0Q1 1 0 12Q-1 1-10 0Q-1-2 0-12Z" fill="#18140f" stroke-width="1.5"/></g><g transform="translate(99 21) rotate(0) scale(0.8)"><path d="M-7 0H7M0-7V7" fill="none" stroke-width="2.6"/></g><g transform="translate(86 -24) rotate(-20) scale(0.72)"><path d="M-12-3L-21-8M-3-12L-6-22M8-10L14-18" fill="none" stroke-width="3"/></g>
+    <path d="M-83 6H-26" fill="none" stroke-width="5"/><path d="M-51 41L-6-43 40 41Z" fill="#fffcf6" stroke-width="2.6"/><path d="M-6-43L12-48 58 33 40 41Z" fill="#ffca9e" stroke-width="2.6"/><path d="M-31 6L13-7 23 11Z" fill="#ff671c" stroke-width="2.6"/><path d="M14-7L72-32M21 3L83 3M25 13L76 35" fill="none" stroke-width="4"/><g transform="translate(72 -32) rotate(0) scale(1)"><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#ff671c" stroke-width="2.6"/></g><g transform="translate(83 3) rotate(0) scale(1)"><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#fffcf6" stroke-width="2.6"/></g><g transform="translate(76 35) rotate(0) scale(1)"><rect x="-13" y="-10" width="26" height="20" rx="4" fill="#ffca9e" stroke-width="2.6"/></g>
+  </g>
+</svg>
+ </div>
+ <div class="fr-count"><span class="fr-cups" aria-hidden="true">${Array.from({length:20},(_,i)=>'<i'+(i<7?' class="fr-late"':'')+'></i>').join('')}</span>
+ <p><b>7 of 20 customers</b> wait more than five minutes <strong>after paying</strong>.</p></div>
+ <details class="fr-answer"><summary>What should she ask first?</summary>
+ <p>Where does the time go between payment and pickup? Time how long it takes to make each drink, then how long the finished cup sits on the counter. If the drinks are ready but sit unclaimed, look at how customers find their cups.</p></details>
+ </div><p class="fr-pick">Pick the question that sounds most like yours. Each method uses the same café.</p>`;
+}
+function problemDiagram(id,g){
+ const cell=i=>'<div class="fr-cell"><b>'+esc(g.steps[i][0])+'</b>'+esc(g.steps[i][1])+'</div>';
+ const pair=(a,b)=>'<div class="fr-pair">'+cell(a)+cell(b)+'</div>';
+ switch(id){
+ case 'frame':
+  return '<div class="fr-diamonds">'+[0,2].map(i=>'<div><svg viewBox="0 0 240 100" aria-hidden="true"><path d="M2 50 120 3 238 50 120 97Z" fill="#ffca9e" stroke="#18140f" stroke-width="2"/><path d="M120 3 238 50 120 97Z" fill="'+(i?'#ff671c':'#fffaf2')+'" stroke="#18140f" stroke-width="2"/><path d="M32 50h168m-8-6 8 6-8 6" stroke="#18140f" stroke-width="2" fill="none"/></svg>'+pair(i,i+1)+'</div>').join('')+'</div>';
+ case 'backwards':
+  return '<div class="fr-news">'+cell(0)+pair(1,2)+'</div>';
+ case 'tf-003':
+  return '<p class="fr-voice">Mira usually buys coffee. Today she takes a bottle from the fridge instead. Here’s one possible explanation to check with her.</p><div class="fr-timeline">'+cell(0)+cell(1)+cell(2)+'</div>';
+ case 'tf-004':
+  return '<div class="fr-tree">'+cell(0)+'<div class="fr-branches"><div>'+cell(1)+'<div class="fr-twig">'+cell(3)+cell(5)+'</div><div class="fr-twig">'+cell(4)+'</div></div>'+cell(2)+'</div></div>';
+ case 'tf-005':
+  return '<div class="fr-sheet"><div class="fr-strip">Shift review &nbsp; / &nbsp; Morning pickup</div>'+pair(0,1)+pair(2,3)+pair(4,5)+'</div>';
+ }
+}
+function problemStory(id,g){
+ return '<div class="fr-guide"><div class="fr-origin">'+frameworkCardVisual(byRoute[id].id)+'<div><h3>Who developed it?</h3><p>'+esc(g.origin)+'</p>'+link(g.url,g.label+' ↗')+'</div></div>'+
+ '<figure class="fr-figure"><figcaption><span class="fr-label">The station café · Fictional example</span><strong>'+esc(g.title)+'</strong></figcaption>'+
+ '<p class="fr-context">The owner is considering a second till. Seven of 20 customers wait over five minutes after paying.</p>'+problemDiagram(id,g)+
+ '<details class="fr-answer"><summary>'+esc(g.ask)+'</summary><p>'+esc(g.answer)+'</p></details></figure>'+
+ '<div class="fr-try"><b>Try it yourself</b><p>'+esc(g.try)+'</p></div></div>';
+}
+
 function filteredRecords(mode,raw=''){
  const q=raw.trim().toLowerCase(),selected=filterState[mode]||'all';
  return catalogue.filter(r=>{
  if(selected!=='all'&&String(areaIndex(r.group))!==selected)return false;
- const hay=[r.title,r.credit,r.group,r.use,r.id,r.draft?.nodes,areaTitles[areaIndex(r.group)],areaDescriptions[areaIndex(r.group)],areaAliases[areaIndex(r.group)]].join(' ').toLowerCase();
+ const guide=mode==='lesson'?problemGuides[r.route]:null;
+ const hay=[r.title,r.credit,r.group,r.use,r.id,guide?.origin,guide?.use,guide?.credit,r.draft?.nodes,areaTitles[areaIndex(r.group)],areaDescriptions[areaIndex(r.group)],areaAliases[areaIndex(r.group)]].join(' ').toLowerCase();
  return q.split(/\s+/).every(word=>hay.includes(word));
  });
 }
@@ -710,9 +925,10 @@ function catalogueList(mode,raw=''){
  const statusText=mode==='exercise'?displayCount+' of 54 exercises'+(count>displayCount?' · 1 principle overview':''):(count+' of 55 frameworks and reasoning concepts');
  return '<p class="result-status" role="status" aria-live="polite">'+esc(statusText)+(q?' match your search':'')+'</p>'+(groups.length?groups.map(g=>{
  const list=all.filter(r=>r.group===g);
- return '<section class="catalogue-section" aria-label="'+esc(displayArea(g))+'"><h2>'+esc(displayArea(g))+' <span class="group-count">'+list.length+' '+(list.length===1?'entry':'entries')+'</span></h2><div class="list-cards">'+list.map(r=>{
- const subtitle=mode==='exercise'&&r.draft&&!r.hold?(r.draft.prompt||r.use):r.use;
- return '<button class="list-card framework-list-card" data-go="'+(r.hold?'lesson':mode)+'/'+r.route+'">'+frameworkCardVisual(r.id)+'<h3>'+esc(r.title)+'</h3><span class="arrow" aria-hidden="true">→</span><div class="framework-card-description"><p>'+esc(subtitle)+'</p>'+(r.hold?'<span class="hold-label">Principle overview · no full exercise</span>':'<span class="credit-line">'+esc(r.credit)+'</span>')+'</div></button>';
+ return '<section class="catalogue-section" aria-label="'+esc(displayArea(g))+'"><h2>'+esc(displayArea(g))+' <span class="group-count">'+list.length+' '+(list.length===1?'entry':'entries')+'</span></h2>'+(mode==='lesson'&&!q&&areaIndex(g)===0?problemIntro():'')+'<div class="list-cards">'+list.map(r=>{
+ const guide=mode==='lesson'?problemGuides[r.route]:null;
+ const subtitle=mode==='exercise'&&r.draft&&!r.hold?(r.draft.prompt||r.use):(guide?.use||r.use);
+ return '<button class="list-card framework-list-card" data-go="'+(r.hold?'lesson':mode)+'/'+r.route+'">'+frameworkCardVisual(r.id)+'<h3>'+esc(r.title)+'</h3><span class="arrow" aria-hidden="true">→</span><div class="framework-card-description"><p>'+esc(subtitle)+'</p>'+(r.hold?'<span class="hold-label">Principle overview · no full exercise</span>':'<span class="credit-line">'+esc(guide?.credit||r.credit)+'</span>')+'</div></button>';
  }).join('')+'</div></section>';
  }).join(''):'<div class="empty-results"><h2>No matching frameworks</h2><p>Try the name of a method, a different word, or search all thinking areas.</p><div class="actions">'+btn('Clear search and filters','data-catalogue-reset="'+mode+'"','secondary')+'</div></div>');
 }
@@ -769,12 +985,12 @@ function catDiagram(r){const special=specialDiagram(r);if(special)return special
  return '<figure class="framework-figure"><figcaption class="subtle">Prism’s original simplified visual of the reasoning moves</figcaption><div class="catalogue-diagram '+klass+'" role="img" aria-label="'+esc(n.join(' then '))+'">'+n.map((name,i)=>(i?'<span class="connector" aria-hidden="true">→</span>':'')+'<div class="catalogue-node">'+esc(name)+'</div>').join('')+'</div></figure>';
 }
 function catalogueLesson(t){
- const r=t.catalogue,d=r.draft,deep=notes.depth==='deep',c=r.historical;
- return '<div class="split"><article class="reader">'+back('learn','All frameworks')+head(r.title,r.use)+'<div class="source-credit"><strong>Credit:</strong> '+link(r.url,r.credit)+'</div>'+readerActions(t)+readingPreferences()+
- '<p class="subtle">'+(r.hold?'Principle overview · full method not yet verified':'Draft framework lesson · original teaching synthesis')+'</p><section class="lesson-part" id="concept"><h2>'+(r.hold?'The principle':'How to use it')+'</h2>'+catDiagram(r)+(deep?'<div class="soft"><h3>How the reasoning applies</h3><p>'+esc(d.action)+'</p><p><strong>Check:</strong> '+esc(r.limits)+'</p></div>':'')+'<div class="catalogue-context"><strong>Apply it to your world · '+esc(contextLabel())+'</strong><p>'+esc(contextPrompt(r))+'</p></div></section>'+
- '<section class="lesson-part" id="example"><h2>Worked story</h2><div class="soft"><p class="example-label">Illustrative, fictional STAR scenario · not a documented historical outcome</p>'+star(d)+'<div class="reasoning"><strong>Why these actions matter</strong><p>'+esc(r.use)+' '+esc(r.limits)+'</p></div></div></section>'+
+ const r=t.catalogue,d=r.draft,deep=notes.depth==='deep',c=r.historical,guide=problemGuides[t.id];
+ return '<div class="split"><article class="reader">'+back('learn','All frameworks')+head(r.title,guide?.use||r.use)+(guide?'':'<div class="source-credit"><strong>Credit:</strong> '+link(r.url,r.credit)+'</div>')+readerActions(t)+readingPreferences()+
+ '<p class="subtle">'+(r.hold?'Principle overview · full method not yet verified':'Draft framework lesson · original teaching synthesis')+'</p><section class="lesson-part" id="concept"><h2>'+(r.hold?'The principle':'How to use it')+'</h2>'+(guide?'<p class="lesson-intro">'+esc(guide.idea)+'</p>'+problemStory(t.id,guide):catDiagram(r))+(deep?'<div class="soft"><h3>How the reasoning applies</h3><p>'+esc(d.action)+'</p><p><strong>Check:</strong> '+esc(r.limits)+'</p></div>':'')+'<div class="catalogue-context"><strong>Apply it to your world · '+esc(contextLabel())+'</strong><p>'+esc(contextPrompt(r))+'</p></div></section>'+
+ '<section class="lesson-part" id="example"><h2>'+(guide?'Another worked example':'Worked story')+'</h2><div class="soft"><p class="example-label">Illustrative, fictional STAR scenario · not a documented historical outcome</p>'+star(d)+'<div class="reasoning"><strong>Why these actions matter</strong><p>'+esc(r.use)+' '+esc(r.limits)+'</p></div></div></section>'+
  (c?'<section class="lesson-part" id="story"><h2>Documented real-world example</h2><details class="story-disclosure" open><summary>'+esc(c.title)+' · '+esc(c.date)+'</summary><div class="story">'+star(c)+'<div class="reasoning"><strong>Why this matters</strong><p>'+esc(c.reason)+'</p></div><p>'+link(c.url,'Read the source')+'</p><p class="subtle">'+esc(c.scope)+'</p></div></details></section>':'')+
- '<section class="lesson-part" id="limits"><h2>When not to use it</h2><p>'+esc(r.limits)+'</p>'+(r.hold?'<p>The author’s complete procedure has not been verified. Use this only as a reflection prompt; the detailed method is held for further reading.</p>':'')+'<details class="sources"><summary>Source, reading scope and evidence limits</summary><p>'+link(r.url,'Original source or credited reference')+'</p><p>'+esc(r.scope)+'</p><p class="subtle">Source scope comes from the framework research catalogue. No claim of full-book reading or independent validation.</p></details></section><div class="actions">'+(r.hold?'':btn('Try an exercise','data-go="exercise/'+t.id+'"'))+btn(r.hold?'Get general help':'Apply it to my situation',r.hold?'data-go="help"':'data-apply="'+t.id+'"','secondary')+'</div></article><aside class="side" aria-label="In this lesson"><h3>In this lesson</h3>'+[['concept','The idea'],['example','Worked story'],...(c?[['story','Documented case']]:[]),['limits','Limits and sources']].map(([id,label])=>'<button data-scroll="'+id+'">'+label+'</button>').join('')+'</aside></div>';
+ '<section class="lesson-part" id="limits"><h2>When not to use it</h2><p>'+esc(r.limits)+'</p>'+(r.hold?'<p>The author’s complete procedure has not been verified. Use this only as a reflection prompt; the detailed method is held for further reading.</p>':'')+'<details class="sources"><summary>Source, reading scope and evidence limits</summary><p>'+link(r.url,guide?r.credit:'Original source or credited reference')+'</p><p>'+esc(r.scope)+'</p><p class="subtle">Source scope comes from the framework research catalogue. No claim of full-book reading or independent validation.</p></details></section><div class="actions">'+(r.hold?'':btn('Try an exercise','data-go="exercise/'+t.id+'"'))+btn(r.hold?'Get general help':'Apply it to my situation',r.hold?'data-go="help"':'data-apply="'+t.id+'"','secondary')+'</div></article><aside class="side" aria-label="In this lesson"><h3>In this lesson</h3>'+[['concept','The idea'],['example','Worked story'],...(c?[['story','Documented case']]:[]),['limits','Limits and sources']].map(([id,label])=>'<button data-scroll="'+id+'">'+label+'</button>').join('')+'</aside></div>';
 }
 
 const topic=id=>topics.find(t=>t.id===id);
@@ -817,7 +1033,7 @@ if(id==='belief')return '<figure class="framework-figure" aria-label="PDSA: Plan
 if(id==='choice')return '<figure class="framework-figure" aria-label="One-way versus two-way door: high reversal cost versus low reversal cost"><div class="door-visuals"><div class="door-card"><div class="door-icon" aria-hidden="true"><span class="doorframe"></span><span class="door-direction">→</span></div><b class="diagram-label">One-way door</b><div class="diagram-sub">Hard or costly to undo.<br>Deliberate and verify.</div></div><div class="door-card"><div class="door-icon open-door" aria-hidden="true"><span class="doorframe"></span><span class="door-direction">↔</span></div><b class="diagram-label">Two-way door</b><div class="diagram-sub">Limited, reversible consequences.<br>Try a small step.</div></div></div><figcaption>Ask what it would cost to reverse a choice and who might be affected. A temporary trial is only low-risk if the consequences really are limited.</figcaption></figure>';
 return '<figure class="framework-figure" aria-label="Working Backwards: start with the customer experience and reason back through the announcement, questions and a next action"><div class="flow-label">Start with the future experience</div><div class="backflow"><div class="backstep"><span class="flowglyph" aria-hidden="true"><span class="target-dot"></span></span><strong>Customer experience</strong><span class="diagram-sub">What will improve?</span></div><span class="diagram-arrow" aria-hidden="true"></span><div class="backstep"><span class="flowglyph" aria-hidden="true"><span class="sheet"></span></span><strong>Future announcement</strong><span class="diagram-sub">Why is it better?</span></div><span class="diagram-arrow" aria-hidden="true"></span><div class="backstep"><span class="flowglyph" aria-hidden="true"><span class="question-bubble">?</span></span><strong>Hard questions</strong><span class="diagram-sub">What must be true?</span></div><span class="diagram-arrow" aria-hidden="true"></span><div class="backstep"><span class="flowglyph" aria-hidden="true"><span class="experiment">✓</span></span><strong>Next step</strong><span class="diagram-sub">Test, revise or stop.</span></div></div><figcaption>Reason backwards from the outcome to the requirements, evidence and decisions. The visual is a simplified Prism adaptation, not an official Amazon process diagram.</figcaption></figure>';
 }
-function frameworkCard(t){const f=frameworks[t.id];if(!f)return '';return '<section class="framework" aria-label="Framework illustration and credit"><div class="framework-head"><div><div class="framework-name">'+esc(f.name)+'</div><div class="credit">'+link(f.source,f.credit)+'</div></div><span class="kind">'+(t.id==='backwards'?'Adaptation':'Related method')+'</span></div>'+frameworkDiagram(t.id)+'<div class="framework-bottom"><details class="sources"><summary>Attribution, original source and limits</summary><p>'+esc(f.relationship)+'</p><p>'+link(f.source,f.sourceLabel)+(f.extra?' · '+link(f.extra,f.extraLabel):'')+'</p><p>'+esc(f.scope)+'</p><p><strong>Evidence:</strong> '+esc(f.evidence)+(t.id==='frame'?' '+link('https://creativecommons.org/licenses/by/4.0/','Licence details'):'')+'</p><p><strong>Limit:</strong> '+esc(f.limit)+'</p></details></div></section>'}
+function frameworkCard(t){const f=frameworks[t.id];if(!f)return '';return '<section class="framework" aria-label="Framework illustration and credit"><div class="framework-head"><div><div class="framework-name">'+esc(f.name)+'</div><div class="credit">'+link(f.source,f.credit)+'</div></div><span class="kind">'+(t.id==='backwards'?'Adaptation':'Related method')+'</span></div>'+(problemGuides[t.id]?'':frameworkDiagram(t.id))+'<div class="framework-bottom"><details class="sources"><summary>Attribution, original source and limits</summary><p>'+esc(f.relationship)+'</p><p>'+link(f.source,f.sourceLabel)+(f.extra?' · '+link(f.extra,f.extraLabel):'')+'</p><p>'+esc(f.scope)+'</p><p><strong>Evidence:</strong> '+esc(f.evidence)+(t.id==='frame'?' '+link('https://creativecommons.org/licenses/by/4.0/','Licence details'):'')+'</p><p><strong>Limit:</strong> '+esc(f.limit)+'</p></details></div></section>'}
 function kindleDiagram(){return '<figure class="case-visual" aria-label="Illustrative comparison: manual media transfer requires a computer; Kindle downloads books directly to the reader"><h4>What friction did the team want to remove?</h4><div class="device-flow"><div class="device-piece"><span class="device-icon laptop" aria-hidden="true"></span><strong>Computer</strong><span>Obtain content, connect and sync</span></div><span class="diagram-arrow" aria-hidden="true">→</span><div class="device-piece"><span class="device-icon reader" aria-hidden="true"></span><strong>Portable media player</strong><span>Use content transferred earlier</span></div></div><div class="device-flow"><div class="device-piece"><span class="device-icon book" aria-hidden="true"></span><strong>Digital book store</strong><span>Choose a book</span></div><span class="diagram-arrow" aria-hidden="true">→</span><div class="device-piece"><span class="device-icon reader" aria-hidden="true"></span><strong>Connected e-reader</strong><span>Receive and read on the device</span></div></div><figcaption class="case-caption">Original simplified comparison of interaction paths, not an image of either historic product. The second path assumes available supported connectivity.</figcaption></figure>'}
 
 
@@ -829,8 +1045,8 @@ function home(){
 function learn(){return '<div class="library">'+back('home','Home')+'<div class="library-top">'+head('Explore frameworks','Find a way to approach the problem you are facing. Browse by thinking area or search all 55 entries.')+'</div>'+catalogueBrowser('lesson')+'<div class="library-foot"><a href="Prism.html" target="_blank" rel="noopener noreferrer">Open the Product Sense workspace ↗</a></div></div>'}
 function lesson(t){
  if(t.catalogue)return catalogueLesson(t);
- const v=viewTopic(t),s=t.story,deep=notes.depth==='deep';
- return '<div class="split"><article class="reader">'+back('learn','All lessons')+head(methodTitle(t),t.description)+'<div class="source-credit"><strong>Credit:</strong> '+esc(byRoute[t.id]?.credit||'')+'</div>'+readerActions(t)+readingPreferences()+'<p class="subtle">Draft learning material · '+esc(contextLabel())+'</p><section class="lesson-part" id="concept"><h2>The idea</h2><p class="lesson-intro">'+esc(deep?t.concept:quickIdeas[t.id])+'</p>'+frameworkCard(t)+(deep?stepList(t):'')+'</section><section class="lesson-part" id="example"><h2>Let’s see an example</h2><div class="soft"><p class="example-label">Illustrative scenario · '+esc(contextLabel())+'</p><h3>'+esc(v.everyday.title)+'</h3><p>'+esc(v.everyday.scenario)+'</p><div class="divider"></div><strong>How to think it through</strong><p>'+esc(v.everyday.reason)+'</p></div>'+(deep?'':'<div class="actions">'+btn('Explain the steps','data-depth="deep"','secondary')+'</div>')+'</section><section class="lesson-part" id="story"><h2>A real-world story</h2><details class="story-disclosure" '+(deep?'open':'')+'><summary>'+esc(s.title)+' · '+esc(s.date)+'</summary><div class="story"><p class="subtle">Explained with Situation, Task, Action, Result (STAR)</p>'+(t.id==='backwards'?kindleDiagram():'')+[['Situation',s.situation],['Task',s.task],['Action',s.action],['Result',s.result]].map(([label,value])=>'<div class="story-part"><strong>'+label+'</strong><p>'+esc(value)+'</p></div>').join('')+'<div class="reasoning"><strong>Why this matters for the decision</strong><p>'+esc(s.reason)+'</p></div><details class="sources"><summary>Source, reading scope and limits</summary><p>'+link(s.source,'Read the original source')+(s.extra?' · '+link(s.extra,s.extraLabel||'Read the supporting incident material'):'')+'</p><p>'+esc(s.locator)+'</p><p><strong>Evidence:</strong> '+esc(s.evidence)+'</p><p><strong>Limit:</strong> '+esc(s.limit)+'</p></details></div></details></section><section class="lesson-part" id="limits"><h2>When not to use it</h2><p>'+esc(t.contrast)+'</p></section><div class="actions">'+btn('Try an exercise','data-go="exercise/'+t.id+'"')+btn('Apply it to my situation','data-apply="'+t.id+'"','secondary')+'</div></article><aside class="side" aria-label="In this lesson"><h3>In this lesson</h3>'+[['concept','The idea'],['example','Example'],['story','Real-world story'],['limits','When not to use it']].map(([id,label])=>'<button data-scroll="'+id+'">'+label+'</button>').join('')+'<div class="side-footer"><button data-go="exercise/'+t.id+'">Try the exercise →</button><button data-apply="'+t.id+'">Get unstuck with this method →</button></div></aside></div>';
+ const v=viewTopic(t),s=t.story,deep=notes.depth==='deep',guide=problemGuides[t.id];
+ return '<div class="split"><article class="reader">'+back('learn','All lessons')+head(methodTitle(t),guide?.use||t.description)+(guide?'':'<div class="source-credit"><strong>Credit:</strong> '+esc(byRoute[t.id]?.credit||'')+'</div>')+readerActions(t)+readingPreferences()+'<p class="subtle">Draft learning material · '+esc(contextLabel())+'</p><section class="lesson-part" id="concept"><h2>The idea</h2><p class="lesson-intro">'+esc(guide?guide.idea:deep?t.concept:quickIdeas[t.id])+'</p>'+(guide?problemStory(t.id,guide):'')+frameworkCard(t)+(deep?stepList(t):'')+'</section><section class="lesson-part" id="example"><h2>'+(guide?'Another worked example':'Let’s see an example')+'</h2><div class="soft"><p class="example-label">Illustrative scenario · '+esc(contextLabel())+'</p><h3>'+esc(v.everyday.title)+'</h3><p>'+esc(v.everyday.scenario)+'</p><div class="divider"></div><strong>How to think it through</strong><p>'+esc(v.everyday.reason)+'</p></div>'+(deep?'':'<div class="actions">'+btn('Explain the steps','data-depth="deep"','secondary')+'</div>')+'</section><section class="lesson-part" id="story"><h2>A real-world story</h2><details class="story-disclosure" '+(deep?'open':'')+'><summary>'+esc(s.title)+' · '+esc(s.date)+'</summary><div class="story"><p class="subtle">Explained with Situation, Task, Action, Result (STAR)</p>'+(t.id==='backwards'?kindleDiagram():'')+[['Situation',s.situation],['Task',s.task],['Action',s.action],['Result',s.result]].map(([label,value])=>'<div class="story-part"><strong>'+label+'</strong><p>'+esc(value)+'</p></div>').join('')+'<div class="reasoning"><strong>Why this matters for the decision</strong><p>'+esc(s.reason)+'</p></div><details class="sources"><summary>Source, reading scope and limits</summary><p>'+link(s.source,'Read the original source')+(s.extra?' · '+link(s.extra,s.extraLabel||'Read the supporting incident material'):'')+'</p><p>'+esc(s.locator)+'</p><p><strong>Evidence:</strong> '+esc(s.evidence)+'</p><p><strong>Limit:</strong> '+esc(s.limit)+'</p></details></div></details></section><section class="lesson-part" id="limits"><h2>When not to use it</h2><p>'+esc(t.contrast)+'</p></section><div class="actions">'+btn('Try an exercise','data-go="exercise/'+t.id+'"')+btn('Apply it to my situation','data-apply="'+t.id+'"','secondary')+'</div></article><aside class="side" aria-label="In this lesson"><h3>In this lesson</h3>'+[['concept','The idea'],['example','Example'],['story','Real-world story'],['limits','When not to use it']].map(([id,label])=>'<button data-scroll="'+id+'">'+label+'</button>').join('')+'<div class="side-footer"><button data-go="exercise/'+t.id+'">Try the exercise →</button><button data-apply="'+t.id+'">Get unstuck with this method →</button></div></aside></div>';
 }
 function practice(){return '<div class="library">'+back('home','Home')+'<div class="library-top">'+head('Practice thinking','Choose an exercise, write your reasoning and compare it with a worked approach.')+btn('Try Decision Lab','data-go="lab"','secondary')+'</div>'+catalogueBrowser('exercise')+'</div>'}
 function exercise(t){if(t.catalogue?.hold)return catalogueLesson(t);const p=ts(t),e=viewTopic(t).exercise;return '<div class="content">'+back('practice','All exercises')+head(methodTitle(t),'Practice with a fictional scenario.')+contextPicker('Optional application context')+'<p class="subtle">'+(t.catalogue?'The practice scenario stays the same; the application prompt changes with context.':'Each context has a separate response. Switching examples keeps your earlier work in this tab.')+'</p><div class="panel"><h2>Situation</h2><p>'+esc(e.scenario)+'</p><p><strong>'+esc(e.prompt)+'</strong></p></div>'+(t.catalogue?'<div class="catalogue-context"><strong>Optional transfer to your world</strong><p>'+esc(contextPrompt(t.catalogue))+'</p></div>':'')+field('Your reasoning','practice-answer',p.answer,'Write in your own words…','Your answer stays in this open tab unless you export it.')+'<div class="actions">'+btn(p.hint>=e.hints.length?'All hints shown':'Show a hint','data-action="hint" '+(p.hint>=e.hints.length?'disabled':''),'secondary')+btn('I’m stuck with this','data-apply="'+t.id+'"','text-btn')+'</div>'+(p.hint?'<div class="soft" aria-live="polite"><h3>Hints</h3><ol>'+e.hints.slice(0,p.hint).map(h=>'<li>'+esc(h)+'</li>').join('')+'</ol></div>':'')+(!p.revealed?'<div class="actions">'+btn('Check my reasoning','data-action="check"')+btn('Show a worked approach instead','data-action="reveal"','text-btn')+'</div><p id="practice-note" role="status" class="notice"></p>':'<div class="feedback"><h2>Check your reasoning</h2><p class="subtle">'+(p.assisted?'Assisted practice.':'Self-review.')+' This is a checklist, not an AI grade.</p><ul class="rubric">'+e.rubric.map((r,i)=>'<li><label><input type="checkbox" data-rubric="'+i+'" '+(p.checks.includes(i)?'checked':'')+'>'+esc(r)+'</label></li>').join('')+'</ul><div class="soft"><h3>One defensible approach</h3><p>'+esc(e.worked)+'</p></div><div class="lesson-part"><h2>Try a different situation</h2><p>'+esc(e.transfer)+'</p>'+field('Your new approach (optional)','transfer',p.transfer,'Apply the method without copying the earlier answer…')+btn(p.transferChecked?'Review again':'Self-check transfer','data-action="transferCheck"','secondary')+(p.transferChecked?'<p class="notice">Compare your answer against the same checklist above. Did you adapt the reasoning to the new facts? This is a self-check, not a measured skill score.</p>':'')+'</div></div>')+'<div class="actions">'+btn('Read the lesson','data-go="lesson/'+t.id+'"','secondary')+btn('Choose another exercise','data-go="practice"','text-btn')+'</div></div>'}
