@@ -1,3 +1,4 @@
+import {taskTitle} from './task-titles.mjs';
 import {editorHref} from './editor-links.mjs';
 import {prismPage} from './prism-page.mjs';
 import {templateFor,renderTemplate} from './workflow-templates.mjs';
@@ -191,16 +192,17 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const html=pageHead.replace('</head>',assets+'</head>')+header(prefix).replace(prefix+'index.html#pc-setup','#use-it')+`<main class="pc-wrap wf-page guided" data-workflow="${escape(c.slug)}">
    <nav class="pc-breadcrumb" aria-label="Breadcrumb"><a href="../../library.html">${symbol('arrow-left')} All workflows</a><span aria-hidden="true">/</span><span>${symbol(meta.icon)} ${escape(c.family)}</span></nav>
    <section class="wf-hero" aria-labelledby="workflow-title">
-     <h1 id="workflow-title">${escape(c.core_name)} <em>${escape(c.brand_word)}</em></h1>
+     <p class="pc-eyebrow">${escape(c.name)}</p>
+     <h1 id="workflow-title" class="value-task-title">${escape(taskTitle(c))}</h1>
      ${illustration(c)}
      <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
      <div class="guide-actions">
        <a class="pc-button pc-primary" href="#demo">${symbol('play')} Try it now</a>
-       ${editorButton(c)}
        <a class="pc-button" href="#use-it">${symbol('download')} Get free skill</a>
      </div>
-     <div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div>
+     <ul class="value-proof" aria-label="What this skill needs and gives you"><li><strong>Your starting point</strong>${escape(view.inputs[0])}</li><li><strong>What you keep</strong>${escape(view.outputs[0])}</li><li><strong>Your next move</strong>Check the result against your source material.</li></ul>
+     <details class="guide-more"><summary>Templates, commands and review checks</summary><div class="skill-links">${template?`<a href="#template" aria-label="Free template">${symbol('file-text')} Template</a>`:''}<a href="#commands" aria-label="Slash commands">${symbol('square-terminal')} Commands</a><a href="#checks" aria-label="Checks and examples">${symbol('shield-check')} Checks</a></div></details>
    </section>
    ${liveActivity(c)}
    ${useCases(intro)}

@@ -1,3 +1,4 @@
+import {taskTitle} from './task-titles.mjs';
 import {getSkill} from './get-skill.mjs';
 import {editorHref} from './editor-links.mjs';
 import {shortcutArt,illustration} from './skill-art.mjs';
@@ -121,22 +122,22 @@ export function companionIntro(c,intro,accountOrigin) {
   return `<header class="skill-companion">
     <p class="pc-eyebrow">${symbol(c.icon)} ${escape(c.family)}</p>
     ${illustration(c)}
-    <h1 id="workflow-title">${escape(c.name)}</h1>
+    <p class="pc-eyebrow">${escape(c.name)}</p><h1 id="workflow-title" class="value-task-title">${escape(taskTitle(c))}</h1>
     <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
     <div class="guide-actions">
       <a class="pc-button pc-primary" href="#demo">${symbol('play')} Try it now</a>
-      ${editorButton(c)}
       <a class="pc-button" href="#use-it">${symbol('download')} Set up ${escape(c.name)}</a>
 
     </div>
-    ${pageLinks(false)}
+    <details class="guide-more"><summary>Commands, examples and review checks</summary>${pageLinks(false)}</details>
   </header>
   ${liveActivity(c)}
   ${useCases(intro)}
   ${companionStory(c.slug)}
   <section class="skill-section" id="use-it">
     <h2>Use ${escape(c.name)} in your project</h2>
+${c.slug==='reel-to-knowledge'?'<aside class="value-prerequisite"><strong>Before using your own video</strong><p>The local workflow needs Node.js 24, ffmpeg, and captions or a supported transcription tool. An AI chat needs its own supported way to read or transcribe the media. The browser activity is a prepared example.</p></aside>':''}
       ${getSkill(accountOrigin,c.slug,{guided:true})}
     <div class="skill-columns">
       <div><h2>What to bring</h2><ul>${list(c.inputs)}</ul></div>

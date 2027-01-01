@@ -45,11 +45,11 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
     assets:`<link rel="stylesheet" href="${assets.css}"><script defer src="${engine}"></script><script defer src="${assets.js}"></script>`,
     content:`<header class="prism-hero">
       <div><p class="pc-eyebrow">PRODUCT SENSE AGENT</p>
-        <h1 id="workflow-title">Prism</h1>
+        <p class="pc-eyebrow">PRISM</p><h1 id="workflow-title" class="value-task-title">See the decision from another angle.</h1>
         <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
-        <div class="guide-actions"><a class="pc-button pc-primary" href="learn.html">Learn, practice or get unstuck ↗</a> <a class="pc-button" href="#composer">Try Product Sense</a> ${editorButton(c)} <a class="pc-button" href="Prism.html">Open the full workbook ↗</a></div>
-        <div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div>
+        <div class="guide-actions"><a class="pc-button pc-primary" href="learn.html">Explore a way to think ↗</a><a class="pc-button" href="#composer">Work through a question</a></div>
+        <ul class="value-proof"><li><strong>Learn a method</strong>See how a framework changes the questions you ask.</li><li><strong>Practise with evidence</strong>Make a choice, inspect the information and reconsider.</li><li><strong>Use your own AI app</strong>Prepare a question and review the response.</li></ul><details class="guide-more"><summary>Get Prism, study or open the workbook</summary><div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="Prism.html">Full workbook</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div></details>
       </div>
       ${illustration(c)}
     </header>

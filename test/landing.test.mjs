@@ -33,8 +33,12 @@ test('landing builds include complete standalone instructions and valid capabili
     assert(!/Pause motion|Resume motion|Pause cover motion|pc-pause/.test(html));
     assert.doesNotMatch(html,/data-cover-motion|cover-motion-|power-chords-cover-clean/);
     assert.match(html,/power-chords-loop-pc-icon/);
-    assert.match(html,/class="pc-task-visual"/,'Homepage must explain the path from information to a result');
-    for(const label of ['Your information','A skill for your AI','A result to review'])assert(html.includes(label));
+    assert.match(html,/data-value-demo/,'Homepage must demonstrate the path from information to a result');
+    for(const label of ['Bring your information','Use the skill','Review the result','Read the walkthrough'])assert(html.includes(label));
+    for(const size of ['desktop','mobile'])await stat(join(destination,'assets/demos/skill-'+size+'.gif'));
+    assert.match(html,/Prepared GIF/);
+    assert.doesNotMatch(html,/<video|\.mp4/);
+    assert.match(html,/value-demo-animation/);
     for (const name of ['work-sans-latin.woff2','work-sans-latin-ext.woff2','work-sans-OFL.txt','oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));
     assert(!/pinned upstream/i.test(html));
     assert.match(html,/src="landing-[a-f0-9]{12}\.js"/);
@@ -126,7 +130,8 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.doesNotMatch(page,/skill-live|live-eval|data-run-start|passing live result|live evaluation|live run|live case passed|full-run check/i);
       assert.equal((page.match(/class="output-art"/g)||[]).length,item.outputs.length);
       assert.equal((page.match(/type="checkbox" autocomplete="off"/g)||[]).length,3);
-      assert.doesNotMatch(page,/<(?:details|summary)\b/i);
+      assert.match(page, /<details class="guide-more"><summary>Templates, commands and review checks<\/summary>/);
+      assert.match(page, /class="value-proof"/);
       assert.match(page,/<pre class="wf-starter" id="pc-example-prompt">[^<]+<\/pre>/);
       assert.equal(page.match(/data-copy-prompt/g)?.length,1);
       assert.equal(page.match(/<dd>/g)?.length,item.inputs.length);

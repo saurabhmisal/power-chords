@@ -430,6 +430,11 @@ body#pc-site .guided #commands[hidden] {display:none}
 body#pc-site .guided .wf-hero .skill-art {grid-row:1/6}
 body#pc-site .wf-page .more-options {text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){body#pc-site .guided .wf-hero .skill-art {grid-row:auto}}
+
+/* Task and take-away lead every guide; technical detail stays available. */
+.wf-hero .value-task-title,.skill-companion .value-task-title,.prism-hero .value-task-title{font-size:clamp(30px,4vw,49px);line-height:1.15;letter-spacing:-.035em;max-width:29ch}.wf-hero .value-proof{grid-column:1/-1}.guide-more{margin-top:18px;max-width:100%}.guide-more>summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.guide-more .skill-links{padding:12px 0}.value-prerequisite{padding:18px;border-left:3px solid #a4431d;background:#fcf7ef;line-height:1.65}.catalog-result{font-size:14px;line-height:1.5}.catalog-result strong{font-weight:600}.pc-home>.value-demo{align-self:center}.value-proof li{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.value-task-title{max-width:none!important}.guide-actions{display:flex;gap:10px;flex-wrap:wrap}.guide-actions .pc-primary{width:100%;justify-content:center}.wf-hero .wf-outcome{font-size:17px}}
+
+@media(max-width:600px){.wf-hero>.skill-art{max-height:110px;margin-block:8px}.wf-hero .value-task-title{font-size:34px;max-width:20ch!important}.wf-hero .value-proof{margin-top:20px}}
 /* Existing Lazo paper, ink and orange. Keep advanced options collapsed. */
 #pc-site .pc-get{--accent:#fd5904;max-width:880px;margin:0 auto;display:grid;gap:20px;min-width:0;font:400 16px/1.65 var(--brand-mono,monospace);color:#090908}
 #pc-site .pc-get h3{font:600 19px/1.4 var(--brand-mono,monospace);margin:0}

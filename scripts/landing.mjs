@@ -1,3 +1,4 @@
+import {valueDemo} from './value-demos.mjs';
 import {lessons} from '../gui/lessons.js';
 import {buildSiteEditors} from './gui-build.mjs';
 import {editorHref} from './editor-links.mjs';
@@ -5,7 +6,7 @@ import {searchMetadata} from './search-metadata.mjs';
 import {skillCatalog} from './skill-catalog.mjs';
 import {getSkill} from './get-skill.mjs';
 import {buildAppearance,withAppearance} from './appearance.mjs';
-import {readFile,writeFile,mkdir,copyFile,readdir,rm} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,copyFile,readdir,rm,cp} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {illustration,libraryArt} from './skill-art.mjs';
 import {setupArt,setupScenes,gifControl} from './setup-art.mjs';
@@ -34,6 +35,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const guidePath=item=>(item.id?'capabilities/':'workflows/')+item.slug+'/index.html';
   const directory=resolve(destination);
   await mkdir(join(directory,'assets'),{recursive:true});
+  await cp(join(root,'assets/demos'),join(directory,'assets/demos'),{recursive:true});
   await mkdir(join(directory,'downloads'),{recursive:true});
   await mkdir(join(directory,'assets/fonts'),{recursive:true});
   const appearance=await buildAppearance(root,directory);
@@ -67,7 +69,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       <div class="catalog-info">
         <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
         <h3><a href="${path}">${escape(lesson.title)} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(lesson.story)}</p><small class="task-name">Skill: ${name}</small>
+        <p>${escape(lesson.story)}</p><p class="catalog-result"><strong>Take away:</strong> ${escape(view.outputs[0])}</p><small class="task-name">Skill: ${name}</small>
       </div>
       <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Try the ${name} example">${symbol('play')} Try example</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Use ${name} in your AI app">${symbol('plug')} Get skill</a></div>
     </article>`;
@@ -76,7 +78,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const heroFile=`power-chords-builder-${createHash('sha256').update(hero).digest('hex').slice(0,12)}.webp`;
   await writeFile(join(directory,'assets',heroFile),hero);
   const replacements={
-    STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true,home:true}),
+    VALUE_DEMO:valueDemo('skill'), STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true,home:true}),
     DOWNLOAD:symbol('download'),PORTABLE_COUNT:capabilities.length,
     HOME_ART:`assets/${heroFile}`,LIBRARY_ART:libraryArt(),COUNT:skills.length,
     SEARCH:symbol('search'),PLAY:symbol('play'),PLUG:symbol('plug'),NEXT:symbol('arrow-right'),
@@ -166,6 +168,8 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       if (entry.isDirectory()) await updatePages(file);
       else if (entry.name.endsWith('.html')) {
         let page = await readFile(file,'utf8');
+        const demoPrefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
+        if(!page.includes('assets/demos/player.css'))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}assets/demos/player.css"><script type="module" src="${demoPrefix}assets/demos/player.js"></script></head>`);
         for (const [filename,versioned] of Object.entries(familyAssets)) page = page.replaceAll(filename,versioned);
         const standalone=/[\\/]workflows[\\/]prism[\\/](?:learn|Prism)\.html$/.test(file);
         if(!standalone&&(page.includes('<body id="pc-site"')||entry.name==='editor.html')){
