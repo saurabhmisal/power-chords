@@ -28,7 +28,8 @@ test('every installed skill has an individual page, exact commands and two disti
       assert.equal(page.split(` id="${section}"`).length,2,c.slug+' '+section);
     }
     for(const anchor of ['commands','checks'])assert(page.includes(`href="#${anchor}"`));
-    assert.doesNotMatch(page,/<(?:details|summary)\b/i,c.slug);
+    for(const disclosure of page.matchAll(/<details\b[^>]*>/gi))assert.match(disclosure[0],/class="guide-more"/,c.slug);
+    assert.match(page,/<details class="guide-more"><summary>[^<]+<\/summary>/,c.slug);
     assert(page.includes(commandList(c,review)),c.slug+' commands stale');
     assert(page.includes(reviewSection(c,review)),c.slug+' checks stale');
     assert.doesNotMatch(page,/Test coverage and source files|class="skill-files"/i);

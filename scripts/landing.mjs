@@ -168,10 +168,10 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       if (entry.isDirectory()) await updatePages(file);
       else if (entry.name.endsWith('.html')) {
         let page = await readFile(file,'utf8');
-        const demoPrefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
-        if(!page.includes('assets/demos/player.css'))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}assets/demos/player.css"><script type="module" src="${demoPrefix}assets/demos/player.js"></script></head>`);
-        for (const [filename,versioned] of Object.entries(familyAssets)) page = page.replaceAll(filename,versioned);
         const standalone=/[\\/]workflows[\\/]prism[\\/](?:learn|Prism)\.html$/.test(file);
+        const demoPrefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
+        if(!standalone&&!page.includes('assets/demos/player.css'))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}assets/demos/player.css"><script type="module" src="${demoPrefix}assets/demos/player.js"></script></head>`);
+        for (const [filename,versioned] of Object.entries(familyAssets)) page = page.replaceAll(filename,versioned);
         if(!standalone&&(page.includes('<body id="pc-site"')||entry.name==='editor.html')){
           const prefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
           page=withAppearance(page,prefix,appearance,{editor:entry.name==='editor.html'});

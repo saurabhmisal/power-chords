@@ -10,8 +10,8 @@ test('Prism learning UI remains standalone, links to incumbent and is publicly r
   const source=await read('landing/prism-learn.html');
   const built=await read('site/workflows/prism/learn.html');
   const existing=await read('site/workflows/prism/index.html');
-  assert.match(existing,/href="learn.html">Learn, practice or get unstuck/);
-  assert.match(existing,/href="#composer">Try Product Sense/);
+  assert.match(existing,/href="learn.html">Explore a way to think/);
+  assert.match(existing,/href="#composer">Work through a question/);
   assert.match(built,/rel="canonical" href="https:\/\/powerchords\.lazo\.tools\/workflows\/prism\/learn\.html"/);
   assert.match(await read('site/sitemap.xml'),/https:\/\/powerchords\.lazo\.tools\/workflows\/prism\/learn\.html/);
   assert.match(source,/href="Prism.html"/);
