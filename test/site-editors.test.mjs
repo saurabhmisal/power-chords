@@ -119,8 +119,7 @@ test('all cards, selectors, guides, related skills and technical notes point to 
   assert(home.includes('data-editor="'+href(slug)+'" value="'+slug+'"'),slug);
   const guide=page((id?'capabilities/':'workflows/')+slug+'/index.html');
   assert(guide.includes('href="../../'+href(slug)+'"'),slug);
-  assert(guide.includes('Try the prepared browser example to understand the approach.'),slug);
-  assert(guide.includes('Then use the skill with your own information in your AI app.'),slug);
+  assert(guide.includes('<span class="first-visit">Explore an example, then try the skill in your AI app with your own information.</span>'),slug);
   if(!id)continue;
   assert(notes.includes('href="'+href(slug)+'"'),slug);
   const related=[...guide.matchAll(/<article><a href="\.\.\/([^/]+)\/(?:index\.html)?"[\s\S]*?<\/article>/g)];
