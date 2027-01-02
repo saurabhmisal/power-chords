@@ -1,26 +1,26 @@
 <section class="catalog-library pc-wrap" id="pc-library" aria-labelledby="pc-library-title">
   <div class="catalog-head">
-    <h1 id="pc-library-title">Find a skill <em>for your task.</em></h1>
-    <p>A skill is a set of instructions for your AI app. Choose a task, try its example and see what information you’ll need.</p>
+    <h1 id="pc-library-title">Skill Library</h1>
+    <p>A skill gives your AI app step-by-step instructions for a task. Browse the examples to see what you give it and what you get back.</p>
     {{LIBRARY_ART}}
   </div>
-  <div class="pc-library-explainer"><p><strong>Try example</strong> opens a sample task. <strong>Get skill</strong> shows how to use the instructions in your AI app.</p><a href="index.html#pc-choose">Help me choose {{NEXT}}</a></div>
   <span id="pc-sources" aria-hidden="true"></span>
-  <div id="goal-list" aria-label="Goals" role="group"></div>
   <div class="catalog-filters">
-    <label>{{SEARCH}}<input aria-label="Search skills by task, input or output" id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results" placeholder="Try interview notes, delivery or video"></label>
+    <label>{{SEARCH}}<input aria-label="Search skills" id="pc-library-search" type="search" autocomplete="off" aria-controls="workflow-results" placeholder="Search skills"></label>
     <label>{{FILTER}}<select id="pc-library-family" aria-label="Category" aria-controls="workflow-results"><option value="all">All categories</option>{{FAMILY_OPTIONS}}</select></label>
-    <button id="pc-library-reset" class="pc-button" type="button">Reset</button>
   </div>
   <div class="catalog-count">
     <p id="pc-library-results" role="status">{{COUNT}} skills</p>
-    <button type="button" data-expand hidden aria-controls="workflow-results">Show all</button>
+    <div class="catalog-list-actions">
+      <button id="pc-library-reset" type="button">Reset filters</button>
+      <button type="button" data-expand hidden aria-controls="workflow-results">Show all</button>
+    </div>
   </div>
-  <h2 class="catalog-sr">Skills</h2>
-  <div class="pc-grid catalog-grid" id="workflow-results">{{CAPABILITY_CARDS}}</div>
+  <h2 id="library-results-title" class="catalog-sr">Skills</h2>
+  <div class="pc-grid catalog-grid" id="workflow-results" aria-labelledby="library-results-title">{{CAPABILITY_CARDS}}</div>
   <div class="catalog-paging" hidden>
     <button class="pc-button" type="button" data-more aria-controls="workflow-results">{{DOWN}} Show more skills</button>
-    <a href="#pc-library">Back to search ↑</a>
+    <a href="#pc-library-search">Back to search ↑</a>
   </div>
   <div id="pc-library-empty" hidden>{{SEARCH}} <p>No matches. Try a shorter search or another category.</p></div>
 </section>

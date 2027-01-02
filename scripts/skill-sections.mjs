@@ -134,9 +134,9 @@ export function companionIntro(c,intro,accountOrigin) {
   </header>
   ${liveActivity(c)}
   ${useCases(intro)}
-  ${companionStory(c.slug)}
+  ${companionStory(c)}
   <section class="skill-section" id="use-it">
-    <h2>Use ${escape(c.name)} in your project</h2>
+    <h2>${escape(c.name)}</h2>
 ${c.slug==='reel-to-knowledge'?'<aside class="value-prerequisite"><strong>Before using your own video</strong><p>The local workflow needs Node.js 24, ffmpeg, and captions or a supported transcription tool. An AI chat needs its own supported way to read or transcribe the media.</p></aside>':''}
       ${getSkill(accountOrigin,c.slug,{guided:true})}
     <div class="skill-columns">
@@ -192,12 +192,12 @@ const examples={
   }
 };
 
-export function companionStory(slug){
+export function companionStory({slug,name}){
   const {title,stages,choices,alternate}=examples[slug];
   const icons=['file-text','scan-search','clipboard-check'];
   const renderStages=items=>`<ol class="companion-stages">${items.map(([heading,body],i)=>`<li><h3>${symbol(icons[i])}${escape(heading)}</h3><p>${escape(body)}</p></li>`).join('')}</ol>`;
   return `<section class="guide-story" aria-labelledby="story-title">
-    <div class="story-heading"><div><p>Worked example</p><h2 id="story-title">${escape(title)}</h2></div>${choices?`<div class="story-options" hidden role="group" aria-label="Compare example results">${choices.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${escape(label)}</button>`).join('')}</div>`:''}
+    <div class="story-heading"><div><h2 id="story-title" tabindex="-1">${escape(name)}</h2><p>Worked example</p><h3>${escape(title)}</h3></div>${choices?`<div class="story-options" hidden role="group" aria-label="Compare example results">${choices.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${escape(label)}</button>`).join('')}</div>`:''}
     </div>
     ${alternate?`<div aria-live="polite" aria-atomic="true"><div>${renderStages(stages)}</div><div hidden>${renderStages([stages[0],...alternate])}</div></div>`:renderStages(stages)}
   </section>`;

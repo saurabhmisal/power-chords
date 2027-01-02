@@ -13,11 +13,13 @@ import {illustration,libraryArt} from './skill-art.mjs';
 import {setupArt,setupScenes,gifControl} from './setup-art.mjs';
 import {buildCapabilityPages,footer,guideView} from './capability-pages.mjs';
 import {createHash} from 'node:crypto';
-import {experiences,symbol,accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
+import {symbol,accountOrigin as checkedAccountOrigin} from './workflow-experience.mjs';
+import {buildRequestCatalog,requestGuide,startHereMarkdown,startHereMarkup} from './start-here.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const featured=['customer-problem-discovery','prd-and-specification-writing','rapid-application-prototyping','sql-and-structured-data-analysis','campaigns-and-content-production','launch-and-channel-planning'];
+const defaultSkill='prd-and-specification-writing';
 
 
 export async function buildLanding(destination,{hosted=false,accountOrigin,canonicalLinks=hosted}={}){
@@ -25,9 +27,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const catalog=await skillCatalog(root);
   const {capabilities,skills}=catalog;
   const intros=JSON.parse(await readFile(join(root,'data/skill-intros.json'),'utf8'));
+  const {categories,examples}=JSON.parse(await readFile(join(root,'data/skill-library-copy.json'),'utf8'));
   for(const item of skills){
     const intro=intros[item.id||item.slug];
     if(!intro?.lead || intro.uses?.length!==2)throw Error('Missing introduction for '+item.slug);
+    if(!categories[item.family]?.trim()||!examples[item.slug]?.trim())throw Error('Missing library copy for '+item.slug);
   }
   const highlights=featured.map(slug=>skills.find(item=>item.slug===slug));
   // Preserve the featured order and surface new entries in the first batch.
@@ -53,26 +57,19 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     const file='assets/setup/'+scene+'.'+type;
     await copyFile(join(root,file),join(directory,file));
   }
-  const workflows=await experiences(root,capabilities);
-  function card(item){
-    const view=guideView(item);
-    const intro=intros[item.id||item.slug];
-    const name=escape(item.name);
-    const path=guidePath(item);
-    const setup=item.id?'#pc-setup':path+'#use-it';
+  function skillCard(item,{illustrated=false}={}){
     const lesson=lessons[item.id||item.slug];
-    const keywords=[item.name,intro.lead,lesson.group,lesson.title,lesson.story,...intro.uses,view.outcome,item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
-    const preview=item.id
-      ?`<a href="${path}#demo" aria-label="Read the ${name} guide">${symbol('book-open')} Read guide</a>`
-      :`<a href="${path}#workflow" aria-label="See steps for ${name}">${symbol('workflow')} See steps</a>`;
-    return `<article class="capability-card" data-goal="${escape(lesson.group)}" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
-      ${illustration(item)}
-      <div class="catalog-info">
-        <p class="catalog-family">${symbol(item.icon||workflows[item.slug].icon)}${escape(item.family)}</p>
-        <h3><a href="${path}">${escape(lesson.title)} ${symbol('arrow-right')}</a></h3>
-        <p>${escape(lesson.story)}</p><p class="catalog-result"><strong>Take away:</strong> ${escape(view.outputs[0])}</p><small class="task-name">Skill: ${name}</small>
-      </div>
-      <div class="catalog-tools"><a class="catalog-editor" href="${editorHref(item.slug)}" aria-label="Try the ${name} example">${symbol('play')} Try example</a>${preview}<a href="${setup}" data-install="${escape(item.slug)}" aria-label="Use ${name} in your AI app">${symbol('plug')} Get skill</a></div>
+    const intro=intros[item.id||item.slug];
+    const view=guideView(item);
+    const category=categories[item.family];
+    const keywords=[category,lesson.group,lesson.title,lesson.story,intro.lead,...intro.uses,view.outcome,
+      item.function_name,item.keywords,item.slug,...(item.aliases||[]),...item.inputs,...item.outputs,...view.inputs,...view.outputs].filter(Boolean);
+    const name=escape(item.name);
+    return `<article class="capability-card" data-family="${escape(item.family)}" data-keywords="${escape([...new Set(keywords)].join(' '))}">
+      <h3 id="skill-${escape(item.slug)}">${name}</h3>
+      <p class="library-card-category">${escape(category)}</p>
+      <p class="library-card-example"><strong>Example</strong> ${escape(examples[item.slug])}</p>${illustrated?`\n      <div class="featured-card-art" aria-hidden="true">${illustration(item)}</div>`:''}
+      <a class="library-card-link" href="${guidePath(item)}#story-title" aria-labelledby="example-link-${escape(item.slug)} skill-${escape(item.slug)}"><span id="example-link-${escape(item.slug)}">See how it works</span></a>
     </article>`;
   }
   const hero=await readFile(join(root,'assets/power-chords-builder.webp'));
@@ -80,19 +77,21 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   await writeFile(join(directory,'assets',heroFile),hero);
   const replacements={
     VALUE_DEMO:valueDemo('skill'), STORY_FOOTER:footer(''), GET_SKILL:getSkill(accountOrigin,undefined,{guided:true,home:true}),
-    DOWNLOAD:symbol('download'),PORTABLE_COUNT:capabilities.length,
+    DOWNLOAD:symbol('download'),PORTABLE_COUNT:skills.length,
     HOME_ART:`assets/${heroFile}`,LIBRARY_ART:libraryArt(),COUNT:skills.length,
+    DEFAULT_SKILL_NAME:escape(skills.find(item=>item.slug===defaultSkill).name),
     SEARCH:symbol('search'),PLAY:symbol('play'),PLUG:symbol('plug'),NEXT:symbol('arrow-right'),
     COMMENTS:symbol('messages-square'),SKILL:symbol('workflow'),REVIEW:symbol('clipboard-check'),
     LEARN:symbol('book-open'),CHAT:symbol('messages-square'),BUILD:symbol('code'),
     HUMAN_HELP:process.env.LAZO_SUPPORT_EMAIL?`<p class="pc-human-help">Not sure how this fits your business? Tell us what you’re trying to do at <a href="mailto:${escape(process.env.LAZO_SUPPORT_EMAIL)}">${escape(process.env.LAZO_SUPPORT_EMAIL)}</a>. We can help you work through where AI could fit.</p>`:'',
     FILTER:symbol('filter'),DOWN:symbol('chevron-down'),
-    FEATURED_CARDS:highlights.map(card).join('\n'),
-    CAPABILITY_CARDS:ordered.map(card).join('\n'),
-    FAMILY_OPTIONS:[...new Set(skills.map(item=>item.family))].map(family=>`<option value="${escape(family)}">${escape(family)}</option>`).join(''),
+    FEATURED_CARDS:highlights.map(item=>skillCard(item,{illustrated:true})).join('\n'),
+    CAPABILITY_CARDS:ordered.map(item=>skillCard(item)).join('\n'),
+    FAMILY_OPTIONS:[...new Set(skills.map(item=>item.family))].sort((a,b)=>categories[a].localeCompare(categories[b]))
+      .map(family=>`<option value="${escape(family)}">${escape(categories[family])}</option>`).join(''),
     HOW_PICK:setupArt('pick'),HOW_CHAT:setupArt('chat'),HOW_REVIEW:setupArt('review'),GIF_CONTROL:gifControl,
     ACCOUNT_ORIGIN:accountOrigin,
-    INSTALL_OPTIONS:skills.map(item=>`<option data-editor="${editorHref(item.slug)}" value="${escape(item.slug)}"${item.id?'':` data-setup="${guidePath(item)}#use-it"`}${item.slug==='prd-and-specification-writing'?' selected':''}>${escape(item.name)}</option>`).join(''),
+    INSTALL_OPTIONS:skills.map(item=>`<option data-editor="${editorHref(item.slug)}" value="${escape(item.slug)}"${item.id?'':` data-setup="${guidePath(item)}#use-it"`}${item.slug===defaultSkill?' selected':''}>${escape(item.name)}</option>`).join(''),
     WORKROOM_URL:hosted?'workroom.html':'downloads/power-chords-agent-guide.md',
     WORKROOM_LABEL:hosted?'Open the Workroom':'Read about the Workroom'
   };
@@ -123,11 +122,11 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     .replace('rel="canonical" href="https://powerchords.lazo.tools/"','rel="canonical" href="https://powerchords.lazo.tools/library.html"');
   library=library.replace('property="og:title" content="Power Chords | Lazo"', 'property="og:title" content="Skill library | Power Chords"')
     .replace('property="og:url" content="https://powerchords.lazo.tools/"','property="og:url" content="https://powerchords.lazo.tools/library.html"')
-    .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g, '<meta $1 content="Find free, step-by-step instructions for your AI app. Explore each skill through a browser example and see what information it needs.">');
+    .replace(/<meta (name="description"|property="og:description") content="[^"]*">/g, '<meta $1 content="Find a Power Chords skill for your task. See what you give it and what you get back in a worked example.">');
   library=library.replace(/\{\{([A-Z_]+)\}\}/g,(_,key)=>replacements[key]);
-  library=library.replaceAll('href="#pc-setup"','href="index.html#pc-setup"').replaceAll('data-install=','data-library-install=');
+  library=library.replaceAll('href="#pc-setup"','href="index.html#pc-setup"');
   library=library.replaceAll('href="#pc-how"','href="index.html#pc-how"').replace('class="pc-brand" href="#"','class="pc-brand" href="index.html"');
-  library=library.replace(/href="index.html#pc-setup" data-library-install="([^"]+)"/g,(_,slug)=>`href="index.html?capability=${slug}#pc-setup" data-library-install="${slug}"`);
+  library=library.replace('<a href="library.html">Skills</a>','<a href="library.html" aria-current="page">Skills</a>');
   await writeFile(join(directory,'library.html'),library);
   for(const filename of ['brand-theme.css','brand-type.css','landing.css','theme.css','capabilities.css','landing.js','analytics.js'])await copyFile(join(root,'landing',filename),join(directory,filename));
   let workspace=await readFile(join(root,'landing/workspace.html'),'utf8');
@@ -144,24 +143,25 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
     if(/^workspace-[a-f0-9]{12}\.js$/.test(file)&&!workspace.includes(file))await rm(join(directory,file));
   }
   for(const filename of ['lazo-mark.svg','discord-symbol-white.svg','power-chords-loop-pc-icon.png','power-chords-loop-pc-logo.png','power-chords-favicon-32.png','power-chords-favicon-16.png','power-chords-apple-touch-icon.png'])await copyFile(join(root,'assets',filename),join(directory,'assets',filename));
-  for(const filename of await readdir(join(directory,'downloads')))if(filename.endsWith('.md')&&filename!=='power-chords-agent-guide.md')await rm(join(directory,'downloads',filename));
+  const publicGuides=['power-chords-agent-guide.md','power-chords-one-request.md'];
+  for(const filename of await readdir(join(directory,'downloads')))if(filename.endsWith('.md')&&!publicGuides.includes(filename))await rm(join(directory,'downloads',filename));
   const agentGuide=await readFile(join(root,'docs/PORTABLE_AGENT_GUIDE.md'),'utf8');
-  const portableGuide=agentGuide;
-  await writeFile(join(directory,'downloads/power-chords-agent-guide.md'),portableGuide);
+  await writeFile(join(directory,'downloads',publicGuides[0]),agentGuide.replace('\n\n','\n\n'+startHereMarkdown()+'\n\n'));
+  await writeFile(join(directory,'downloads',publicGuides[1]),requestGuide(await buildRequestCatalog(root,skills)));
   await mkdir(join(directory,'assets/workflow-icons'),{recursive:true});
   for(const filename of await readdir(join(root,'assets/workflow-icons')))await copyFile(join(root,'assets/workflow-icons',filename),join(directory,'assets/workflow-icons',filename));
   await buildSiteEditors(directory,intros,new Map(skills.map(skill=>[skill.slug,guideView(skill).outputs])));
   await buildCapabilityPages(root,directory,catalog,styles,{accountOrigin,intros});
   // Fingerprint consent assets so a cached pre-consent tag can never survive a new page release.
   const familyAssets = {};
-  for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js']) {
+  for (const filename of ['analytics.js', 'brand-theme.css', 'brand-type.css', 'stories.css', 'stories.js','start-here.css','start-here.js']) {
     const content = await readFile(join(root,'landing',filename),'utf8')+(filename==='stories.js'?await readFile(join(root,'landing/get-skill.js'),'utf8'):'');
     const versioned = filename.replace(/\.(js|css)$/,(_,ext)=>`-${createHash('sha256').update(content).digest('hex').slice(0,12)}.${ext}`);
     familyAssets[filename] = versioned;
     await writeFile(join(directory,versioned),content);
   }
   for (const file of await readdir(directory)) {
-    if (/^stories-[a-f0-9]{12}\.(css|js)$/.test(file) && !Object.values(familyAssets).includes(file)) await rm(join(directory,file));
+    if (/^(?:stories|start-here)-[a-f0-9]{12}\.(css|js)$/.test(file) && !Object.values(familyAssets).includes(file)) await rm(join(directory,file));
   }
   async function updatePages(folder) {
     for (const entry of await readdir(folder,{withFileTypes:true})) {
@@ -174,9 +174,9 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
         const demoPrefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
         if(!standalone&&!page.includes('assets/demos/player.css'))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}assets/demos/player.css"><script type="module" src="${demoPrefix}assets/demos/player.js"></script></head>`);
         for (const [filename,versioned] of Object.entries(familyAssets)) page = page.replaceAll(filename,versioned);
+        if(page.includes(' data-start-here '))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}${familyAssets['start-here.css']}"><script defer src="${demoPrefix}${familyAssets['start-here.js']}"></script></head>`);
         if(!standalone&&(page.includes('<body id="pc-site"')||entry.name==='editor.html')){
-          const prefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
-          page=withAppearance(page,prefix,appearance,{editor:entry.name==='editor.html'});
+          page=withAppearance(page,demoPrefix,appearance,{editor:entry.name==='editor.html'});
         }
         await writeFile(file,page);
       }
@@ -185,7 +185,7 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
   const legacyScript=`(()=>{const known=${JSON.stringify(skills.map(c=>c.slug))},match=location.pathname.match(/\\/downloads\\/([a-z0-9-]+)[.]md$/);if(!match||!known.includes(match[1]))return;document.documentElement.dataset.redirecting='true';const target=new URL('/signup',${JSON.stringify(accountOrigin)});target.searchParams.set('product','power-chords');target.searchParams.set('workflow',match[1]);const analytics=new URLSearchParams(location.search).get('analytics');if(analytics)target.searchParams.set('analytics',analytics);location.replace(target.href);})();`;
   const legacyName='legacy-download-'+createHash('sha256').update(legacyScript).digest('hex').slice(0,12)+'.js';
   await writeFile(join(directory,legacyName),legacyScript);
-  await writeFile(join(directory,'404.html'),`<!doctype html><html data-brand="power-chords" data-page="missing" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Get your Power Chords workflows with your Lazo account."><title>Find your workflow · Power Chords</title><link rel="stylesheet" href="/${styles['landing.css']}"><link rel="stylesheet" href="/brand-type.css"><link rel="stylesheet" href="/brand-theme.css"><script src="/${legacyName}" defer></script><script src="/analytics.js" defer></script></head><body id="pc-site"><main class="pc-wrap pc-detail"><h1>Find your workflow.</h1><p>Use your Lazo account to download Power Chords workflows.</p><a class="pc-button pc-primary" href="${accountOrigin}/download?product=power-chords">Your Lazo downloads</a><p><a href="/library.html">Browse all workflows</a></p><p><a href="${accountOrigin}/privacy#analytics">Privacy and analytics choices</a></p></main></body></html>`);
+  await writeFile(join(directory,'404.html'),`<!doctype html><html data-brand="power-chords" data-page="missing" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Get your Power Chords workflows with your Lazo account."><title>Find your workflow · Power Chords</title><link rel="stylesheet" href="/${styles['landing.css']}"><link rel="stylesheet" href="/brand-type.css"><link rel="stylesheet" href="/brand-theme.css"><script src="/${legacyName}" defer></script><script src="/analytics.js" defer></script></head><body id="pc-site"><main class="pc-wrap pc-detail"><h1>Find your workflow.</h1>${startHereMarkup({guide:'/downloads/power-chords-one-request.md'})}<a class="pc-button pc-primary" href="${accountOrigin}/download?product=power-chords">Your Lazo downloads</a><p><a href="/library.html">Browse all workflows</a></p><p><a href="${accountOrigin}/privacy#analytics">Privacy and analytics choices</a></p></main></body></html>`);
   await updatePages(directory);
   await searchMetadata(directory,capabilities,canonicalLinks);
   // Retain only the family theme version referenced by this build's pages.

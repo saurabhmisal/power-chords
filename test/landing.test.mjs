@@ -7,6 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {plainLabel} from '../scripts/capability-pages.mjs';
 import {skillCatalog} from '../scripts/skill-catalog.mjs';
 import {buildLanding} from '../scripts/landing.mjs';
+import {starterExample,startHereMarkdown} from '../scripts/start-here.mjs';
 
 const root=resolve(import.meta.dirname,'..');
 function isLocalAsset(match){
@@ -26,7 +27,13 @@ test('landing builds include complete standalone instructions and valid capabili
     const html=await readFile(join(destination,'index.html'),'utf8');
     assert(!html.includes('{{'));
     assert.equal(html.match(/data-get-all/g)?.length,1);
-    assert(html.includes('Download all '+capabilities.length+' portable skills (ZIP)'));
+    assert(html.includes('Download all '+skills.length+' skills (ZIP)'));
+    assert.match(html,/<span data-selected-skill-name>PRD Blueprint<\/span>/);
+    assert(html.indexOf('data-start-here')<html.indexOf('data-get-one'));
+    assert(html.includes(starterExample));
+    const requestGuide=await readFile(join(destination,'downloads/power-chords-one-request.md'),'utf8');
+    assert(requestGuide.includes(startHereMarkdown()));
+    assert.equal((requestGuide.match(/^ID: /gm)||[]).length,skills.length);
     for(const attr of ['format=all','data-get-one','data-plugin-file','data-get-copy','data-scope'])assert(html.includes(attr));
     const bulkDownload=/data-get-all|data-plugin-file|data-scope|format=all|All bundled skills/i;
     assert(!html.includes('pc-source-card'));
@@ -62,26 +69,49 @@ test('landing builds include complete standalone instructions and valid capabili
     }
     const covers=new Set(),journeys=new Set();
     assert.equal((html.match(/class="skill-art"/g)||[]).length,6);
-    assert.equal((library.match(/class="skill-art"/g)||[]).length,skills.length);
     assert.match(library,/id="pc-library-search"/);
     assert(!/Additional workflows|data-extra|skill-extras/.test(library));
-    assert(html.includes('Browse '+skills.length+' skills')&&html.includes('View all '+skills.length));
+    assert(html.includes('Browse '+skills.length+' skills'));
+    const featuredHeading=html.match(/<div class="catalog-heading">([\s\S]*?)<\/div>/)?.[1];
+    assert(featuredHeading);
+    assert.doesNotMatch(featuredHeading,/<(?:a|button)\b/);
     assert(library.includes('role="status">'+skills.length+' skills'));
     const cards=library.match(/<article class="capability-card"[^>]*>[\s\S]*?<\/article>/g);
+    const featuredCards=html.match(/<article class="capability-card"[^>]*>[\s\S]*?<\/article>/g);
     assert.equal(cards.length,skills.length);
-    for(const card of cards){
-      assert.doesNotMatch(card,/<details/);
-      assert.match(card,/index\.html#(?:demo|workflow)"/);
-      assert.match(card,/> Get skill<\/a>/);
+    const copy=JSON.parse(await readFile(join(root,'data/skill-library-copy.json'),'utf8'));
+    for(const skill of skills){
+      const path=(skill.id?'capabilities/':'workflows/')+skill.slug+'/index.html';
+      const card=cards.find(card=>card.includes('href="'+path+'#story-title"'));
+      assert.ok(card,skill.slug+' needs a direct link to its example');
+      assert.equal((card.match(/<(?:a|button)\b/g)||[]).length,1,skill.slug);
+      assert.match(card,/>See how it works<\/span>/);
+      assert.match(card,/<a class="library-card-link"[^>]+><span[^>]+>See how it works<\/span><\/a>/);
+      const name=skill.name.replaceAll('&','&amp;');
+      const category=copy.categories[skill.family];
+      assert.ok(card.includes('>'+name+'</h3>'),skill.slug);
+      assert.ok(card.indexOf(name)<card.indexOf('>'+category+'</p>'),skill.slug);
+      assert.ok(card.indexOf('>'+category+'</p>')<card.indexOf('<strong>Example</strong> '+copy.examples[skill.slug]),skill.slug);
+      const featured=featuredCards.find(card=>card.includes('href="'+path+'#story-title"'));
+      if(featured){
+        assert.match(featured,/<article\b[^>]*>\s*<h3\b/);
+        assert.ok(featured.includes('>'+name+'</h3>'),skill.slug);
+        assert.equal((featured.match(/<(?:a|button)\b/g)||[]).length,1,skill.slug);
+        assert.match(featured,/>See how it works<\/span>/);
+        assert.match(featured,/<a class="library-card-link"[^>]+><span[^>]+>See how it works<\/span><\/a>/);
+        assert(featured.indexOf('>'+category+'</p>')<featured.indexOf('<strong>Example</strong> '+copy.examples[skill.slug]),skill.slug);
+      }
+      assert.ok(library.includes('>'+category+'</option>'),skill.family);
+      assert((await readFile(join(destination,path),'utf8')).includes(`<h2 id="story-title" tabindex="-1">${name}</h2>`),skill.slug+' example should open on the skill name');
     }
     for(const item of workflows){
       const link='workflows/'+item.slug+'/index.html';
-      const matching=cards.filter(card=>card.includes('href="'+link+'"'));
+      const matching=cards.filter(card=>card.includes('href="'+link+'#story-title"'));
       assert.equal(matching.length,1);
-      assert(matching[0].includes('href="'+link+'#use-it"'));
       assert(matching[0].includes('data-family="'+item.family.replaceAll('&','&amp;')+'"'));
       assert(html.includes('data-setup="'+link+'#use-it"'));
       const guide=await readFile(join(destination,link),'utf8');
+      assert(guide.indexOf('data-start-here')>=0&&guide.indexOf('data-start-here')<guide.indexOf('data-get-one'),item.slug);
       assert.doesNotMatch(guide,bulkDownload);
       assert(guide.includes(`https://accounts.lazo.tools/signup?product=power-chords&amp;workflow=${item.slug}`));
       assert(guide.includes('id="use-it"')&&guide.includes('id="dots-'+item.slug+'"'));
@@ -93,7 +123,7 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.match(html,/href="#pc-setup" data-open-setup>Use a skill/);
     assert(!nav.includes('ReverseReel'),'Individual capability names must never appear in site navigation');
     for(const item of capabilities)assert(!nav.includes(item.name),`Capability ${item.name} must not appear in navigation`);
-    assert.match(html,/href="capabilities\/customer-problem-discovery\/index.html#demo"/);
+    assert.match(html,/href="capabilities\/customer-problem-discovery\/index.html#story-title"/);
     assert(html.indexOf('id="pc-how"')<html.indexOf('id="pc-capabilities"'));
     for(const page of [html,library]){
       assert.match(page,/href="catalog-[a-f0-9]{12}\.css"/);
@@ -105,9 +135,6 @@ test('landing builds include complete standalone instructions and valid capabili
     assert(!/52 capabilities|52 repos/i.test(html));
     assert(!html.includes('href="workroom.html"'));
     for(const item of capabilities){
-      assert(library.includes(`data-library-install="${item.slug}"`));
-      assert(library.includes(`href="capabilities/${item.slug}/index.html"`));
-      assert(library.includes(`href="index.html?capability=${item.slug}#pc-setup"`));
       const page=await readFile(join(destination,'capabilities',item.slug,'index.html'),'utf8');
       assert(page.includes(`https://accounts.lazo.tools/signup?product=power-chords&amp;workflow=${item.slug}`));
       assert(!page.includes('href="../../workspace.html'));
@@ -151,7 +178,8 @@ test('landing builds include complete standalone instructions and valid capabili
       assert.match(page, /href="\.\.\/\.\.\/brand-theme-[a-f0-9]{12}\.css"/);
       assert(!/pinned upstream|Your fork/.test(page));
       const svg=page.match(/<svg class="skill-art"[^>]*>[\s\S]*?<\/svg>/)?.[0];
-      assert(svg && library.includes(svg),'Cover must match the illustration on the tile');
+      assert(svg,item.slug+' needs a guide illustration');
+      if(html.includes('href="capabilities/'+item.slug+'/index.html#story-title"'))assert(html.includes(svg),'Featured card illustration must match the guide');
       assert(svg.includes('id="dots-'+item.id+'"'));
       assert.equal(new Set([...page.matchAll(/<pattern id="([^"]+)"/g)].map(m=>m[1])).size,(page.match(/class="skill-art"/g)||[]).length);
       assert.match(svg,/viewBox="0 0 320 136"/);

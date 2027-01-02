@@ -91,14 +91,13 @@
 
   </section>
   <section class="catalog-featured pc-wrap" id="pc-capabilities" aria-labelledby="pc-library-title">
-    <div class="catalog-heading"><h2 id="pc-library-title">Explore a few starting points.</h2><a href="library.html">View all {{COUNT}} {{NEXT}}</a></div>
+    <div class="catalog-heading"><h2 id="pc-library-title">Explore a few starting points.</h2></div>
     <div class="pc-grid catalog-grid">{{FEATURED_CARDS}}</div>
   </section>
   <aside class="pc-prism pc-wrap"><span class="pc-entry-icon">{{SKILL}}</span><div><h2>Thinking through a decision?</h2><p>Prism helps you learn a way to think, practise with a story or work through a problem.</p></div><a class="pc-button" href="workflows/prism/learn.html">Explore Prism {{NEXT}}</a></aside>
   <details class="pc-setup pc-wrap" id="pc-setup">
-    <summary>{{PLUG}} <strong>Use a skill in your AI app</strong><span class="pc-sign" aria-hidden="true">+</span></summary>
+    <summary>{{PLUG}} <strong><span class="pc-setup-intro">Use a skill in your AI app</span><span data-selected-skill-name>{{DEFAULT_SKILL_NAME}}</span></strong><span class="pc-sign" aria-hidden="true">+</span></summary>
     <div class="pc-setup-body" data-account-origin="{{ACCOUNT_ORIGIN}}">
-      <p>Choose a skill, then the app where you want to use it. You’ll see the file to get and the steps to follow.</p>
       <label class="pc-field">Choose a skill<select id="pc-capability" aria-label="Choose a skill">{{INSTALL_OPTIONS}}</select></label>
       <a class="catalog-download" data-selected-editor href="editor.html#prd-and-specification-writing">Try the browser example {{NEXT}}</a>
       <div data-portable-setup>
@@ -106,7 +105,7 @@
         {{GET_SKILL}}
       </div>
       <a class="pc-button pc-primary" data-workflow-setup hidden>Open setup</a>
-      <details class="pc-bulk"><summary>Get several skills together</summary><p>Get {{PORTABLE_COUNT}} portable skills in one ZIP file. Other skills have their own setup guides.</p><a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} portable skills (ZIP)</a></details>
+      <details class="pc-bulk"><summary>Get the full skill library</summary><p>Use the compact guide above to combine skills. Check each skill’s setup guide for any extra tools you’ll need.</p><a class="catalog-download" id="portable-download" data-get-all data-analytics-cta="download" href="{{ACCOUNT_ORIGIN}}/signup?product=power-chords&amp;format=all">{{DOWNLOAD}} Download all {{PORTABLE_COUNT}} skills (ZIP)</a></details>
     </div>
   </details>
   <section class="pc-questions pc-wrap" aria-labelledby="pc-question-title"><h2 id="pc-question-title">A few things to know.</h2><details><summary>What is an AI skill?</summary><p>It is a set of instructions for a particular task. You give the instructions to your AI app along with your question or information. The instructions guide how the app works through the task.</p></details><details><summary>What happens in a browser example?</summary><p>Explore a sample task and compare the results. Then use the skill in your AI app with your own information.</p></details><details><summary>What does it cost?</summary><p>Power Chords skills and browser examples are free. Downloads use a Lazo account with email verification. Your AI app may have its own plan or usage costs.</p></details>{{HUMAN_HELP}}</section>

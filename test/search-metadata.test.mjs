@@ -56,7 +56,7 @@ test('public links reach every listed page without an index alias',async()=>{
  }
  assert.deepEqual([...reached].sort(),urls);
  const library=await get('library.html');
- assert(library.includes('href="./?capability=customer-problem-discovery#pc-setup"'));
+ assert(library.includes('href="capabilities/customer-problem-discovery/#story-title"'));
 });
 
 test('a private preview restart keeps prior GUI files out of the public sitemap',async t=>{

@@ -103,21 +103,25 @@ test('every published skill has a working editor with a distinct interactive exa
  }
 });
 
-test('all cards, selectors, guides, related skills and technical notes point to their own editor',()=>{
+test('featured and library cards lead to their examples, and guide controls lead to their editors',()=>{
  const home=page('index.html'),library=page('library.html'),notes=page('third-party-notices.html');
- for(const html of [home,library]){
-  const cards=[...html.matchAll(/<article class="capability-card"[\s\S]*?<\/article>/g)];
-  if(html===library)assert.equal(cards.length,catalog.length);
-  assert(cards.length);
-  for(const [card] of cards){
-   const slug=card.match(/<h3><a href="(?:capabilities|workflows)\/([^/]+)\//)[1];
-   assert(card.includes('class="catalog-editor" href="'+href(slug)+'"'),slug);
-  }
+ const cardsFrom=html=>[...html.matchAll(/<article class="capability-card"[\s\S]*?<\/article>/g)].map(([card])=>card);
+ const featured=cardsFrom(home), libraryCards=cardsFrom(library);
+ assert(featured.length);
+ assert.equal(libraryCards.length,catalog.length);
+ for(const card of featured){
+  assert.match(card,/<article\b[^>]*>\s*<h3\b/);
+  assert.equal((card.match(/<a\b/g)||[]).length,1);
+  assert.match(card,/href="(?:capabilities|workflows)\/[^/]+\/(?:index\.html)?#story-title"/);
  }
  for(const {slug,id} of catalog){
-  assert(library.includes('href="'+href(slug)+'"'),slug);
+  const guidePath=(id?'capabilities/':'workflows/')+slug+'/index.html';
+  const paths=[guidePath,guidePath.replace(/index\.html$/,'')];
+  const card=libraryCards.find(card=>paths.some(path=>card.includes('href="'+path+'#story-title"')));
+  assert(card,slug);
+  assert.equal((card.match(/<a\b/g)||[]).length,1,slug);
   assert(home.includes('data-editor="'+href(slug)+'" value="'+slug+'"'),slug);
-  const guide=page((id?'capabilities/':'workflows/')+slug+'/index.html');
+  const guide=page(guidePath);
   assert(guide.includes('href="../../'+href(slug)+'"'),slug);
   assert(guide.includes('<span class="first-visit">Explore an example, then try the skill in your AI app with your own information.</span>'),slug);
   if(!id)continue;

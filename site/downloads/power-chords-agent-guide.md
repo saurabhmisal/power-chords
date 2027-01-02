@@ -1,5 +1,24 @@
 # Use Power Chords
 
+## Start Here
+1. **Describe your task.** Tell the app what you want to do and what you want back.
+2. **Add your material.** Attach or paste the notes or files the app is allowed to use.
+3. **Use one request.** Copy the starter prompt, fill in the brackets, and review the draft you get back.
+
+**Example** Use these signup complaints to find what to fix first, write a short plan, and sketch the improved signup screen.
+
+### Starter prompt
+
+> My goal is [what I want to do]. Use [the material attached or pasted below]. Give me [the result I want].
+>
+> Use the Power Chords skills that fit this goal. Use each step’s result in the next step. Return one draft with the sources you used, what you completed, and anything I should check. Keep the work in draft. If a tool or source is missing, say what you could do with the material provided.
+>
+> If you cannot read installed skills or the attached guide, follow this sequence in the chat: find the issues and cite the notes, turn the strongest evidence into a plan with checks for success, then create the requested draft or describe it in text. Use only the steps that fit my goal.
+
+Paste the prompt into your AI app. Attach the skill instructions or the compact guide if the app can read files. If you have already installed the skills, the app can look up the right instructions.
+
+In Pencil with the one-request workflow, choose Documents → Create a draft → From one request. Review the steps and sources before you run it.
+
 Pick a skill at [Power Chords](https://powerchords.lazo.tools/library.html) and choose your app. Sign in to Lazo to download the skill. You can use the same account as Pencil.
 
 ## Use one skill

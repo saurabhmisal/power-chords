@@ -1,0 +1,30 @@
+.pc-start-here {
+  margin: 0 0 20px;
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--ui-line, #b7b5b0);
+  border-radius: 6px;
+  min-width: 0;
+  background: var(--pc-soft, #f5f5f3);
+  color: var(--pc-ink, #111);
+}
+.pc-start-here h3 { margin: 0 0 8px; font-size: 1.125rem; }
+.pc-start-here ol { margin: 0 0 10px; padding-inline-start: 1.5em; }
+.pc-start-here li { margin-block: 4px; line-height: 1.5; }
+.pc-start-here p { margin: 8px 0; line-height: 1.5; }
+.pc-start-here label { display: block; font-weight: 600; }
+.pc-start-here textarea {
+  display: block; width: 100%; min-width: 0; min-height: 8rem; box-sizing: border-box;
+  margin: 6px 0; padding: 10px; resize: vertical; font: inherit; line-height: 1.5; font-weight: 400;
+  border: 1px solid var(--ui-line, #b7b5b0); border-radius: 4px;
+  background: var(--pc-surface, #fff); color: inherit;
+}
+.pc-starter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.pc-starter-actions button {
+  min-height: 44px; max-width: 100%; padding: 8px 12px; font: inherit; font-weight: 600;
+  border: 1px solid var(--ui-line, #b7b5b0); border-radius: 4px;
+  background: var(--pc-surface, #fff); color: inherit; cursor: pointer;
+}
+.pc-starter-actions button[hidden] { display: none; }
+.pc-starter-actions [role="status"] { font-size: .875rem; }
+
+#pc-site .pc-start-here p a { display: inline; }

@@ -1,5 +1,6 @@
 """Package the self-contained Prism skill. Does not install or publish it."""
 from pathlib import Path
+import subprocess
 import sys
 import zipfile
 
@@ -17,6 +18,12 @@ if not (root / 'references/provenance.json').is_file():
     raise SystemExit('Run node scripts/build-prism-skill.mjs first.')
 target.parent.mkdir(parents=True, exist_ok=True)
 method = zipfile.ZIP_STORED if len(sys.argv) == 3 else zipfile.ZIP_DEFLATED
+guide_module = (root.parents[1] / 'scripts' / 'start-here.mjs').as_uri()
+guide = subprocess.check_output([
+    'node', '--input-type=module', '-e',
+    'const { startHereMarkdown } = await import(process.argv[1]); process.stdout.write(startHereMarkdown());',
+    guide_module
+], timeout=10)
 with zipfile.ZipFile(target, 'w', compression=method) as bundle:
     for path in paths:
         if path.is_file():
@@ -25,4 +32,8 @@ with zipfile.ZipFile(target, 'w', compression=method) as bundle:
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, path.read_bytes(), compress_type=method)
+    info = zipfile.ZipInfo('prism/START_HERE.md', (2026, 12, 20, 0, 0, 0))
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    bundle.writestr(info, guide, compress_type=method)
 print(target)

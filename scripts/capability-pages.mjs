@@ -193,7 +193,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   ];
   if(c.id==='45')stages[1][3]='Write both messages';
   const journey=stages.map(([target,count,noun,label],i)=>`<li><a href="#${target}">${art[i]}<span>${count} ${noun}${count===1?'':'s'}</span><strong>${escape(label)}</strong></a><p>${escape([story.start,story.turn,story.result][i])}</p></li>`).join('');
-  const step=(number,scene,title,id)=>`<div class="guide-heading">${scene==='review'?reviewArt:setupArt(scene,prefix)}<h2 id="${id}"><span>Step ${number}</span>${title}</h2></div>`;
+  const step=(number,scene,title,id)=>`<div class="guide-heading">${scene==='review'?reviewArt:setupArt(scene,prefix)}<h2 id="${id}">${number===1?'':`<span>Step ${number}</span>`}${title}</h2></div>`;
   const items=labels=>`<ul class="guide-items">${labels.map((text,i)=>`<li>${outputArt(text,i)}<span>${escape(text.charAt(0).toUpperCase()+text.slice(1))}</span></li>`).join('')}</ul>`;
   const template=templateFor(c.slug);
   const pageHead=head(c.name,intro.lead,prefix,`capabilities/${c.slug}/`,styles);
@@ -217,7 +217,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    ${useCases(intro)}
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
-       <div><p>Example · ${escape(app.name)}</p><h2 id="story-title">${escape(story.title)}</h2></div>
+       <div><h2 id="story-title" tabindex="-1">${escape(c.name)}</h2><p>Example · ${escape(app.name)}</p><h3>${escape(story.title)}</h3></div>
        <a href="../../third-party-notices.html#guide-${c.id}">${symbol('book-open')} Method notes</a>
      </div>
      <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>
@@ -231,7 +231,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        <a href="#prompt-heading">${symbol('messages-square')} Preview starter prompt</a></div>
    </div>
    <section class="guide-step" id="use-it" aria-labelledby="use-heading">
-     ${step(1,'download','Get the skill','use-heading')}
+     ${step(1,'download',escape(c.name),'use-heading')}
      ${getSkill(accountOrigin,c.slug,{guided:true})}
    </section>
    <section class="guide-step" id="example" aria-labelledby="example-heading">
