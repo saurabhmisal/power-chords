@@ -17,7 +17,7 @@ test('Prism learning UI remains standalone, links to incumbent and is publicly r
   assert.match(source,/href="Prism.html"/);
   assert.equal(await read('skills/prism/Prism.html'),await read('site/workflows/prism/Prism.html'));
   assert.match(built,/connect-src 'none'/);
-  assert.doesNotMatch(source,/<script\s+[^>]*src=|\bfetch\(|navigator\.sendBeacon|XMLHttpRequest|localStorage|indexedDB|document\.cookie|chatgpt\.com\/space\/|127\.0\.0\.1|Private preview/);
+  assert.doesNotMatch(source,/<script\s+[^>]*src=|\bfetch\(|navigator\.sendBeacon|XMLHttpRequest|localStorage\.clear|indexedDB|document\.cookie|chatgpt\.com\/space\/|127\.0\.0\.1|Private preview/);
   assert.match(source,/does not send your answers/);
   const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(()=>new Function(script));

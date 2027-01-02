@@ -264,31 +264,101 @@ function restore(raw){
  });
  return result;
 }
+// The learning page and workbook also run as standalone files. Keep the storage keys
+// scoped to the current document and migrate the older tab-only format on first use.
+function browserDraft(key,onChange){
+ let lastRaw=null;
+ function forgetTabCopy(){
+  try{window.sessionStorage.removeItem(key)}catch{}
+ }
+ function load(){
+  let raw=null,blocked=false;
+  try{raw=window.localStorage.getItem(key)}catch{blocked=true}
+  lastRaw=raw;
+  let tabCopy=null;
+  try{tabCopy=window.sessionStorage.getItem(key)}catch{}
+  if(tabCopy!==null){
+   // Recover a failed write only if another tab hasn't updated or reset the draft.
+   let pending;
+   try{pending=JSON.parse(tabCopy)}catch{}
+   if(typeof pending?.unsaved==='string'){
+    if(pending.previous===raw)return {raw:pending.unsaved,migrate:true};
+   }else if(raw===null)return {raw:tabCopy,migrate:true};
+   forgetTabCopy();
+  }
+  return {raw,blocked};
+ }
+ function write(raw){
+  try{
+   window.localStorage.setItem(key,raw);
+   lastRaw=raw;
+   forgetTabCopy();
+   return true;
+  }catch{
+   // Preserve refresh recovery when the browser allows only temporary storage.
+   try{window.sessionStorage.setItem(key,JSON.stringify({unsaved:raw,previous:lastRaw}))}catch{}
+   return false;
+  }
+ }
+ function clear(){
+  forgetTabCopy();
+  try{window.localStorage.removeItem(key);lastRaw=null;return true}
+  catch{return false}
+ }
+ // Read the latest value instead of replaying queued changes from another tab.
+ function sync(){
+  let raw;
+  try{raw=window.localStorage.getItem(key)}catch{return}
+  if(raw===lastRaw)return;
+  lastRaw=raw;
+  forgetTabCopy();
+  onChange(raw);
+ }
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)sync()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+ return {load,write,clear};
+}
 const workbookKey='prism:workbook:v1:'+location.pathname;
 function workbookWarning(text){
  const warning=$('workbook-warning');
  warning.textContent=text;
  warning.hidden=!text;
 }
+const workbookStore=browserDraft(workbookKey,raw=>{
+ const previous=state;
+ if(!applyWorkbook(raw))return;
+ // Another tab may be working in a different exercise.
+ if(raw!==null)for(const k of ['page','reading','exercise','tool','step'])state[k]=previous[k];
+ draw();
+});
+const workbookUnavailable='Automatic saving is unavailable. Keep this tab open or copy your work before leaving.';
+function workbookStatus(text){
+ const status=$('workbook-status');
+ status.textContent=text;status.hidden=!text;
+}
 function saveSession(){
- try{
-  window.sessionStorage.setItem(workbookKey,JSON.stringify({format:'prism-workbook-1',state}));
-  workbookWarning('');
- }catch{
-  workbookWarning('Your browser couldn’t save this draft. Open Workbook and choose Save workbook before refreshing or closing this tab.');
- }
+ const saved=workbookStore.write(JSON.stringify({format:'prism-workbook-1',state}));
+ workbookWarning(saved?'':workbookUnavailable);
+ workbookStatus(saved?'Saved in this browser. You can close this tab and come back later.':'');
 }
 function clearSession(){
- try{window.sessionStorage.removeItem(workbookKey)}
- catch{workbookWarning('Your browser blocked access to this tab’s saved draft.')}
+ workbookStatus('');
+ const cleared=workbookStore.clear();
+ workbookWarning(cleared?'':'Prism couldn’t erase the saved workbook. Check your browser’s site storage settings.');
+ return cleared;
+}
+function applyWorkbook(raw){
+ try{state=raw===null?fresh():restore(raw)}
+ catch{workbookWarning('Prism couldn’t read your previous workbook. You can start a new draft here.');return false}
+ workbookWarning('');
+ workbookStatus(raw===null?'':'Your workbook is here. Changes save automatically in this browser.');
+ return true;
 }
 function resumeSession(){
- let raw;
- try{raw=window.sessionStorage.getItem(workbookKey)}
- catch{workbookWarning('Your browser blocked saving. Use Save workbook before refreshing or closing this tab.');return}
- if(raw===null)return;
- try{state=restore(raw)}
- catch{clearSession();workbookWarning('Prism couldn’t open the previous draft. You can start again here.')}
+ const {raw,migrate,blocked}=workbookStore.load();
+ if(!applyWorkbook(raw))return;
+ if(migrate)saveSession();
+ else if(blocked)workbookWarning(workbookUnavailable);
 }
 function replaceWorkbook(next){
  state=next;query='';filter='All';$('search').value='';$('modal').close();draw();
@@ -296,21 +366,21 @@ function replaceWorkbook(next){
 function workbook(){
  const body=$('modalBody');body.replaceChildren();
  $('modalTitle').textContent='Your workbook';
- add(body,'p','Your drafts stay in this tab when you refresh. Choose Save workbook before closing the tab. Choose Load workbook to continue from that file later. Your answers and test notes are stored as readable text in that file.');
+ add(body,'p','Prism saves your workbook automatically in this browser on this device. Anyone using this browser profile can see it. Choose Clear workbook to remove it. Save workbook gives you an optional file to use in another browser.');
  const actions=add(body,'div','','actions');
  button(actions,'Save workbook',save,'primary');
  const file=add(body,'input');file.type='file';file.accept='.json';file.hidden=true;
  button(actions,'Load workbook',()=>file.click());
  button(actions,'Clear workbook',()=>{
-  if(!confirm('Clear all workbook drafts in this tab? Save a file first to keep a copy.'))return;
-  clearSession();replaceWorkbook(fresh());
+  if(!confirm('Clear all saved workbook drafts from this browser? This also clears them in other open tabs.'))return;
+  if(clearSession())replaceWorkbook(fresh());else $('modal').close();
  },'text');
  const msg=add(body,'p','','muted');msg.setAttribute('role','status');
  file.onchange=async()=>{
   try{
    const pick=file.files[0];if(!pick||pick.size>1000000)throw Error();
    const incoming=restore(await pick.text());
-   if(!confirm('Replace this tab’s drafts with the selected workbook?'))return;
+   if(!confirm('Replace the drafts saved in this browser with the selected workbook?'))return;
    replaceWorkbook(incoming);saveSession();
   }catch{msg.textContent='Choose a valid Prism workbook under 1 MB. Your current work is unchanged.';}
   finally{file.value='';}
