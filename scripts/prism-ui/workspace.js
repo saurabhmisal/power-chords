@@ -56,7 +56,7 @@ function go(page,key){
  if(state.page!==page){query='';filter='All';$('search').value='';}
  state.page=page;
  if(key)state[{learn:'reading',practice:'exercise',decide:'tool',test:'step'}[page]]=key;
- draw();stage.focus({preventScroll:true});window.scrollTo(0,0);
+ saveSession();draw();stage.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function rail(){
  const page=state.page,reading=page==='learn',practice=page==='practice';
@@ -264,21 +264,54 @@ function restore(raw){
  });
  return result;
 }
+const workbookKey='prism:workbook:v1:'+location.pathname;
+function workbookWarning(text){
+ const warning=$('workbook-warning');
+ warning.textContent=text;
+ warning.hidden=!text;
+}
+function saveSession(){
+ try{
+  window.sessionStorage.setItem(workbookKey,JSON.stringify({format:'prism-workbook-1',state}));
+  workbookWarning('');
+ }catch{
+  workbookWarning('Your browser couldn’t save this draft. Open Workbook and choose Save workbook before refreshing or closing this tab.');
+ }
+}
+function clearSession(){
+ try{window.sessionStorage.removeItem(workbookKey)}
+ catch{workbookWarning('Your browser blocked access to this tab’s saved draft.')}
+}
+function resumeSession(){
+ let raw;
+ try{raw=window.sessionStorage.getItem(workbookKey)}
+ catch{workbookWarning('Your browser blocked saving. Use Save workbook before refreshing or closing this tab.');return}
+ if(raw===null)return;
+ try{state=restore(raw)}
+ catch{clearSession();workbookWarning('Prism couldn’t open the previous draft. You can start again here.')}
+}
+function replaceWorkbook(next){
+ state=next;query='';filter='All';$('search').value='';$('modal').close();draw();
+}
 function workbook(){
  const body=$('modalBody');body.replaceChildren();
  $('modalTitle').textContent='Your workbook';
- add(body,'p','This tab keeps your drafts until you close or reload it. Save a file to resume in another browser. Your answers and test notes are stored as readable text in that file.');
+ add(body,'p','Your drafts stay in this tab when you refresh. Choose Save workbook before closing the tab. Choose Load workbook to continue from that file later. Your answers and test notes are stored as readable text in that file.');
  const actions=add(body,'div','','actions');
  button(actions,'Save workbook',save,'primary');
  const file=add(body,'input');file.type='file';file.accept='.json';file.hidden=true;
  button(actions,'Load workbook',()=>file.click());
+ button(actions,'Clear workbook',()=>{
+  if(!confirm('Clear all workbook drafts in this tab? Save a file first to keep a copy.'))return;
+  clearSession();replaceWorkbook(fresh());
+ },'text');
  const msg=add(body,'p','','muted');msg.setAttribute('role','status');
  file.onchange=async()=>{
   try{
    const pick=file.files[0];if(!pick||pick.size>1000000)throw Error();
    const incoming=restore(await pick.text());
    if(!confirm('Replace this tab’s drafts with the selected workbook?'))return;
-   state=incoming;query='';filter='All';$('search').value='';$('modal').close();draw();
+   replaceWorkbook(incoming);saveSession();
   }catch{msg.textContent='Choose a valid Prism workbook under 1 MB. Your current work is unchanged.';}
   finally{file.value='';}
  };
@@ -291,5 +324,8 @@ $('close').onclick=()=>$('modal').close();
 for(const b of document.querySelectorAll('[data-page]'))b.onclick=()=>go(b.dataset.page);
 for(const b of document.querySelectorAll('[data-cat]'))b.onclick=()=>{filter=b.dataset.cat;rail();};
 $('search').oninput=e=>{query=e.target.value.trim().toLowerCase();rail();};
+stage.addEventListener('input',saveSession);
+stage.addEventListener('change',saveSession);
+resumeSession();
 draw();
 })();

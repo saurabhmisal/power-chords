@@ -109,7 +109,8 @@ test('standalone document has the same verified bytes in the site and skill, wit
  assert.equal(checksum(html),receipt.workspace.sha256);
  assert.equal(html,await readFile(join(root,'site/workflows/prism/Prism.html'),'utf8'));
  assert.equal((html.match(/<script>/g)||[]).length,1);
- assert.doesNotMatch(html,/<script\b[^>]+src=|<link\b[^>]+stylesheet|\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|innerHTML)\b\s*[=(.]/i);
+ assert.match(html,/window\.sessionStorage\.setItem\(workbookKey/);
+ assert.doesNotMatch(html,/<script\b[^>]+src=|<link\b[^>]+stylesheet|\b(?:fetch|XMLHttpRequest|localStorage|indexedDB|document\.cookie|innerHTML)\b\s*[=(.]/i);
  assert.match(html,/default-src 'none'/);
  for(const tag of ['script','style']){
   const body=html.split('<'+tag+'>')[1].split('</'+tag+'>')[0];
