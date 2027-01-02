@@ -53,6 +53,7 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
         <p class="wf-outcome">${escape(intro.lead)}</p>
     ${firstVisit()}
         <div class="guide-actions"><a class="pc-button pc-primary" href="learn.html">Explore a way to think ↗</a><a class="pc-button" href="#composer">Work through a question</a></div>
+        <p>Already started? <a href="learn.html">Resume your work</a> in the same browser or <a href="learn.html#sync">sync another device</a> from the browser with your answers.</p>
         <ul class="value-proof"><li><strong>Learn a method</strong>See how a framework changes the questions you ask.</li><li><strong>Practise with evidence</strong>Make a choice, inspect the information and reconsider.</li><li><strong>Use your own AI app</strong>Prepare a question and review the response.</li></ul><details class="guide-more"><summary>Get Prism, study or open the workbook</summary><div class="skill-links"><a href="#use-it">Get Prism</a><a href="#study">Study &amp; practise</a><a href="Prism.html">Full workbook</a><a href="#commands">Commands</a><a href="#checks">Checks &amp; examples</a></div></details>
       </div>
       ${illustration(c)}
@@ -103,7 +104,7 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
     <section id="use-it" class="skill-section">
       <h2>Install Prism</h2>
       ${getSkill(accountOrigin,c.slug,{guided:true})}
-      <p><a href="Prism.html" download>Save the offline workspace</a> or open <code>Prism.html</code> inside the extracted skill. Learn, write, check sources and log field tests locally. Paste a prepared command into your AI app for feedback.</p>
+      <p><a href="Prism.html" download>Save the offline workspace</a> or open <code>Prism.html</code> inside the extracted skill. Downloaded copies save only in that browser. To switch devices, use the <a href="Prism.html">online workbook</a> and choose <strong>Sync devices</strong>.</p>
       <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>
       <ul class="skill-rows">${apps.map(([id,label,folder])=>`<li><h3>${label}</h3><div><code>${folder}/skills/prism/</code>${id==='gemini'?'<p>Also <a href="prism.toml" download>download prism.toml</a> to <code>.gemini/commands/prism.toml</code> and run <code>/commands reload</code>.</p>':''}</div></li>`).join('')}</ul>
       <p>Open a fresh session in that project. The optional search helper uses Node.js 20 or later. Without it, your app can read the evidence files directly.</p>

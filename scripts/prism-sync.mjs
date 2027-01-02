@@ -18,6 +18,7 @@ export async function hostedPrism(root,document){
  const script=("(()=>{\n'use strict';\nconst config="+config+";\n/* "+license+" */\n"+qr+";\n"+js+"\n})();").replace(/<\/script/gi,'<\\/script');
  // Clearing the hosted workbook can also clear the synced copy.
  document=document.replace('Clear all saved workbook drafts from this browser? This also clears them in other open tabs.', 'Clear your saved workbook here and on any connected devices?');
+ document=document.replace('Choose Clear workbook to remove it. Save workbook gives you an optional file to use in another browser.', 'In the online workbook, choose Sync devices at the top of Prism to continue on another device. Once connected, wait for Synced before switching. Save workbook is an optional backup. Clear workbook also clears connected devices.');
  const original=document.match(/<script>([\s\S]*?)<\/script>/)[1];
  return document
   .replace(/script-src [^;"]+/,()=> 'script-src '+hash(original)+' '+hash(script))

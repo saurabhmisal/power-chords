@@ -9,7 +9,7 @@
 <meta property="og:description" content="Learn practical thinking frameworks through illustrated lessons and real-world stories; practice decisions or work through a problem at your own pace.">
 <meta property="og:url" content="https://powerchords.lazo.tools/workflows/prism/learn.html">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-4HxghJ/iyHy3VCC4MnIw5+0nfy+KHB79K8ZUXDva9Vs=' 'sha256-o6DaEUwarsCOfzIa909N3yqlyw2Md2JYAo/HUhCz2L4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-4HxghJ/iyHy3VCC4MnIw5+0nfy+KHB79K8ZUXDva9Vs=' 'sha256-G8gPpcp0kC729yXxPMNuOa8A1kN4nkXHdR8q9guJQe4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <title>Prism | Thinking and decision making</title>
 <style>
 :root{color-scheme:light;--paper:#fcfcf9;--ink:#222a25;--muted:#5d665f;--line:#dbdfd7;--soft:#f1f3ec;--accent:#285d43;--accent-hover:#1d4935;--white:#fff;--radius:14px;--focus:#a65b28}
@@ -670,6 +670,61 @@ dialog.prism-link input{width:100%}
 @media(max-width:940px){.header-inner .nav{gap:10px;flex-wrap:wrap;justify-content:center}#sync-devices{padding:6px 8px;font-size:13px}}
 @media(max-width:560px){.header-inner .nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}.header-inner .nav .ask-nav{grid-column:2}.header-inner .nav #sync-devices{grid-column:3;white-space:normal;min-width:0;padding:5px 2px;font-size:12px}.header-inner .nav #sync-devices .prism-link-icon{display:none}dialog.prism-link{padding:18px 19px}header:has(#book){gap:5px;padding-inline:10px}header:has(#book) #book{font-size:12px;padding-inline:7px}header:has(#book) .brand strong{font-size:23px}header:has(#book) #sync-devices{font-size:12px}}
 @media(max-width:390px){header:has(#book) .brand svg,header:has(#book) .prism-link-icon{display:none}}
+
+/* The return path comes before the introduction when a draft is available. */
+.sync-home{display:flex;align-items:center;gap:18px;background:#eef4eb;color:#1e493c;border:1px solid #c7d9c9;padding:18px 22px;border-radius:12px;margin-bottom:20px}
+.prism-hero:has(.sync-home){row-gap:30px;padding-bottom:28px}
+.prism-hero .sync-home{grid-column:1/-1;margin-bottom:0}
+.sync-home .sync-devices-art{width:50px;flex:none}
+.sync-devices-art svg{display:block;width:100%}
+.sync-home .sync-intro{flex:1}
+.sync-home strong{display:block;font-size:18px;line-height:1.25;letter-spacing:-.4px;font-weight:650}
+.sync-home .sync-intro p{font-size:15px;line-height:1.45;margin:4px 0 0;color:#38564b}
+.sync-actions{display:flex;gap:14px;align-items:center}
+.sync-open{font:inherit;cursor:pointer;font-size:15px;line-height:1.25;font-weight:600;border:1px solid #234d3f;border-radius:8px;color:white;background:#234d3f;min-height:44px;padding:10px 17px}
+.sync-open[hidden]{display:none}
+.sync-open:hover,dialog.prism-link .sync-primary:hover{background:#103a2e;color:white}
+.sync-open:disabled{opacity:.7;cursor:progress}
+.sync-inline,dialog.prism-link .sync-inline,.has-draft .sync-open:first-child{font:inherit;font-size:14px;line-height:1.4;font-weight:600;color:#234d3f;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;background:none;border:0;cursor:pointer;padding:5px 0;margin:0;text-align:left;width:auto;min-height:36px}
+.sync-inline:hover,dialog.prism-link .sync-inline:hover,.has-draft .sync-open:first-child:hover{text-decoration-thickness:2px}
+.sync-tip{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 0 12px;scroll-margin-top:20px;color:#38564b;font-size:14px;line-height:1.5}
+body:has(.sync-home,.sync-tip) .sync-footer{display:none}
+.sync-tip span:empty,.sync-linked :is(#workbook-status,#draft-status,#saved-location){display:none}
+.sync-linked .sync-tip{padding:9px 14px;border-left:3px solid #548567;background:#eef4eb;border-radius:0 8px 8px 0}
+.sync-linked .sync-tip span{flex:1 1 290px}
+dialog.prism-link{width:min(462px,calc(100% - 28px))}
+dialog.prism-link h2:focus{outline:none}
+.prism-link .sync-steps{list-style:none;counter-reset:step;padding:0;margin:19px 0 8px;display:grid;gap:15px}
+.prism-link .sync-steps li{position:relative;padding:0 0 0 41px;counter-increment:step;line-height:1.42}
+.prism-link .sync-steps li::before{content:counter(step);display:grid;place-content:center;position:absolute;top:0;left:0;width:29px;height:29px;background:#e5f0e5;color:#234d3f;border-radius:50%;font-weight:650;font-size:15px}
+.sync-steps strong,.sync-steps span{display:block;font-size:15px}
+.sync-steps span{color:#3c4742;margin-top:3px}
+dialog.prism-link p.sync-next{padding:12px 14px;background:#eef4eb;border-radius:8px;color:#214d3f}
+dialog.prism-link .sync-inline+.sync-small{padding-top:12px;border-top:1px solid #d5ddd5;margin-top:8px}
+@media(max-width:850px){
+ .sync-home{gap:13px;padding:16px}
+ .sync-home.has-draft .sync-devices-art{display:none}
+ .sync-actions{gap:10px}
+}
+@media(max-width:650px){
+ .sync-home{flex-wrap:wrap;align-items:flex-start;gap:10px 12px}
+ .sync-home .sync-devices-art{width:37px}
+ .sync-home .sync-intro p{font-size:14px}
+ .sync-home strong{font-size:17px}
+ .sync-home .sync-actions{width:100%}
+ .sync-home .sync-open{flex:1}
+ .has-draft .sync-open:first-child{flex:auto}
+ .has-draft .sync-open:last-child{flex:none;min-width:104px}
+ .sync-home .sync-inline,.sync-tip .sync-inline{min-height:40px}
+ .sync-home.has-draft .sync-intro{flex:0 0 100%}
+}
+@media(max-width:560px){
+ .prism-hero:has(.sync-home){display:flex;align-items:stretch;flex-direction:column;gap:18px}
+ .prism-hero:has(.sync-home) .hero-illustration{order:1;margin:0}
+ .prism-link .sync-steps{gap:12px}
+ dialog.prism-link h2{font-size:23px}
+}
+@media print{.sync-home,.sync-tip,#sync-devices{display:none}}
 </style><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Power Chords","item":"https://powerchords.lazo.tools/"},{"@type":"ListItem","position":2,"name":"Skill library","item":"https://powerchords.lazo.tools/library.html"},{"@type":"ListItem","position":3,"name":"Prism","item":"https://powerchords.lazo.tools/workflows/prism/learn.html"}]}</script></head>
 <body>
 <a class="skip-link" href="#stage">Skip to content</a>
@@ -1521,12 +1576,14 @@ function applyDraft(k,raw){
 }
 function setState(next,detail=''){
  state=next;notice=detail;
- label.textContent=next;
+ const visible=next==='Synced'&&link?.count===1?'Finish setup':next;
+ label.textContent=visible;
  const resetText=document.querySelector('#reset-dialog p');
  if(resetText)resetText.textContent=link?'This removes your worksheet answers and practice progress on all connected devices when they sync. Your Product Sense workbook stays separate.':'This removes your saved answers and practice progress from this browser. Your Product Sense workbook stays separate.';
  toggle.dataset.status=next==='Synced'?'ok':detail?'warning':'';
- toggle.setAttribute('aria-label',next==='Sync devices'?next:'Sync devices · '+next);
- if(dialog.open)status.textContent=detail||next;
+ toggle.setAttribute('aria-label',visible==='Sync devices'?visible:'Sync devices · '+visible);
+ if(dialog.open&&status&&(!invitation||detail))status.textContent=detail||(visible==='Finish setup'?'':visible);
+ refreshGuide();
 }
 function changeError(error){
  if(!navigator.onLine)return 'You’re offline. Changes stay here and sync when you reconnect.';
@@ -1551,13 +1608,13 @@ function updateLink(value){
 }
 function remember(doc,content,hashes){
  const count=doc.fields.devices.arrayValue.values.length;
+ const devicesChanged=link.count!==count;
  updateLink({...link,count,stamp:doc.updateTime,seen:hashes,active:content.active});
  lastKnown=readDrafts();lastGood=Date.now();conflict=null;
- if(invitation&&doc.fields.invite.stringValue!==invitation.ticket){
-  invitation=null;
-  if(dialog.open)panel();
- }
+ const used=invitation&&doc.fields.invite.stringValue!==invitation.ticket;
+ if(used)invitation=null;
  setState('Synced');
+ if((used||devicesChanged)&&dialog.open&&!busy)panel();
 }
 async function createInvite(){
  ensureStorage();
@@ -1566,7 +1623,9 @@ async function createInvite(){
  let doc;
  if(!link){
   const fresh={owner:identity.uid,secret:random(32)};
-  const contents={version:1,active:current,...readDrafts()};
+  const drafts=readDrafts();
+  const active=!book&&!drafts.learn&&drafts.workbook?'workbook':current;
+  const contents={version:1,active,...drafts};
   const box=await seal(fresh,contents);
   doc=await cloud(pathFor(fresh)+'?currentDocument.exists=false','PATCH',{fields:{
    devices:{arrayValue:{values:[str(identity.uid)]}},box:str(box),claim:str(''),invite:str(ticket),until:num(until)
@@ -1584,7 +1643,12 @@ async function createInvite(){
  invitation={url:url.href,ticket,until};
  setState('Synced');
  clearTimeout(expireTimer);
- expireTimer=setTimeout(()=>{if(invitation?.ticket===ticket){invitation=null;if(dialog.open)panel()}},300000);
+ expireTimer=setTimeout(()=>{if(invitation?.ticket===ticket)expireCode()},Math.max(0,until-Date.now()));
+}
+function expireCode(){
+ invitation=null;
+ view='expired';
+ if(dialog.open)panel();
 }
 async function join(){
  ensureStorage();
@@ -1606,6 +1670,7 @@ async function join(){
  dialog.close();
  resume(content.active);
 }
+let returning=false;
 function resume(active){
  if(active==='workbook'){location.replace(new URL('Prism.html',root));if(book)location.reload();return}
  const draft=fromStorage(keys.learn),visit=draft?.lastVisited;
@@ -1614,6 +1679,7 @@ function resume(active){
   const id=typeof visit.id==='string'&&/^[a-zA-Z0-9-]{1,30}$/.test(visit.id)?'/'+visit.id:'';
   url.hash=visit.page+id;
  }
+ returning=url.hash==='#help';
  if(location.href===url.href)location.reload();else location.replace(url);
 }
 // Reconcile the worksheet and workbook separately. Never pick a winner silently
@@ -1710,30 +1776,171 @@ function option(parent,text,fn,kind=''){
  const control=add(parent,'button',text,kind);
  control.type='button';control.onclick=fn;return control;
 }
+function openGuide(){
+ view='main';panel();show();
+}
+function syncButton(parent,text,cls='sync-inline'){
+ const b=option(parent,text,openGuide,cls);
+ b.setAttribute('aria-haspopup','dialog');
+ return b;
+}
+
+// Each page render replaces #stage. Keep the home action and the hint beside
+// the current answer in step with it, without re-rendering any editable fields.
+const stage=document.querySelector('#stage');
+let homeCard,tip;
+function mountGuide(){
+ const home=stage.querySelector('.prism-home');
+ homeCard=null;
+ if(home){
+  const saved=home.querySelector('.session-resume');
+  const bar=add(home,'section',null,'sync-home');
+  bar.setAttribute('aria-label','Saved work and device sync');
+  const icon=add(bar,'span',null,'sync-devices-art');
+  icon.setAttribute('aria-hidden','true');
+  icon.innerHTML='<svg viewBox="0 0 56 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 31V9a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v4M32 31H2l3 5h27"/><rect x="36" y="17" width="16" height="24" rx="3" fill="#fffdf7"/><path d="M42 37h4M15 16h14l-4-4m4 10H15l4 4"/></svg>';
+  const copy=add(bar,'div',null,'sync-intro');
+  const title=add(copy,'strong'),line=add(copy,'p');
+  const actions=add(bar,'div',null,'sync-actions');
+  const guide=syncButton(actions,'How to sync devices','sync-open');
+  const back=option(actions,'Resume',resumeWork,'sync-open');
+  const route=saved?.querySelector('button')?.dataset.go;
+  let activity=saved?.querySelector('p')?.textContent;
+  if(route==='help'){
+   const help=fromStorage(keys.learn)?.help;
+   if(help?.shown&&help.single&&Number.isInteger(help.step))activity+=' · Question '+(help.step+1);
+  }
+  homeCard={home,bar,title,line,guide,back,route,activity};
+  saved?.remove();
+ }
+ if(!book||!tip){
+  tip=null;
+  const progress=stage.querySelector('.question-progress');
+  const anchor=document.getElementById(book?'workbook-status':'draft-status');
+  if(anchor){
+   const row=document.createElement('div');row.className='sync-tip';
+   if(progress)progress.before(row);else anchor.after(row);
+   const text=add(row,'span'),action=syncButton(row,'Continue on another device');
+   tip={row,text,action,progress};
+  }
+ }
+ refreshGuide();
+ if(returning&&stage.querySelector('#help-problem')){
+  // Show the saved question without triggering the phone keyboard.
+  if(tip?.progress){
+   const row=tip.row;
+   requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));
+  }
+  returning=false;
+ }
+}
+function resumeWork(){
+ if(conflict)return openGuide();
+ if(homeCard.workbook){location.assign(new URL('Prism.html',root));return}
+ returning=homeCard.route==='help';
+ location.hash=homeCard.route;
+}
+function refreshGuide(){
+ const paired=link?.count>1;
+ const waiting=link&&!paired;
+ const ok=state==='Synced';
+ document.body.classList.toggle('sync-linked',!!link);
+ if(homeCard){
+  const {bar,home,title,line,guide,back,activity}=homeCard;
+  const workbook=(!activity||link?.active==='workbook')&&!!fromStorage(keys.workbook);
+  homeCard.workbook=workbook;
+  const canResume=!!activity||workbook;
+  if(canResume||link){
+   if(home.firstElementChild!==bar)home.prepend(bar);
+  }else{
+   const hero=home.querySelector('.prism-hero');
+   if(bar.parentElement!==hero)hero.append(bar);
+  }
+  bar.classList.toggle('has-draft',canResume);
+  back.hidden=!canResume;
+  back.disabled=!!link&&state==='Checking…';
+  const connection=paired?(ok?'Synced across '+link.count+' devices':state):'Saved in this browser';
+  if(canResume){
+   title.textContent='Continue where you left off';
+   line.textContent=(workbook?'Product Sense workbook':activity)+' · '+connection;
+  }else if(paired){
+   title.textContent=connection;
+   line.textContent='Start an activity here. Next time, open Prism in either connected browser and tap Resume.';
+  }else{
+   title.textContent=waiting?'Finish connecting your devices':'Continue on another device';
+   line.textContent=waiting?'Open your code here and scan it with your phone.':'Answers save in this browser. Connect your phone once to pick up where you left off.';
+  }
+  guide.textContent=paired?(notice?state:'Manage devices'):waiting?'Finish setup':canResume?'Sync another device':'How to sync devices';
+ }
+ if(tip){
+  let message='';
+  let action='Continue on another device';
+  if(paired){
+   message=notice||(ok?'Synced. You can switch devices.':'Wait for Synced before switching.')+' Next time, open Prism in this browser and tap Resume.';
+   action=notice?'Check sync':'View devices';
+  }else if(waiting){
+   message=notice||'One more step to connect your other device.';
+   action='Finish setup';
+  }else if(book&&document.getElementById('workbook-status').hidden&&document.getElementById('workbook-warning').hidden){
+   message='Your workbook saves in this browser.';
+  }
+  tip.text.textContent=message;
+  tip.action.textContent=action;
+ }
+}
+function steps(items){
+ const list=add(dialog,'ol',null,'sync-steps');
+ for(const [label,detail] of items){
+  const item=add(list,'li');
+  add(item,'strong',label);add(item,'span',detail);
+ }
+}
 function panel(){
+ const wasOpen=dialog.open;
  dialog.replaceChildren();
  const top=add(dialog,'div',null,'sync-top');
- add(top,'span','Prism  /  Device sync');
+ add(top,'span','Prism  /  Sync devices');
  const close=option(top,'×',()=>dialog.close(),'sync-close');
  close.setAttribute('aria-label','Close sync');
- const title=add(dialog,'h2');title.id='sync-heading';
+ const title=add(dialog,'h2');title.id='sync-heading';title.tabIndex=-1;
  const paragraph=(text,cls)=>add(dialog,'p',text,cls);
  const action=(label,fn,cls='sync-primary')=>option(dialog,label,fn,cls);
- if(pendingPair){
+ if(view==='invalid'){
+  title.textContent='Get a new code';
+  paragraph('This code is expired, used or invalid. Your answers here have stayed in place.','sync-caution');
+  paragraph('On the device with your answers, open Finish setup and choose Create pairing code. If it says Synced, choose Synced and then Connect another device.');
+  paragraph('Scan the new code within 5 minutes. Each code works once.');
+  action('Close',()=>dialog.close());
+ }else if(pendingPair){
   title.textContent='Continue on this device';
   if(link){
    paragraph('This browser already has a sync connection. Open your saved work or disconnect it before using a different link.');
    action('Open my work',()=>{pendingPair=null;dialog.close();resume(link.active)});
   }else{
-   paragraph('Connect only if you created this link on your other device. Future changes will sync both ways.');
+   paragraph('Only connect if you made this code on your other device. Prism will open your saved work here and keep both devices up to date.');
+   paragraph('Next time, open Prism in this browser and tap Resume. You only need to scan once.','sync-next');
    if(fromStorage(keys.learn)||fromStorage(keys.workbook))paragraph('Connecting replaces the Prism answers and workbook already saved in this browser. Cancel to keep them.','sync-caution');
    action('Connect this device',()=>perform(join,'Connecting…'));
    action('Cancel',()=>{pendingPair=null;dialog.close()},'sync-secondary');
   }
+ }else if(!link&&view==='receive'){
+  title.textContent='Bring your answers here';
+  steps([
+   ['Go to the device with your answers','Open Prism in the same browser you used before.'],
+   ['Create a code there','Choose Sync devices, then Create pairing code. If you see Finish setup, tap it. If you see Synced, tap it and choose Connect another device.'],
+   ['Come back to this device','Scan the code with your camera or open the private link. Tap Connect this device to continue.']
+  ]);
+  paragraph('No camera? Choose Copy private link under the code and send the link only to yourself.','sync-next');
+  action('Back',()=>{view='main';panel()},'sync-secondary');
  }else if(!link){
-  title.textContent='Continue on your phone';
-  paragraph('Create a private QR code here. Scan it with your phone camera, open the link and tap Connect this device.');
-  paragraph('Your worksheet and Product Sense workbook will sync automatically. Prism encrypts your answers on this device before saving them to Firebase. No email needed.','sync-small');
+  title.textContent='Continue on another device';
+  steps([
+   ['Start where your answers are saved','In that browser, choose Create pairing code below.'],
+   ['Scan with your phone','Open the camera, point it at the code and tap the link that appears.'],
+   ['Tap Connect this device','Your work opens automatically. Next time, open Prism in that browser and tap Resume on the home page.']
+  ]);
+  action('My answers are on another device',()=>{view='receive';panel()},'sync-inline');
+  paragraph('Creating a code saves an encrypted copy of your answers and workbook to Firebase. No account or export needed.','sync-small');
   action('Create pairing code',()=>perform(createInvite,'Preparing your code…'));
   action('Keep on this device only',()=>dialog.close(),'sync-secondary');
  }else if(conflict){
@@ -1748,9 +1955,10 @@ function panel(){
   action('Cancel',()=>{view='main';panel()},'sync-secondary');
  }else if(invitation&&invitation.until>Date.now()){
   title.textContent='Scan with your phone';
-  paragraph('Open your camera, scan this code and tap Connect this device. Keep the code private.');
+  paragraph('Open your phone’s camera and point it at the code. Tap the link that appears, then tap Connect this device.');
   dialog.append(qrCanvas(invitation.url));
-  paragraph('One use · Expires in 5 minutes','sync-caption');
+  paragraph('Keep this code private. It works once for 5 minutes.','sync-caption');
+  paragraph('No camera? Copy the link and open it on your other device.','sync-small');
   action('Copy private link',async()=>{
    try{await navigator.clipboard.writeText(invitation.url);status.textContent='Copied. Open the link on your other device.'}
    catch{
@@ -1764,21 +1972,33 @@ function panel(){
    invitation=null;await reconcile();
   },'Canceling…'),'sync-secondary');
  }else{
-  title.textContent=link.count>1?'Your devices are connected':'Sync is on';
-  paragraph(link.count+' connected '+(link.count===1?'device':'devices')+'. Wait for Synced before switching devices.');
-  action('Continue where I left off',()=>perform(async()=>{
+  const paired=link.count>1;
+  title.textContent=paired?'Your devices are connected':'Finish connecting your devices';
+  if(view==='expired')paragraph('Your code expired. Create a new one and scan it within 5 minutes.','sync-caution');
+  if(paired){
+   paragraph('Prism saves changes automatically across '+link.count+' devices.');
+   steps([
+    ['Before switching','Wait until you see Synced at the top of the page.'],
+    ['On your other device','Open Prism in the browser you connected. Tap Resume on the home page to continue. You won’t need a new code.']
+   ]);
+  }else{
+   paragraph('Only this browser is connected. Create a code here, then scan it with your phone’s camera. Open the link and tap Connect this device.');
+   action('Create pairing code',()=>perform(createInvite,'Preparing…'));
+  }
+  if(link.active==='workbook'?fromStorage(keys.workbook):fromStorage(keys.learn)?.lastVisited)action('Continue where I left off',()=>perform(async()=>{
    await reconcile();
    if(!conflict){dialog.close();resume(link.active)}
-  },'Checking your work…'));
-  if(link.count<8)action('Connect another device',()=>perform(createInvite,'Preparing…'),'sync-secondary');
+  },'Checking your work…'),paired?'sync-primary':'sync-secondary');
+  if(paired&&link.count<8)action('Connect another device',()=>perform(createInvite,'Preparing…'),'sync-secondary');
   action('Sync now',()=>perform(()=>reconcile(),'Syncing…'),'sync-secondary');
   action('Stop sync everywhere',()=>{view='stop';panel()},'sync-text');
   if(notice&&state==='Sync paused')action('Disconnect this browser only',()=>{
    updateLink(null);invitation=null;conflict=null;setState('Sync devices');panel();
   },'sync-text');
  }
- status=paragraph(notice||(link?state:''),'sync-result');
+ status=paragraph(notice||(link?.count>1&&!invitation?state:''),'sync-result');
  status.setAttribute('role','status');
+ if(wasOpen){dialog.scrollTop=0;title.focus({preventScroll:true})}
 }
 async function perform(fn,progress){
  if(busy)return;
@@ -1788,14 +2008,27 @@ async function perform(fn,progress){
   if(operation)await operation.catch(()=>{});
   await run(fn);view='main';
  }catch(error){
-  if(pendingPair&&['403','404','400','409'].includes(error.message))notice='This code is expired, used or invalid. Create a fresh code on your other device.';
+  if(pendingPair&&['403','404','400','409'].includes(error.message)){
+   pendingPair=null;view='invalid';setState('Sync devices');
+  }
  }finally{busy=false;if(dialog.open)panel()}
 }
-toggle.onclick=()=>{view='main';panel();show()};
+toggle.onclick=openGuide;
+const footer=document.querySelector('.footer-left');
+if(footer)syncButton(footer,'How to sync devices','sync-footer');
+mountGuide();
+new MutationObserver(mountGuide).observe(stage,{childList:true});
+function openFromLink(){
+ if(location.hash!=='#sync')return;
+ history.replaceState(null,'',location.pathname+location.search);
+ openGuide();
+}
+window.addEventListener('hashchange',openFromLink);
+openFromLink();
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 dialog.addEventListener('close',()=>{view='main';if(!busy)pendingPair=null;dialog.replaceChildren()});
 if(isPair){
- if(!pendingPair)notice='This link is incomplete. Create a new code on the other device.';
+ if(!pendingPair)view='invalid';
  panel();show();
 }
 if(link){
@@ -1826,7 +2059,7 @@ document.addEventListener('visibilitychange',()=>{
 });
 function poll(){
  if(link&&!document.hidden&&!operation&&!busy&&(invitation||Date.now()-lastActivity<300000)){
-  if(invitation&&invitation.until<=Date.now())invitation=null;
+  if(invitation&&invitation.until<=Date.now())expireCode();
   check();
  }
  setTimeout(poll,invitation?5500:18000);

@@ -23,3 +23,58 @@ dialog.prism-link input{width:100%}
 @media(max-width:940px){.header-inner .nav{gap:10px;flex-wrap:wrap;justify-content:center}#sync-devices{padding:6px 8px;font-size:13px}}
 @media(max-width:560px){.header-inner .nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}.header-inner .nav .ask-nav{grid-column:2}.header-inner .nav #sync-devices{grid-column:3;white-space:normal;min-width:0;padding:5px 2px;font-size:12px}.header-inner .nav #sync-devices .prism-link-icon{display:none}dialog.prism-link{padding:18px 19px}header:has(#book){gap:5px;padding-inline:10px}header:has(#book) #book{font-size:12px;padding-inline:7px}header:has(#book) .brand strong{font-size:23px}header:has(#book) #sync-devices{font-size:12px}}
 @media(max-width:390px){header:has(#book) .brand svg,header:has(#book) .prism-link-icon{display:none}}
+
+/* The return path comes before the introduction when a draft is available. */
+.sync-home{display:flex;align-items:center;gap:18px;background:#eef4eb;color:#1e493c;border:1px solid #c7d9c9;padding:18px 22px;border-radius:12px;margin-bottom:20px}
+.prism-hero:has(.sync-home){row-gap:30px;padding-bottom:28px}
+.prism-hero .sync-home{grid-column:1/-1;margin-bottom:0}
+.sync-home .sync-devices-art{width:50px;flex:none}
+.sync-devices-art svg{display:block;width:100%}
+.sync-home .sync-intro{flex:1}
+.sync-home strong{display:block;font-size:18px;line-height:1.25;letter-spacing:-.4px;font-weight:650}
+.sync-home .sync-intro p{font-size:15px;line-height:1.45;margin:4px 0 0;color:#38564b}
+.sync-actions{display:flex;gap:14px;align-items:center}
+.sync-open{font:inherit;cursor:pointer;font-size:15px;line-height:1.25;font-weight:600;border:1px solid #234d3f;border-radius:8px;color:white;background:#234d3f;min-height:44px;padding:10px 17px}
+.sync-open[hidden]{display:none}
+.sync-open:hover,dialog.prism-link .sync-primary:hover{background:#103a2e;color:white}
+.sync-open:disabled{opacity:.7;cursor:progress}
+.sync-inline,dialog.prism-link .sync-inline,.has-draft .sync-open:first-child{font:inherit;font-size:14px;line-height:1.4;font-weight:600;color:#234d3f;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;background:none;border:0;cursor:pointer;padding:5px 0;margin:0;text-align:left;width:auto;min-height:36px}
+.sync-inline:hover,dialog.prism-link .sync-inline:hover,.has-draft .sync-open:first-child:hover{text-decoration-thickness:2px}
+.sync-tip{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 0 12px;scroll-margin-top:20px;color:#38564b;font-size:14px;line-height:1.5}
+body:has(.sync-home,.sync-tip) .sync-footer{display:none}
+.sync-tip span:empty,.sync-linked :is(#workbook-status,#draft-status,#saved-location){display:none}
+.sync-linked .sync-tip{padding:9px 14px;border-left:3px solid #548567;background:#eef4eb;border-radius:0 8px 8px 0}
+.sync-linked .sync-tip span{flex:1 1 290px}
+dialog.prism-link{width:min(462px,calc(100% - 28px))}
+dialog.prism-link h2:focus{outline:none}
+.prism-link .sync-steps{list-style:none;counter-reset:step;padding:0;margin:19px 0 8px;display:grid;gap:15px}
+.prism-link .sync-steps li{position:relative;padding:0 0 0 41px;counter-increment:step;line-height:1.42}
+.prism-link .sync-steps li::before{content:counter(step);display:grid;place-content:center;position:absolute;top:0;left:0;width:29px;height:29px;background:#e5f0e5;color:#234d3f;border-radius:50%;font-weight:650;font-size:15px}
+.sync-steps strong,.sync-steps span{display:block;font-size:15px}
+.sync-steps span{color:#3c4742;margin-top:3px}
+dialog.prism-link p.sync-next{padding:12px 14px;background:#eef4eb;border-radius:8px;color:#214d3f}
+dialog.prism-link .sync-inline+.sync-small{padding-top:12px;border-top:1px solid #d5ddd5;margin-top:8px}
+@media(max-width:850px){
+ .sync-home{gap:13px;padding:16px}
+ .sync-home.has-draft .sync-devices-art{display:none}
+ .sync-actions{gap:10px}
+}
+@media(max-width:650px){
+ .sync-home{flex-wrap:wrap;align-items:flex-start;gap:10px 12px}
+ .sync-home .sync-devices-art{width:37px}
+ .sync-home .sync-intro p{font-size:14px}
+ .sync-home strong{font-size:17px}
+ .sync-home .sync-actions{width:100%}
+ .sync-home .sync-open{flex:1}
+ .has-draft .sync-open:first-child{flex:auto}
+ .has-draft .sync-open:last-child{flex:none;min-width:104px}
+ .sync-home .sync-inline,.sync-tip .sync-inline{min-height:40px}
+ .sync-home.has-draft .sync-intro{flex:0 0 100%}
+}
+@media(max-width:560px){
+ .prism-hero:has(.sync-home){display:flex;align-items:stretch;flex-direction:column;gap:18px}
+ .prism-hero:has(.sync-home) .hero-illustration{order:1;margin:0}
+ .prism-link .sync-steps{gap:12px}
+ dialog.prism-link h2{font-size:23px}
+}
+@media print{.sync-home,.sync-tip,#sync-devices{display:none}}
