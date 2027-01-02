@@ -4,6 +4,31 @@
   const app=get('app'),mode=get('mode'),query=get('question'),copy=get('copy');
   const output=get('results'),heading=get('result-heading'),code=get('command');
   const engine=window.PrismEvidence;
+  // This page already has a single page_view from the shared Lazo integration.
+  // Reuse its consent and destination. The embedded editor stays part of this view.
+  const eligible=()=>{
+    const s=window.lazoAnalytics?.snapshot();
+    return s?.configured && !s.excluded && !s.privacySignal && s.choice==='granted' &&
+      s.gaChoice==='granted' && typeof window.gtag==='function';
+  };
+  function activityEvent(event,activity,step){
+    if(!eligible())return;
+    if(!['prism_exercise_start','prism_exercise_complete','prism_activity_exit','prism_framework_view'].includes(event))return;
+    if(!/^(practice|S(?:0[1-9]|1\d|2[0-7])|D(?:0[1-9]|1[0-2]))$/.test(activity)||![0,1,2].includes(step))return;
+    window.gtag('event',event,{prism_surface:'landing',prism_screen:'embedded',activity_id:activity,activity_step:step,
+      page_location:'https://powerchords.lazo.tools/workflows/prism/',page_title:'Prism product sense agent | Power Chords',page_referrer:''});
+  }
+  const example=document.querySelector?.('#demo iframe');
+  if(example){
+    const seen=new WeakSet();
+    const listen=()=>{
+      const doc=example.contentDocument;
+      if(!doc||seen.has(doc)||doc.location.hash!=='#prism')return;
+      seen.add(doc);
+      observePrismEditor(doc,activityEvent,()=>eligible()&&doc.location.hash==='#prism');
+    };
+    example.addEventListener('load',listen);listen();
+  }
   const add=(parent,tag,value)=>{
     const node=document.createElement(tag);
     node.textContent=value;
@@ -105,7 +130,12 @@
     query.focus({preventScroll:true});
     document.getElementById('composer').scrollIntoView({block:'start'});
   }
-  get('open').addEventListener('click',()=>openActivity('study',get('topic').value));
+  get('open').addEventListener('click',()=>{
+    const topic=get('topic');
+    openActivity('study',topic.value);
+    const lesson=topic.selectedOptions?.[0]?.dataset.study;
+    if(lesson)activityEvent('prism_framework_view',lesson,0);
+  });
   get('start').addEventListener('click',()=>openActivity('build', 'A weekly meal planner for shift workers'));
   app.addEventListener('change',render);
   mode.addEventListener('change',()=>{

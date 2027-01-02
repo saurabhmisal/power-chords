@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jQq/W7ZkVL8DhAVVK/FS7CIaqwhCugyxihqoy/GG9xU=' https://www.googletagmanager.com/gtag/js; connect-src https://*.google-analytics.com https://*.analytics.google.com; img-src https://*.google-analytics.com; base-uri 'none'; form-action 'none'">
+<title>Prism analytics</title></head><body><script>// Both sides of the frame boundary use this closed vocabulary. No arbitrary
+// property bags, text values, navigation URLs, or per-user identifiers.
+function validPrismEvent(event, activity, step) {
+  if (!Number.isInteger(step) || step < 0 || step > 20) return false;
+  if (typeof activity !== 'string' || !/^(?:TF-0(?:0[1-9]|[1-4]\d|5[0-5])|BA(?:0[1-9]|1\d|20)|S(?:0[1-9]|1\d|2[0-7])|D(?:0[1-9]|1[0-2])|home|learn|practice|business|help|business-help|path|lab|agent|decide|critique|sources|gaps|refresh|test|sync|worksheet|workbook)$/.test(activity)) return false;
+  return [
+    'page_view','prism_framework_view','prism_exercise_start','prism_exercise_complete',
+    'prism_activity_start','prism_activity_step','prism_activity_complete','prism_activity_exit',
+    'prism_activity_pause','prism_resume','prism_sync_start','prism_pair_code_created',
+    'prism_pair_success','prism_sync_success','prism_sync_error'
+  ].includes(event);
+}
+
+function validPrismScreen(name) {
+  return ['home','learn','practice','lesson','exercise','business','business-lesson',
+    'business-practice','help','business-help','lab','path','agent','decide','test','editor'].includes(name);
+}
+
+// Runs in an empty document. There are no answers, forms, deep links or navigation
+// history here for the Google tag to observe. Only the host can start the tag.
+(() => {
+  'use strict';
+  const origin = 'https://powerchords.lazo.tools';
+  const base = origin + '/workflows/prism/';
+  if (location.href !== base + 'metrics.html' || parent === window) return;
+  const measurement = 'G-B3WTD82CQ0';
+  const pages = {
+    worksheet: ['learn.html', 'Prism learning'],
+    workbook: ['Prism.html', 'Prism workbook'],
+    editor: ['/editor.html#prism', 'Prism editor']
+  };
+  let surface, page;
+  window.dataLayer = [];
+  function gtag() { window.dataLayer.push(arguments); }
+  function allowed() {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return false;
+    try {
+      const flags = document.cookie.split(/;\s*/);
+      return flags.filter(x => x.startsWith('lazo_ga_consent=')).length === 1 &&
+        flags.includes('lazo_ga_consent=granted') &&
+        !flags.includes('lazo_analytics_excluded=true') && !flags.includes('lazo_analytics_optout=true');
+    } catch { return false; }
+  }
+  window.startPrismTag = name => {
+    if (surface || !Object.hasOwn(pages, name) || !allowed()) return false;
+    surface = name;
+    page = {page_location:new URL(pages[name][0],base).href, page_title:pages[name][1], page_referrer:''};
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    gtag('js',new Date());
+    gtag('config',measurement,{...page, cookie_domain:'lazo.tools', ignore_referrer:true,
+      send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.referrerPolicy = 'no-referrer';
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurement;
+    document.head.append(tag);
+    return true;
+  };
+  window.prismHit = (event, screen, activity, step) => {
+    if (!surface || !allowed() || !validPrismScreen(screen) || !validPrismEvent(event, activity, step)) return;
+    if (event === 'page_view') page.page_title = pages[surface][1] + ' / ' + screen +
+      (activity !== screen ? ' / ' + activity : '') + (screen === 'test' ? ' / ' + step : '');
+    gtag('event',event,{...page, send_to:measurement, product:'power-chords', prism_screen:screen,
+      prism_surface:surface, activity_id:activity, activity_step:step});
+  };
+  window.disablePrismTag = () => {
+    window['ga-disable-' + measurement] = true;
+    surface = null;
+    gtag('consent','update',{analytics_storage:'denied'});
+  };
+})();
+</script></body></html>

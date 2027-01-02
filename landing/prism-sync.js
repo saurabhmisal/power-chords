@@ -120,6 +120,13 @@ if(isPair){
   pendingPair={owner:parts[0],ticket:parts[1],secret:parts[2]};
  }
 }
+// Optional usage measurement must never interrupt saving or pairing.
+let report;
+try{report=prismAnalytics(book)}catch{}
+function measure(event,activity='sync'){
+ try{report?.(event,activity)}catch{}
+}
+let syncReported=false;
 function applyDraft(k,raw){
  if(raw===localStorage.getItem(keys[k]))return;
  if(raw===null)localStorage.removeItem(keys[k]);else localStorage.setItem(keys[k],raw);
@@ -147,6 +154,7 @@ function changeError(error){
  }
 }
 function onError(error){
+ if(state!=='Sync paused')measure('prism_sync_error');
  setState(link?'Sync paused':'Sync devices',changeError(error));
 }
 function ensureStorage(){
@@ -160,6 +168,10 @@ function updateLink(value){
 function remember(doc,content,hashes){
  const count=doc.fields.devices.arrayValue.values.length;
  const devicesChanged=link.count!==count;
+ if(link.count && count>link.count && !syncReported){
+  measure('prism_sync_success');
+  syncReported=true;
+ }
  updateLink({...link,count,stamp:doc.updateTime,seen:hashes,active:content.active});
  lastKnown=readDrafts();lastGood=Date.now();conflict=null;
  const used=invitation&&doc.fields.invite.stringValue!==invitation.ticket;
@@ -168,6 +180,7 @@ function remember(doc,content,hashes){
  if((used||devicesChanged)&&dialog.open&&!busy)panel();
 }
 async function createInvite(){
+ measure('prism_sync_start');
  ensureStorage();
  if(!link)await login(true);
  const ticket=random(24),until=Date.now()+300000;
@@ -192,6 +205,7 @@ async function createInvite(){
  const url=new URL(book?'Prism.html':'learn.html',root);
  url.hash='pair='+[link.owner,ticket,link.secret].join('.');
  invitation={url:url.href,ticket,until};
+ measure('prism_pair_code_created');
  setState('Synced');
  clearTimeout(expireTimer);
  expireTimer=setTimeout(()=>{if(invitation?.ticket===ticket)expireCode()},Math.max(0,until-Date.now()));
@@ -217,11 +231,19 @@ async function join(){
  for(const k of sections)applyDraft(k,content[k]);
  link=next;
  remember(doc,content,hashes);
+ measure('prism_pair_success');
+ measure('prism_sync_success');
+ syncReported=true;
  pendingPair=null;
  dialog.close();
  resume(content.active);
 }
 let returning=false;
+function resumeSavedWork(){
+ // The workbook counts its own successful restore when its page loads.
+ if(link.active==='learn')measure('prism_resume','worksheet');
+ resume(link.active);
+}
 function resume(active){
  if(active==='workbook'){location.replace(new URL('Prism.html',root));if(book)location.reload();return}
  const draft=fromStorage(keys.learn),visit=draft?.lastVisited;
@@ -274,6 +296,11 @@ async function reconcile(choice){
   else applyDraft(k,next[k]);
  }
  remember(saved,next,freshHashes);
+ // At most one successful exchange per page, never count idle polls.
+ if(!syncReported&&!again&&link.count>1&&(upload||sections.some(k=>before[k]!==next[k]))){
+  measure('prism_sync_success');
+  syncReported=true;
+ }
  if(again)queueSave();
 }
 async function run(task){
@@ -388,6 +415,7 @@ function mountGuide(){
 function resumeWork(){
  if(conflict)return openGuide();
  if(homeCard.workbook){location.assign(new URL('Prism.html',root));return}
+ measure('prism_resume','worksheet');
  returning=homeCard.route==='help';
  location.hash=homeCard.route;
 }
@@ -466,7 +494,7 @@ function panel(){
   title.textContent='Continue on this device';
   if(link){
    paragraph('This browser already has a sync connection. Open your saved work or disconnect it before using a different link.');
-   action('Open my work',()=>{pendingPair=null;dialog.close();resume(link.active)});
+   action('Open my work',()=>{pendingPair=null;dialog.close();resumeSavedWork()});
   }else{
    paragraph('Only connect if you made this code on your other device. Prism will open your saved work here and keep both devices up to date.');
    paragraph('Next time, open Prism in this browser and tap Resume. You only need to scan once.','sync-next');
@@ -538,7 +566,7 @@ function panel(){
   }
   if(link.active==='workbook'?fromStorage(keys.workbook):fromStorage(keys.learn)?.lastVisited)action('Continue where I left off',()=>perform(async()=>{
    await reconcile();
-   if(!conflict){dialog.close();resume(link.active)}
+   if(!conflict){dialog.close();resumeSavedWork()}
   },'Checking your work…'),paired?'sync-primary':'sync-secondary');
   if(paired&&link.count<8)action('Connect another device',()=>perform(createInvite,'Preparing…'),'sync-secondary');
   action('Sync now',()=>perform(()=>reconcile(),'Syncing…'),'sync-secondary');

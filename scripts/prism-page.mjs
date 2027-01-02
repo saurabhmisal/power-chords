@@ -1,4 +1,4 @@
-import {hostedPrism} from './prism-sync.mjs';
+import {hostedPrism,prismMetricsFrame} from './prism-sync.mjs';
 import {getSkill} from './get-skill.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,readdir,rm} from 'node:fs/promises';
@@ -16,9 +16,11 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
   const workbook=await readFile(join(dir,'Prism.html'),'utf8');
   await writeFile(join(dir,'learn.html'),await hostedPrism(root,learn));
   await writeFile(join(dir,'Prism.html'),await hostedPrism(root,workbook));
+  await writeFile(join(dir,'metrics.html'),await prismMetricsFrame(root));
   const assets={};
   for(const ext of ['css','js']){
-    const content=await readFile(join(root,'landing','prism.'+ext));
+    const source=await readFile(join(root,'landing','prism.'+ext));
+    const content=ext==='css'?source:Buffer.from('(()=>{\n'+await readFile(join(root,'landing/prism-editor.js'),'utf8')+'\n'+source+'\n})();');
     const name='prism-'+createHash('sha256').update(content).digest('hex').slice(0,12)+'.'+ext;
     await writeFile(join(dir,name),content);
     assets[ext]=name;

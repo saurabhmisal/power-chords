@@ -1,0 +1,14 @@
+.prism-consent{position:fixed;z-index:20;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));box-sizing:border-box;width:min(370px,calc(100vw - 28px));max-height:65dvh;overflow:auto;padding:17px 19px;border:1px solid #bdcec2;border-radius:14px;box-shadow:0 5px 28px #132e3924;background:#fffdf8;color:#18382c;text-align:left;font:400 15px/1.45 system-ui,sans-serif}
+.prism-consent strong{font-size:17px}
+.prism-consent p{margin:6px 0 12px;font:inherit;color:#334b42}
+.prism-consent a{color:#214d3f;text-decoration:underline}
+.prism-consent button{display:inline-block;min-height:44px;width:calc(50% - 5px);margin:0;border:1px solid #426453;border-radius:8px;background:white;color:#214d3f;font:inherit;font-weight:600;text-align:center;cursor:pointer}
+.prism-consent button+button{margin-left:10px}
+.prism-consent button:hover{background:#edf3ec}
+@media print{.prism-consent{display:none}}
+@media(max-width:720px){
+ .prism-consent{position:static;margin:12px auto 0;width:calc(100% - 28px);padding:12px 15px;font-size:14px}
+ .prism-consent p{margin:4px 0 9px}
+}
+/* A zero-height document creates a false automatic scroll in enhanced measurement. */
+iframe.prism-metrics{position:fixed;bottom:0;left:0;width:1px;height:1px;visibility:hidden;border:none;pointer-events:none}

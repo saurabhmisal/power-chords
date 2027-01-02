@@ -61,7 +61,7 @@ export async function searchMetadata(directory,capabilities,canonicalLinks){
  for(const file of pagesOnDisk){
    if(privateGui&&(file==='workspaces.html'||file==='Prism.html'))continue;
    // Preserve the exact standalone document and omit workbook pages from search.
-   if(file==='workflows/prism/Prism.html')continue;
+   if(file==='workflows/prism/Prism.html'||file==='workflows/prism/metrics.html')continue;
    const path='/'+file.replace(/(^|\/)index\.html$/,'$1');
    const filename=join(directory,file);
    const html=await readFile(filename,'utf8');

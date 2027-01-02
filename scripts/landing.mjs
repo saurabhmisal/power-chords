@@ -1,6 +1,7 @@
 import {valueDemo} from './value-demos.mjs';
 import {lessons} from '../gui/lessons.js';
 import {buildSiteEditors} from './gui-build.mjs';
+import {withPrismEditorAnalytics} from './prism-sync.mjs';
 import {editorHref} from './editor-links.mjs';
 import {searchMetadata} from './search-metadata.mjs';
 import {skillCatalog} from './skill-catalog.mjs';
@@ -168,7 +169,8 @@ export async function buildLanding(destination,{hosted=false,accountOrigin,canon
       if (entry.isDirectory()) await updatePages(file);
       else if (entry.name.endsWith('.html')) {
         let page = await readFile(file,'utf8');
-        const standalone=/[\\/]workflows[\\/]prism[\\/](?:learn|Prism)\.html$/.test(file);
+        if(file===join(directory,'editor.html'))page=await withPrismEditorAnalytics(root,page);
+        const standalone=/[\\/]workflows[\\/]prism[\\/](?:learn|Prism|metrics)\.html$/.test(file);
         const demoPrefix='../'.repeat(file.slice(directory.length+1).split(/[\\/]/).length-1);
         if(!standalone&&!page.includes('assets/demos/player.css'))page=page.replace('</head>',`<link rel="stylesheet" href="${demoPrefix}assets/demos/player.css"><script type="module" src="${demoPrefix}assets/demos/player.js"></script></head>`);
         for (const [filename,versioned] of Object.entries(familyAssets)) page = page.replaceAll(filename,versioned);
