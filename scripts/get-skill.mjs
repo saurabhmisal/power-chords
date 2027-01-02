@@ -13,14 +13,14 @@ export function directoryLinks(env=process.env){
   }
   return links.join('');
 }
-export function support(){
+export function support({includeEmail=true}={}){
   const links=[];
   const discord=process.env.LAZO_DISCORD_URL, mail=process.env.LAZO_SUPPORT_EMAIL;
   if(discord){
     if(!/^https:\/\/(?:discord\.gg\/|discord\.com\/invite\/)[\w-]+$/.test(discord))throw Error('Invalid Discord invite');
     links.push(`<a data-help="discord" href="https://lazo.tools/discord/">Join Lazo on Discord</a>`);
   }
-  if(mail){
+  if(includeEmail&&mail){
     if(!/^[a-z0-9._+-]+@lazo\.tools$/i.test(mail))throw Error('Invalid support address');
     links.push(`<a data-help="email" href="mailto:${mail}">Email support</a>`);
   }
