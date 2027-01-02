@@ -1,3 +1,4 @@
+import {hostedPrism} from '../scripts/prism-sync.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,mkdir,rm,writeFile,readdir,symlink,lstat,realpath} from 'node:fs/promises';
@@ -103,11 +104,11 @@ test('installed helpers expose study and build outside the repository on each ho
  }
 });
 
-test('standalone document has the same verified bytes in the site and skill, with no network dependency',async()=>{
+test('standalone document stays network-free and the hosted version adds only the sync layer',async()=>{
  const html=await readFile(join(source,'Prism.html'),'utf8');
  const receipt=JSON.parse(await readFile(join(source,'references/provenance.json'),'utf8'));
  assert.equal(checksum(html),receipt.workspace.sha256);
- assert.equal(html,await readFile(join(root,'site/workflows/prism/Prism.html'),'utf8'));
+ assert.equal(await hostedPrism(root,html),await readFile(join(root,'site/workflows/prism/Prism.html'),'utf8'));
  assert.equal((html.match(/<script>/g)||[]).length,1);
  assert.match(html,/window\.localStorage\.setItem\(key,raw/);
  assert.doesNotMatch(html,/<script\b[^>]+src=|<link\b[^>]+stylesheet|\b(?:fetch|XMLHttpRequest|localStorage\.clear|indexedDB|document\.cookie|innerHTML)\b\s*[=(.]/i);

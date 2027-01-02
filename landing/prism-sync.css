@@ -1,0 +1,25 @@
+#sync-devices{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #bfccbc;color:#214d3f;background:#eef5ee;border-radius:8px;padding:7px 11px;min-height:38px;line-height:1.2;white-space:nowrap}
+#sync-devices:hover{background:#dfecdf}
+#sync-devices[data-status="warning"]{color:#943912;background:#fff2df;border-color:#edba8e}
+.prism-link-icon{font-size:19px;line-height:1}
+dialog.prism-link{box-sizing:border-box;margin:auto;width:min(424px,calc(100% - 28px));padding:24px 26px;max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d5ddd5;border-radius:18px;background:#fffdfa;color:#142b22;box-shadow:0 14px 72px #101e2226;text-align:left;font:inherit}
+dialog.prism-link::backdrop{background:#101c1b73}
+.prism-link .sync-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#426655}
+dialog.prism-link h2{margin:12px 0 8px;font-size:25px;line-height:1.16;letter-spacing:-.65px;color:#182b21}
+dialog.prism-link p{font:inherit;font-size:15px;color:#3c4742;line-height:1.45;margin:6px 0 14px;overflow-wrap:anywhere}
+dialog.prism-link p.sync-small,dialog.prism-link p.sync-caption,dialog.prism-link p.sync-result{font-size:13px;color:#4c5e53}
+dialog.prism-link p.sync-caption,dialog.prism-link p.sync-result{text-align:center}
+dialog.prism-link p.sync-result{margin:10px 0 0}
+dialog.prism-link p.sync-result:empty{display:none}
+dialog.prism-link .sync-caution{padding:10px;background:#fff0d9;color:#713511;border-radius:6px}
+dialog.prism-link button{display:block;box-sizing:border-box;font:inherit;font-size:15px;font-weight:600;text-align:center;border-radius:9px;padding:12px;margin:8px 0 0;min-height:44px;width:100%;cursor:pointer;line-height:1.2}
+dialog.prism-link button:disabled{opacity:.65;cursor:progress}
+dialog.prism-link .sync-primary{color:white;border:1px solid #214d3f;background:#214d3f}
+dialog.prism-link .sync-secondary{color:#234d3f;background:#fff;border:1px solid #b6c8be}
+dialog.prism-link .sync-text{color:#99401a;background:none;border:0}
+dialog.prism-link .sync-close{font-size:24px;border:0;margin:0;padding:0;min-height:32px;width:34px;color:#234d3f;background:#edf2ec}
+dialog.prism-link canvas{display:block;width:min(247px,100%);height:auto;border:1px solid #dbe1d9;border-radius:11px;margin:8px auto;background:#fff}
+dialog.prism-link input{width:100%}
+@media(max-width:940px){.header-inner .nav{gap:10px;flex-wrap:wrap;justify-content:center}#sync-devices{padding:6px 8px;font-size:13px}}
+@media(max-width:560px){.header-inner .nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}.header-inner .nav .ask-nav{grid-column:2}.header-inner .nav #sync-devices{grid-column:3;white-space:normal;min-width:0;padding:5px 2px;font-size:12px}.header-inner .nav #sync-devices .prism-link-icon{display:none}dialog.prism-link{padding:18px 19px}header:has(#book){gap:5px;padding-inline:10px}header:has(#book) #book{font-size:12px;padding-inline:7px}header:has(#book) .brand strong{font-size:23px}header:has(#book) #sync-devices{font-size:12px}}
+@media(max-width:390px){header:has(#book) .brand svg,header:has(#book) .prism-link-icon{display:none}}

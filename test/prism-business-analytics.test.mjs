@@ -6,7 +6,7 @@ import test from 'node:test';
 const __dirname=import.meta.dirname;
 test('Prism 0.6 catalogue, exercises, filters, privacy and arithmetic',()=>{
 const built=fs.readFileSync(path.join(__dirname,'../landing/prism-learn.html'),'utf8');
-assert.equal(built.split('<script>').pop(),fs.readFileSync(path.join(__dirname,'../site/workflows/prism/learn.html'),'utf8').split('<script>').pop());
+assert.equal(built.split('<script>').pop().split('</script>')[0],fs.readFileSync(path.join(__dirname,'../site/workflows/prism/learn.html'),'utf8').split('<script>').pop().split('</script>')[0]);
 const data=JSON.parse(built.match(/const businessData=(.*?);\n/)[1]);
 assert.match(built,/connect-src 'none'/);assert.doesNotMatch(built,/<script\s+[^>]*src=|\bfetch\(|navigator\.sendBeacon|XMLHttpRequest|localStorage\.clear|indexedDB|document\.cookie|chatgpt\.com\/space\//);
 let s=built.split('<script>').pop().split('</script>')[0];s=s.replace(/route=parse\(\);render\(false\);\s*$/,'');

@@ -1,3 +1,4 @@
+import {hostedPrism} from './prism-sync.mjs';
 import {getSkill} from './get-skill.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,readdir,rm} from 'node:fs/promises';
@@ -11,7 +12,10 @@ import {escape,companionStory,liveActivity,editorButton,firstVisit,useCases} fro
 export async function prismPage(root,dir,c,intro,accountOrigin){
   const {engine,archive}=await buildPrismAssets(root,dir);
   await writeFile(join(dir,'prism.toml'),geminiCommand);
-  await writeFile(join(dir,'learn.html'),await readFile(join(root,'landing/prism-learn.html')));
+  const learn=await readFile(join(root,'landing/prism-learn.html'),'utf8');
+  const workbook=await readFile(join(dir,'Prism.html'),'utf8');
+  await writeFile(join(dir,'learn.html'),await hostedPrism(root,learn));
+  await writeFile(join(dir,'Prism.html'),await hostedPrism(root,workbook));
   const assets={};
   for(const ext of ['css','js']){
     const content=await readFile(join(root,'landing','prism.'+ext));

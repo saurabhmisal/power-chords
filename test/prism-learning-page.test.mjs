@@ -1,3 +1,4 @@
+import {hostedPrism,allowedConnections} from '../scripts/prism-sync.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -6,7 +7,7 @@ import {join} from 'node:path';
 const root=join(import.meta.dirname,'..');
 const read=p=>readFile(join(root,p),'utf8');
 
-test('Prism learning UI remains standalone, links to incumbent and is publicly reachable',async()=>{
+test('Prism learning UI retains the offline source and adds optional hosted sync',async()=>{
   const source=await read('landing/prism-learn.html');
   const built=await read('site/workflows/prism/learn.html');
   const existing=await read('site/workflows/prism/index.html');
@@ -15,8 +16,9 @@ test('Prism learning UI remains standalone, links to incumbent and is publicly r
   assert.match(built,/rel="canonical" href="https:\/\/powerchords\.lazo\.tools\/workflows\/prism\/learn\.html"/);
   assert.match(await read('site/sitemap.xml'),/https:\/\/powerchords\.lazo\.tools\/workflows\/prism\/learn\.html/);
   assert.match(source,/href="Prism.html"/);
-  assert.equal(await read('skills/prism/Prism.html'),await read('site/workflows/prism/Prism.html'));
-  assert.match(built,/connect-src 'none'/);
+  assert.equal(await hostedPrism(root,await read('skills/prism/Prism.html')),await read('site/workflows/prism/Prism.html'));
+  assert.match(source,/connect-src 'none'/);
+  assert.ok(built.includes('connect-src '+allowedConnections));
   assert.doesNotMatch(source,/<script\s+[^>]*src=|\bfetch\(|navigator\.sendBeacon|XMLHttpRequest|localStorage\.clear|indexedDB|document\.cookie|chatgpt\.com\/space\/|127\.0\.0\.1|Private preview/);
   assert.match(source,/does not send your answers/);
   const script=source.match(/<script>([\s\S]*?)<\/script>/)[1];

@@ -9,7 +9,7 @@
 <meta property="og:description" content="Learn practical thinking frameworks through illustrated lessons and real-world stories; practice decisions or work through a problem at your own pace.">
 <meta property="og:url" content="https://powerchords.lazo.tools/workflows/prism/learn.html">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-/I/NQF4lc10mi6qjBiaRjmOFPJZEm83/6iEuM31iqQQ=' 'sha256-o6DaEUwarsCOfzIa909N3yqlyw2Md2JYAo/HUhCz2L4='; img-src data:; font-src data:; base-uri 'none'; form-action 'none'; connect-src https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com">
 <title>Prism | Thinking and decision making</title>
 <style>
 :root{color-scheme:light;--paper:#fcfcf9;--ink:#222a25;--muted:#5d665f;--line:#dbdfd7;--soft:#f1f3ec;--accent:#285d43;--accent-hover:#1d4935;--white:#fff;--radius:14px;--focus:#a65b28}
@@ -645,6 +645,31 @@ dialog::backdrop{background:#09090867}
  .fr-cell{padding:11px}
 }
 @media(max-width:520px){.fr-origin{gap:10px}}
+</style><style data-prism-sync>#sync-devices{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid #bfccbc;color:#214d3f;background:#eef5ee;border-radius:8px;padding:7px 11px;min-height:38px;line-height:1.2;white-space:nowrap}
+#sync-devices:hover{background:#dfecdf}
+#sync-devices[data-status="warning"]{color:#943912;background:#fff2df;border-color:#edba8e}
+.prism-link-icon{font-size:19px;line-height:1}
+dialog.prism-link{box-sizing:border-box;margin:auto;width:min(424px,calc(100% - 28px));padding:24px 26px;max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #d5ddd5;border-radius:18px;background:#fffdfa;color:#142b22;box-shadow:0 14px 72px #101e2226;text-align:left;font:inherit}
+dialog.prism-link::backdrop{background:#101c1b73}
+.prism-link .sync-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#426655}
+dialog.prism-link h2{margin:12px 0 8px;font-size:25px;line-height:1.16;letter-spacing:-.65px;color:#182b21}
+dialog.prism-link p{font:inherit;font-size:15px;color:#3c4742;line-height:1.45;margin:6px 0 14px;overflow-wrap:anywhere}
+dialog.prism-link p.sync-small,dialog.prism-link p.sync-caption,dialog.prism-link p.sync-result{font-size:13px;color:#4c5e53}
+dialog.prism-link p.sync-caption,dialog.prism-link p.sync-result{text-align:center}
+dialog.prism-link p.sync-result{margin:10px 0 0}
+dialog.prism-link p.sync-result:empty{display:none}
+dialog.prism-link .sync-caution{padding:10px;background:#fff0d9;color:#713511;border-radius:6px}
+dialog.prism-link button{display:block;box-sizing:border-box;font:inherit;font-size:15px;font-weight:600;text-align:center;border-radius:9px;padding:12px;margin:8px 0 0;min-height:44px;width:100%;cursor:pointer;line-height:1.2}
+dialog.prism-link button:disabled{opacity:.65;cursor:progress}
+dialog.prism-link .sync-primary{color:white;border:1px solid #214d3f;background:#214d3f}
+dialog.prism-link .sync-secondary{color:#234d3f;background:#fff;border:1px solid #b6c8be}
+dialog.prism-link .sync-text{color:#99401a;background:none;border:0}
+dialog.prism-link .sync-close{font-size:24px;border:0;margin:0;padding:0;min-height:32px;width:34px;color:#234d3f;background:#edf2ec}
+dialog.prism-link canvas{display:block;width:min(247px,100%);height:auto;border:1px solid #dbe1d9;border-radius:11px;margin:8px auto;background:#fff}
+dialog.prism-link input{width:100%}
+@media(max-width:940px){.header-inner .nav{gap:10px;flex-wrap:wrap;justify-content:center}#sync-devices{padding:6px 8px;font-size:13px}}
+@media(max-width:560px){.header-inner .nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}.header-inner .nav .ask-nav{grid-column:2}.header-inner .nav #sync-devices{grid-column:3;white-space:normal;min-width:0;padding:5px 2px;font-size:12px}.header-inner .nav #sync-devices .prism-link-icon{display:none}dialog.prism-link{padding:18px 19px}header:has(#book){gap:5px;padding-inline:10px}header:has(#book) #book{font-size:12px;padding-inline:7px}header:has(#book) .brand strong{font-size:23px}header:has(#book) #sync-devices{font-size:12px}}
+@media(max-width:390px){header:has(#book) .brand svg,header:has(#book) .prism-link-icon{display:none}}
 </style><meta name="twitter:card" content="summary"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Power Chords","item":"https://powerchords.lazo.tools/"},{"@type":"ListItem","position":2,"name":"Skill library","item":"https://powerchords.lazo.tools/library.html"},{"@type":"ListItem","position":3,"name":"Prism","item":"https://powerchords.lazo.tools/workflows/prism/learn.html"}]}</script></head>
 <body>
 <a class="skip-link" href="#stage">Skip to content</a>
@@ -1069,7 +1094,7 @@ function help(){
  return '<div class="content">'+back('home','Home')+head('Get unstuck','Describe the problem in your own words. You don’t need to know which framework to use.')+field('What are you stuck with?','help-problem',h.problem,'E.g. customers visit my shop but do not buy, or I have an idea and don’t know where to start.','Keep confidential or identifying information out of anything you intend to share with another app.')+contextPicker('Context (optional)')+draftStatus()+'<div class="actions">'+btn(shown?'Review my questions':'Work through it','data-action="helpStart"')+btn('Use an AI chat','data-action="helpAgent"','secondary')+'</div><p class="subtle">Prism’s offline worksheet offers questions you can work through yourself. For an AI response, prepare a prompt for your AI chat.</p><details class="help-options" '+(h.method!=='auto'?'open':'')+'><summary>Choose a more specific kind of help (optional)</summary><div class="field"><label for="help-method">What are you trying to do?</label><select id="help-method" data-select="help-method"><option value="auto" '+(h.method==='auto'?'selected':'')+'>Help me choose</option>'+goalOptions.concat(catalogue.filter(r=>r.draft&&!r.hold).map(r=>[r.route,r.title])).map(([v,n])=>'<option value="'+v+'" '+(h.method===v?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></div></details><p id="help-note" class="notice" role="status"></p>'+(shown?'<div class="feedback"><h2>'+esc(t?.title||'Start with one useful question')+'</h2><p class="muted">'+(t?'Based on the focus you selected.':'These general questions help clarify your situation. The offline preview has not interpreted your text.')+'</p>'+(t?'<p class="subtle">'+esc(frameworks[t.id].short)+'</p>':'')+'<div class="actions">'+btn(h.single?'Show all questions':'One question at a time','data-action="helpToggle"','text-btn')+'</div>'+(h.single?'<p class="question-progress">Question '+(h.step+1)+' of '+steps.length+'</p>':'')+questions+(h.single?'<div class="help-nav-steps">'+btn('Previous','data-action="helpPrev" '+(h.step===0?'disabled':''),'secondary')+btn('Next question','data-action="helpNext" '+(h.step===steps.length-1?'disabled':''),'secondary')+'</div>':'')+'<div class="soft"><h3>Work toward a useful next step</h3><p>Consider your answers together. What is still uncertain? What is the smallest reasonable action? For safety-critical, financial, legal or medical matters, seek qualified help.</p></div><div class="actions">'+btn('Continue with an AI chat','data-action="helpAgent"')+(t?btn('Read the method','data-go="lesson/'+t.id+'"','secondary'):'')+'</div></div>':'')+'</div>';
 }
 const portableInstruction=(mode,question,context)=>'Use Prism as a thinking and decision-making coach. Work on my actual situation directly; do not require a lesson or diagnosis. '+({decide:'Help me identify the decision, goal, realistic alternatives, constraints, uncertainties and the smallest defensible next step. State a provisional recommendation only if justified. Include a counterargument and revisit condition.',critique:'Distinguish observations, assumptions and inference. Identify a credible alternative explanation and a practical check that could change the conclusion.',practice:'Give me a fresh fictional scenario and observable reasoning criteria. Let me attempt it before giving a worked approach; offer hints on request.'}[mode]||'Help me reason carefully.')+' Ask one meaningful clarification if the information is insufficient. Explain the reasoning move in plain language, using a concrete example if useful. Do not infer intelligence, education or expertise from my context. Choose an appropriate method only if needed and explain why; do not invent evidence, probabilities, outcomes, citations or method credits. Keep final judgement with me. If I want to build something, help me clarify the need and a safe validation step before technology selection, unless I ask for direct implementation help. For high-stakes matters state limits and refer where needed.\n\nExample context I selected: '+contextLabel()+'. Explanation preference: '+(notes.depth==='deep'?'detailed':'plain, concise with explanation as needed')+'.\n\nMy situation or request:\n'+(question.trim()||'[Describe your situation]')+(context?'\n\nMy working notes:\n'+context:'');
-function agent(){const a=notes.agent;return '<div class="content">'+back('home','Home')+head('Ask Prism directly','Prepare a prompt for the AI chat you already use. Review it before copying.')+field('What would you like help with?','agent-question',a.question,'Describe the problem, decision, or idea you want to examine.')+contextPicker('Context (optional)')+depthPicker()+'<div class="field"><label for="agent-mode">Type of help</label><select id="agent-mode" data-select="agent-mode"><option value="decide" '+(a.mode==='decide'?'selected':'')+'>Make a decision</option><option value="critique" '+(a.mode==='critique'?'selected':'')+'>Check my reasoning</option><option value="practice" '+(a.mode==='practice'?'selected':'')+'>Practise a skill</option></select></div><details class="advanced-options" '+(a.host!=='any'?'open':'')+'><summary>Existing installed skill commands (advanced)</summary><div class="field"><label for="agent-host">Where will you use it?</label><select id="agent-host" data-select="agent-host">'+[['any','Any AI chat (general thinking prompt)'],['codex','Codex (installed Product Sense skill)'],['slash','Claude Code, Cursor Agent or Gemini CLI (installed Product Sense skill)']].map(([v,label])=>'<option value="'+v+'" '+(a.host===v?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div></details><div class="panel"><h3 id="command-title"></h3><textarea id="command" aria-label="Prompt or skill command" readonly rows="7"></textarea><p class="subtle" id="agent-scope"></p><div class="actions">'+btn('Copy to clipboard','data-action="copy"')+'</div><p class="notice" id="copy-status" role="status"></p></div><p class="subtle">This learning edition has no connected model. It does not send anything. The universal native Prism agent is proposed, not installed; the existing skill is still Product Sense focused.</p></div>'}
+function agent(){const a=notes.agent;return '<div class="content">'+back('home','Home')+head('Ask Prism directly','Prepare a prompt for the AI chat you already use. Review it before copying.')+field('What would you like help with?','agent-question',a.question,'Describe the problem, decision, or idea you want to examine.')+contextPicker('Context (optional)')+depthPicker()+'<div class="field"><label for="agent-mode">Type of help</label><select id="agent-mode" data-select="agent-mode"><option value="decide" '+(a.mode==='decide'?'selected':'')+'>Make a decision</option><option value="critique" '+(a.mode==='critique'?'selected':'')+'>Check my reasoning</option><option value="practice" '+(a.mode==='practice'?'selected':'')+'>Practise a skill</option></select></div><details class="advanced-options" '+(a.host!=='any'?'open':'')+'><summary>Existing installed skill commands (advanced)</summary><div class="field"><label for="agent-host">Where will you use it?</label><select id="agent-host" data-select="agent-host">'+[['any','Any AI chat (general thinking prompt)'],['codex','Codex (installed Product Sense skill)'],['slash','Claude Code, Cursor Agent or Gemini CLI (installed Product Sense skill)']].map(([v,label])=>'<option value="'+v+'" '+(a.host===v?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></div></details><div class="panel"><h3 id="command-title"></h3><textarea id="command" aria-label="Prompt or skill command" readonly rows="7"></textarea><p class="subtle" id="agent-scope"></p><div class="actions">'+btn('Copy to clipboard','data-action="copy"')+'</div><p class="notice" id="copy-status" role="status"></p></div><p class="subtle">You decide when to share this prompt with an AI app. The universal native Prism agent is proposed, not installed; the existing skill is still Product Sense focused.</p></div>'}
 function commandText(){const a=notes.agent,h=notes.help;if(a.host==='any'){const context=a.fromHelp&&h.shown&&h.problem===h.startedProblem?helpSteps(h).map(([title],i)=>h.answers[i].trim()?title+': '+h.answers[i]:'').filter(Boolean).join('\n'):'';return portableInstruction(a.mode,a.question,(h.method!=='auto'&&a.fromHelp?'Selected framework: '+(byRoute[h.method]?.title||h.method)+'. Use it only if applicable.\n':'')+context)}return (a.host==='codex'?'$prism':'/prism')+' '+a.mode+' '+(a.question.trim()||'[your product question]').replace(/\r?\n/g,' ')}
 function refreshCommand(){const a=notes.agent,cmd=$('#command');if(!cmd)return;cmd.value=commandText();$('#command-title').textContent=a.host==='any'?'Copy this coaching prompt':'Use an existing installed skill';$('#agent-scope').textContent=a.host==='any'?(a.fromHelp&&notes.help.shown&&notes.help.problem===notes.help.startedProblem?'Includes matching working notes from your help session. Review and remove any details you do not want to share.':'Paste this into a new chat. Include only the details you choose to share.'):'Use only for product-related tasks. Requires the existing Prism skill installed in the selected app. This preview does not install or change it.'}
 function selectHelpMethod(id){const h=notes.help;if(h.method!==id){h.drafts[h.method]=h.answers.slice();h.method=id;h.answers=h.drafts[id]?.slice()||['','','',''];h.step=0;h.shown=false}}
@@ -1128,7 +1153,7 @@ function baCredit(d){let s=baSource(d);return `<details class="ba-source"><summa
 function baAdvanced(d){const lenses={fundamentals:['Which expenses change with the decision and which stay fixed? Reconcile cash timing and reported profit.','tf-023','Decision matrix / sensitivity analysis'],models:['Compare how price structure, serving costs, buyer risk and demand vary by segment. What evidence would falsify your choice?','tf-020','Expected value / decision tree'],revenue:['Reconcile opening and closing cohorts; test the effect of new business, upgrades, currency and missing accounts.','tf-017','North Star / driver map'],unit:['Vary contribution, acquisition mix and repeat behavior together. At which assumption does the preferred action change?','tf-023','Decision matrix / sensitivity analysis'],analytics:['Define the event and its eligible denominator; compare within comparable segments and ask if the measure represents real user value.','tf-017','North Star / driver map'],evidence:['Identify a plausible counterfactual, measurement anomaly and guardrail. What would make you abstain from a causal conclusion?','tf-014','Causal reasoning / counterfactual comparison'],planning:['Write a downside, base and upside scenario with cash or capacity limits. State an explicit review or stop condition.','tf-023','Decision matrix / sensitivity analysis'],specific:['Choose a business-specific unit of value; check quality, cost and both sides of any transaction. Identify one hidden downstream cost.','tf-017','North Star / driver map']};let [q,id,label]=lenses[d.group];return `<details class="ba-advanced"><summary>Go deeper (optional)</summary><p>${esc(q)}</p><div class="reader-actions">${btn('Related thinking framework: '+label,'data-go="lesson/'+id+'"','secondary')}</div></details>`}
 function businessLesson(id){const d=businessRecord(id)||businessData.lessons[0];return `<div class="content ba-reader">${back('business','Business & Analytics')}<div class="ba-kicker">${esc(businessData.groups[d.group])}</div>${head(d.title,d.summary)}<div class="source-credit"><strong>Source:</strong> ${esc(baSource(d).credit)} · ${link(baSource(d).url,baSource(d).title)}</div><div class="reader-actions">${btn('Try an exercise','data-go="business-practice/'+d.id+'"')}${btn('Apply to my problem','data-ba-apply="'+d.id+'"','secondary')}</div><section class="ba-formula"><h2>How to measure it</h2><p>${esc(d.formula)}</p></section><section class="ba-story"><h2>See it in a real-world situation</h2><p class="hint">Fictional scenario, realistic constraints and original figures.</p>${[['Situation',d.situation],['Task',d.task],['Action',d.action],['Result',d.result]].map(([label,text])=>`<div class="ba-story-step"><h3>${label}</h3><p>${esc(text)}</p></div>`).join('')}</section>${baVisual(d)}<section class="ba-limits"><h2>When it can mislead</h2><p>${esc(d.limits)}</p></section>${baAdvanced(d)}${baCredit(d)}<div class="reader-actions">${btn('Practice this concept','data-go="business-practice/'+d.id+'"')}${btn('Explore other topics','data-go="business"','secondary')}</div></div>`}
 function businessPractice(id){const d=businessRecord(id)||businessData.lessons[0],a=baAnswers(d.id);return `<div class="content ba-reader">${back('business','Business & Analytics')}<div class="ba-kicker">Practice · ${esc(businessData.groups[d.group])}</div>${head(d.title,'Use the data to make a decision. Explain why, then compare with a worked answer.')}<div class="ba-exercise"><h2>${esc(d.question)}</h2><p class="hint">Choose an answer.</p><fieldset class="ba-choice"><legend class="ba-visually-hidden">Answer choices</legend>${d.choices.map((c,i)=>`<label class="${a.revealed&&i===d.correct?'ba-correct':''}"><input type="radio" name="ba-choice" value="${i}" ${a.choice===i?'checked':''} ${a.revealed?'disabled':''}><span>${esc(c)}</span></label>`).join('')}</fieldset><div class="field"><label for="ba-reason">Your reasoning</label><textarea id="ba-reason" maxlength="4000" rows="4" placeholder="Show your calculation, assumptions or what you would check…">${esc(a.reason)}</textarea></div><div class="reader-actions">${a.revealed?btn('Try again','data-ba-action="reset"','secondary'):btn('Check answer','data-ba-action="check"')}${!a.revealed?btn(a.hint?'Hide hint':'Show hint','data-ba-action="hint"','secondary'):''}</div><p id="ba-feedback-status" role="status" class="notice" hidden></p>${a.hint&&!a.revealed?`<div class="ba-limits"><strong>Hint</strong><p>${esc(d.formula)}</p></div>`:''}${a.revealed?`<section class="ba-feedback" tabindex="-1" id="ba-result"><h2>${a.choice===d.correct?'Correct selection':'Review the calculation'}</h2><p>${esc(d.rationale)}</p><h3>Reasoning check</h3><ul><li>Did I use the right denominator, timeframe and units?</li><li>Did I distinguish the observation from a cause or prediction?</li><li>Did I say what evidence is missing?</li></ul><p class="hint">The choice is checked automatically. Compare your written reasoning yourself.</p><h3>Transfer this to your own work (optional)</h3><textarea id="ba-reflection" aria-label="Optional transfer reflection" maxlength="4000" rows="3" placeholder="What would you measure or ask differently?">${esc(a.reflection)}</textarea></section>`:''}</div>${baCredit(d)}<div class="reader-actions">${btn('Read the lesson','data-go="business-lesson/'+d.id+'"','secondary')}${btn('More practice','data-ba-mode="practice" data-ba-library="true"','secondary')}</div></div>`}
-function businessHelp(){const h=notes.business.help;const chosen=h.preset&&businessRecord(h.preset);return `<div class="content ba-reader">${back('business','Business & Analytics')}${head('Get unstuck with a business problem','Start with your decision, not a metric. Prism will prepare a structured analysis checklist.')}<p class="hint">This is an offline guide, not a live AI or a connection to your data. Your inputs are saved in this browser on this device. Use Reset notes to remove them. Prism does not send your answers.</p><div class="field"><label for="ba-help-model">Business model</label><select id="ba-help-model">${baOptions(businessData.models,h.model)}</select></div>${chosen?`<p class="ba-limits">Suggested starting point: ${esc(chosen.title)}.</p>`:''}<div class="field"><label for="ba-help-problem">What decision or problem are you working on?</label><textarea id="ba-help-problem" rows="4" maxlength="4000" placeholder="For example: orders grew, but our profit fell">${esc(h.problem)}</textarea></div><div class="field"><label for="ba-help-time">Time period (optional)</label><input id="ba-help-time" maxlength="200" value="${esc(h.time)}" placeholder="e.g. last 30 days"></div><div class="field"><label for="ba-help-evidence">What numbers or observations do you have? (optional)</label><textarea id="ba-help-evidence" rows="4" maxlength="4000" placeholder="Include units and source; omit confidential details">${esc(h.evidence)}</textarea></div>${btn('Build my analysis checklist','data-ba-action="help"')}<p class="notice" id="ba-help-status" role="status" hidden></p>${h.shown?baHelpResult(h):''}</div>`}
+function businessHelp(){const h=notes.business.help;const chosen=h.preset&&businessRecord(h.preset);return `<div class="content ba-reader">${back('business','Business & Analytics')}${head('Get unstuck with a business problem','Start with your decision, not a metric. Prism will prepare a structured analysis checklist.')}<p class="hint">This is an offline guide, not a live AI or a connection to your data. Your inputs are saved in this browser on this device. Use Reset notes to remove them. Prism does not send your answers to an AI app.</p><div class="field"><label for="ba-help-model">Business model</label><select id="ba-help-model">${baOptions(businessData.models,h.model)}</select></div>${chosen?`<p class="ba-limits">Suggested starting point: ${esc(chosen.title)}.</p>`:''}<div class="field"><label for="ba-help-problem">What decision or problem are you working on?</label><textarea id="ba-help-problem" rows="4" maxlength="4000" placeholder="For example: orders grew, but our profit fell">${esc(h.problem)}</textarea></div><div class="field"><label for="ba-help-time">Time period (optional)</label><input id="ba-help-time" maxlength="200" value="${esc(h.time)}" placeholder="e.g. last 30 days"></div><div class="field"><label for="ba-help-evidence">What numbers or observations do you have? (optional)</label><textarea id="ba-help-evidence" rows="4" maxlength="4000" placeholder="Include units and source; omit confidential details">${esc(h.evidence)}</textarea></div>${btn('Build my analysis checklist','data-ba-action="help"')}<p class="notice" id="ba-help-status" role="status" hidden></p>${h.shown?baHelpResult(h):''}</div>`}
 function baHelpResult(h){let list=h.model==='all'?businessData.lessons:businessData.lessons.filter(d=>d.models.includes(h.model));let p=h.preset&&businessRecord(h.preset);let tokens=(h.problem+' '+h.evidence).toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>=3&&!['the','and','our','have','with','from','what','this','that'].includes(w));const scored=list.map(d=>[d,tokens.filter(w=>(d.title+' '+d.formula+' '+d.summary).toLowerCase().includes(w)).length]).sort((a,b)=>b[1]-a[1]);let rec=[...new Set([p,...scored.filter(x=>x[1]>0).map(x=>x[0])].filter(Boolean))].slice(0,3);let questions=['What specific decision changes if the metric moves?','What are the numerator, denominator, units, data source and comparable time window?','Which baseline and segments are comparable? Could mix, missing data or tracking changes explain the movement?','Which cost, quality, retention or safety guardrail could get worse?','What evidence would change your decision? What is the smallest useful check or experiment?'];let prompt=`Help me reason through a business decision. Business model: ${businessData.models[h.model]}. Decision/problem: ${h.problem}. Time period: ${h.time||'unspecified'}. Available evidence: ${h.evidence||'not provided'}. First ask clarifying questions if data is insufficient; do not invent data, benchmarks or causal conclusions. ${questions.join(' ')} Suggest a practical next analysis with assumptions, uncertainty and limits.`;return `<section class="ba-feedback" id="ba-help-output"><h2>Your analysis checklist</h2><ol>${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><h3>Relevant lessons to consider</h3><div class="ba-related">${rec.length?rec.map(d=>btn(d.title,'data-go="business-lesson/'+d.id+'"','secondary')).join(''):'<p>No clear metric match yet. Start by describing the decision and the observed numbers.</p>'+btn('Browse all topics','data-go="business"','secondary')}</div><h3>Optional AI handoff</h3><p>Review and edit the prompt, and remove anything you do not want to share before copying.</p><textarea id="ba-prompt" rows="6" aria-label="Analysis prompt">${esc(prompt)}</textarea>${btn('Copy prompt','data-ba-action="copy"','secondary')}<p id="ba-copy-status" role="status"></p></section>`}
 function baStatus(id,msg){const el=$(id);if(el){el.hidden=false;el.textContent=msg}}
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='ba-search'){baSearch=t.value;$('#ba-results').innerHTML=baList();return}if(t.id==='ba-reason')baAnswers(route.id).reason=t.value;if(t.id==='ba-reflection')baAnswers(route.id).reflection=t.value;let k={'ba-help-problem':'problem','ba-help-evidence':'evidence','ba-help-time':'time'}[t.id];if(k){notes.business.help[k]=t.value;notes.business.help.shown=false;$('#ba-help-output')?.remove()}});
@@ -1337,5 +1362,479 @@ document.addEventListener('click',e=>{
 restoreNotes();
 route=parse();render(false);
 </script>
+<script data-prism-sync>(()=>{
+'use strict';
+const config={"projectId":"prism-drafts-77713415","apiKey":"AIzaSyAcKYF5WgolpbBd28H35dXvDfp4BhgbCQg"};
+/* QR Code Generator for JavaScript, qrcode-generator 1.4.4
+https://github.com/kazuhikoarase/qrcode-generator
+Copyright (c) 2009 Kazuhiko Arase
+The word 'QR Code' is a registered trademark of DENSO WAVE INCORPORATED.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+;
+(function prismDeviceSync(){
+// Loaded only in the hosted worksheet and workbook. No Firebase calls until the user opts in.
+if(location.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(location.hostname))return;
+const book=location.pathname.endsWith('/Prism.html');
+const root=new URL('./',location.href), keys={
+ learn:'prism:learn:v1:'+root.pathname+'learn.html',
+ workbook:'prism:workbook:v1:'+root.pathname+'Prism.html'
+};
+const prefix='prism:device-sync:v1:'+root.pathname;
+const authKey=prefix+'auth', linkKey=prefix+'link';
+const current=book?'workbook':'learn';
+const sections=Object.keys(keys);
+const fromStorage=key=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}};
+const put=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+function readDrafts(){
+ return Object.fromEntries(sections.map(k=>[k,localStorage.getItem(keys[k])]));
+}
+const encode=bytes=>{
+ let raw='';
+ for(let start=0;start<bytes.length;start+=8192)raw+=String.fromCharCode(...bytes.subarray(start,start+8192));
+ return btoa(raw).replaceAll('/','_').replaceAll('+','-').replace(/=+$/,'');
+};
+const decode=text=>Uint8Array.from(atob(text.replaceAll('_','/').replaceAll('-','+')),x=>x.charCodeAt(0));
+const random=n=>encode(crypto.getRandomValues(new Uint8Array(n)));
+const utf8=new TextEncoder();
+async function digest(value){
+ return encode(new Uint8Array(await crypto.subtle.digest('SHA-256',utf8.encode(value??''))));
+}
+async function fingerprints(drafts){
+ return {learn:await digest(drafts.learn),workbook:await digest(drafts.workbook)};
+}
+// The encryption key travels in the local URL fragment. It never goes to Firebase.
+const aes=secret=>crypto.subtle.importKey('raw',decode(secret),'AES-GCM',false,['encrypt','decrypt']);
+async function seal(link,contents){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf8.encode(link.owner)},await aes(link.secret),utf8.encode(JSON.stringify(contents)));
+ const box=encode(iv)+encode(new Uint8Array(data));
+ if(box.length>850000)throw Error('too-large');
+ return box;
+}
+async function openBox(link,doc){
+ const box=doc.fields.box.stringValue;
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(box.slice(0,16)),additionalData:utf8.encode(link.owner)},await aes(link.secret),decode(box.slice(16)));
+ const contents=JSON.parse(new TextDecoder().decode(data));
+ if(contents.version!==1||!sections.includes(contents.active))throw Error('format');
+ for(const part of sections){
+  if(contents[part]===null)continue;
+  const draft=JSON.parse(contents[part]);
+  if(part==='learn'?!draft?.help||!draft?.practice||!draft?.business?.answers:draft?.format!=='prism-workbook-1'||!draft.state)throw Error('format');
+ }
+ return contents;
+}
+const database='projects/'+config.projectId+'/databases/(default)/documents';
+const endpoint='https://firestore.googleapis.com/v1/'+database;
+const pathFor=link=>'/prismSync/'+link.owner;
+const str=stringValue=>({stringValue});
+const num=n=>({integerValue:String(n)});
+let identity=fromStorage(authKey);
+async function request(url,method,body,token){
+ const headers={'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ const res=await fetch(url,{method,body:body?JSON.stringify(body):undefined,headers,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(15000)});
+ if(!res.ok)throw Error(String(res.status));
+ return res.json();
+}
+async function login(allowNew=false){
+ if(identity?.expires>Date.now()+90000)return identity;
+ let data;
+ if(identity?.refresh){
+  const info=await request('https://securetoken.googleapis.com/v1/token?key='+config.apiKey,'POST',{grant_type:'refresh_token',refresh_token:identity.refresh});
+  data={uid:info.user_id,token:info.id_token,refresh:info.refresh_token};
+ }else{
+  if(!allowNew)throw Error('identity');
+  const info=await request('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+config.apiKey,'POST',{returnSecureToken:true});
+  data={uid:info.localId,token:info.idToken,refresh:info.refreshToken};
+ }
+ if(!data.uid||!data.refresh||!data.token)throw Error('identity');
+ data.expires=Date.now()+3500000;
+ put(authKey,data);
+ return identity=data;
+}
+async function cloud(path,method='GET',body){
+ return request(endpoint+path,method,body,(await login()).token);
+}
+function patch(link,fields,stamp){
+ const mask=Object.keys(fields).map(k=>'updateMask.fieldPaths='+k).join('&');
+ const guard=stamp?'&currentDocument.updateTime='+encodeURIComponent(stamp):'';
+ return cloud(pathFor(link)+'?'+mask+guard,'PATCH',{fields});
+}
+async function enroll(link,ticket){
+ const device=await login(true);
+ // The database atomically checks the unexpired invitation, consumes it, and adds only this browser.
+ await cloud(':commit','POST',{writes:[{
+  update:{name:database+pathFor(link),fields:{claim:str(ticket),invite:str(''),until:num(0)}},
+  updateMask:{fieldPaths:['claim','invite','until']},
+  updateTransforms:[{fieldPath:'devices',appendMissingElements:{values:[str(device.uid)]}}],
+  currentDocument:{exists:true}
+ }]});
+}
+function qrCanvas(text){
+ const qr=qrcode(0,'M');qr.addData(text);qr.make();
+ const canvas=document.createElement('canvas'),n=qr.getModuleCount(),unit=7;
+ canvas.width=canvas.height=(n+8)*unit;
+ canvas.setAttribute('aria-label','Scan with your phone camera to connect Prism');
+ const g=canvas.getContext('2d');
+ g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='#131e1a';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))g.fillRect((x+4)*unit,(y+4)*unit,unit,unit);
+ return canvas;
+}
+
+let link=fromStorage(linkKey),pendingPair=null,invitation=null,conflict=null;
+let lastKnown=null,saveTimer,operation=null,notice='',lastGood=0,lastActivity=Date.now();
+let state=link?'Checking…':'Sync devices';
+const isPair=location.hash.startsWith('#pair=');
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#pair='))location.reload()});
+if(isPair){
+ const parts=location.hash.slice(6).split('.');
+ history.replaceState(null,'',location.pathname+location.search);
+ if(parts.length===3&&/^[A-Za-z0-9_-]{20,60}$/.test(parts[0])&&/^[A-Za-z0-9_-]{32}$/.test(parts[1])&&/^[A-Za-z0-9_-]{43}$/.test(parts[2])){
+  pendingPair={owner:parts[0],ticket:parts[1],secret:parts[2]};
+ }
+}
+function applyDraft(k,raw){
+ if(raw===localStorage.getItem(keys[k]))return;
+ if(raw===null)localStorage.removeItem(keys[k]);else localStorage.setItem(keys[k],raw);
+ window.dispatchEvent(new StorageEvent('storage',{key:keys[k],newValue:raw}));
+}
+function setState(next,detail=''){
+ state=next;notice=detail;
+ label.textContent=next;
+ const resetText=document.querySelector('#reset-dialog p');
+ if(resetText)resetText.textContent=link?'This removes your worksheet answers and practice progress on all connected devices when they sync. Your Product Sense workbook stays separate.':'This removes your saved answers and practice progress from this browser. Your Product Sense workbook stays separate.';
+ toggle.dataset.status=next==='Synced'?'ok':detail?'warning':'';
+ toggle.setAttribute('aria-label',next==='Sync devices'?next:'Sync devices · '+next);
+ if(dialog.open)status.textContent=detail||next;
+}
+function changeError(error){
+ if(!navigator.onLine)return 'You’re offline. Changes stay here and sync when you reconnect.';
+ switch(error.message){
+  case 'too-large':return 'The saved work is too large to sync. Your answers are still on this device.';
+  case '403':case '404':case 'identity':return 'This connection is no longer available. Keep your answers here and pair again.';
+  case '429':return 'Sync has reached its limit. Your work is still saved here. Try again later.';
+  case 'format':return 'This version cannot open the synced work. Your local answers are unchanged.';
+  default:return 'Couldn’t sync yet. Check your connection and try again. Your work is still on this device.';
+ }
+}
+function onError(error){
+ setState(link?'Sync paused':'Sync devices',changeError(error));
+}
+function ensureStorage(){
+ if(!crypto.subtle)throw Error('unavailable');
+ const probe=prefix+'check';localStorage.setItem(probe,'1');localStorage.removeItem(probe);
+}
+function updateLink(value){
+ if(value)put(linkKey,value);else localStorage.removeItem(linkKey);
+ link=value;
+}
+function remember(doc,content,hashes){
+ const count=doc.fields.devices.arrayValue.values.length;
+ updateLink({...link,count,stamp:doc.updateTime,seen:hashes,active:content.active});
+ lastKnown=readDrafts();lastGood=Date.now();conflict=null;
+ if(invitation&&doc.fields.invite.stringValue!==invitation.ticket){
+  invitation=null;
+  if(dialog.open)panel();
+ }
+ setState('Synced');
+}
+async function createInvite(){
+ ensureStorage();
+ if(!link)await login(true);
+ const ticket=random(24),until=Date.now()+300000;
+ let doc;
+ if(!link){
+  const fresh={owner:identity.uid,secret:random(32)};
+  const contents={version:1,active:current,...readDrafts()};
+  const box=await seal(fresh,contents);
+  doc=await cloud(pathFor(fresh)+'?currentDocument.exists=false','PATCH',{fields:{
+   devices:{arrayValue:{values:[str(identity.uid)]}},box:str(box),claim:str(''),invite:str(ticket),until:num(until)
+  }});
+  link=fresh;
+  remember(doc,contents,await fingerprints(contents));
+ }else{
+  await reconcile();
+  if(conflict)return;
+  doc=await patch(link,{invite:str(ticket),until:num(until)},link.stamp);
+  updateLink({...link,stamp:doc.updateTime});
+ }
+ const url=new URL(book?'Prism.html':'learn.html',root);
+ url.hash='pair='+[link.owner,ticket,link.secret].join('.');
+ invitation={url:url.href,ticket,until};
+ setState('Synced');
+ clearTimeout(expireTimer);
+ expireTimer=setTimeout(()=>{if(invitation?.ticket===ticket){invitation=null;if(dialog.open)panel()}},300000);
+}
+async function join(){
+ ensureStorage();
+ const {owner,secret,ticket}=pendingPair;
+ if(link)throw Error('already');
+ const next={owner,secret};
+ if(!pendingPair.joined){
+  await enroll(next,ticket);
+  pendingPair.joined=true;
+ }
+ const doc=await cloud(pathFor(next));
+ const content=await openBox(next,doc);
+ const hashes=await fingerprints(content);
+ // Consent to replacing existing drafts is obtained in the join dialog.
+ for(const k of sections)applyDraft(k,content[k]);
+ link=next;
+ remember(doc,content,hashes);
+ pendingPair=null;
+ dialog.close();
+ resume(content.active);
+}
+function resume(active){
+ if(active==='workbook'){location.replace(new URL('Prism.html',root));if(book)location.reload();return}
+ const draft=fromStorage(keys.learn),visit=draft?.lastVisited;
+ const url=new URL('learn.html',root);
+ if(visit&&['help','path','lab','agent','business-help','business-practice','lesson','exercise'].includes(visit.page)){
+  const id=typeof visit.id==='string'&&/^[a-zA-Z0-9-]{1,30}$/.test(visit.id)?'/'+visit.id:'';
+  url.hash=visit.page+id;
+ }
+ if(location.href===url.href)location.reload();else location.replace(url);
+}
+// Reconcile the worksheet and workbook separately. Never pick a winner silently
+// if both devices edited the same draft since the last successful exchange.
+async function reconcile(choice){
+ const profile=fromStorage(linkKey);
+ if(!profile||!link||profile.owner!==link.owner)return;
+ link=profile;
+ const before=readDrafts(),hashes=await fingerprints(before);
+ const doc=await cloud(pathFor(link)),remote=await openBox(link,doc);
+ const cloudHashes=await fingerprints(remote);
+ const next={...remote};
+ let upload=false;
+ const changed=k=>localStorage.getItem(keys[k])!==before[k];
+ if(sections.some(changed))return queueSave();
+ for(const k of sections){
+  if(hashes[k]===cloudHashes[k])continue;
+  const here=hashes[k]!==link.seen[k],there=cloudHashes[k]!==link.seen[k];
+  if(here&&there&&(!choice||conflict?.stamp!==doc.updateTime)){
+   conflict={stamp:doc.updateTime};
+   setState('Review changes','Both devices edited the same work. Choose which version to keep.');
+   if(dialog.open)panel();
+   return;
+  }
+  if(here&&(!there||choice==='local')){
+   next[k]=before[k];next.active=k;upload=true;
+  }
+ }
+ let saved=doc;
+ if(upload){
+  const box=await seal(link,next);
+  if(sections.some(changed))return queueSave();
+  // The write fails if a device changed this version during the transfer.
+  saved=await patch(link,{box:str(box)},doc.updateTime);
+ }
+ const freshHashes=await fingerprints(next);
+ if(fromStorage(linkKey)?.owner!==link.owner)return;
+ let again=false;
+ for(const k of sections){
+  if(changed(k))again=true;
+  else applyDraft(k,next[k]);
+ }
+ remember(saved,next,freshHashes);
+ if(again)queueSave();
+}
+async function run(task){
+ if(operation)return operation;
+ const action=async()=>{try{await task()}catch(error){onError(error);throw error}};
+ operation=navigator.locks?navigator.locks.request(prefix,action):action();
+ try{await operation}finally{operation=null}
+}
+function queueSave(){
+ if(!link||conflict)return;
+ lastActivity=Date.now();
+ setState('Saving…');clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>check(true),850);
+}
+function observeEdits(){
+ if(!link)return;
+ try{
+  const now=readDrafts();
+  if(lastKnown&&sections.every(k=>now[k]===lastKnown[k]))return;
+  lastKnown=now;
+  queueSave();
+ }catch(error){onError(error)}
+}
+function check(force=false){
+ if(!link||conflict)return;
+ if(operation){if(force){clearTimeout(saveTimer);saveTimer=setTimeout(()=>check(true),900)}return}
+ if(!force&&(document.hidden||Date.now()-lastGood<5000))return;
+ if(!navigator.onLine){setState('Offline','Changes will sync when this device is online.');return}
+ run(()=>reconcile()).catch(()=>{});
+}
+async function stop(){
+ await cloud(pathFor(link),'DELETE');
+ updateLink(null);invitation=null;conflict=null;setState('Sync devices');
+}
+
+function add(parent,tag,text,cls){
+ const node=document.createElement(tag);
+ if(text)node.textContent=text;
+ if(cls)node.className=cls;
+ parent.append(node);return node;
+}
+const toggle=add(document.querySelector(book?'header':'nav.nav'),'button',null,'prism-link-button');
+toggle.type='button';toggle.id='sync-devices';toggle.setAttribute('aria-haspopup','dialog');
+const icon=add(toggle,'span','⇄','prism-link-icon');icon.setAttribute('aria-hidden','true');
+const label=add(toggle,'span',state);
+const dialog=add(document.body,'dialog',null,'prism-link');
+dialog.id='sync-dialog';dialog.setAttribute('aria-labelledby','sync-heading');
+let status,expireTimer,view='main',busy=false;
+function show(){if(!dialog.open)dialog.showModal()}
+function option(parent,text,fn,kind=''){
+ const control=add(parent,'button',text,kind);
+ control.type='button';control.onclick=fn;return control;
+}
+function panel(){
+ dialog.replaceChildren();
+ const top=add(dialog,'div',null,'sync-top');
+ add(top,'span','Prism  /  Device sync');
+ const close=option(top,'×',()=>dialog.close(),'sync-close');
+ close.setAttribute('aria-label','Close sync');
+ const title=add(dialog,'h2');title.id='sync-heading';
+ const paragraph=(text,cls)=>add(dialog,'p',text,cls);
+ const action=(label,fn,cls='sync-primary')=>option(dialog,label,fn,cls);
+ if(pendingPair){
+  title.textContent='Continue on this device';
+  if(link){
+   paragraph('This browser already has a sync connection. Open your saved work or disconnect it before using a different link.');
+   action('Open my work',()=>{pendingPair=null;dialog.close();resume(link.active)});
+  }else{
+   paragraph('Connect only if you created this link on your other device. Future changes will sync both ways.');
+   if(fromStorage(keys.learn)||fromStorage(keys.workbook))paragraph('Connecting replaces the Prism answers and workbook already saved in this browser. Cancel to keep them.','sync-caution');
+   action('Connect this device',()=>perform(join,'Connecting…'));
+   action('Cancel',()=>{pendingPair=null;dialog.close()},'sync-secondary');
+  }
+ }else if(!link){
+  title.textContent='Continue on your phone';
+  paragraph('Create a private QR code here. Scan it with your phone camera, open the link and tap Connect this device.');
+  paragraph('Your worksheet and Product Sense workbook will sync automatically. Prism encrypts your answers on this device before saving them to Firebase. No email needed.','sync-small');
+  action('Create pairing code',()=>perform(createInvite,'Preparing your code…'));
+  action('Keep on this device only',()=>dialog.close(),'sync-secondary');
+ }else if(conflict){
+  title.textContent='Choose the version to keep';
+  paragraph('Both devices edited the same work while apart. The version you choose will replace the other one on all connected devices.');
+  action('Keep this device’s edits',()=>perform(()=>reconcile('local'),'Saving…'));
+  action('Use the synced version',()=>perform(()=>reconcile('remote'),'Loading…'),'sync-secondary');
+ }else if(view==='stop'){
+  title.textContent='Stop sync everywhere';
+  paragraph('This deletes the encrypted copy from Firebase and disconnects all devices. Each device keeps the answers already saved in its browser.');
+  action('Stop sync and delete cloud copy',()=>perform(stop,'Disconnecting…'));
+  action('Cancel',()=>{view='main';panel()},'sync-secondary');
+ }else if(invitation&&invitation.until>Date.now()){
+  title.textContent='Scan with your phone';
+  paragraph('Open your camera, scan this code and tap Connect this device. Keep the code private.');
+  dialog.append(qrCanvas(invitation.url));
+  paragraph('One use · Expires in 5 minutes','sync-caption');
+  action('Copy private link',async()=>{
+   try{await navigator.clipboard.writeText(invitation.url);status.textContent='Copied. Open the link on your other device.'}
+   catch{
+    const field=add(dialog,'input');field.readOnly=true;field.value=invitation.url;
+    field.setAttribute('aria-label','Private pairing link');field.focus();field.select();
+    status.textContent='Copy the selected link and open it on your other device.';
+   }
+  });
+  action('Cancel pairing code',()=>perform(async()=>{
+   await patch(link,{invite:str(''),until:num(0)},link.stamp);
+   invitation=null;await reconcile();
+  },'Canceling…'),'sync-secondary');
+ }else{
+  title.textContent=link.count>1?'Your devices are connected':'Sync is on';
+  paragraph(link.count+' connected '+(link.count===1?'device':'devices')+'. Wait for Synced before switching devices.');
+  action('Continue where I left off',()=>perform(async()=>{
+   await reconcile();
+   if(!conflict){dialog.close();resume(link.active)}
+  },'Checking your work…'));
+  if(link.count<8)action('Connect another device',()=>perform(createInvite,'Preparing…'),'sync-secondary');
+  action('Sync now',()=>perform(()=>reconcile(),'Syncing…'),'sync-secondary');
+  action('Stop sync everywhere',()=>{view='stop';panel()},'sync-text');
+  if(notice&&state==='Sync paused')action('Disconnect this browser only',()=>{
+   updateLink(null);invitation=null;conflict=null;setState('Sync devices');panel();
+  },'sync-text');
+ }
+ status=paragraph(notice||(link?state:''),'sync-result');
+ status.setAttribute('role','status');
+}
+async function perform(fn,progress){
+ if(busy)return;
+ busy=true;status.textContent=progress;
+ dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+  if(operation)await operation.catch(()=>{});
+  await run(fn);view='main';
+ }catch(error){
+  if(pendingPair&&['403','404','400','409'].includes(error.message))notice='This code is expired, used or invalid. Create a fresh code on your other device.';
+ }finally{busy=false;if(dialog.open)panel()}
+}
+toggle.onclick=()=>{view='main';panel();show()};
+dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+dialog.addEventListener('close',()=>{view='main';if(!busy)pendingPair=null;dialog.replaceChildren()});
+if(isPair){
+ if(!pendingPair)notice='This link is incomplete. Create a new code on the other device.';
+ panel();show();
+}
+if(link){
+ setState('Checking…');
+ if(!pendingPair)check(true);
+}
+for(const event of ['input','change','click']){
+ document.addEventListener(event,e=>{
+  if(!link||dialog.contains(e.target)||toggle.contains(e.target))return;
+  queueMicrotask(observeEdits);
+ });
+}
+window.addEventListener('storage',event=>{
+ if(event.key===authKey)identity=fromStorage(authKey);
+ if(event.key===linkKey||event.key===null){
+  link=fromStorage(linkKey);conflict=null;
+  if(!link){invitation=null;setState('Sync devices')}
+  else{lastKnown=readDrafts();setState('Synced')}
+  if(dialog.open)panel();
+ }
+});
+window.addEventListener('online',()=>check(true));
+window.addEventListener('focus',()=>{lastActivity=Date.now();check()});
+window.addEventListener('pointerdown',()=>{lastActivity=Date.now()});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){lastActivity=Date.now();check(true)}
+ else if(state==='Saving…')check(true);
+});
+function poll(){
+ if(link&&!document.hidden&&!operation&&!busy&&(invitation||Date.now()-lastActivity<300000)){
+  if(invitation&&invitation.until<=Date.now())invitation=null;
+  check();
+ }
+ setTimeout(poll,invitation?5500:18000);
+}
+setTimeout(poll,5500);
+
+})();
+
+})();</script>
 </body>
 </html>

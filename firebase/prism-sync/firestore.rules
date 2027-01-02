@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /prismSync/{owner} {
+      function signedIn() {
+        return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous';
+      }
+      function paired() {
+        return signedIn() && request.auth.uid in resource.data.devices;
+      }
+      function validInvite(d) {
+        return (d.invite == '' && d.until == 0)
+            || (d.invite is string && d.invite.matches('^[a-zA-Z0-9_-]{32}$')
+              && d.until is int && d.until > request.time.toMillis()
+              && d.until <= request.time.toMillis() + 360000);
+      }
+      function validBox(d) {
+        return d.box is string && d.box.size() >= 40 && d.box.size() <= 850000;
+      }
+      function only(fields) {
+        return request.resource.data.diff(resource.data).affectedKeys().hasOnly(fields);
+      }
+      function joining() {
+        let prev = resource.data;
+        let next = request.resource.data;
+        return signedIn() && !(request.auth.uid in prev.devices)
+            && prev.invite != '' && prev.until > request.time.toMillis()
+            && next.claim == prev.invite && next.invite == '' && next.until == 0
+            && prev.devices.size() < 8
+            && next.devices == prev.devices.concat([request.auth.uid])
+            && only(['claim', 'invite', 'until', 'devices']);
+      }
+      allow create: if signedIn() && request.auth.uid == owner
+        && request.resource.data.keys().hasOnly(['devices','box','invite','until','claim'])
+        && request.resource.data.devices == [owner] && request.resource.data.claim == ''
+        && validBox(request.resource.data) && validInvite(request.resource.data);
+      allow get, delete: if paired();
+      allow update: if (paired() && ((only(['box']) && validBox(request.resource.data))
+        || (only(['invite','until']) && validInvite(request.resource.data)))) || joining();
+      // No collection queries or access to any other documents.
+    }
+  }
+}
