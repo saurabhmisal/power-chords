@@ -61,7 +61,7 @@ export function activityFor(key, sample){
   v=>{const missing=v.required.split(', ').filter(k=>!(k in JSON.parse(v.body)));return missing.length?'Missing '+missing.map(key=>key==='requestId'?'request ID':key).join(' and ')+'. A complete request needs both the seat and a way to recognise repeats.':v.required===sample.required?'All three details are present. The service can recognise the same request twice.':'The basic check passes. Try requiring a request ID for retries.'},{body:'{"trip":"B13"}'});
  case '16': return activity(
   [slide('pizza','Margheritas',0,4),slide('tea','Iced teas',0,4),choose('method','Collect by','Delivery','Pickup')],
-  v=>!v.pizza&&!v.tea?'An empty basket should block checkout.':v.review?'The prototype shows confirmation. No order was sent.':v.method==='Pickup'?'Pickup removes the delivery charge. Try confirming.':'Switch to pickup to compare the total.');
+  v=>!v.pizza&&!v.tea?'An empty basket should block checkout.':v.review?'The prototype reached the confirmation screen.':v.method==='Pickup'?'Pickup removes the delivery charge. Try confirming.':'Switch to pickup to compare the total.');
  case '17': return activity(
   [choose('symbol','Trace function','save','remove','store','refresh'),choose('code','Remove behavior',['Use store',sample.code],['Erase directly',sample.code.replace('store(id)','erase(id)')])],
   v=>v.code===sample.code?'Both actions call store. A change there can affect both.':'Remove now bypasses store. Follow save to find the remaining caller.');
@@ -79,7 +79,7 @@ export function activityFor(key, sample){
   v=>v.device==='Phone'?'The phone stacks each field. Check the numbered reading order.':'Read across the two columns, then switch to a phone.');
  case '22': return activity(
   [choose('slot','Time','Friday at 6 pm','Saturday at 9 am'),yes('occupied','Availability','Taken','Free')],
-  v=>v.state==='Conflict'||v.state==='Confirmed'&&v.occupied?'The booking hit a conflict. Start again with a free slot.':v.state==='Confirmed'?'The free slot reached confirmation. This was a simulation.':v.state==='Review'?'Try the booking with the current availability.':'Press Review slot in the phone preview.');
+  v=>v.state==='Conflict'||v.state==='Confirmed'&&v.occupied?'The booking hit a conflict. Start again with a free slot.':v.state==='Confirmed'?'The free slot reached the confirmation screen.':v.state==='Review'?'Try the booking with the current availability.':'Press Review slot in the phone preview.');
  case '23': return activity(
   [choose('messages','Gate decision',['Approved',sample.messages],['Denied',sample.messages.replace('Approved','Denied').replace('Admit guest','Refuse entry')]),yes('retry','Last message','Send twice','Send once')],
   v=>v.retry?'The last instruction appears twice. Use a request ID to prevent a duplicate action.':'Four messages cover one round trip. Follow the reply back to the app.');

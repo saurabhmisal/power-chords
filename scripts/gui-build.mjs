@@ -176,7 +176,7 @@ ${await read('gui/site.js')}
     <p>Choose Reset example for the original sample, or keep editing your own entries. Choose See result to check what changed. Then try editing the suggested field yourself.</p>
     <p id="help"></p>
     <p>Save draft downloads a file you can reopen with Open draft. Save result downloads a text copy of the result and message. Reset example clears your changes for this skill.</p>
-    <p>AI means artificial intelligence. You can finish here without it. If you want another opinion, Use in a chat prepares a question for a chat app. Nothing is sent here.</p></details>`)
+    <p>Use in a chat prepares a message you can copy into your AI app.</p></details>`)
   .replace('<div id="output" tabindex="-1"></div>',`<div id="answer-context" hidden><strong>What changed</strong><p id="meaning"></p></div>
     <div id="output" tabindex="-1" aria-label="Your result" role="region"></div>
     <div class="next-step"><strong id="next-title">Your turn</strong><p id="next-text"></p>

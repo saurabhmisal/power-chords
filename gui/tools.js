@@ -46,7 +46,7 @@ const stages=v=>cells(v.funnel).map(([stage,count])=>({stage,count:Number(count)
 const normalize=s=>s.normalize('NFKC').trim().replace(/\s+/gu,' ').toLowerCase();
 const observed=v=>cells(v.replies).map(([id,expectedEquals,answer])=>({id,answer,expectedEquals}));
 const series=v=>v.values.trim().split(/[\s,]+/);
-const draftInvoice=v=>({customer:'Fictional Example Co.',currency:'USD',number:'DEMO-001',tax_rate:v.rate/100,
+const draftInvoice=v=>({customer:'Example Print Co.',currency:'USD',number:'DEMO-001',tax_rate:v.rate/100,
  items:[{description:'Printed programs',quantity:v.programs,unit_price:4},{description:'Posters',quantity:v.posters,unit_price:12}],events:[]});
 const tickets=v=>cells(v.queue).map(([incident,owner,age],i)=>({incident,owner:i+1===v.index?v.assignee:owner,age_hours:Number(age),status:Number(age)>=v.limit?'Overdue':'Open'}));
 const staffing=v=>cells(v.plan).map(([team,available,planned])=>({team,available:Number(available),planned:Number(planned)}));
@@ -80,7 +80,7 @@ const tools={
    return h.metric(v.version,open.length?'Hold release':'Ready for review')+
    '<div class="pcT-gates">'+rows.map(([title,state],i)=>'<div class="'+(state==='Passed'?'done':'waiting')+'"><b>'+title+'</b><span>'+state+'</span>'+h.button(state==='Passed'?'Reopen':'Mark passed','gate'+i,state==='Passed'?'Pending':'Passed',false)+'</div>').join('')+'</div>'+
    h.rows([['Next',open.length?'Resolve '+open[0][0]:'Confirm scope with the release owner'],['Rollback',v.rollback]])+
-   h.note('Based on recorded statuses. This does not run tests or deploy software.');
+   h.note('Update each recorded check before reviewing the release.');
   },test:check('gate2','Passed','Ready for review')
  },
  '21':{
@@ -90,7 +90,7 @@ const tools={
   render(v,h){
    const two=v.device==='Desktop'&&v.layout===layout[1], labels=lines(v.labels);
    return controls(h,v,'device',['Desktop','Phone'])+'<div class="pcT-frame '+(v.device==='Phone'?'phone':'')+'"><b>'+h.esc(v.headline)+'</b><div class="pcT-fields '+(two?'two':'')+'">'+labels.map((s,i)=>'<div><small>'+(i+1)+'</small> '+h.esc(s)+'<span></span></div>').join('')+'</div><strong>'+h.esc(v.submit)+'</strong></div>'+
-   h.note((two?'Two columns':'Single column')+' · Concept only. Numbers show reading order.');
+   h.note((two?'Two columns':'Single column')+' · Numbers show reading order.');
   },test:check('device','Phone','Single column')
  },
  '22':{
@@ -99,7 +99,7 @@ const tools={
   render(v,h){
    const state=v.occupied&&v.state==='Confirmed'?'Conflict':v.state;
    const [title,next,label]={Start:['Choose a time','Review','Review slot'],Review:['Confirm this slot',v.occupied?'Conflict':'Confirmed','Simulate booking'],Conflict:['Already reserved','Start','Choose another time'],Confirmed:['Reservation confirmed','Start','Start over']}[state];
-   return '<div class="pcT-frame phone"><small>SCREEN 0'+(states.indexOf(state)+1)+'</small><h3>'+title+'</h3><p>'+h.esc(v.subject)+'</p><p>'+h.esc(v.slot)+'</p>'+h.button(label,'state',next,false)+'</div>'+h.flow(['Start','Review',v.occupied?'Conflict':'Confirmed'])+h.note('Interactive prototype. No booking is sent.');
+   return '<div class="pcT-frame phone"><small>SCREEN 0'+(states.indexOf(state)+1)+'</small><h3>'+title+'</h3><p>'+h.esc(v.subject)+'</p><p>'+h.esc(v.slot)+'</p>'+h.button(label,'state',next,false)+'</div>'+h.flow(['Start','Review',v.occupied?'Conflict':'Confirmed'])+h.note('Try an occupied slot to see the conflict screen.');
   },test:check('state','Review','Confirm this slot')
  },
  '23':{
@@ -168,7 +168,7 @@ const tools={
    const rows=cells(v.tasks),[task,owner,dependency]=rows[v.focus-1],route=[];
    for(let n=v.focus;n>0;n=Number(rows[n-1][2]))route.unshift(rows[n-1][0]);
    return h.metric('Deliverable',v.goal)+h.table(['Task','Owner','After'],rows.map(([t,o,p],i)=>[(i+1)+'. '+t,o,Number(p)||'Start']))+
-   '<div class="pcT-options">'+rows.map((r,i)=>h.button('Task '+(i+1),'focus',i+1,i+1===v.focus)).join('')+'</div>'+h.flow(route)+h.rows([['Brief for '+owner,task],['Input',Number(dependency)?rows[Number(dependency)-1][0]:'Initial context'],['Handoff',rows.filter(r=>Number(r[2])===v.focus).map(r=>r[1]).join(', ')||'Final review']])+h.note('Plan only. No tools or delegated permissions are granted.');
+   '<div class="pcT-options">'+rows.map((r,i)=>h.button('Task '+(i+1),'focus',i+1,i+1===v.focus)).join('')+'</div>'+h.flow(route)+h.rows([['Brief for '+owner,task],['Input',Number(dependency)?rows[Number(dependency)-1][0]:'Initial context'],['Handoff',rows.filter(r=>Number(r[2])===v.focus).map(r=>r[1]).join(', ')||'Final review']])+h.note('Review each handoff, owner and dependency before sharing the plan.');
   },test:check('focus',4,'Brief for Reviewer')
  },
  '26':{
@@ -178,7 +178,7 @@ const tools={
   inputs:v=>({routine:{capabilityId:routing[v.target],interval_seconds:v.hours*3600,task:v.task,context:v.evidence}}),
   render(v,h){
    return h.metric('Draft · '+v.target,'Every '+v.hours+' h')+h.flow([1,2,3].map(i=>'+'+(i*v.hours)+' h'))+
-    h.rows([['Owner',v.owner],['Task',v.task],['Runtime cap','10 runs while the local service stays online']])+h.note('No schedule has been activated.');
+    h.rows([['Owner',v.owner],['Task',v.task],['Runtime cap','10 runs while the local service stays online']])+h.note('Review the cadence and runtime cap before setting up the schedule.');
   },test:check('hours',8,'+16 h')
  },
  '27':{
@@ -200,7 +200,7 @@ const tools={
     '<div class="pcT-options">'+lines(v.steps).slice(1).map((s,i)=>{
      const next=lines(v.steps);[next[i],next[i+1]]=[next[i+1],next[i]];
      return h.button('Move '+(i+2)+' up','steps',next.join('\n'),false);
-    }).join('')+'</div>'+h.rows([['Expected',v.expected]])+h.note('Planning only. No network access, browser session or file download.');
+    }).join('')+'</div>'+h.rows([['Expected',v.expected]])+h.note('Review these steps before running them in your browser.');
   },test:check('steps','Open page\nSave file','Missing Select item')
  },
  '28':{
@@ -224,7 +224,7 @@ const tools={
    const results=[deny?'Blocked':'In scope',deny||v.role==='Viewer'?'Blocked':'Review required',v.role==='Owner'?'Release approval':'Blocked'];
    return h.metric(v.role+' · '+v.resource,v.action+' · '+results[actions.indexOf(v.action)])+
    controls(h,v,'action',actions)+h.table(['Action','Draft rule'],actions.map((a,i)=>[a,results[i]]))+
-   h.note('Policy sketch only. The runtime checks action type separately. Server-side rules must enforce roles.');
+   h.note('Server-side rules must enforce roles and allowed action types.');
   },test:check('restricted',true,'Read · Blocked')
  },
  '30':{
@@ -332,15 +332,15 @@ const tools={
   },test:check('horizon',6,'T+6')
  },
  '35':{
-  title:'Fictional invoice',action:'Check line items',help:'Model a fictional print order. Only sample quantities and an illustrative tax rate are editable.',
+  title:'Sample invoice',action:'Check line items',help:'Change the print quantities and example tax rate to compare totals.',
   fields:[num('programs','Printed programs · $4 each',10,1,1000),num('posters','Posters · $12 each',3,1,1000),num('rate','Example tax (%)',5,0,100,.01)],
   inputs:draftInvoice,
   render(v,h){
    const invoice=draftInvoice(v),lines=invoice.items.map(r=>[r.description,r.quantity,'$'+r.unit_price,'$'+r.unit_price*r.quantity]);
    const base=total(invoice.items.map(r=>r.quantity*r.unit_price)),tax=Math.round(base*invoice.tax_rate*100)/100;
-   return '<div class="pcT-invoice"><small>DEMO-001 · DRAFT</small><h3>Fictional Example Co.</h3>'+
+   return '<div class="pcT-invoice"><small>DEMO-001 · DRAFT</small><h3>Example Print Co.</h3>'+
     h.table(['Item','Qty','Rate','Line'],lines)+h.rows([['Subtotal','$'+base.toFixed(2)],['Sample tax','$'+tax.toFixed(2)]])+
-    h.metric('Draft total · USD','$'+(base+tax).toFixed(2))+'</div>'+h.note('Illustration only. Nothing has been issued or sent.');
+    h.metric('Draft total · USD','$'+(base+tax).toFixed(2))+'</div>'+h.note('Review quantities, rates and the draft total.');
   },test:check('rate',10,'$83.60')
  },
  '36':{
@@ -371,7 +371,7 @@ const tools={
    return h.metric('Proposed queue',rows.filter(r=>r.status==='Overdue').length+' overdue')+
     h.bars(owners.map(owner=>[owner,rows.filter(r=>r.owner===owner).length]))+
     h.table(['Ticket','Owner','Age','State'],rows.map((r,i)=>[(i+1)+'. '+r.incident,r.owner,r.age_hours+' h',r.status]))+
-    h.note('Local reassignment preview. No incident system was changed.');
+    h.note('Review the proposed owner and capacity before updating your incident system.');
   },test:check('limit',3,'2 overdue')
  },
  '38':{

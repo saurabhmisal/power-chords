@@ -239,7 +239,7 @@ export const lessons = {
     "question": "The slot was available before review. What matters now?",
     "yes": "Check again at booking",
     "no": "Use the first result",
-    "why": "Someone else may have reserved it meanwhile. No real booking is made.",
+    "why": "Someone else may have reserved it meanwhile. Try an occupied slot to check the conflict.",
     "own": "Set the available times and test a slot that becomes unavailable."
   },
   "23": {
@@ -383,7 +383,7 @@ export const lessons = {
     "yes": "No, it costs $105",
     "no": "Yes, exactly",
     "why": "The extra $5 takes it over budget. The tax here is only for practice.",
-    "own": "Enter sample print quantities and costs. This creates a preview only."
+    "own": "Enter the print quantities and costs to compare totals."
   },
   "36": {
     "group": "Plan a business",
@@ -404,8 +404,8 @@ export const lessons = {
     "question": "A job waited five hours. The limit is four. What now?",
     "yes": "Flag it for review",
     "no": "It is within the limit",
-    "why": "Five exceeds four by one hour. An assignment alone does not mean a repair is finished.",
-    "own": "Add the open jobs and how long each has waited. This page does not contact anyone."
+    "why": "Five hours of work exceed capacity by one hour.",
+    "own": "Add the open jobs and how long each has waited."
   },
   "38": {
     "group": "Organise work",
@@ -449,7 +449,7 @@ export const lessons = {
     "yes": "Solo on Bass",
     "no": "Mute on Bass",
     "why": "Solo isolates that part. Mute silences it. The mixer uses a sample track.",
-    "own": "Save your listening notes. Moving these controls does not separate a new song."
+    "own": "Save your listening notes. For your own recording, open the audio-editing skill in your AI app."
   },
   "42": {
     "group": "Make content",
@@ -481,7 +481,7 @@ export const lessons = {
     "question": "If a sign must be ready two days before Friday, it is due…",
     "yes": "Wednesday",
     "no": "Saturday",
-    "why": "Count back two days from opening. Moving the date does not finish the job.",
+    "why": "Count back two days from opening to set the due date.",
     "own": "Enter an opening date and list what must happen before it."
   },
   "45": {
@@ -515,7 +515,7 @@ export const lessons = {
     "yes": "A match on paper",
     "no": "A job offer",
     "why": "The list checks requirements. The employer still makes the decision.",
-    "own": "List your skills and the requirements in a job description. No applications are sent."
+    "own": "List your skills and the requirements in a job description."
   },
   "48": {
     "group": "Work and careers",
@@ -526,7 +526,7 @@ export const lessons = {
     "yes": "People waited five minutes less",
     "no": "Things improved",
     "why": "A measured change gives the listener something concrete. Use numbers only when you know them.",
-    "own": "Describe a real situation, what you did and what changed. The timer does not listen or grade you."
+    "own": "Describe a situation, what you did and what changed. Practice your answer while the timer runs."
   },
   "49": {
     "group": "Organise work",
@@ -547,7 +547,7 @@ export const lessons = {
     "question": "Joining two road ends changes how many ends into through points?",
     "yes": "Two",
     "no": "Zero",
-    "why": "Each end gains a second connection. This is a sketch, not a live road map.",
+    "why": "Each end gains a second connection.",
     "own": "Use a small map of connected roads and inspect junctions before proposing changes."
   },
   "51": {

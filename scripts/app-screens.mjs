@@ -626,7 +626,7 @@ const scenes = {
           [v ? 'circle-help' : 'check', 'A · 3 to 5 days', v ? 'Add citation' : 'Accurate', true],
           ['bug', 'B · Instant', 'Unsupported'],
         ) +
-        note('Illustrative policy review'),
+        note('Example policy review'),
     ),
   34: (v) =>
     screen(
@@ -705,7 +705,7 @@ const scenes = {
     ),
   41: (v) =>
     screen(
-      'Rehearsal · Visual simulation',
+      'Rehearsal · Sample waveforms',
       drawings('41', v) +
         note(v ? 'Backing track highlighted · Chorus at 00:12' : 'Verse → Chorus · Two illustrated tracks'),
     ),

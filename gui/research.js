@@ -209,7 +209,7 @@ const tools = {
       const skipped=v.dedupe&&seen.has(id);if(!skipped)sum+=+n;seen.add(id);
       return [file,n,skipped?'Duplicate':'Include'];
     });
-    return h.metric('Pages in plan',fmt(sum))+h.table(['File','Pages','Plan'],list)+h.note('No files read here. The plan does not filter runtime uploads. Attach only the files to process.');
+    return h.metric('Pages in plan',fmt(sum))+h.table(['File','Pages','Plan'],list)+h.note('Attach the files listed in this plan when you start extraction.');
   },test:test('dedupe',false,'52')
  },
  '07': {
@@ -363,7 +363,7 @@ const tools = {
  },
  '15': {
   title:'Request builder',action:'Validate the request',
-  help:'Draft a relative API path and sample JSON. List required keys separated by commas. No requests are sent. Use fictional values only.',
+  help:'Draft a relative API path and sample JSON. List required keys separated by commas.',
   fields:[choice('method','Method',['POST','PUT','PATCH']),field('path','Relative endpoint','/v1/reservations'),field('required','Required keys','trip, seat, requestId'),memo('body','Example JSON','{\n  "trip": "B13",\n  "seat": "12B",\n  "requestId": "sample-one"\n}',6)],
   validate(v){
     if(!/^\/[a-zA-Z0-9_{}./-]+$/.test(v.path)||v.path.includes('//')||v.path.includes('..'))return 'Use a relative path starting with one slash.';
@@ -391,7 +391,7 @@ const tools = {
  },
  '16': {
   title:'Order prototype',action:'Preview order flow',
-  help:'Walk through a two-item order. Change quantities, switch to pickup and exercise the error state. All actions are simulated.',
+  help:'Walk through a two-item order. Change quantities, switch to pickup and exercise the error state.',
   fields:[field('shop','Store name','Corner Slice'),number('pizza','Margherita · quantity',1,0,50),number('tea','Iced tea · quantity',1,0,50),number('fee','Delivery charge in ₹',40),choice('method','Fulfillment',['Delivery','Pickup']),field('address','Delivery area','Lake Street',{optional:true}),field('review','Simulate confirmation',false,{type:'checkbox'})],
   render(v,h){
     const delivery=v.method==='Delivery',charge=delivery?v.fee:0,subtotal=v.pizza*320+v.tea*60;
@@ -400,7 +400,7 @@ const tools = {
       h.rows([['Margherita × '+v.pizza,'₹'+v.pizza*320],['Iced tea × '+v.tea,'₹'+v.tea*60],[v.method,'₹'+charge]])+
       '<div class="rg-total">Total ₹'+fmt(subtotal+charge)+'</div>'+
       (warning?h.note(warning):card(h,v.review?'Simulated confirmation':'Order review',delivery?v.address:'Collect at '+v.shop,v.review)+h.button(v.review?'Edit order':'Confirm in prototype','review',!v.review,v.review))+'</div>'+
-      h.note('Prototype only. Orders stay in this view.');
+      h.note('Switch delivery and pickup to check address validation.');
   },test:test('method','Pickup','Total ₹380')
  },
  '17': {
@@ -419,7 +419,7 @@ const tools = {
     return chips(h,'symbol',unique(symbols.map(s=>s.name)),v.symbol)+
       (picked?code(h,picked.line+'  '+picked.text):h.note('No matching declaration. Use a named function on one line.'))+
       h.rows([['Callers',callers.map(s=>s.name).join(', ')||'None found'],['Calls',picked?.calls.join(', ')||'None found']])+
-      h.note('Comments, strings, duplicate names and dynamic calls can mislead this scan. Verify each edge against its owning file. No code runs here.');
+      h.note('Comments, strings, duplicate names and dynamic calls can mislead this scan. Verify each edge against its owning file.');
   },test:test('symbol','save','store, refresh')
  },
  '18': {
@@ -468,7 +468,7 @@ const tools = {
     const events=records(v.events),[name,expect,actual]=events[v.index-1],errors=events.filter(([,x,y])=>x!==y);
     return title(h,errors.length+' recorded mismatches')+'<div class="rg-chips">'+events.map(([step,x,y],i)=>h.button((x===y?'✓ ':'≠ ')+step,'index',i+1,i+1===v.index)).join('')+'</div>'+
       title(h,name)+'<div class="rg-pair">'+card(h,'Expected',expect)+card(h,'Observed',actual,actual!==expect)+'</div>'+
-      title(h,'Runtime assertions')+code(h,v.tests)+h.note('No JavaScript runs in this preview. The comparison uses entered observations only.');
+      title(h,'Runtime assertions')+code(h,v.tests)+h.note('Compare your entered observations with the assertions. Run the tests in your project to verify behavior.');
   },test:test('events','Start | 0 | 0\nFinish | 1 | 1','0 recorded mismatches')
  }
 };

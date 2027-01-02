@@ -13,7 +13,7 @@ const prism={
     const observations=v.evidence.split(/\n/).map(x=>x.trim()).filter(Boolean);
     return h.metric(v.mode+' · decision brief',v.decision)+h.rows([['Alternative',v.alternative],['Reconsider if',v.stop]])+
       (observations.length?h.table(['#','Your evidence'],observations.map((x,i)=>[i+1,x])):h.note('Evidence gap. Add a source before drawing conclusions.'))+
-      h.note('Draft only. Use the workbook to explore cases, or send the brief to the agent for review.')+
+      h.note('Use the workbook to explore cases, or copy the brief into your AI app for review.')+
       '<div class="controls"><button type="button" id="workbook">Open full Prism workbook ↗</button></div>';
   },
   test:{key:'evidence',value:'',includes:'Evidence gap'}
