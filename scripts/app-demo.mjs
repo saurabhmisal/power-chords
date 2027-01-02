@@ -43,7 +43,7 @@ export function appDemo(c, app, icon) {
     </div>
     <div class="sd-stage">
       <div class="sd-window">
-        <div class="sd-toolbar"><div class="sd-logo">${symbol(icon)}</div><div><h2 id="demo-name">${escape(name)}</h2><small>${escape(app.app)}</small></div><span>Simulation</span></div>
+        <div class="sd-toolbar"><div class="sd-logo">${symbol(icon)}</div><div><h2 id="demo-name">${escape(name)}</h2><small>${escape(app.app)}</small></div><span>Example</span></div>
         <div class="sd-frames"><div data-sample hidden>${sampleScreen(samples[c.id])}</div>${choices.map((_, i) => `<div data-view="${i}" ${i ? 'hidden' : ''}>${appScreen(c.id, i)}</div>`).join('')}</div>
         <div class="sd-actions" hidden><span>Try it</span><div role="group" aria-label="Change the ${escape(name)} example">${choices.map((s, i) => `<button type="button" data-choice="${i}" aria-pressed="${!i}" ${i > 1 ? 'hidden' : ''}>${escape(s)}</button>`).join('')}</div></div>
         <noscript><p>Enable JavaScript to change the sample.</p></noscript>

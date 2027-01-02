@@ -36,7 +36,7 @@ test('landing builds include complete standalone instructions and valid capabili
     assert.match(html,/data-value-demo/,'Homepage must demonstrate the path from information to a result');
     for(const label of ['Bring your information','Use the skill','Review the result','Read the walkthrough'])assert(html.includes(label));
     for(const size of ['desktop','mobile'])await stat(join(destination,'assets/demos/skill-'+size+'.gif'));
-    assert.match(html,/Prepared GIF/);
+    assert.doesNotMatch(html,/Prepared GIF|Fictional shop|Illustrative GIF|No AI runs here/);
     assert.doesNotMatch(html,/<video|\.mp4/);
     assert.match(html,/value-demo-animation/);
     for (const name of ['work-sans-latin.woff2','work-sans-latin-ext.woff2','work-sans-OFL.txt','oswald-latin.woff2','jetbrains-mono-latin.woff2']) await stat(join(destination,'assets/fonts',name));

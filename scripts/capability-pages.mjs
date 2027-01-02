@@ -174,7 +174,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const task=c.id==='45'?'Draft a WhatsApp message and an email for BloomPost. Customers can reply by 2 pm to get a bouquet delivered today.'
     :c.id==='16'?'Build a mobile checkout for SupperDash in one local HTML file. Require a street address for delivery. Allow free pickup without losing the items.'
     :app.task;
-  const prompt=`Use Power Chords ${c.name}. ${task}\n\nFictional sample · ${source}\n${sample.join('\n')}\nCompare ${app.choices.map(choice=>'“'+choice+'”').join(' and ')}.\n\nRequested outputs · ${view.outputs.join(' · ')}\n${story.brief} Flag anything you can’t verify. Keep the work in draft.`;
+  const prompt=`Use Power Chords ${c.name}. ${task}\n\nSample input · ${source}\n${sample.join('\n')}\nCompare ${app.choices.map(choice=>'“'+choice+'”').join(' and ')}.\n\nRequested outputs · ${view.outputs.join(' · ')}\n${story.brief} Flag anything you can’t verify. Keep the work in draft.`;
   const related=capabilities.filter(other=>other.family===c.family&&other.id!==c.id).slice(0,3);
   const meta=experience[c.slug];
   const stages=[
@@ -208,7 +208,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
    ${useCases(intro)}
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
-       <div><p>Fictional example · ${escape(app.name)}</p><h2 id="story-title">${escape(story.title)}</h2></div>
+       <div><p>Example · ${escape(app.name)}</p><h2 id="story-title">${escape(story.title)}</h2></div>
        <a href="../../third-party-notices.html#guide-${c.id}">${symbol('book-open')} Method notes</a>
      </div>
      <ol class="wf-journey" aria-label="Workflow overview">${journey}</ol>

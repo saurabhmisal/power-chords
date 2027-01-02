@@ -13,7 +13,7 @@
 </svg>
 
      <p class="wf-outcome">Plan how two apps exchange information, including what to do when a request times out or arrives twice.</p>
-    <span class="first-visit">Try the prepared browser example to understand the approach. Then use the skill with your own information in your AI app.</span>
+    <span class="first-visit">Explore an example, then try the skill in your AI app with your own information.</span>
      <div class="guide-actions">
        <a class="pc-button pc-primary" href="#demo"><span class="wf-symbol wf-icon-play " aria-hidden="true"></span> Try it now</a>
        <a class="pc-button" href="#use-it"><span class="wf-symbol wf-icon-download " aria-hidden="true"></span> Get free skill</a>
@@ -31,7 +31,7 @@
   </section>
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
-       <div><p>Fictional example · BreezePass</p><h2 id="story-title">The bus seat with two replies</h2></div>
+       <div><p>Example · BreezePass</p><h2 id="story-title">The bus seat with two replies</h2></div>
        <a href="../../third-party-notices.html#guide-15"><span class="wf-symbol wf-icon-book-open " aria-hidden="true"></span> Method notes</a>
      </div>
      <ol class="wf-journey" aria-label="Workflow overview"><li><a href="#inputs-heading"><svg class="wf-spot" aria-hidden="true" focusable="false" viewBox="-90 -66 180 132" width="126" height="92" fill="none" stroke="#18140f" stroke-linecap="round" stroke-linejoin="round">
@@ -78,7 +78,7 @@
     </div>
     <div class="sd-stage">
       <div class="sd-window">
-        <div class="sd-toolbar"><div class="sd-logo"><span class="wf-symbol wf-icon-plug " aria-hidden="true"></span></div><div><h2 id="demo-name">BreezePass</h2><small>bus tickets</small></div><span>Simulation</span></div>
+        <div class="sd-toolbar"><div class="sd-logo"><span class="wf-symbol wf-icon-plug " aria-hidden="true"></span></div><div><h2 id="demo-name">BreezePass</h2><small>bus tickets</small></div><span>Example</span></div>
         <div class="sd-frames"><div data-sample hidden><div class="sd-view"><div class="sd-title">Reservation request</div><div class="sd-source"><div class="sd-rows"><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Trip</span><b>B13</b></div><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Seat</span><b>12B</b></div><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Request key</span><b>842</b></div></div></div></div></div><div data-view="0" ><div class="sd-view"><div class="sd-title">Seat 12B · Request 842</div><pre class="sd-code">POST /holds  →  201 Created
 holdId = 842</pre><div class="sd-row sd-hot"><span class="wf-symbol wf-icon-shield-check " aria-hidden="true"></span><span>Hold confirmed</span><b>Issue ticket</b></div></div></div><div data-view="1" hidden><div class="sd-view"><div class="sd-title">Seat 12B · Request 842</div><pre class="sd-code">POST /holds  →  timeout
 GET /holds/842  →  check first</pre><div class="sd-row sd-hot"><span class="wf-symbol wf-icon-shield-check " aria-hidden="true"></span><span>Check before retry</span><b>Pending</b></div></div></div></div>
@@ -126,7 +126,7 @@ GET /holds/842  →  check first</pre><div class="sd-row sd-hot"><span class="wf
            </div>
            <pre class="wf-starter" id="pc-example-prompt">Use Power Chords API Planning Bridge. Plan how BreezePass reserves a bus seat without duplicates.
 
-Fictional sample · Reservation request
+Sample input · Reservation request
 Trip · B13
 Seat · 12B
 Request key · 842

@@ -13,7 +13,7 @@
 </svg>
 
      <p class="wf-outcome">Turn a question about your data into a database query and a way to check the answer against the original rows.</p>
-    <span class="first-visit">Try the prepared browser example to understand the approach. Then use the skill with your own information in your AI app.</span>
+    <span class="first-visit">Explore an example, then try the skill in your AI app with your own information.</span>
      <div class="guide-actions">
        <a class="pc-button pc-primary" href="#demo"><span class="wf-symbol wf-icon-play " aria-hidden="true"></span> Try it now</a>
        <a class="pc-button" href="#use-it"><span class="wf-symbol wf-icon-download " aria-hidden="true"></span> Get free skill</a>
@@ -31,7 +31,7 @@
   </section>
    <section class="guide-story" aria-labelledby="story-title">
      <div class="story-heading">
-       <div><p>Fictional example · SpendSketch</p><h2 id="story-title">A refund changes the shopping total</h2></div>
+       <div><p>Example · SpendSketch</p><h2 id="story-title">A refund changes the shopping total</h2></div>
        <a href="../../third-party-notices.html#guide-30"><span class="wf-symbol wf-icon-book-open " aria-hidden="true"></span> Method notes</a>
      </div>
      <ol class="wf-journey" aria-label="Workflow overview"><li><a href="#inputs-heading"><svg class="wf-spot" aria-hidden="true" focusable="false" viewBox="-90 -66 180 132" width="126" height="92" fill="none" stroke="#18140f" stroke-linecap="round" stroke-linejoin="round">
@@ -78,7 +78,7 @@
     </div>
     <div class="sd-stage">
       <div class="sd-window">
-        <div class="sd-toolbar"><div class="sd-logo"><span class="wf-symbol wf-icon-database " aria-hidden="true"></span></div><div><h2 id="demo-name">SpendSketch</h2><small>personal expenses</small></div><span>Simulation</span></div>
+        <div class="sd-toolbar"><div class="sd-logo"><span class="wf-symbol wf-icon-database " aria-hidden="true"></span></div><div><h2 id="demo-name">SpendSketch</h2><small>personal expenses</small></div><span>Example</span></div>
         <div class="sd-frames"><div data-sample hidden><div class="sd-view"><div class="sd-title">Purchase log</div><div class="sd-source"><div class="sd-rows"><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Food</span><b>₹180 + ₹120</b></div><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Shopping</span><b>₹200</b></div><div class="sd-row"><span class="wf-symbol wf-icon-file-text " aria-hidden="true"></span><span>Refunded item</span><b>₹400</b></div></div></div></div></div><div data-view="0" ><div class="sd-view"><div class="sd-title">Purchase totals · Sample data</div><pre class="sd-code">SELECT category, SUM(amount) FROM orders
 GROUP BY category</pre><div class="sd-bars"><div><span>Food</span><i><em style="--value:50%"></em></i><b>₹300</b></div><div><span>Shopping</span><i><em style="--value:100%"></em></i><b>₹600</b></div></div><div class="sd-note">Rows · ₹180 + ₹400 (refund) + ₹120 + ₹200</div></div></div><div data-view="1" hidden><div class="sd-view"><div class="sd-title">Purchase totals · Sample data</div><pre class="sd-code">SELECT category, SUM(amount) FROM orders
 WHERE refunded = 0
@@ -127,7 +127,7 @@ GROUP BY category</pre><div class="sd-bars"><div><span>Food</span><i><em style="
            </div>
            <pre class="wf-starter" id="pc-example-prompt">Use Power Chords SQL Analysis Quarry. Group SpendSketch purchases and exclude refunded orders.
 
-Fictional sample · Purchase log
+Sample input · Purchase log
 Food · ₹180 + ₹120
 Shopping · ₹200
 Refunded item · ₹400

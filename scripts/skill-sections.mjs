@@ -96,7 +96,7 @@ export function reviewSection(c,{checks,cases,coverage}) {
 }
 
 export function firstVisit(){
-  return '<span class="first-visit">Try the prepared browser example to understand the approach. Then use the skill with your own information in your AI app.</span>';
+  return '<span class="first-visit">Explore an example, then try the skill in your AI app with your own information.</span>';
 }
 
 export function liveActivity(c){
@@ -137,7 +137,7 @@ export function companionIntro(c,intro,accountOrigin) {
   ${companionStory(c.slug)}
   <section class="skill-section" id="use-it">
     <h2>Use ${escape(c.name)} in your project</h2>
-${c.slug==='reel-to-knowledge'?'<aside class="value-prerequisite"><strong>Before using your own video</strong><p>The local workflow needs Node.js 24, ffmpeg, and captions or a supported transcription tool. An AI chat needs its own supported way to read or transcribe the media. The browser activity is a prepared example.</p></aside>':''}
+${c.slug==='reel-to-knowledge'?'<aside class="value-prerequisite"><strong>Before using your own video</strong><p>The local workflow needs Node.js 24, ffmpeg, and captions or a supported transcription tool. An AI chat needs its own supported way to read or transcribe the media.</p></aside>':''}
       ${getSkill(accountOrigin,c.slug,{guided:true})}
     <div class="skill-columns">
       <div><h2>What to bring</h2><ul>${list(c.inputs)}</ul></div>
