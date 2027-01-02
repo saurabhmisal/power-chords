@@ -67,6 +67,7 @@ test('companion workflows each include a worked example with three stages',()=>{
 
 test('each library entry leads to a plain introduction, two searchable uses and an example before setup',()=>{
   const intros=data('skill-intros');
+  const {examples}=data('skill-library-copy');
   const cards=read('site/library.html').match(/<article class="capability-card"[^>]*>[\s\S]*?<\/article>/g);
   const entries=[...capabilities,...['prism','no-ai-slop','reel-to-knowledge'].map(slug=>({slug}))];
   assert.deepEqual(Object.keys(intros).sort(),entries.map(c=>c.id||c.slug).sort());
@@ -75,8 +76,8 @@ test('each library entry leads to a plain introduction, two searchable uses and 
     const {lead,uses}=intros[id||slug];
     const path=(id?'capabilities/':'workflows/')+slug+'/index.html';
     const page=read('site/'+path);
-    const card=cards.find(html=>html.includes('href="'+path.replace('index.html','')+'"'));
-    assert(card?.includes(escape(lead)),slug);
+    const card=cards.find(html=>html.includes('href="'+path.replace('index.html','')+'#story-title"'));
+    assert(card?.includes('<strong>Example</strong> '+escape(examples[slug])),slug);
     assert(page.includes('<p class="wf-outcome">'+escape(lead)+'</p>'),slug);
     const section=page.split('id="use-cases"')[1].split('</section>')[0];
     assert.equal(uses.length,2);

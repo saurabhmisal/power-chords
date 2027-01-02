@@ -1,4 +1,5 @@
 import {accountOrigin,symbol,workflowDownload} from './workflow-experience.mjs';
+import {startHereMarkup} from './start-here.mjs';
 const providers = ['ChatGPT','Claude','Codex','Gemini'];
 // Values are supplied only after a directory review and a signed-in acceptance check.
 export function directoryLinks(env=process.env){
@@ -30,6 +31,7 @@ export function getSkill(origin,slug='prd-and-specification-writing',{guided=fal
   const host=accountOrigin(origin);
   const single=workflowDownload(slug,host).replaceAll('&','&amp;');
   return `<div class="pc-get" data-get-skill="${slug}" data-account-origin="${host}">
+${startHereMarkup({guide:(home?'':'../../')+'downloads/power-chords-one-request.md'})}
 ${guided?'<p class="get-first">Choose the app where you usually type questions. You’ll see which file to get and how to use it.</p>':'  <h3>Choose your app</h3>\n'}  <div class="get-apps" data-workflow-agent role="group" aria-label="Choose your app">${providers.map((name,i)=>`<button type="button" data-app-name="${name.toLowerCase()}" aria-pressed="${!i}">${guided?symbol(['messages-square','sparkles','square-terminal','globe'][i]):''}${name}</button>`).join('')}</div>
   <div class="get-main">
     <div class="get-actions">

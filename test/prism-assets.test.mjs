@@ -26,7 +26,9 @@ test('the published evidence and download match the reviewed skill',async t=>{
  const {engine:file,archive}=await buildPrismAssets(root,dir);
  assert.equal(file,scripts[0]);
  assert.equal(engine,await readFile(join(dir,file),'utf8'));
- assert.deepEqual(await readFile(join(dest,archive)),await readFile(join(dir,archive)));
+ const rebuilt=await scratch(t);
+ await buildPrismAssets(root,rebuilt);
+ assert.deepEqual(await readFile(join(rebuilt,archive)),await readFile(join(dir,archive)));
  assert.match(page,/href="Prism_Skill.zip" download/);
  assert.equal(await get('prism.toml'),geminiCommand);
  assert.doesNotMatch(ui+engine,/\b(?:fetch|eval|require|Function)\s*\(|innerHTML|localStorage|XMLHttpRequest/);
@@ -36,9 +38,11 @@ test('the published evidence and download match the reviewed skill',async t=>{
   'with zipfile.ZipFile(sys.argv[1]) as z:',
   ' assert z.testzip() is None',
   ' src = Path(sys.argv[2])',
-  ' assert z.namelist() == [p.relative_to(src.parent).as_posix() for p in sorted(src.rglob("*")) if p.is_file()]',
-  ' for name in z.namelist(): assert z.read(name) == (src.parent/name).read_bytes()'
- ].join('\n'),join(dest,archive),join(root,'skills/prism')]);
+  ' expected = [p.relative_to(src.parent).as_posix() for p in sorted(src.rglob("*")) if p.is_file()]',
+  ' assert z.namelist() == expected + ["prism/START_HERE.md"]',
+  ' assert b"My goal is" in z.read("prism/START_HERE.md")',
+  ' for name in expected: assert z.read(name) == (src.parent/name).read_bytes()'
+ ].join('\n'),join(dir,archive),join(root,'skills/prism')]);
 });
 
 test('publishing rejects extra files, symlinks and changed evidence',async t=>{

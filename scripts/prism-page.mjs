@@ -89,7 +89,7 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
         <p id="prism-scope" class="prism-fine">Pack reviewed ${escape(pack.reviewed_at)}. These summaries are research leads. Check the original before relying on a claim.</p>
       </section>
     </section>
-    ${companionStory(c.slug)}
+    ${companionStory(c)}
     <section class="skill-section prism-study" id="study">
       <h2>Study and practise</h2>
       <p>Choose a case, then spend as much time trying the exercise as you spent reading. Use the ten-user test to try your own idea.</p>
@@ -104,7 +104,7 @@ export async function prismPage(root,dir,c,intro,accountOrigin){
       <p class="prism-fine">Reading list inspired by <a href="${escape(curriculum.inspiration)}">Moe Ali</a>. Each entry states what was reviewed. The exercises are original to Prism.</p>
     </section>
     <section id="use-it" class="skill-section">
-      <h2>Install Prism</h2>
+      <h2>${escape(c.name)}</h2>
       ${getSkill(accountOrigin,c.slug,{guided:true})}
       <p><a href="Prism.html" download>Save the offline workspace</a> or open <code>Prism.html</code> inside the extracted skill. Downloaded copies save only in that browser. To switch devices, use the <a href="Prism.html">online workbook</a> and choose <strong>Sync devices</strong>.</p>
       <p><a href="${archive}" download>${symbol('download')} Download Prism (ZIP)</a> and extract it. In your project, put the entire <code>prism</code> folder at the path for your app. Keep the references and scripts together.</p>

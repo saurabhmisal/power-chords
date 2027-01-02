@@ -15,7 +15,7 @@ function library(state,entries=skills){
   });
   const cards=entries.map(c=>node({
     dataset:{family:c.family,keywords:[...c.inputs,...c.outputs].join(' ')},
-    querySelector(sel){return sel==='h3 a'?this:{textContent:sel==='h3'?c.name:c.outcome};}
+    querySelector(sel){return sel==='.library-card-link'?this:{textContent:sel==='h3'?c.name:c.outcome};}
   }));
   const search=node(),family=node({value:'all',options:[{value:'all'},...entries.map(c=>({value:c.family}))]});
   const more=node(),expand=node(),reset=node(),empty=node(),status=node();

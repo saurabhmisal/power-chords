@@ -37,10 +37,7 @@ html[data-pc-appearance] body#pc-site .catalog-tools :is(a,.wf-symbol){color:var
 html[data-pc-appearance] body#pc-site .catalog-tools .catalog-editor .wf-symbol{color:inherit}
 html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor{background:var(--pc-tint);color:var(--pc-link)}
 html[data-pc-appearance] body#pc-site .catalog-grid .catalog-tools .catalog-editor:hover{background:var(--pc-action);color:var(--pc-action-text)}
-html[data-pc-appearance] body#pc-site .catalog-filters :is(input,select,button){background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
-html[data-pc-appearance] body#pc-site #goal-list button{background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
-html[data-pc-appearance] body#pc-site #goal-list button:hover{background:var(--pc-soft)}
-html[data-pc-appearance] body#pc-site #goal-list button[aria-pressed=true]{background:var(--pc-tint);color:var(--pc-link);border-color:var(--pc-link)}
+html[data-pc-appearance] body#pc-site .catalog-filters :is(input,select){background:var(--pc-surface);color:var(--pc-ink);border-color:var(--ui-line)}
 html[data-pc-appearance] body#pc-site :is(.pc-setup,.pc-setup-body,.guide-story,.guide-step,.skill-section,.skill-copy,.skill-more,.review-note,.skill-manual){border-color:var(--ui-line);color:var(--pc-ink)}
 html[data-pc-appearance] body#pc-site :is(.pc-setup-body,.skill-copy,.skill-more,.review-note){background:var(--pc-surface)}
 html[data-pc-appearance] body#pc-site :is(.guide-start,.get-skill,.get-options,.get-copy,.skill-evals article){background:var(--pc-soft);border-color:var(--ui-line);color:var(--pc-ink)}
