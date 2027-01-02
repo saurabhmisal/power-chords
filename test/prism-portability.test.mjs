@@ -88,7 +88,9 @@ test('ZIP export is deterministic, has one top-level skill and carries only requ
  const listing=spawnSync('python3',['-c','import json,sys,zipfile;print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))',first],{encoding:'utf8'});
  assert.equal(listing.status,0);const paths=JSON.parse(listing.stdout);
  assert(paths.every(path=>path.startsWith('prism/')&&!path.includes('..')&&!path.includes('.git')));
- assert.equal(paths.filter(path=>path.endsWith('/SKILL.md')).length,1);assert.equal(paths.length,13);
+ assert.equal(paths.filter(path=>path.endsWith('/SKILL.md')).length,1);
+ assert(paths.includes('prism/START_HERE.md'));
+ assert.equal(paths.length,14);
 });
 
 test('installed helpers expose study and build outside the repository on each host layout',async t=>{
