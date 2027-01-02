@@ -132,6 +132,14 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
  const {bySlug}=await skillReviews(root,catalog);
  const experience=await experiences(root,capabilities);
  const demos=JSON.parse(await readFile(join(root,'assets/capability-demos/manifest.json'),'utf8'));
+ const gifCopy=JSON.parse(await readFile(join(root,'data/gif-copy.json'),'utf8'));
+ if(gifCopy.schemaVersion!==1||Object.keys(gifCopy.capabilities).length!==capabilities.length||
+    ['first','task','review'].some(key=>typeof gifCopy.labels[key]!=='string'||!gifCopy.labels[key].trim()))throw Error('Invalid GIF frame labels.');
+ for(const c of capabilities){
+  const copy=gifCopy.capabilities[c.slug];
+  if(!copy||typeof copy.review!=='string'||!copy.review.trim()||copy.review.length>180||
+     (copy.example!==undefined&&(typeof copy.example!=='string'||!copy.example.trim())))throw Error('Invalid GIF frame copy for '+c.slug);
+ }
  const updates=JSON.parse(await readFile(join(root,'data/capability-updates.json'),'utf8'));
  validateCapabilityUpdates(updates,capabilities);
  await mkdir(join(directory,'capabilities'),{recursive:true});
@@ -159,7 +167,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const story=stories[c.id];
   const intro=intros[c.id];
   const {action,art}=workflowStory(c.id);
-  const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task,c.validation,action,art])).digest('hex');
+  const signature=createHash('sha256').update(JSON.stringify([c.name,c.family,c.inputs,c.steps,c.outputs,app.task,c.validation,action,art,{labels:gifCopy.labels,...gifCopy.capabilities[c.slug]}])).digest('hex');
   if(demos[c.slug]!==signature)throw Error(`Outdated or missing workflow GIF for ${c.name}; regenerate the original demo assets before building.`);
   for(const suffix of ['.gif','.png','-mobile.gif','-mobile.png']){
    const path=join('assets/capability-demos',c.slug+suffix);
@@ -168,6 +176,7 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
   const view=guideView(c);
   const prefix='../../';const path=join(directory,'capabilities',c.slug);await mkdir(path,{recursive:true});
   const demo=`${prefix}assets/capability-demos/${c.slug}`;
+  const demoUrl=suffix=>demo+suffix+'?v='+signature.slice(0,12);
   const [source,...values]=samples[c.id];
   const sample=values.length===6?[0,2,4].map(i=>values[i]+' · '+values[i+1]):values;
   if(story.context)sample.push(story.context);
@@ -247,14 +256,14 @@ export async function buildCapabilityPages(root,directory,catalog,styles,{accoun
        <div class="guide-example guide-walkthrough">
          ${pipeline(view,meta.icon)}
          <div class="wf-example"><figure class="pc-demo"><picture>
-           <source data-mobile-poster media="(max-width:600px) and (prefers-reduced-motion: reduce)" srcset="${demo}-mobile.png">
-           <source data-mobile-demo media="(max-width:600px)" srcset="${demo}-mobile.png" data-poster="${demo}-mobile.png">
-           <source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demo}.png"><img data-demo-image data-poster="${demo}.png" src="${demo}.png" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demo}.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span></figcaption></figure></div>
+           <source data-mobile-poster media="(max-width:600px) and (prefers-reduced-motion: reduce)" srcset="${demoUrl('-mobile.png')}">
+           <source data-mobile-demo media="(max-width:600px)" srcset="${demoUrl('-mobile.png')}" data-poster="${demoUrl('-mobile.png')}">
+           <source data-reduced-poster media="(prefers-reduced-motion: reduce)" srcset="${demoUrl('.png')}"><img data-demo-image data-poster="${demoUrl('.png')}" src="${demoUrl('.png')}" width="1120" height="630" alt="Illustrated ${escape(c.name)} workflow: ${escape(view.inputs[0])} through ${escape(view.steps[0].toLowerCase())} to ${escape(view.outputs[0].toLowerCase())}."></picture><figcaption><span><a data-open-diagram href="${demoUrl('.png')}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size workflow diagram">Illustrated workflow ↗</a></span></figcaption></figure></div>
        </div>
        ${commandList(c,review)}
      </div>
    </section>
-   <dialog class="workflow-viewer" aria-label="Workflow diagram"><div class="diagram-tools"><button type="button" data-diagram-zoom aria-pressed="false">Zoom in</button><button type="button" autofocus data-diagram-close>Close ×</button></div><div class="diagram-viewport"><picture><source media="(max-width:600px)" srcset="${demo}-mobile.png"><img alt="${escape(c.name)} diagram" width="1120" height="630"></picture></div></dialog>
+   <dialog class="workflow-viewer" aria-label="Workflow diagram"><div class="diagram-tools"><button type="button" data-diagram-zoom aria-pressed="false">Zoom in</button><button type="button" autofocus data-diagram-close>Close ×</button></div><div class="diagram-viewport"><picture><source media="(max-width:600px)" srcset="${demoUrl('-mobile.png')}"><img alt="${escape(c.name)} diagram" width="1120" height="630"></picture></div></dialog>
    <section class="guide-step" id="checks" aria-labelledby="checks-title">
      ${step(3,'review','Review your result','checks-title')}
      <div>

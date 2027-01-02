@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "labels": {
+    "first": "FIRST STEP",
+    "task": "THE TASK",
+    "review": "CHECK THE RESULT"
+  },
+  "capabilities": {
+    "customer-problem-discovery": {
+      "review": "Link each theme to the original customer comments."
+    },
+    "market-landscape-analysis": {
+      "review": "Check the audience, assumptions and sources behind each estimate."
+    },
+    "competitive-product-teardown": {
+      "review": "Verify feature and pricing details against current sources."
+    },
+    "account-and-stakeholder-intelligence": {
+      "review": "Confirm roles, commitments and open questions."
+    },
+    "evidence-triangulation-and-opportunity-mapping": {
+      "review": "Keep source facts, interpretations and gaps separate."
+    },
+    "multi-format-document-ingestion": {
+      "review": "Check extracted text against the original files."
+    },
+    "ocr-and-structured-extraction": {
+      "review": "Compare uncertain fields with the scan."
+    },
+    "knowledge-graph-construction": {
+      "review": "Check the source behind each relationship."
+    },
+    "semantic-and-context-aware-retrieval": {
+      "review": "Check citations and source dates."
+    },
+    "prd-and-specification-writing": {
+      "review": "Check requirements against customer notes and record open decisions."
+    },
+    "end-to-end-journey-and-workflow-mapping": {
+      "review": "Compare the journey with observed customer sessions."
+    },
+    "outcome-oriented-roadmapping": {
+      "review": "Confirm dates, owners and resources before committing to the roadmap."
+    },
+    "opportunity-sizing-and-prioritization": {
+      "review": "Compare the ranking under different assumptions."
+    },
+    "hypothesis-and-experiment-design": {
+      "review": "Check group assignment, sample size and stopping rules."
+    },
+    "api-design-and-integration-planning": {
+      "review": "Review the API contract, failure paths and rollback steps."
+    },
+    "rapid-application-prototyping": {
+      "review": "Test the prototype and list services it still needs."
+    },
+    "codebase-navigation-and-explanation": {
+      "review": "Follow the cited file paths and symbols."
+    },
+    "system-architecture-and-data-flow-mapping": {
+      "review": "Check components, data boundaries and failure paths."
+    },
+    "debugging-testing-and-qa": {
+      "review": "Run the regression checks for the fix."
+    },
+    "deployment-and-release-readiness": {
+      "review": "Confirm readiness with test results and a rollback plan."
+    },
+    "wireframing-and-ux-exploration": {
+      "review": "Test the layout with users, keyboard and small screens."
+    },
+    "interactive-prototype-construction": {
+      "review": "Try every screen transition and error path."
+    },
+    "architecture-and-sequence-diagrams": {
+      "review": "Check participants and message order against requirements."
+    },
+    "technical-illustrations-and-cad-assets": {
+      "review": "Check dimensions, tolerances and exported geometry."
+    },
+    "multi-agent-task-decomposition": {
+      "review": "Review each agent’s task, handoffs and permitted access."
+    },
+    "task-and-routine-orchestration": {
+      "review": "Check the trigger, retry policy and stop controls."
+    },
+    "browser-and-api-task-automation": {
+      "review": "Review access and approvals before running the plan."
+    },
+    "composable-tool-and-workflow-chains": {
+      "review": "Check each tool connection and intermediate result."
+    },
+    "permission-scoped-execution-and-controls": {
+      "review": "Check server-side permissions and approval rules."
+    },
+    "sql-and-structured-data-analysis": {
+      "review": "Run the query and compare totals with the source data."
+    },
+    "dashboards-and-visual-reporting": {
+      "review": "Check chart values, filters and refresh dates."
+    },
+    "funnel-retention-and-operational-diagnostics": {
+      "review": "Check event definitions, cohorts and counting limits."
+    },
+    "llm-and-agent-evaluation": {
+      "review": "Run the same cases on each version and compare results."
+    },
+    "forecasting-and-scenario-modeling": {
+      "review": "Compare the scenarios and the assumptions that change the result."
+    },
+    "billing-and-invoicing-workflows": {
+      "review": "Review invoice states and approvals before sending."
+    },
+    "unit-economics-and-financial-modeling": {
+      "review": "Check costs, units and missing inputs before comparing margins."
+    },
+    "operational-command-center-design": {
+      "review": "Check owners, thresholds and source timestamps."
+    },
+    "time-and-resource-planning": {
+      "review": "Confirm capacity, dependencies and time estimates."
+    },
+    "speech-transcription-and-meeting-notes": {
+      "review": "Check names, speakers and timestamps against the recording."
+    },
+    "text-to-speech-and-voice-interfaces": {
+      "review": "Listen for pronunciation, pacing and export quality."
+    },
+    "audio-separation-and-editing": {
+      "review": "Listen to each track and compare it with the source."
+    },
+    "video-demos-and-educational-content": {
+      "review": "Review timing, captions and media permissions."
+    },
+    "seo-and-discoverability-research": {
+      "review": "Recheck page signals and use current traffic measurements."
+    },
+    "launch-and-channel-planning": {
+      "review": "Confirm owners, dates and launch checks."
+    },
+    "campaigns-and-content-production": {
+      "review": "Check channel copy and claims against the source offer."
+    },
+    "conversion-and-growth-experimentation": {
+      "review": "Compare test groups and downstream results."
+    },
+    "career-and-opportunity-research": {
+      "review": "Check each role’s requirements, dates and application link.",
+      "example": "Compare JobHarbor openings with a designer’s profile."
+    },
+    "interview-preparation-and-learning-plans": {
+      "review": "Check each answer against the candidate’s experience."
+    },
+    "location-and-map-based-research": {
+      "review": "Verify location sources, opening times and accessibility."
+    },
+    "road-and-network-visualization": {
+      "review": "Check road connections and routing assumptions against the map data."
+    },
+    "geospatial-data-visualization": {
+      "review": "Check map coordinates, legends and source dates."
+    },
+    "location-driven-field-insights": {
+      "review": "Check site findings and omit unnecessary personal location details."
+    }
+  }
+}

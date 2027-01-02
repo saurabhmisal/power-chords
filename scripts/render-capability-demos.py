@@ -61,11 +61,11 @@ def render(svg, width=252):
 def caption_for(view, step):
     phases = len(view["steps"])+2
     if step is None:
-        title, caption = "START HERE", view["steps"][0]
+        title, caption = view["frame_copy"]["labels"]["first"], view["steps"][0]
     elif step == 0:
-        title, caption = "EXAMPLE TASK", view["example"]
+        title, caption = view["frame_copy"]["labels"]["task"], view["frame_copy"].get("example",view["example"])
     elif step == phases-1:
-        title, caption = "YOUR REVIEW", view["validation"]
+        title, caption = view["frame_copy"]["labels"]["review"], view["frame_copy"]["review"]
     else:
         title, caption = f"STEP {step} OF {phases-2}", view["steps"][step-1]
     return title, caption
@@ -143,6 +143,8 @@ import data from './data/capability-guides.json' with {type:'json'};
 console.log(JSON.stringify(data.capabilities.map(c=>({...guideView(c),...workflowStory(c.id)}))));
 """], cwd=ROOT))
 apps = json.loads((ROOT/"data/app-demos.json").read_text())
+copy = json.loads((ROOT/"data/gif-copy.json").read_text())
+assert copy["schemaVersion"] == 1
 manifest = {}
 guides = json.loads((ROOT/"data/capability-guides.json").read_text())["capabilities"]
 by_slug = {view["slug"]: view for view in views}
@@ -150,6 +152,7 @@ for c in guides:
     name = c["slug"]
     view = by_slug[name]
     view["example"] = apps[c["id"]]["task"]
+    view["frame_copy"] = {"labels":copy["labels"], **copy["capabilities"][name]}
     art = [render(svg) for svg in view["art"]]
     for filename, draw_frame, icons in [(name, frame, art), (name+"-mobile", portrait, [render(svg, 168) for svg in view["art"]])]:
         draw_frame(view, icons).save(OUT/(filename+".png"), optimize=True)
@@ -157,8 +160,8 @@ for c in guides:
         palette = frames[1].quantize(colors=128)
         frames = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in frames]
         frames[0].save(OUT/(filename+".gif"), save_all=True, append_images=frames[1:],
-                       duration=[6000]+[4500]*len(view["steps"])+[7000], loop=0, disposal=1, optimize=True)
-    payload = [c["name"], c["family"], c["inputs"], c["steps"], c["outputs"], view["example"], c["validation"], view["action"], view["art"]]
+                       duration=[6000]+[4500]*len(view["steps"])+[7000], disposal=1, optimize=True)
+    payload = [c["name"], c["family"], c["inputs"], c["steps"], c["outputs"], view["example"], c["validation"], view["action"], view["art"], view["frame_copy"]]
     manifest[name] = hashlib.sha256(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
 (OUT/"manifest.json").write_text(json.dumps(manifest, indent=2)+"\n")
 print(f"Built {len(manifest)} walkthroughs and their static diagrams.")

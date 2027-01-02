@@ -145,7 +145,7 @@ test('landing builds include complete standalone instructions and valid capabili
       assert(!page.includes('data-demo-toggle'));
       assert(!page.includes('Download GIF'));
       assert(!page.includes('Play workflow GIF'));
-      assert(page.includes(`src="../../assets/capability-demos/${item.slug}.png"`));
+      assert(page.includes(`src="../../assets/capability-demos/${item.slug}.png?v=`));
       assert(page.includes('data-reduced-poster'));
       assert.match(page, /src="\.\.\/\.\.\/analytics-[a-f0-9]{12}\.js"/);
       assert.match(page, /href="\.\.\/\.\.\/brand-theme-[a-f0-9]{12}\.css"/);
@@ -189,6 +189,7 @@ test('landing builds include complete standalone instructions and valid capabili
       }
       const gif=await readFile(join(destination,'assets/capability-demos',item.slug+'.gif'));
       assert.equal(gif.toString('ascii',0,6),'GIF89a');
+      assert(!gif.includes(Buffer.from('NETSCAPE2.0')),'Skill GIFs must finish after one pass');
       for(const match of page.matchAll(/(?:href|src|data-gif|data-poster)="([^"#]+)"/g)){
         if(isLocalAsset(match))await stat(resolve(destination,'capabilities',item.slug,match[1].split(/[?#]/)[0]));
       }
