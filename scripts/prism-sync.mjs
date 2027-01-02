@@ -25,7 +25,7 @@ export async function prismMetricsFrame(root){
  if(ids.size!==1)throw Error('Expected one designated GA4 ID in the Lazo integration');
  const code=events+'\n'+transport.replace('GA4_MEASUREMENT_ID',[...ids][0]);
  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${hash(code)} https://www.googletagmanager.com/gtag/js; connect-src https://*.google-analytics.com https://*.analytics.google.com; img-src https://*.google-analytics.com; base-uri 'none'; form-action 'none'">
 <title>Prism analytics</title></head><body><script>${code}</script></body></html>`;
 }
